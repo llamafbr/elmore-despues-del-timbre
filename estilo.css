@@ -25,8 +25,6 @@ nav a:hover,footer a:hover,.status-strip a:hover{color:var(--acid)}
 .hero-scene{z-index:-1;background:#0b0e0a}
 .hero-scene::before{content:"";background:url("elmore-rooms.png") 0 0/200% 245% no-repeat;opacity:.72}
 .hero-scene::after{content:"";background:linear-gradient(90deg,#0a0f0b 0%,#0a0f0be8 27%,#0a0f0b76 53%,#0b17102b 80%,#0608058c),linear-gradient(0deg,#090e0bcf 0%,transparent 42%),repeating-linear-gradient(0deg,transparent 0 5px,#0305022e 5px 6px)}
-.hero-figure{position:absolute;right:5.5%;bottom:-31%;width:min(37vw,510px);height:132%;background:url("elmore-sprites.png") 0 100%/482% 115% no-repeat;filter:brightness(.63) saturate(.68) drop-shadow(0 6px 24px #020503);animation:emerge 1.15s ease-out both}
-@keyframes emerge{from{transform:translate(6px,9px);opacity:.28}to{transform:none;opacity:1}}
 .hero-grid{position:relative;display:grid;align-items:center;min-height:clamp(570px,55vw,710px);padding-block:58px 92px}
 .intro{max-width:660px}
 .hero-tag{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#c5cfb6;margin-bottom:24px}
@@ -105,13 +103,22 @@ kbd{display:inline-block;min-width:24px;text-align:center;border:1px solid #777f
 footer{background:#0b100a;border-top:1px solid var(--line);padding-block:23px}
 .footer-grid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px}
 .footer-grid p{color:var(--soft);font-size:.9rem;max-width:66ch}
-@media(max-width:850px){.wrap{width:min(1200px,100% - 52px)}.cast{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-figure{right:-2%;width:46vw}.downloads .button{font-size:.89rem}.monitor-image{aspect-ratio:1.7}}
+@media(max-width:850px){.wrap{width:min(1200px,100% - 52px)}.cast{grid-template-columns:repeat(3,minmax(0,1fr))}.downloads .button{font-size:.89rem}.monitor-image{aspect-ratio:1.7}}
 @media(max-width:620px){
   .wrap{width:calc(100% - 32px)}.masthead-inner{min-height:62px;flex-wrap:wrap;gap:8px;padding-block:8px}.brand img{width:36px;height:36px}nav{width:100%;order:3;gap:20px}nav a,.header-button{font-size:.84rem}
-  .hero-grid{min-height:550px;align-items:end;padding-block:34px 65px}.hero-scene::before{background-size:235% 200%;background-position:21% 0}.hero-figure{right:-12%;bottom:3%;width:63vw;height:99%;opacity:.73}.hero-scene::after{background:linear-gradient(90deg,#0a0f0be6,#0a0f0b83 68%,#0a0f0b23),linear-gradient(0deg,#090e0bef,transparent 70%)}
+  .hero-grid{min-height:550px;align-items:end;padding-block:34px 65px}.hero-scene::before{background-size:235% 200%;background-position:21% 0}.hero-scene::after{background:linear-gradient(90deg,#0a0f0be6,#0a0f0b83 68%,#0a0f0b23),linear-gradient(0deg,#090e0bef,transparent 70%)}
   h1{font-size:clamp(5.2rem,22vw,8rem)}.hero-tag{margin-bottom:15px;gap:8px}.hero-caption{bottom:12px}.intro p{max-width:30ch;margin-top:17px}.actions{margin-top:17px}
   .status-strip .wrap{flex-wrap:wrap;gap:5px 14px}.status-strip p{flex-basis:100%}.section-head,.manual-grid,.changelog,.footer-grid{grid-template-columns:1fr;gap:12px}
   .nights,.downloads{grid-template-columns:1fr}.cast{grid-template-columns:repeat(2,minmax(0,1fr))}.yearbook{width:min(62%,238px);margin-bottom:20px}
   .monitor{padding:7px}.monitor-image{aspect-ratio:1.45}.monitor-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.monitor-controls button{font-size:.75rem;min-height:45px;padding:5px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important}}
+
+.hero-grid{grid-template-columns:1.16fr .84fr;gap:clamp(12px,4vw,48px)}
+.hero-logo{margin:0;justify-self:center;width:min(100%,460px)}
+.hero-logo img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 12px 50px #000b}
+@media(max-width:620px){
+  .hero-grid{grid-template-columns:1fr;min-height:0;gap:24px;padding-top:26px}
+  .hero-logo{grid-row:1;width:min(65%,240px)}
+  .hero-caption{justify-self:end}
+}
