@@ -32,11 +32,11 @@
       </div>
       <div class="hero-grid wrap">
         <div class="intro">
-          <div class="hero-tag"><span class="beta">Beta 2.0</span><span class="mono">Terror y supervivencia</span></div>
+          <div class="hero-tag"><span class="beta">Beta 3.0</span><span class="mono">Terror y supervivencia</span></div>
           <h1 id="game-title">Elmore<span>después del<br>timbre</span></h1>
           <p>La feria escolar ha terminado. Cinco animatrónicos siguen en marcha. Vigila el instituto y sobrevive hasta las 06:00.</p>
           <div class="actions">
-            <a class="button bright" href="jugar.html">Jugar en navegador</a>
+            <a class="button bright" href="jugar.html?v=archivo-3">Jugar en navegador</a>
             <a class="button quiet" href="#descargas">Descargar para PC</a>
           </div>
         </div>
@@ -47,24 +47,35 @@
     <div class="status-strip">
       <div class="wrap">
         <strong class="mono"><span class="record-dot"></span> En desarrollo</strong>
-        <p>La beta 2.0 incluye dos noches completas, cinco animatrónicos y un anuario con el tutorial.</p>
+        <p>La beta 3.0 abre siete noches, el Archivo Elmore, tres minijuegos secretos y seis desenlaces.</p>
         <a href="#version">Ver cambios</a>
       </div>
     </div>
     <section id="noches" class="wrap section" aria-labelledby="night-title">
       <div class="section-head">
-        <div><p class="eyebrow">Campaña</p><h2 id="night-title">Dos noches en Elmore</h2></div>
+        <div><p class="eyebrow">Campaña</p><h2 id="night-title">Siete noches en Elmore</h2></div>
         <p>Vigila cuatro cámaras desde conserjería. Usa los avisos del timbre y las cargas de la linterna con cuidado. Tu progreso y tus mejores turnos se guardan automáticamente.</p>
       </div>
       <div class="nights">
         <article class="night">
           <div role="img" aria-label="Conserjería iluminada por un monitor y una lámpara" class="night-still office"></div>
-          <div class="night-copy"><span class="mono">Noche 01</span><h3>El último en salir</h3><p>Aprende a seguir los movimientos, desviar a los animatrónicos con el timbre y defender la puerta con la linterna.</p></div>
+          <div class="night-copy"><span class="mono">Noche 01</span><h3>El último timbre</h3><p>Aprende a seguir los movimientos, desviar a los animatrónicos con el timbre y defender la puerta con la linterna.</p></div>
         </article>
         <article class="night">
           <div role="img" aria-label="Escalera del instituto bajo luces de emergencia violetas" class="night-still camera camera-stairs"></div>
-          <div class="night-copy"><span class="mono">Noche 02 · Se desbloquea al completar la primera</span><h3>Señal interrumpida</h3><p>Los animatrónicos salen antes y tres cámaras pierden la señal durante el turno. Reinícialas desde conserjería mientras el reloj sigue corriendo.</p></div>
+          <div class="night-copy"><span class="mono">Noche 02 · Se desbloquea al completar la primera</span><h3>Los ausentes</h3><p>Los animatrónicos salen antes y tres cámaras pierden la señal durante el turno. Reinícialas desde conserjería mientras el reloj sigue corriendo.</p></div>
         </article>
+      </div>
+    </section>
+    <section class="wrap section" id="archivo-elmore" aria-labelledby="archive-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Campaña narrativa</p><h2 id="archive-title">Archivo Elmore</h2></div>
+        <p>En el primer turno solo tienes el anuario y una llamada de recepción. Lo que recojas en las cámaras te permitirá reconstruir el resto.</p>
+      </div>
+      <div class="downloads">
+        <article><h3>Pruebas del instituto</h3><p>Guarda fotografías, expedientes y grabaciones en el Archivo. Algunas pistas aparecen solo durante unos segundos.</p></article>
+        <article><h3>Recuerdos pixelados</h3><p>Tres cintas recuperables muestran lo ocurrido desde otras perspectivas. Sus pruebas abren nuevas decisiones.</p></article>
+        <article><h3>Seis desenlaces</h3><p>Al terminar un turno puedes volver a noches anteriores. Las pruebas y las decisiones determinan lo que ocurre después del último timbre.</p></article>
       </div>
     </section>
     <section id="galeria" class="monitor-section" aria-labelledby="monitor-title">
@@ -112,7 +123,9 @@
             <div><dt><kbd>Espacio</kbd></dt><dd>Volver a conserjería.</dd></div>
             <div><dt><kbd>T</kbd></dt><dd>Desviar a los animatrónicos hacia la sala seleccionada.</dd></div>
             <div><dt><kbd>L</kbd></dt><dd>Ahuyentar a quien esté en la puerta con la linterna.</dd></div>
-            <div><dt><kbd>R</kbd></dt><dd>Reparar el circuito desde conserjería en la noche 02.</dd></div>
+            <div><dt><kbd>R</kbd></dt><dd>Reparar el circuito desde conserjería cuando una cámara pierda la señal.</dd></div>
+            <div><dt><kbd>E</kbd></dt><dd>Grabar una pista cuando aparezca REC en la cámara.</dd></div>
+            <div><dt><kbd>V</kbd></dt><dd>Repetir la llamada del turno.</dd></div>
             <div><dt><kbd>Esc</kbd></dt><dd>Pausar el turno y acceder al anuario.</dd></div>
           </dl>
         </div>
@@ -120,17 +133,17 @@
     </section>
     <section class="wrap section" id="descargas" aria-labelledby="download-title">
       <div class="section-head">
-        <div><p class="eyebrow">Beta 2.0 · Gratuita</p><h2 id="download-title">Descarga el juego</h2></div>
+        <div><p class="eyebrow">Beta 3.0 · Gratuita</p><h2 id="download-title">Descarga el juego</h2></div>
         <p>Las dos ediciones de escritorio funcionan sin conexión y usan un navegador instalado para mostrar el juego.</p>
       </div>
       <div class="downloads">
-        <article><span class="mono">Windows · 64 bits</span><h3>Windows</h3><p>Abre el ejecutable con doble clic.</p><a class="button bright" download href="Elmore-Windows-x64.exe">Descargar EXE <small>7,3 MB</small></a></article>
-        <article><span class="mono">Linux · x86_64</span><h3>Linux</h3><p>Concede permiso de ejecución al archivo y ábrelo. El arranque del AppImage aún está pendiente de prueba en Linux.</p><a class="button bright" download href="Elmore-Linux-x86_64.AppImage">Descargar AppImage <small>8,3 MB</small></a></article>
-        <article><span class="mono">Sin instalación</span><h3>Navegador</h3><p>Prueba las dos noches directamente desde esta web. Hay botones en pantalla además de los atajos de teclado.</p><a class="button quiet" href="jugar.html">Jugar en navegador</a></article>
+        <article><span class="mono">Windows · 64 bits</span><h3>Windows</h3><p>Abre el ejecutable con doble clic.</p><a class="button bright" download href="Elmore-Archivo-Windows-x64.exe">Descargar EXE</a></article>
+        <article><span class="mono">Linux · x86_64</span><h3>Linux</h3><p>Concede permiso de ejecución al archivo y ábrelo. El arranque del AppImage aún está pendiente de prueba en Linux.</p><a class="button bright" download href="Elmore-Archivo-Linux-x86_64.AppImage">Descargar AppImage</a></article>
+        <article><span class="mono">Sin instalación</span><h3>Navegador</h3><p>Prueba las siete noches directamente desde esta web. Hay botones en pantalla además de los atajos de teclado.</p><a class="button quiet" href="jugar.html?v=archivo-3">Jugar en navegador</a></article>
       </div>
       <div class="changelog" id="version">
-        <div><p class="eyebrow">Notas de la beta</p><h3>Qué trae la versión 2.0</h3></div>
-        <ul><li>Segunda noche con fallos de señal y reparación del circuito.</li><li>Animaciones en las cámaras, la conserjería y los cinco animatrónicos.</li><li>Selección de noche, progreso local y mejores marcas.</li><li>Anuario ilustrado con controles y guía de los animatrónicos.</li></ul>
+        <div><p class="eyebrow">Notas de la beta</p><h3>Qué trae la versión 3.0</h3></div>
+        <ul><li>Siete noches con llamadas, anomalías y escenas propias.</li><li>Archivo Elmore, hojas ocultas en el anuario, tres minijuegos y seis finales.</li><li>Animaciones en las cámaras, la conserjería y los cinco animatrónicos.</li><li>Selección de noche, progreso local y mejores marcas.</li><li>Anuario ilustrado con controles y guía de los animatrónicos.</li></ul>
       </div>
     </section>
   </main>
