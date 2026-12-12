@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101311">
-<title>Elmore después del timbre · Archivo Elmore</title>
+<title>Después del timbre · El instituto de noche</title>
 <style>
 :root{color-scheme:dark;--ink:#eeece0;--quiet:#aab1a9;--line:#343f37;--signal:#c7e38b;--warn:#ffab87;--panel:#171d18}
 *{box-sizing:border-box}
@@ -164,10 +164,126 @@ aside{display:grid;gap:10px;align-content:start}
 @media(max-width:620px){.lore-list{grid-template-columns:1fr}.lore-call{font-size:.77rem}.night-choice{font-size:.66rem}.screen:has(.terminal-layer:not([hidden])){min-height:305px}}
 @media(prefers-reduced-motion:reduce){.lore-film .lore-plate{animation:none}}
 
+.front{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr);isolation:isolate;overflow:hidden;background:#070a08;color:#efeee6}
+.front[hidden],.front [hidden],#shift-area[hidden]{display:none}
+#front-scene,.front-shade,.front-scan{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#front-scene{object-fit:cover}
+.front-shade{background:linear-gradient(90deg,#090e0ced,#090e0cb0 25%,#0d15114d 52%,#0306043e 74%,#06080595),linear-gradient(0deg,#050806d8,transparent 58%)}
+.front-scan{background:repeating-linear-gradient(0deg,transparent 0 3px,#0b141141 3px 4px);opacity:.28;pointer-events:none}
+.front-header{display:flex;justify-content:space-between;align-items:center;gap:12px;width:min(1440px,100%);margin:auto;padding:17px clamp(16px,5vw,76px);z-index:1}
+.front-studio{display:flex;align-items:center;gap:10px;font:700 .88rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.065em}
+.front-studio img{width:42px;height:42px;object-fit:contain}
+.front-header button{background:#121c15;border-color:#516050;min-height:38px}
+.front-stage{width:min(1440px,100%);margin:auto;padding:clamp(16px,4vw,48px) clamp(16px,5vw,76px);position:relative}
+.front-stage h1{margin:0;color:#f2eee0;line-height:.98;font-weight:850;letter-spacing:-.06em}
+.front-kicker{margin:0 0 6px;color:#d4e6a3;font:700 .78rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em}
+.front-splash,.warning-stage,.title-stage{display:grid;justify-items:center;align-content:center;min-height:min(67svh,650px);gap:18px;text-align:center}
+.front-splash img{width:clamp(105px,19vw,174px);height:auto;object-fit:contain;filter:drop-shadow(0 10px 24px #000);animation:studio-wake 1.26s ease-out both}
+.front-splash h1{font-size:clamp(1.7rem,5vw,3rem)}
+@keyframes studio-wake{0%{opacity:0;transform:scale(.88) translateY(10px)}70%{opacity:1}100%{opacity:1;transform:none}}
+.warning-panel{width:min(100%,540px);padding:clamp(17px,4vw,31px);border:1px solid #6b6d4e;background:#111b14f0;box-shadow:0 12px 65px #000a;text-align:left}
+.warning-panel h1{font-size:clamp(1.6rem,5vw,2.85rem)}
+.warning-panel p:not(.front-kicker){color:#d6ddcd;margin:12px 0}
+.front-check{display:flex;align-items:flex-start;gap:8px;margin:9px 0;color:#dce7d3}
+.front-check input{accent-color:#cbe592;margin-top:.32em}
+.warning-panel button{margin-top:12px}
+.front-title{display:grid;place-items:center;gap:16px}
+.front-title img{width:min(50vw,290px,36svh);height:auto;border-radius:4px;box-shadow:0 9px 48px #0008}
+.front-title h1{font-size:clamp(2rem,7.2vw,6.2rem);text-transform:uppercase}
+.front-title button{margin-top:4px}
+.menu-stage{align-self:center;justify-self:center}
+.front-panel{max-width:570px;padding:clamp(14px,3vw,31px);border:1px solid #465647;border-left:3px solid #b5c990;background:linear-gradient(135deg,#141e17ed,#101710c2);box-shadow:0 14px 80px #0009}
+.front-identity{display:flex;align-items:center;gap:13px;border-bottom:1px solid #425145;padding-bottom:14px;margin-bottom:12px}
+.front-identity img{width:clamp(51px,10vw,76px);height:auto;border-radius:3px}
+.front-identity h1{font-size:clamp(1.65rem,5vw,3rem)}
+.front-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.front-options button{position:relative;text-align:left;border:1px solid #4f6252;background:#1a2a20;color:#e5efdc;font:700 .93rem/1.26 ui-monospace,monospace;padding:7px 9px;min-height:43px}
+.front-options button:first-child{background:#d2e7a0;color:#102017;border-color:#d2e7a0}
+.front-options button:hover:enabled{color:#152117;background:#e6f4ce}
+.front-options button:disabled{opacity:.55}
+.front-options button:disabled::after{content:"";position:absolute;right:9px;top:50%;width:7px;height:7px;border-radius:50%;background:#c59f78}
+.front-status{min-height:2em;margin:9px 0 0;color:#bed0b9;font:.77rem/1.4 ui-monospace,monospace}
+.front-location{position:absolute;bottom:15px;right:clamp(16px,5vw,76px);display:flex;gap:9px;align-items:center;color:#e0e9d8;background:#101a12d9;border:1px solid #56654c;padding:6px 9px;font:700 .75rem ui-monospace,monospace;text-transform:uppercase}
+.front-location i{width:7px;height:7px;border-radius:50%;background:#ed916e}
+.front-location span{color:#c6dda8}
+.front-set{display:grid;gap:10px}
+.front-set label:not(.front-check){display:grid;grid-template-columns:125px minmax(80px,1fr) 40px;align-items:center;gap:8px;color:#e0ecd9}
+.front-set input[type=range]{width:100%;accent-color:#c8e592}
+.front-set output{text-align:right;font:.83rem ui-monospace,monospace}
+.front-help{color:#c0ccb8}
+.front-night-list{display:grid;gap:6px}
+.front-night-list button{text-align:left}
+.front-night-list small{display:block;color:#cad7c1}
+#front-live{min-height:1.55em}
+@media(max-width:620px){
+  .front-stage{padding-bottom:54px}.front-panel{padding:13px}.front-identity{gap:9px}
+  .front-options button{font-size:.77rem;min-height:43px;padding-right:16px}.front-options button:disabled::after{right:5px;width:5px;height:5px}
+  .front-location{bottom:11px;font-size:.67rem}
+  .front-header{padding-block:11px}.front-studio{font-size:.71rem}
+}
+@media(prefers-reduced-motion:reduce){.front-splash img{animation:none}}
+:root[data-low-effects=true] .front-splash img,:root[data-low-effects=true] .lore-film .lore-plate{animation:none}
+
 </style>
 </head>
 <body>
-<main>
+<section id="front" class="front" aria-label="Después del timbre">
+  <canvas id="front-scene" width="1152" height="720" aria-hidden="true"></canvas>
+  <div class="front-shade" aria-hidden="true"></div>
+  <div class="front-scan" aria-hidden="true"></div>
+  <header class="front-header">
+    <div class="front-studio"><img id="front-brand" width="42" height="42" alt=""><span>Rubén’s Team Games</span></div>
+    <button id="front-mute" type="button" aria-pressed="false">Activar sonido</button>
+  </header>
+  <div id="front-splash" class="front-stage front-splash">
+    <img id="splash-brand" width="168" height="168" alt="">
+    <h1>Rubén’s Team Games</h1>
+    <button id="splash-next" type="button">Continuar</button>
+  </div>
+  <div id="front-warning" class="front-stage warning-stage" hidden>
+    <div class="warning-panel">
+      <p class="front-kicker">Antes del turno</p>
+      <h1>Aviso de contenido</h1>
+      <p>Este juego contiene luces intermitentes, sonidos repentinos y escenas de terror. Puedes reducir los destellos y el rango dinámico antes de jugar.</p>
+      <label class="front-check"><input id="warning-effects" type="checkbox"> Reducir destellos y movimiento</label>
+      <label class="front-check"><input id="warning-range" type="checkbox"> Atenuar los sonidos repentinos</label>
+      <button id="warning-next" type="button" class="primary">Continuar</button>
+    </div>
+  </div>
+  <div id="front-press" class="front-stage title-stage" hidden>
+    <div class="front-title">
+      <img id="splash-game-logo" width="340" height="340" alt="">
+      <h1>Después<br>del timbre</h1>
+      <button id="enter-front" type="button" class="primary">Entrar al instituto</button>
+    </div>
+  </div>
+  <div id="front-menu" class="front-stage menu-stage" hidden>
+    <div class="front-panel">
+      <div class="front-identity">
+        <img id="front-game-logo" width="78" height="78" alt="">
+        <div><p class="front-kicker">Instituto de Elmore</p><h1>Después del timbre</h1></div>
+      </div>
+      <nav class="front-options" aria-label="Menú principal">
+        <button id="menu-new" type="button">Nueva partida</button>
+        <button id="menu-continue" type="button" disabled>Continuar partida</button>
+        <button id="menu-nights" type="button" disabled>Selección de noche</button>
+        <button id="menu-archive" type="button">Archivo Elmore</button>
+        <button id="menu-manual" type="button">Manual del instituto</button>
+        <button id="menu-settings" type="button">Ajustes</button>
+        <button id="menu-extras" type="button" disabled>Extras</button>
+        <button id="menu-credits" type="button">Créditos</button>
+        <button id="menu-exit" type="button">Salir del juego</button>
+      </nav>
+      <p id="menu-status" class="front-status" role="status"></p>
+    </div>
+    <div class="front-location" aria-hidden="true"><i></i> Pasillo de Elmore <span id="front-time">00:00</span></div>
+  </div>
+  <div id="front-exited" class="front-stage warning-stage" hidden>
+    <div class="warning-panel"><h1>Turno cerrado</h1><p>Puedes cerrar esta ventana. Los ajustes y el progreso se han conservado.</p><button id="front-return" type="button">Volver al menú</button></div>
+  </div>
+</section>
+
+<main id="shift-area" hidden>
   <header>
     <div><small>Rubén’s Team Games <span class="divider">/</span> Instituto de Elmore</small><h1>Elmore después del timbre</h1></div>
     <div class="top-controls"><button id="sound" type="button" aria-pressed="false">Activar sonido</button><button id="pause" type="button" disabled>Pausa</button></div>
@@ -203,7 +319,7 @@ aside{display:grid;gap:10px;align-content:start}
 <button type="button" id="archive-button" aria-haspopup="dialog">Archivo Elmore</button>
 <button type="button" id="review-end" hidden>Volver a la decisión</button>
                 <button type="button" id="resume" hidden>Volver al turno</button>
-                <button type="button" id="restart" hidden>Reiniciar turno</button>
+                <button type="button" id="restart" hidden>Reiniciar turno</button><button type="button" id="shift-settings">Ajustes</button><button type="button" id="go-front">Menú principal</button>
               </div>
             </div>
           </div>
@@ -316,6 +432,8 @@ aside{display:grid;gap:10px;align-content:start}
 </dialog>
 
 <script>
+const studioBrand="rubens-team-games.png";
+const gameBrand="elmore-game-logo.webp";
 const radioTracks={"call-1":{"start":0,"duration":17.098},"call-2":{"start":17.098,"duration":16.14725},"call-3":{"start":33.24525,"duration":14.71},"call-4":{"start":47.95525,"duration":15.17375},"call-5":{"start":63.129,"duration":14.23575},"call-6":{"start":77.36475,"duration":16.04975},"call-7":{"start":93.4145,"duration":13.698625},"tape":{"start":107.113125,"duration":23.8015},"margin":{"start":130.914625,"duration":16.807}};
 const radioSource="elmore-radio.wav";
 const yearbookCover = "elmore-yearbook.jpg";
@@ -343,7 +461,8 @@ const cameras = rooms.map((room, index) => {
   byId('cameras').append(button);
   return button;
 });
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const systemReducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let reducedMotion=systemReducedMotion;
 let game = {phase:'ready', room:OFFICE, elapsed:0, flashUntil:0, switchAt:-1, bells:6, charges:6};
 let audio;
 let ambient;
@@ -399,6 +518,8 @@ function startShift() {
   lastFrame = 0;
   byId('mask').hidden = true;
   blurPaused = false;
+  checkpointWrittenAt=-1;
+  writeCheckpoint(true);
   alertPlayer(game.night>1?'Vigila los fallos de señal. REC marca las pistas que puedes archivar.':'Recepción dejará una llamada. Revisa las cámaras.');
   refresh();
   cameras[OFFICE].focus();
@@ -410,6 +531,7 @@ function nearby() {
 }
 
 function finish(won, attacker) {
+  eraseCheckpoint();
   game.phase = won ? 'won' : 'lost';
   if(won) saveWin();
   setTerminal(won ? 'won' : 'lost');
@@ -432,7 +554,8 @@ function switchRoom(index) {
   if(game.phase !== 'playing' || index === game.room) return;
   game.room = index;
   game.switchAt = game.elapsed;
-  tone(95,.08,.035,'triangle');
+  cue('camera',index===OFFICE?0:(index-1.5)*.24);
+  syncAmbience();
   refresh();
 }
 
@@ -450,7 +573,7 @@ function bell() {
     if(character.room === DOOR) moveCharacter(character,0,'retreat');
   }
   alertPlayer('Timbre en '+rooms[game.room].name.toLowerCase()+'. '+(familiar ? 'Gumball reconoce la llamada.' : 'La megafonía sigue abierta.'));
-  tone(630,.43,.075,'sine');
+  cue('bell',(game.room-1.5)*.23);
   refresh();
 }
 
@@ -466,7 +589,7 @@ function flashlight() {
     character.nextMove = game.elapsed + (character.id === 4 ? 25 : 19);
   }
   alertPlayer(atDoor.length ? 'La puerta vuelve a estar despejada.' : 'No hay nadie en la puerta.');
-  tone(125,.12,.05,'triangle');
+  cue('light');
   refresh();
 }
 
@@ -507,7 +630,7 @@ function advance(elapsed) {
     if(character.room === DOOR) {
       character.nextMove = game.elapsed + character.warning;
       alertPlayer(character.id === 4 ? 'Alguien respira detrás del cristal. ¡Linterna en conserjería!' : 'Tres golpes. '+character.name+' está en la puerta.',true);
-      [0,.24,.48].forEach(delay => tone(character.id === 4 ? 42 : 74,.16,.13,'triangle',delay));
+      cue('knock',character.id%2 ? -.52 : .52);
     } else {
       character.nextMove = game.elapsed + character.pace - game.elapsed * .021 - (game.night === 2 ? .35 : 0);
       if(character.room === 0 && !nearby().length) alertPlayer('Se oyen pasos entre las taquillas.',true);
@@ -515,47 +638,9 @@ function advance(elapsed) {
   }
 }
 
-function tone(freq,duration,volume,type,delay=0) {
-  if(!audible || !audio) return;
-  const wave = audio.createOscillator();
-  const gain = audio.createGain();
-  const now = audio.currentTime + delay;
-  wave.type = type;
-  wave.frequency.value = freq;
-  gain.gain.setValueAtTime(volume,now);
-  gain.gain.exponentialRampToValueAtTime(.001,now+duration);
-  wave.connect(gain).connect(audio.destination);
-  wave.start(now);
-  wave.stop(now+duration);
-}
-
-function updateAmbient() {
-  if(ambient) { ambient.stop(); ambient = null; }
-  if(!audible || game.phase !== 'playing') return;
-  ambient = audio.createOscillator();
-  const gain = audio.createGain();
-  ambient.type = 'triangle';
-  ambient.frequency.value = 49;
-  gain.gain.value = .025;
-  ambient.connect(gain).connect(audio.destination);
-  ambient.start();
-}
-
-async function toggleSound() {
-  const Audio = window.AudioContext || window.webkitAudioContext;
-  if(!Audio) { byId('sound').disabled = true; return; }
-  try {
-    audio ||= new Audio();
-    await audio.resume();
-    audible = !audible;
-    if(!audible) stopVoice();
-    byId('sound').textContent = audible ? 'Silenciar' : 'Activar sonido';
-    byId('sound').setAttribute('aria-pressed',audible);
-    updateAmbient();
-  } catch {
-    byId('sound').textContent = 'Sonido no disponible';
-  }
-}
+function tone(frequency,duration,volume,type,delay=0) { mixTone(frequency,duration,volume,type,delay); }
+function updateAmbient() { syncAmbience(); }
+async function toggleSound() { await setSound(!audible); }
 
 const art = {};
 const spriteBounds = [
@@ -655,6 +740,7 @@ function moveCharacter(character,destination,kind) {
   const duration = kind === 'rush' ? .74 : kind === 'retreat' ? 1.06 : 1.44;
   character.motion = {from:character.room,to:destination,start:game.elapsed,duration,kind};
   character.room = destination;
+  if(destination !== DOOR && (game.room===destination || (game.room===OFFICE && destination===0))) cue('step',character.id%2?-.49:.45);
 }
 
 function drawPart(sprite,sx,sy,width,height,pivotX,pivotY,angle,scaleX=1) {
@@ -876,6 +962,7 @@ function pauseGame(automatic=false) {
   stopVoice();
   blurPaused = automatic;
   game.phase = 'paused';
+  writeCheckpoint(true);
   setTerminal('paused');
   byId('mask').hidden = false;
   refresh();
@@ -909,8 +996,8 @@ let returnFocus;
 let platesDrawn = false;
 byId('book-cover').src = yearbookCover;
 
-function openYearbook() {
-  returnFocus = byId('guide');
+function openYearbook(opener=byId('guide')) {
+  returnFocus = opener;
   byId('book-sheets').hidden=!unlockedSheets().length;
   byId('book-cover-view').hidden = false;
   byId('book-pages').hidden = true;
@@ -920,6 +1007,7 @@ function openYearbook() {
 }
 
 function turnPage(index) {
+  cue('page');
   const next = clamp(index,0,spreads.length-1);
   const direction = next >= bookSpread ? 'turn-forward' : 'turn-backward';
   bookSpread = next;
@@ -1012,7 +1100,7 @@ function drawBookPlates() {
   platesDrawn = true;
 }
 
-byId('guide').addEventListener('click',openYearbook);
+byId('guide').addEventListener('click',()=>openYearbook());
 byId('book-open').addEventListener('click',showPages);
 byId('book-close').addEventListener('click',() => yearbook.close());
 byId('book-prev').addEventListener('click',() => turnPage(bookSpread-1));
@@ -1201,6 +1289,7 @@ function openLore(mode,title) {
 }
 
 function stopVoice() {
+  if(soundGraph)duckSound(false);
   voiceRequest++;
   if(voiceClip) {
     try { voiceClip.stop(); } catch {}
@@ -1243,9 +1332,10 @@ function playRadio(track,text,profile=0) {
     const volume=audio.createGain();
     volume.gain.value=.77;
     source.buffer=buffer;
-    source.connect(volume).connect(audio.destination);
+    source.connect(volume).connect(radioRoute());
+    duckSound(true);
     voiceClip=source;
-    source.onended=()=>{if(voiceClip===source)voiceClip=undefined;};
+    source.onended=()=>{if(voiceClip===source){voiceClip=undefined;duckSound(false);}};
     source.start(0,clip.start,clip.duration);
   }).catch(()=>{
     radioBuffer=undefined;
@@ -1302,7 +1392,7 @@ function refreshNarrative() {
   button.hidden=!event;
   button.disabled=!event || has(event.key,...(event.extra?[event.extra]:[]));
   if(event) button.textContent=button.disabled?'Archivado · '+event.signal:'REC · '+event.signal+' · E';
-  byId('lore-call').hidden=!active || !(game.callUntil>game.elapsed);
+  byId('lore-call').hidden=!mixPrefs.captions || !active || !(game.callUntil>game.elapsed);
 }
 
 function campaignPicker(mode) {
@@ -1980,7 +2070,7 @@ document.addEventListener('visibilitychange',() => {
   if(document.hidden && game.phase === 'playing') pauseGame(true);
 });
 document.addEventListener('keydown',event => {
-  if(yearbook.open || loreDialog.open || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+  if(frontMode!=='turn' || yearbook.open || loreDialog.open || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
   if(event.key === 'Escape' && (game.phase === 'playing' || game.phase === 'paused')) {
     event.preventDefault();
     togglePause();
@@ -2007,15 +2097,620 @@ document.addEventListener('keydown',event => {
 });
 
 function frame(now) {
-  if(lastFrame && !document.hidden && game.phase === 'playing') advance(Math.min(.25,(now-lastFrame)/1000));
+  frontFrame(now);
+  if(lastFrame && !document.hidden && frontMode==='turn' && game.phase === 'playing') {
+    advance(Math.min(.25,(now-lastFrame)/1000));
+    writeCheckpoint();
+  }
   lastFrame = now;
-  if(!document.hidden) draw(now);
+  if(!document.hidden && frontMode==='turn') draw(now);
   if(now-lastPaint >= 100) {
     refresh();
     lastPaint = now;
   }
   requestAnimationFrame(frame);
 }
+const mixDefaults={master:74,music:36,ambience:55,effects:66,voices:79,enabled:true,gentle:false,captions:true,lowEffects:reducedMotion};
+const mixKey='rubens-team-games.elmore.sound.v1';
+const mixPrefs=readMixer();
+const musicalModes={
+  menu:{title:'Pasillo de guardia',beat:.83,seq:[45,48,51,50,45,43,48,46],bass:[33,32,31,34],wave:'sine'},
+  shift:{title:'La hora detenida',beat:.71,seq:[43,46,49,46,40,44,47,45],bass:[31,33,30,29],wave:'triangle'},
+  margin:{title:'Margen de la cinta',beat:.57,seq:[42,49,48,47,41,46,45,44],bass:[30,29,28,30],wave:'sine'}
+};
+const roomMix=[
+  {frequency:56,high:325,hum:.041,air:.041},
+  {frequency:49,high:440,hum:.027,air:.025},
+  {frequency:63,high:206,hum:.036,air:.062},
+  {frequency:48,high:160,hum:.026,air:.057},
+  {frequency:51,high:281,hum:.044,air:.039}
+];
+let soundGraph;
+let musicClock={mode:'',step:0,next:0};
+let demoTrack='';
+const playingNotes=new Set();
+
+function readMixer() {
+  let saved;
+  try { saved=JSON.parse(localStorage.getItem(mixKey)); } catch {}
+  const result={...mixDefaults};
+  for(const [key,fallback] of Object.entries(mixDefaults)) {
+    const value=saved?.[key];
+    if(typeof fallback==='boolean' && typeof value==='boolean') result[key]=value;
+    if(typeof fallback==='number' && Number.isFinite(value)) result[key]=Math.max(0,Math.min(100,value));
+  }
+  return result;
+}
+
+function applyPreferences() {
+  reducedMotion=systemReducedMotion || mixPrefs.lowEffects;
+  document.documentElement.dataset.lowEffects=String(reducedMotion);
+  if(byId('warning-effects')) byId('warning-effects').checked=mixPrefs.lowEffects;
+  if(byId('warning-range')) byId('warning-range').checked=mixPrefs.gentle;
+  if(soundGraph) {
+    const {master,music,air,fx,voice,limiter}=soundGraph;
+    const now=audio.currentTime;
+    limiter.threshold.setTargetAtTime(mixPrefs.gentle ? -21 : -8,now,.08);
+    limiter.ratio.setTargetAtTime(mixPrefs.gentle ? 11 : 4,now,.08);
+    master.gain.setTargetAtTime((mixPrefs.master/100)*(audible ? 1 : 0),now,.05);
+    music.gain.setTargetAtTime(mixPrefs.music/100*(soundGraph.duck ? .35 : 1),now,.12);
+    air.gain.setTargetAtTime(mixPrefs.ambience/100*(soundGraph.duck ? .72 : 1),now,.1);
+    fx.gain.setTargetAtTime(mixPrefs.effects/100*(mixPrefs.gentle ? .56 : 1),now,.09);
+    voice.gain.setTargetAtTime(mixPrefs.voices/100,now,.08);
+  }
+  for(const id of ['sound','front-mute']) {
+    const button=byId(id);
+    if(!button) continue;
+    button.textContent=audible?'Silenciar':'Activar sonido';
+    button.setAttribute('aria-pressed',String(audible));
+  }
+}
+
+function saveMixer() {
+  try { localStorage.setItem(mixKey,JSON.stringify(mixPrefs)); } catch {}
+  applyPreferences();
+}
+
+function makeNoise(seconds) {
+  const buffer=audio.createBuffer(1,Math.floor(audio.sampleRate*seconds),audio.sampleRate);
+  const data=buffer.getChannelData(0);
+  for(let i=0;i<data.length;i++) data[i]=(Math.random()*2-1)*.86;
+  return buffer;
+}
+
+function makeSoundGraph() {
+  const master=audio.createGain(), music=audio.createGain(),air=audio.createGain(),fx=audio.createGain(),voice=audio.createGain();
+  const limiter=audio.createDynamicsCompressor();
+  limiter.knee.value=9;limiter.attack.value=.007;limiter.release.value=.24;
+  [music,air,fx,voice].forEach(bus=>bus.connect(limiter));
+  limiter.connect(master).connect(audio.destination);
+  master.gain.value=0;
+  const fan=audio.createOscillator(),hum=audio.createGain();
+  fan.type='triangle';fan.frequency.value=50;hum.gain.value=0;
+  fan.connect(hum).connect(air);
+  const texture=audio.createBufferSource(),filter=audio.createBiquadFilter(),wind=audio.createGain();
+  const noise=makeNoise(3);
+  texture.buffer=noise;texture.loop=true;
+  filter.type='lowpass';filter.frequency.value=240;filter.Q.value=.58;wind.gain.value=0;
+  texture.connect(filter).connect(wind).connect(air);
+  fan.start();texture.start();
+  return {master,music,air,fx,voice,limiter,fan,hum,wind,filter,noise,duck:false};
+}
+
+async function setSound(enabled) {
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(!Audio && enabled) return false;
+  try {
+    if(enabled) {
+      audio ||= new Audio();
+      await audio.resume();
+      soundGraph ||= makeSoundGraph();
+    }
+    audible=enabled;
+    if(!enabled) stopVoice();
+    mixPrefs.enabled=enabled;
+    saveMixer();
+    syncAmbience();
+    return true;
+  } catch {
+    audible=false;
+    applyPreferences();
+    return false;
+  }
+}
+
+function radioRoute() { return soundGraph?.voice || audio.destination; }
+function duckSound(active) {
+  if(!soundGraph || soundGraph.duck===active) return;
+  soundGraph.duck=active;
+  applyPreferences();
+}
+
+function spatial(node,pan,bus) {
+  if(pan&&audio.createStereoPanner) {
+    const panner=audio.createStereoPanner();
+    panner.pan.value=Math.max(-1,Math.min(1,pan));
+    node.connect(panner).connect(bus);
+  } else node.connect(bus);
+}
+
+function voiceNote({frequency,duration,volume,type='sine',when,bus,pan=0,glide=0,attack=.012}) {
+  if(!audible || !soundGraph || !volume) return;
+  const wave=audio.createOscillator(),envelope=audio.createGain();
+  const t=Math.max(audio.currentTime,when??audio.currentTime);
+  const length=Math.max(duration,.03);
+  wave.type=type;
+  wave.frequency.setValueAtTime(frequency,t);
+  if(glide)wave.frequency.exponentialRampToValueAtTime(Math.max(28,frequency+glide),t+length*.75);
+  envelope.gain.setValueAtTime(.0001,t);
+  envelope.gain.linearRampToValueAtTime(volume,t+Math.min(attack,length*.36));
+  envelope.gain.exponentialRampToValueAtTime(.0001,t+length);
+  wave.connect(envelope);
+  spatial(envelope,pan,bus || soundGraph.fx);
+  wave.start(t);
+  wave.stop(t+length+.02);
+  if(bus===soundGraph.music) {
+    playingNotes.add(wave);
+    wave.onended=()=>playingNotes.delete(wave);
+  }
+}
+
+function mixTone(frequency,duration,volume,type,delay=0) {
+  if(!audio) return;
+  voiceNote({frequency,duration,volume:volume*.79,type,when:audio.currentTime+delay});
+}
+
+function grit(volume,length,frequency,pan=0,delay=0) {
+  if(!audible || !soundGraph) return;
+  const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),env=audio.createGain();
+  const when=audio.currentTime+delay;
+  source.buffer=soundGraph.noise;
+  filter.type='bandpass';filter.frequency.value=frequency;filter.Q.value=.82;
+  env.gain.setValueAtTime(volume,when);
+  env.gain.exponentialRampToValueAtTime(.0001,when+length);
+  source.connect(filter).connect(env);
+  spatial(env,pan,soundGraph.fx);
+  source.start(when,Math.random()*1.5,length);
+}
+
+function cue(name,pan=0) {
+  if(!audible || !soundGraph) return;
+  const now=audio.currentTime;
+  const play=(frequency,duration,volume,type='sine',delay=0,glide=0)=>voiceNote({frequency,duration,volume,type,when:now+delay,pan,glide});
+  switch(name) {
+    case 'menu': play(232,.08,.04,'triangle',0,-43);grit(.017,.07,980,pan);break;
+    case 'camera': grit(.049,.12,1270,pan);play(104,.11,.054,'triangle',0,-32);break;
+    case 'bell': play(655,1.05,.112,'sine',0,-11);play(989,.68,.045,'triangle',.015,-10);play(494,.87,.054,'sine',.065);break;
+    case 'light': play(105,.14,.074,'triangle',0,-48);grit(.083,.092,1660,pan,.009);break;
+    case 'step': grit(.052,.15,335,pan);play(78,.17,.041,'triangle',.015,-37);break;
+    case 'knock': [0,.24,.48].forEach(delay=>{grit(.11,.12,205,pan,delay);play(73,.24,.112,'triangle',delay,-31);});break;
+    case 'page': grit(.044,.27,1320,pan);break;
+    case 'open': grit(.036,.4,380,pan);play(93,.33,.041,'triangle',0,-32);break;
+  }
+}
+
+function syncAmbience() {
+  if(!soundGraph || !audio) return;
+  const inMenu=frontMode!=='turn';
+  const active=audible && frontMode!=='exited' && (inMenu || game.phase==='playing' || loreDialog.open);
+  const params=roomMix[inMenu?0:game.room]||roomMix[OFFICE];
+  const now=audio.currentTime;
+  soundGraph.fan.frequency.setTargetAtTime(params.frequency,now,.24);
+  soundGraph.filter.frequency.setTargetAtTime(params.high,now,.28);
+  soundGraph.hum.gain.setTargetAtTime(active ? params.hum : 0,now,.24);
+  soundGraph.wind.gain.setTargetAtTime(active ? params.air : 0,now,.24);
+}
+
+function menuScore(now) {
+  if(!audio || !audible || !soundGraph) return;
+  let mode=demoTrack;
+  if(!mode && (frontMode==='menu' || frontMode==='press')) mode='menu';
+  if(!mode && frontMode==='turn' && (game.phase==='playing' || modalMode==='film')) mode=game.night>=5?'margin':'shift';
+  if(mode!==musicClock.mode) {
+    for(const note of playingNotes) { try { note.stop(); } catch {} }
+    playingNotes.clear();
+    musicClock={mode,step:0,next:now+.075};
+  }
+  if(!mode) return;
+  const theme=musicalModes[mode];
+  if(now-musicClock.next>.45) musicClock.next=now+.06;
+  while(musicClock.next<now+.17) {
+    const beat=musicClock.step++, position=beat%8, bar=Math.floor(beat/8)%4;
+    const freq=midi=>440*Math.pow(2,(midi-69)/12);
+    const threat=frontMode==='turn' && game.phase==='playing' && game.cast?.some(character=>character.room===DOOR);
+    const fault=frontMode==='turn' && game.phase==='playing' && game.fault!=null;
+    const when=musicClock.next;
+    const newNote=(midi,volume,duration,offset=0,side=0)=>voiceNote({frequency:freq(midi),volume,duration,when:when+offset,attack:.16,type:theme.wave,bus:soundGraph.music,pan:side});
+    if(position===0 || position===4) newNote(theme.bass[bar],threat ? .12 : .079,theme.beat*4.3);
+    if(position===0 || position===2 || position===5 || position===7) newNote(theme.seq[position]+12,.055,theme.beat*2.35,.04,position%2 ? .24 : -.21);
+    if(fault && position%2===0) newNote(theme.seq[position]+7,.047,theme.beat*.85,0,.33);
+    if(threat && position%2===0) newNote(theme.bass[bar]+12,.064,theme.beat*.77,0,-.25);
+    musicClock.next+=theme.beat*(threat ? .78 : 1);
+  }
+}
+
+const turnKey='rubens-team-games.elmore.turn.v1';
+const checkpointStep=6;
+let frontMode='splash';
+let checkpoint=readCheckpoint();
+let checkpointWrittenAt=-1;
+
+function readCheckpoint() {
+  try {
+    const saved=JSON.parse(localStorage.getItem(turnKey));
+    if(!saved || saved.version!==1) return null;
+    const run=saved.game;
+    if(!run || !Number.isInteger(run.night) || run.night<1 || run.night>7 ||
+      !Number.isFinite(run.elapsed) || run.elapsed<0 || !Number.isFinite(run.duration) || run.duration<=run.elapsed ||
+      !Number.isInteger(run.room) || run.room<0 || run.room>OFFICE ||
+      !Array.isArray(run.cast) || run.cast.length!==5 ||
+      run.cast.some((actor,i)=>actor?.id!==i || !Number.isInteger(actor.room) || actor.room<0 || actor.room>DOOR ||
+        !Number.isFinite(actor.nextMove) || !Number.isFinite(actor.arrival)) ||
+      ![run.bells,run.charges].every(n=>Number.isInteger(n) && n>=0 && n<=6)) return null;
+    return run;
+  } catch { return null; }
+}
+
+function writeCheckpoint(force=false) {
+  if(frontMode!=='turn' || !['playing','paused'].includes(game.phase) || !game.cast) return;
+  if(!force && game.elapsed-checkpointWrittenAt<checkpointStep) return;
+  checkpointWrittenAt=game.elapsed;
+  checkpoint=JSON.parse(JSON.stringify(game));
+  try { localStorage.setItem(turnKey,JSON.stringify({version:1,game:checkpoint})); } catch {}
+}
+
+function eraseCheckpoint() {
+  checkpoint=null;
+  checkpointWrittenAt=-1;
+  try { localStorage.removeItem(turnKey); } catch {}
+}
+
+function showFront(mode) {
+  frontMode=mode;
+  byId('front').hidden=mode==='turn';
+  byId('shift-area').hidden=mode!=='turn';
+  for(const name of ['splash','warning','press','menu','exited'])byId('front-'+name).hidden=name!==mode;
+  if(mode==='menu') renderFrontOptions();
+  syncAmbience();
+}
+
+function resumeNightNumber() {
+  if(!progress[1])return null;
+  return [2,3,4,5,6,7].find(night=>accessNight(night)&&!progress[night]) || null;
+}
+
+function renderFrontOptions() {
+  const next=resumeNightNumber();
+  byId('menu-continue').disabled=!checkpoint && !next;
+  byId('menu-nights').disabled=!progress[1];
+  byId('menu-extras').disabled=!progress[1];
+  byId('menu-status').textContent=checkpoint ?
+    'Turno guardado · Noche 0'+checkpoint.night : next ?
+    'Continuar a la noche 0'+next : progress[1] ?
+    'Puedes volver a las noches del catálogo.' : 'Completa el primer turno para abrir la selección de noche y los extras.';
+}
+
+function initFront() {
+  for(const id of ['front-brand','splash-brand'])byId(id).src=studioBrand;
+  for(const id of ['front-game-logo','splash-game-logo'])byId(id).src=gameBrand;
+  applyPreferences();
+  showFront('splash');
+  const advance=()=>{if(frontMode==='splash'){showFront('warning');byId('warning-next').focus();}};
+  byId('splash-next').addEventListener('click',advance);
+  setTimeout(advance,1450);
+}
+
+function leaveTurn() {
+  if(game.phase==='playing' || game.phase==='paused') writeCheckpoint(true);
+  stopVoice();
+  game.phase='ready';
+  game.room=OFFICE;
+  byId('mask').hidden=false;
+  setTerminal('start');
+  refresh();
+  showFront('menu');
+  byId('menu-new').focus();
+}
+
+function prepareTurn(night,restore=false) {
+  if(!artReady) {
+    byId('menu-status').textContent='Las cámaras todavía se están cargando.';
+    return;
+  }
+  if(!accessNight(night)) return;
+  selectedNight=night;
+  showFront('turn');
+  if(restore && checkpoint) {
+    game={...checkpoint,phase:'playing'};
+    checkpointWrittenAt=game.elapsed;
+    byId('mask').hidden=true;
+    setTerminal('start');
+    lastFrame=0;
+    alertPlayer('Turno recuperado. Las cámaras siguen donde las dejaste.');
+    refresh();
+    cameras[game.room].focus();
+    syncAmbience();
+  } else {
+    eraseCheckpoint();
+    beginChapter();
+  }
+}
+
+function confirmStart(night) {
+  if(!checkpoint) { prepareTurn(night); return; }
+  openLore('front-confirm','Turno guardado');
+  loreContent.append(loreElement('h2','¿Empezar otro turno?'),
+    loreElement('p','Se sustituirá el turno que dejaste a medias. Las noches superadas, los finales y las pruebas del Archivo se conservan.'));
+  const controls=loreElement('div','','lore-actions');
+  controls.append(loreButton('Empezar turno',()=>{loreDialog.close();prepareTurn(night);},'primary'),
+    loreButton('Cancelar',()=>loreDialog.close()));
+  loreContent.append(controls);
+}
+
+function selectNightMenu() {
+  openLore('front-nights','Selección de noche');
+  loreContent.append(loreElement('h2','Turnos de vigilancia'));
+  const list=loreElement('div','','front-night-list');
+  for(let number=1;number<=7;number++) {
+    const enabled=accessNight(number);
+    const button=loreButton('0'+number+' · '+(enabled?nights[number].title:'Bloqueada'),()=>{
+      if(checkpoint)confirmStart(number);
+      else {loreDialog.close();prepareTurn(number);}
+    });
+    button.disabled=!enabled;
+    button.append(loreElement('small',progress[number]?'Turno completado':enabled?'Disponible':'Se desbloquea con el progreso'));
+    list.append(button);
+  }
+  loreContent.append(list);
+}
+
+function settingsMenu() {
+  openLore('front-settings','Ajustes');
+  loreContent.append(loreElement('h2','Audio y accesibilidad'));
+  const form=loreElement('div','','front-set');
+  for(const [key,text] of [['master','General'],['music','Música'],['ambience','Ambiente'],['effects','Efectos'],['voices','Voces']]) {
+    const label=loreElement('label');
+    const volume=loreElement('input');
+    const display=loreElement('output',mixPrefs[key]+'%');
+    volume.type='range';volume.min='0';volume.max='100';volume.value=mixPrefs[key];
+    volume.setAttribute('aria-label',text);
+    volume.addEventListener('input',()=>{
+      mixPrefs[key]=Number(volume.value);
+      display.textContent=volume.value+'%';
+      saveMixer();
+    });
+    volume.addEventListener('change',()=>cue('menu'));
+    label.append(loreElement('span',text),volume,display);
+    form.append(label);
+  }
+  for(const [key,text] of [['captions','Subtítulos en las llamadas'],['gentle','Atenuar los sonidos repentinos'],['lowEffects','Reducir destellos y movimiento']]) {
+    const label=loreElement('label','','front-check');
+    const input=loreElement('input');
+    input.type='checkbox';input.checked=mixPrefs[key];
+    input.addEventListener('change',()=>{mixPrefs[key]=input.checked;saveMixer();});
+    label.append(input,loreElement('span',text));form.append(label);
+  }
+  const controls=loreElement('div','','lore-actions');
+  controls.append(loreButton(audible?'Silenciar audio':'Activar audio',async()=>{await setSound(!audible);settingsMenu();}),
+    loreButton('Restaurar ajustes',async()=>{Object.assign(mixPrefs,mixDefaults);await setSound(mixPrefs.enabled);settingsMenu();}),
+    loreButton('Cerrar ajustes',()=>loreDialog.close()));
+  loreContent.append(form,controls);
+}
+
+function extrasMenu() {
+  openLore('front-extras','Extras');
+  loreContent.append(loreElement('h2','Cintas del instituto'));
+  loreContent.append(loreElement('p','Finales descubiertos: '+story.ends.length+' de 6 · Pruebas guardadas: '+story.found.length+' de '+Object.keys(dossiers).length,'front-help'));
+  const tracks=loreElement('div','','front-night-list');
+  for(const [id,p] of Object.entries(musicalModes)) {
+    const canListen=id==='menu'||(id==='shift'?Boolean(progress[3]):Boolean(progress[5]));
+    const button=loreButton(p.title,async()=>{
+      if(!audible)await setSound(true);
+      demoTrack=id;
+      info.textContent='En reproducción · '+p.title;
+    });
+    button.disabled=!canListen;
+    if(!canListen)button.append(loreElement('small',id==='shift'?'Se desbloquea en la noche 03':'Se desbloquea en la noche 05'));
+    tracks.append(button);
+  }
+  const info=loreElement('p','Selecciona una cinta.','front-help');
+  info.id='front-live';info.setAttribute('role','status');
+  const controls=loreElement('div','','lore-actions');
+  controls.append(loreButton('Detener reproducción',()=>{demoTrack='';info.textContent='Reproducción detenida.';}),
+    loreButton('Ver finales',()=>{demoTrack='';archivePage('Finales');}));
+  loreContent.append(tracks,info,controls);
+}
+
+function creditsMenu() {
+  openLore('front-credits','Créditos');
+  loreContent.append(loreElement('h2','Después del timbre'),
+    loreElement('p','Desarrollo y publicación · Rubén’s Team Games'),
+    loreElement('p','Música original sintetizada para esta edición. Grabaciones en español con voces sintéticas y tratamiento de radio.'),
+    loreElement('p','Juego de fans inspirado en El asombroso mundo de Gumball. Proyecto no afiliado a Cartoon Network.'));
+}
+
+function exitMenu() {
+  openLore('front-exit','Salir del juego');
+  loreContent.append(loreElement('h2','¿Cerrar el turno?'),loreElement('p','Los ajustes y el progreso quedan guardados.'));
+  const controls=loreElement('div','','lore-actions');
+  controls.append(loreButton('Salir',()=>{
+    loreDialog.close();
+    stopVoice();
+    demoTrack='';
+    showFront('exited');
+    try { window.close(); } catch {}
+  },'primary'),loreButton('Cancelar',()=>loreDialog.close()));
+  loreContent.append(controls);
+}
+
+byId('warning-effects').addEventListener('change',event=>{mixPrefs.lowEffects=event.target.checked;saveMixer();});
+byId('warning-range').addEventListener('change',event=>{mixPrefs.gentle=event.target.checked;saveMixer();});
+byId('warning-next').addEventListener('click',()=>{showFront('press');byId('enter-front').focus();});
+byId('enter-front').addEventListener('click',async()=>{
+  if(mixPrefs.enabled && !audible)await setSound(true);
+  showFront('menu');
+  cue('open');
+  byId('menu-new').focus();
+});
+byId('front-mute').addEventListener('click',()=>setSound(!audible));
+byId('menu-new').addEventListener('click',()=>{cue('menu');confirmStart(1);});
+byId('menu-continue').addEventListener('click',()=>{cue('menu');const next=checkpoint?.night||resumeNightNumber();if(next)prepareTurn(next,Boolean(checkpoint));});
+byId('menu-nights').addEventListener('click',()=>{cue('menu');selectNightMenu();});
+byId('menu-archive').addEventListener('click',()=>{cue('open');archivePage();});
+byId('menu-manual').addEventListener('click',()=>{cue('open');openYearbook(byId('menu-manual'));});
+byId('menu-settings').addEventListener('click',()=>{cue('menu');settingsMenu();});
+byId('menu-extras').addEventListener('click',()=>{cue('menu');extrasMenu();});
+byId('menu-credits').addEventListener('click',()=>{cue('menu');creditsMenu();});
+byId('menu-exit').addEventListener('click',()=>exitMenu());
+byId('front-return').addEventListener('click',()=>showFront('menu'));
+byId('go-front').addEventListener('click',leaveTurn);
+byId('shift-settings').addEventListener('click',settingsMenu);
+loreDialog.addEventListener('close',()=>{if(!loreDialog.open)demoTrack='';});
+window.addEventListener('pagehide',()=>writeCheckpoint(true));
+
+const frontCanvas=byId('front-scene');
+const frontInk=frontCanvas.getContext('2d');
+const hallMotion={x:0,y:0,t:0,last:0,next:0,stamp:-1};
+const dust=Array.from({length:34},(_,i)=>({x:(i*97.7)%1152,y:(i*89.4)%720,speed:5+(i%7)*2}));
+
+function frontGradient(x,y,r,color) {
+  const gradient=frontInk.createRadialGradient(x,y,0,x,y,r);
+  gradient.addColorStop(0,color);
+  gradient.addColorStop(1,'#0000');
+  return gradient;
+}
+
+function frontGlow(x,y,r,color) {
+  frontInk.fillStyle=frontGradient(x,y,r,color);
+  frontInk.fillRect(x-r,y-r,r*2,r*2);
+}
+
+function hallway(t) {
+  const ink=frontInk,w=frontCanvas.width,h=frontCanvas.height;
+  const dt=hallMotion.last?Math.min(.15,Math.max(0,t-hallMotion.last)):0;
+  hallMotion.last=t;
+  hallMotion.x+=(hallMotion.next-hallMotion.x)*Math.min(1,dt*1.6);
+  const calm=reducedMotion;
+  const drift=calm?0:Math.sin(t*.16)*10+hallMotion.x*15;
+  const lift=calm?0:Math.cos(t*.21)*9;
+  ink.fillStyle='#0a120e';
+  ink.fillRect(0,0,w,h);
+  ink.save();
+  ink.translate(-19+drift,-15+lift);
+  ink.scale(1.034,1.043);
+  if(artReady) {
+    const sw=art.rooms.naturalWidth/2,sh=art.rooms.naturalHeight/2;
+    ink.drawImage(art.rooms,4,4,sw-8,sh-8,0,0,w,h);
+  }
+  const a=calm ? .34 : .32+Math.sin(t*2.7)*.055+Math.sin(t*9.6)*.035;
+  ink.globalCompositeOperation='screen';
+  frontGlow(557,108,236,'rgba(100,190,154,'+(a*.54)+')');
+  frontGlow(656,174,113,'rgba(107,201,187,'+(a*.68)+')');
+  const reflect=calm?0:Math.sin(t*.53)*52;
+  ink.save();
+  ink.translate(597+reflect,577);
+  ink.scale(.31,1);
+  frontGlow(0,0,275,'rgba(98,199,173,'+(a*.28)+')');
+  ink.restore();
+  ink.globalCompositeOperation='source-over';
+
+  const interval=t%42;
+  const opening=calm?0:Math.max(0,Math.sin((interval-10)*.255))*(interval>10&&interval<25?1:0);
+  hallDoor(opening);
+  if(!calm && artReady && (interval>16 && interval<21 || interval>32 && interval<34.6)) {
+    const slip=interval>31?(interval-32)/2.6:(interval-16)/5;
+    const shade=ink.createRadialGradient(644+slip*125,418,6,644+slip*125,418,117);
+    shade.addColorStop(0,'#000b');shade.addColorStop(1,'#0000');
+    ink.fillStyle=shade;
+    ink.fillRect(534,299,360,235);
+    ink.globalAlpha=Math.max(0,Math.sin(slip*Math.PI))*.65;
+    const sprite=sprites[interval>31?1:0];
+    ink.filter='brightness(.26) saturate(.49)';
+    ink.drawImage(sprite,614+slip*110,284,44,112);
+    ink.filter='none';
+    ink.globalAlpha=1;
+  }
+  faceClock(792,171,29);
+  if(!calm) {
+    for(let i=0;i<dust.length;i++) {
+      const particle=dust[i],x=(particle.x+t*particle.speed)%w,y=(particle.y+t*2.9)%h;
+      ink.fillStyle='rgba(204,222,199,'+(i%4*.045+.035)+')';
+      ink.fillRect(x+Math.sin(t*.6+i)*8,y,1+i%3*.55,1+i%3*.55);
+    }
+    if((t%17)>16.68) {
+      for(let i=0;i<9;i++){
+        ink.fillStyle=i%2?'#b4d2b32c':'#050a0881';
+        ink.fillRect((i*149+t*41)%w,(i*87)%h,w*.42,2+i%4);
+      }
+    }
+  }
+  ink.restore();
+}
+
+function hallDoor(opening) {
+  const ink=frontInk;
+  const x=664,y=239,w=96,h=196;
+  ink.fillStyle='#0b1310';
+  ink.fillRect(x-4,y-4,w+7,h+6);
+  ink.fillStyle='#101e19';
+  ink.fillRect(x,y,w,h);
+  if(opening>0)frontGlow(x+w*.6,y+h*.54,96,'rgba(176,143,83,'+(opening*.34)+')');
+  const edge=x+w*(1-opening*.72);
+  ink.fillStyle='#202e26';
+  ink.beginPath();ink.moveTo(x,y);ink.lineTo(edge,y+opening*16);ink.lineTo(edge,y+h-opening*21);ink.lineTo(x,y+h);ink.fill();
+  ink.strokeStyle='#4b6055';ink.stroke();
+  ink.fillStyle='#13241e';
+  ink.fillRect(x+7,y+16,Math.max(7,edge-x-15),46);
+  ink.fillStyle='#888b61';
+  ink.fillRect(Math.max(x+8,edge-12),y+105,6,3);
+}
+
+function faceClock(x,y,r) {
+  const ink=frontInk, date=new Date();
+  const seconds=date.getSeconds()+date.getMilliseconds()/1000;
+  const mins=date.getMinutes()+seconds/60;
+  const hours=date.getHours()%12+mins/60;
+  ink.fillStyle='#14201ae8';
+  ink.beginPath();ink.arc(x,y,r,0,Math.PI*2);ink.fill();
+  ink.strokeStyle='#6b806b';ink.lineWidth=2;ink.stroke();
+  for(let i=0;i<12;i++){
+    const theta=i*Math.PI/6;
+    ink.fillStyle='#a1ad92';
+    ink.fillRect(x+Math.sin(theta)*(r-5)-1,y-Math.cos(theta)*(r-5)-1,2,2);
+  }
+  const hand=(value,divide,length,color,width)=>{
+    const angle=value/divide*Math.PI*2;
+    ink.strokeStyle=color;ink.lineWidth=width;ink.beginPath();ink.moveTo(x,y);
+    ink.lineTo(x+Math.sin(angle)*length,y-Math.cos(angle)*length);ink.stroke();
+  };
+  hand(hours,12,r*.51,'#e0ddbd',3);
+  hand(mins,60,r*.76,'#b4c39f',2);
+  hand(seconds,60,r*.89,'#bf7666',1);
+}
+
+function frontFrame(now) {
+  if(!document.hidden && frontMode!=='turn' && frontMode!=='exited' && now-hallMotion.t>28) {
+    hallway(now/1000);
+    hallMotion.t=now;
+    const stamp=Math.floor(Date.now()/1000);
+    if(stamp!==hallMotion.stamp) {
+      const current=new Date();
+      byId('front-time').textContent=[current.getHours(),current.getMinutes(),current.getSeconds()].map(x=>String(x).padStart(2,'0')).join(':');
+      hallMotion.stamp=stamp;
+    }
+  }
+  if(audio && !document.hidden)menuScore(audio.currentTime);
+}
+
+byId('front').addEventListener('pointermove',event=>{
+  if(reducedMotion)return;
+  const area=byId('front').getBoundingClientRect();
+  hallMotion.next=Math.max(-1,Math.min(1,(event.clientX-area.left)/area.width*2-1));
+});
+byId('front').addEventListener('pointerleave',()=>{hallMotion.next=0;});
+
+
+initFront();
 renderCampaign('start');
 refresh();
 loadArt();
