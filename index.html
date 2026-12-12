@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131711">
+  <meta name="description" content="Elmore después del timbre, un juego gratuito de terror de Rubén’s Team Games. Prueba la beta en navegador o descárgala para Windows y Linux.">
+  <title>Elmore después del timbre · Beta | Rubén’s Team Games</title>
+  <link rel="icon" href="elmore-icon.png" type="image/png">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="galeria.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#inicio" aria-label="Rubén’s Team Games, inicio">
+        <img src="rubens-team-games.png" alt="" width="58" height="58">
+        <span>Rubén’s<br><b>Team Games</b></span>
+      </a>
+      <nav aria-label="Principal">
+        <a href="#noches">Las noches</a>
+        <a href="#galeria">Cámaras</a>
+        <a href="#controles">Controles</a>
+      </nav>
+      <a class="header-button" href="#descargas">Descargar beta</a>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="game-title">
+      <div class="hero-scene" aria-hidden="true">
+        <div class="hero-figure"></div>
+      </div>
+      <div class="hero-grid wrap">
+        <div class="intro">
+          <div class="hero-tag"><span class="beta">Beta 2.0</span><span class="mono">Terror y supervivencia</span></div>
+          <h1 id="game-title">Elmore<span>después del<br>timbre</span></h1>
+          <p>La feria escolar ha terminado. Cinco animatrónicos siguen en marcha. Vigila el instituto y sobrevive hasta las 06:00.</p>
+          <div class="actions">
+            <a class="button bright" href="jugar.html">Jugar en navegador</a>
+            <a class="button quiet" href="#descargas">Descargar para PC</a>
+          </div>
+        </div>
+        <div class="hero-caption mono"><span class="record-dot"></span> CAM 01 <span>Pasillo principal</span></div>
+      </div>
+    </section>
+    <div class="status-strip">
+      <div class="wrap">
+        <strong class="mono"><span class="record-dot"></span> En desarrollo</strong>
+        <p>La beta 2.0 incluye dos noches completas, cinco animatrónicos y un anuario con el tutorial.</p>
+        <a href="#version">Ver cambios</a>
+      </div>
+    </div>
+    <section id="noches" class="wrap section" aria-labelledby="night-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Campaña</p><h2 id="night-title">Dos noches en Elmore</h2></div>
+        <p>Vigila cuatro cámaras desde conserjería. Usa los avisos del timbre y las cargas de la linterna con cuidado. Tu progreso y tus mejores turnos se guardan automáticamente.</p>
+      </div>
+      <div class="nights">
+        <article class="night">
+          <div role="img" aria-label="Conserjería iluminada por un monitor y una lámpara" class="night-still office"></div>
+          <div class="night-copy"><span class="mono">Noche 01</span><h3>El último en salir</h3><p>Aprende a seguir los movimientos, desviar a los animatrónicos con el timbre y defender la puerta con la linterna.</p></div>
+        </article>
+        <article class="night">
+          <div role="img" aria-label="Escalera del instituto bajo luces de emergencia violetas" class="night-still camera camera-stairs"></div>
+          <div class="night-copy"><span class="mono">Noche 02 · Se desbloquea al completar la primera</span><h3>Señal interrumpida</h3><p>Los animatrónicos salen antes y tres cámaras pierden la señal durante el turno. Reinícialas desde conserjería mientras el reloj sigue corriendo.</p></div>
+        </article>
+      </div>
+    </section>
+    <section id="galeria" class="monitor-section" aria-labelledby="monitor-title">
+      <div class="wrap section">
+        <div class="section-head">
+          <div><p class="eyebrow">Galería del juego</p><h2 id="monitor-title">El instituto, de noche</h2></div>
+          <p>Explora las cuatro cámaras y la conserjería con los fondos que aparecen en la beta.</p>
+        </div>
+        <div class="monitor">
+          <div class="monitor-image camera camera-hall" id="monitor-view" role="img" aria-label="Pasillo principal con taquillas y luces verdes">
+            <div class="monitor-label mono"><span class="record-dot"></span><span id="monitor-label" aria-live="polite">CAM 01 · Pasillo</span></div>
+          </div>
+          <div class="monitor-controls" aria-label="Seleccionar cámara">
+            <button type="button" aria-pressed="true" data-camera="hall">01 <span>Pasillo</span></button>
+            <button type="button" aria-pressed="false" data-camera="classroom">02 <span>Aula</span></button>
+            <button type="button" aria-pressed="false" data-camera="gym">03 <span>Gimnasio</span></button>
+            <button type="button" aria-pressed="false" data-camera="stairs">04 <span>Escalera</span></button>
+            <button type="button" aria-pressed="false" data-camera="office">Puesto <span>Conserjería</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" aria-labelledby="cast-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Animatrónicos</p><h2 id="cast-title">Los cinco de la feria</h2></div>
+        <p>Cada uno recorre el instituto de forma distinta. Aprende sus rutinas antes de que lleguen a tu puerta.</p>
+      </div>
+      <div class="cast">
+        <article><div class="cast-art gumball" aria-hidden="true"></div><h3>Gumball</h3><p>Aprende si repites la misma sala como señuelo.</p></article>
+        <article><div class="cast-art darwin" aria-hidden="true"></div><h3>Darwin</h3><p>Se detiene mientras lo ves en una cámara con señal.</p></article>
+        <article><div class="cast-art brown" aria-hidden="true"></div><h3>Director Brown</h3><p>Te deja menos tiempo para reaccionar cuando llega a la puerta.</p></article>
+        <article><div class="cast-art larry" aria-hidden="true"></div><h3>Larry</h3><p>Provoca interferencias en la cámara que ocupa.</p></article>
+        <article><div class="cast-art clown" aria-hidden="true"></div><h3>El payaso</h3><p>Aparece tarde y solo retrocede con la linterna.</p></article>
+      </div>
+    </section>
+    <section class="manual" id="controles" aria-labelledby="guide-title">
+      <div class="wrap section manual-grid">
+        <img class="yearbook" src="elmore-yearbook.jpg" width="688" height="707" loading="lazy" alt="Portada roja del anuario del Instituto de Elmore">
+        <div>
+          <p class="eyebrow">Anuario del instituto</p>
+          <h2 id="guide-title">Manual del turno</h2>
+          <p>Abre el anuario desde el menú del juego o durante la pausa. Sus seis páginas ilustradas enseñan cómo usar cada control.</p>
+          <dl class="key-list">
+            <div><dt><kbd>1</kbd>–<kbd>4</kbd></dt><dd>Cambiar de cámara.</dd></div>
+            <div><dt><kbd>Espacio</kbd></dt><dd>Volver a conserjería.</dd></div>
+            <div><dt><kbd>T</kbd></dt><dd>Desviar a los animatrónicos hacia la sala seleccionada.</dd></div>
+            <div><dt><kbd>L</kbd></dt><dd>Ahuyentar a quien esté en la puerta con la linterna.</dd></div>
+            <div><dt><kbd>R</kbd></dt><dd>Reparar el circuito desde conserjería en la noche 02.</dd></div>
+            <div><dt><kbd>Esc</kbd></dt><dd>Pausar el turno y acceder al anuario.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" id="descargas" aria-labelledby="download-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Beta 2.0 · Gratuita</p><h2 id="download-title">Descarga el juego</h2></div>
+        <p>Las dos ediciones de escritorio funcionan sin conexión y usan un navegador instalado para mostrar el juego.</p>
+      </div>
+      <div class="downloads">
+        <article><span class="mono">Windows · 64 bits</span><h3>Windows</h3><p>Abre el ejecutable con doble clic.</p><a class="button bright" download href="Elmore-Windows-x64.exe">Descargar EXE <small>7,3 MB</small></a></article>
+        <article><span class="mono">Linux · x86_64</span><h3>Linux</h3><p>Concede permiso de ejecución al archivo y ábrelo. El arranque del AppImage aún está pendiente de prueba en Linux.</p><a class="button bright" download href="Elmore-Linux-x86_64.AppImage">Descargar AppImage <small>8,3 MB</small></a></article>
+        <article><span class="mono">Sin instalación</span><h3>Navegador</h3><p>Prueba las dos noches directamente desde esta web. Hay botones en pantalla además de los atajos de teclado.</p><a class="button quiet" href="jugar.html">Jugar en navegador</a></article>
+      </div>
+      <div class="changelog" id="version">
+        <div><p class="eyebrow">Notas de la beta</p><h3>Qué trae la versión 2.0</h3></div>
+        <ul><li>Segunda noche con fallos de señal y reparación del circuito.</li><li>Animaciones en las cámaras, la conserjería y los cinco animatrónicos.</li><li>Selección de noche, progreso local y mejores marcas.</li><li>Anuario ilustrado con controles y guía de los animatrónicos.</li></ul>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-grid">
+      <a class="brand" href="#inicio"><img src="rubens-team-games.png" width="58" height="58" alt=""><span>Rubén’s<br><b>Team Games</b></span></a>
+      <p>Juego de fans inspirado en <em>El asombroso mundo de Gumball</em>. Proyecto no oficial ni afiliado a Cartoon Network. Incluye oscuridad, sobresaltos y efectos de interferencia.</p>
+      <a href="https://rubensteamgames.es/">Web del estudio</a>
+    </div>
+  </footer>
+</body>
+</html>
