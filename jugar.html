@@ -22,7 +22,7 @@ button:disabled{opacity:.42;cursor:default}
 .primary:hover:enabled{background:#d9eeaa}
 .console{display:grid;grid-template-columns:minmax(0,1fr) 274px;gap:12px}
 .screen{position:relative;isolation:isolate;border:1px solid #586258;border-radius:6px;overflow:hidden;background:#080b09;aspect-ratio:16/10;display:grid;place-items:center}
-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .scan{pointer-events:none;position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,#0003 3px 4px);box-shadow:inset 0 0 48px #000b}
 .feed-label{position:absolute;top:14px;left:15px;text-shadow:0 2px 6px black}
 .feed-label::before{content:'●';color:var(--signal);margin-right:8px}
@@ -133,7 +133,7 @@ aside{display:grid;gap:10px;align-content:start}
 .lore-header button{min-height:37px}
 #lore-content{padding:clamp(12px,3vw,24px)}
 #lore-content h2{color:#e4ebd0;margin:0 0 8px}#lore-content h3{margin:0 0 8px}
-.lore-plate{display:block;width:100%;height:auto;max-height:320px;object-fit:contain;background:#080e0b;border:1px solid #48584b}
+.lore-plate{position:static;display:block;width:100%;height:auto;max-height:320px;object-fit:contain;background:#080e0b;border:1px solid #48584b}
 .lore-film-frame{overflow:hidden;border-block:9px solid #060906}
 .lore-film .lore-plate{animation:light-recovery 5s ease-out both}
 @keyframes light-recovery{0%{filter:brightness(.34);transform:scale(1.015)}14%{filter:brightness(.92)}100%{filter:brightness(1);transform:scale(1.095) translate(-1%,.6%)}}
@@ -154,7 +154,7 @@ aside{display:grid;gap:10px;align-content:start}
 .sheet-page p{margin:7px 0}.sheet-page s{color:#743d31}.sheet-page canvas{margin:8px 0;max-height:190px}
 .sheet-nav{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 0 0}
 .sheet-nav button{min-height:37px}
-.lore-pixel{display:block;width:100%;max-width:620px;height:auto;image-rendering:pixelated;background:#090e09;border:1px solid #51634a}
+.lore-pixel{position:static;display:block;width:100%;max-width:620px;height:auto;image-rendering:pixelated;background:#090e09;border:1px solid #51634a}
 .lore-dpad{display:grid;grid-template-columns:repeat(4,minmax(0,70px));gap:6px;margin-top:8px}.lore-dpad button{padding:4px}
 .lore-choice-list{display:grid;gap:8px}
 .lore-choice-list button{text-align:left;padding:9px 13px}.lore-choice-list button span{display:block;color:#c5cfbb;font-size:.87rem}
