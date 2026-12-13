@@ -1,0 +1,124 @@
+const downloadButton = document.getElementById('download-offline');
+const downloadStatus = document.getElementById('download-status');
+
+const fileTypes = {
+  png:'image/png', jpg:'image/jpeg', webp:'image/webp', wav:'audio/wav'
+};
+const sharedAssets = [
+  'rubens-team-games.png', 'elmore-game-logo.webp', 'elmore-yearbook.jpg',
+  'elmore-sprites.png', 'elmore-rooms.png', 'elmore-office.png', 'elmore-radio.wav'
+];
+const offlineFiles = ['Actualizar-y-jugar-Windows.cmd', 'Jugar-Linux.sh', 'LEEME.txt'];
+
+async function responseFor(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('No se pudo cargar '+url);
+  return response;
+}
+
+function dataURL(bytes, mime) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.addEventListener('load', () => resolve(reader.result));
+    reader.addEventListener('error', () => reject(reader.error));
+    reader.readAsDataURL(new Blob([bytes], {type:mime}));
+  });
+}
+
+const crcTable = Uint32Array.from({length:256}, (_, index) => {
+  let value = index;
+  for (let bit = 0; bit < 8; bit++) value = (value >>> 1) ^ ((value & 1) ? 0xedb88320 : 0);
+  return value;
+});
+function crc32(bytes) {
+  let value = 0xffffffff;
+  for (const byte of bytes) value = (value >>> 8) ^ crcTable[(value ^ byte) & 255];
+  return (value ^ 0xffffffff) >>> 0;
+}
+
+function binaryRecord(length, fields) {
+  const view = new DataView(new ArrayBuffer(length));
+  for (const [offset, size, value] of fields) {
+    if (size === 2) view.setUint16(offset,value,true);
+    else view.setUint32(offset,value,true);
+  }
+  return view.buffer;
+}
+
+async function makeOfflineZip(files) {
+  const text = new TextEncoder();
+  const local = [];
+  const directory = [];
+  let offset = 0;
+  let directorySize = 0;
+  for (const [name, bytes] of files) {
+    const filename = text.encode(name);
+    const crc = crc32(bytes);
+    let data = bytes;
+    let method = 0;
+    if (typeof CompressionStream === 'function') {
+      let compressor;
+      try { compressor = new CompressionStream('deflate-raw'); } catch {}
+      if (compressor) {
+        const stream = new Blob([bytes]).stream().pipeThrough(compressor);
+        data = new Uint8Array(await new Response(stream).arrayBuffer());
+        method = 8;
+      }
+    }
+    const localHeader = binaryRecord(30, [
+      [0,4,0x04034b50], [4,2,20], [6,2,0x800], [8,2,method], [12,2,0x5d8d],
+      [14,4,crc], [18,4,data.length], [22,4,bytes.length], [26,2,filename.length]
+    ]);
+    const entry = binaryRecord(46, [
+      [0,4,0x02014b50], [4,2,0x314], [6,2,20], [8,2,0x800], [10,2,method],
+      [14,2,0x5d8d], [16,4,crc], [20,4,data.length], [24,4,bytes.length], [28,2,filename.length],
+      [38,4,(name.endsWith('.sh') ? 0o100755 : 0o100644) << 16], [42,4,offset]
+    ]);
+    local.push(localHeader,filename,data);
+    directory.push(entry,filename);
+    offset += 30+filename.length+data.length;
+    directorySize += 46+filename.length;
+  }
+  const end = binaryRecord(22, [
+    [0,4,0x06054b50], [8,2,files.length], [10,2,files.length], [12,4,directorySize], [16,4,offset]
+  ]);
+  return new Blob([...local,...directory,end], {type:'application/zip'});
+}
+
+async function assembleOffline() {
+  const [html, manifest] = await Promise.all([
+    responseFor('jugar.html?v=beta-36').then(response => response.text()),
+    responseFor('visual-renewal/assets.json').then(response => response.json())
+  ]);
+  const assets = [...sharedAssets, ...Object.values(manifest).map(name => 'visual-renewal/'+name)];
+  const replacements = await Promise.all(assets.map(async name => {
+    const bytes = await responseFor(name).then(response => response.arrayBuffer());
+    return [JSON.stringify(name), JSON.stringify(await dataURL(bytes,fileTypes[name.split('.').at(-1)]))];
+  }));
+  const portable = replacements.reduce((page,[resource,embedded]) => page.replaceAll(resource,embedded), html);
+  const helpers = await Promise.all(offlineFiles.map(async name => [
+    name, new Uint8Array(await responseFor('descargas/'+name).then(response => response.arrayBuffer()))
+  ]));
+  return makeOfflineZip([['index.html', new TextEncoder().encode(portable)], ...helpers]);
+}
+
+downloadButton.addEventListener('click', async () => {
+  downloadButton.disabled = true;
+  downloadStatus.textContent = 'Preparando el juego sin conexión…';
+  try {
+    const zip = await assembleOffline();
+    const url = URL.createObjectURL(zip);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'Elmore-Beta-3.6-Juego-offline.zip';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url),60_000);
+    downloadStatus.textContent = 'Descarga preparada. Extrae el ZIP antes de abrirlo.';
+  } catch {
+    downloadStatus.textContent = 'La descarga no se pudo preparar. Vuelve a intentarlo.';
+  } finally {
+    downloadButton.disabled = false;
+  }
+});

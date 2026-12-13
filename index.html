@@ -4,11 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#131711">
-  <meta name="description" content="Elmore después del timbre, un juego gratuito de terror de Rubén’s Team Games. Prueba la beta en navegador o descárgala para Windows y Linux.">
-  <title>Elmore después del timbre · Beta | Rubén’s Team Games</title>
+  <meta name="description" content="Elmore después del timbre, un juego gratuito de terror de Rubén’s Team Games. Juega gratis a la Beta 3.6 con trece cámaras, una conserjería renovada y siete noches de campaña.">
+  <title>Elmore después del timbre · Beta 3.6 | Rubén’s Team Games</title>
+  <link rel="canonical" href="https://llamafbr.github.io/elmore-despues-del-timbre/">
+  <meta property="og:title" content="Después del timbre · Beta 3.6">
+  <meta property="og:description" content="Siete noches, trece cámaras y una conserjería renovada. Juega gratis en navegador o descarga el juego.">
+  <meta property="og:image" content="https://llamafbr.github.io/elmore-despues-del-timbre/capturas/00-conserjeria-abierta.webp">
   <link rel="icon" href="elmore-game-logo.webp" type="image/webp">
-  <link rel="stylesheet" href="estilo.css?v=logo-1">
-  <script src="galeria.js" defer></script>
+  <link rel="stylesheet" href="estilo.css?v=beta-36">
+  <script src="galeria.js?v=beta-36" defer></script>
+  <script src="descargas.js?v=beta-36" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -33,29 +38,29 @@
       </div>
       <div class="hero-grid wrap">
         <div class="intro">
-          <div class="hero-tag"><span class="beta">Beta 3.1</span><span class="mono">Terror y supervivencia</span></div>
+          <div class="hero-tag"><span class="beta">Beta 3.6</span><span class="mono">Terror y supervivencia</span></div>
           <h1 id="game-title">Elmore<span>después del<br>timbre</span></h1>
-          <p>La feria escolar ha terminado. Cinco animatrónicos siguen en marcha. Vigila el instituto y sobrevive hasta las 06:00.</p>
+          <p>La feria escolar ha terminado. Los animatrónicos siguen en marcha. Vigila el instituto y sobrevive hasta las 06:00.</p>
           <div class="actions">
-            <a class="button bright" href="jugar.html?v=audio-31">Jugar en navegador</a>
+            <a class="button bright" href="jugar.html?v=beta-36">Jugar en navegador</a>
             <a class="button quiet" href="#descargas">Descargar para PC</a>
           </div>
         </div>
         <figure class="hero-logo"><img src="elmore-game-logo.webp" alt="Logo de Elmore después del timbre" width="1254" height="1254" fetchpriority="high"></figure>
-        <div class="hero-caption mono"><span class="record-dot"></span> CAM 01 <span>Pasillo principal</span></div>
+        <div class="hero-caption mono"><span class="record-dot"></span> <span>Entrada del instituto</span></div>
       </div>
     </section>
     <div class="status-strip">
       <div class="wrap">
         <strong class="mono"><span class="record-dot"></span> En desarrollo</strong>
-        <p>La beta 3.1 estrena un menú en el pasillo de Elmore y una nueva mezcla de audio. «Continuar partida» recupera el turno que dejaste a medias.</p>
+        <p>El instituto cambia de aspecto en la Beta 3.6. Recorre trece cámaras, inspecciona el escritorio y reanuda el turno desde el menú renovado.</p>
         <a href="#version">Ver cambios</a>
       </div>
     </div>
     <section id="noches" class="wrap section" aria-labelledby="night-title">
       <div class="section-head">
         <div><p class="eyebrow">Campaña</p><h2 id="night-title">Siete noches en Elmore</h2></div>
-        <p>Vigila cuatro cámaras desde conserjería. Usa los avisos del timbre y las cargas de la linterna con cuidado. Tu progreso y tus mejores turnos se guardan automáticamente.</p>
+        <p>Empieza con cuatro cámaras y desbloquea hasta trece a lo largo de la campaña. Cada turno dura de 4:00 a 5:30. El progreso y los mejores turnos se guardan en la ranura activa.</p>
       </div>
       <div class="nights">
         <article class="night">
@@ -75,7 +80,7 @@
       </div>
       <div class="downloads">
         <article><h3>Pruebas del instituto</h3><p>Guarda fotografías, expedientes y grabaciones en el Archivo. Algunas pistas aparecen solo durante unos segundos.</p></article>
-        <article><h3>Recuerdos pixelados</h3><p>Tres cintas recuperables muestran lo ocurrido desde otras perspectivas. Sus pruebas abren nuevas decisiones.</p></article>
+        <article><h3>Recuerdos pixelados</h3><p>Seis recuerdos jugables muestran lo ocurrido desde otras perspectivas. Las pruebas que recuperes abren nuevas decisiones.</p></article>
         <article><h3>Seis desenlaces</h3><p>Al terminar un turno puedes volver a noches anteriores. Las pruebas y las decisiones determinan lo que ocurre después del último timbre.</p></article>
       </div>
     </section>
@@ -83,25 +88,49 @@
       <div class="wrap section">
         <div class="section-head">
           <div><p class="eyebrow">Galería del juego</p><h2 id="monitor-title">El instituto, de noche</h2></div>
-          <p>Explora las cuatro cámaras y la conserjería con los fondos que aparecen en la beta.</p>
+          <p>Cambia entre las trece cámaras, compara la puerta abierta y cerrada y echa un vistazo al menú. Las imágenes se tomaron dentro del juego.</p>
         </div>
         <div class="monitor">
-          <div class="monitor-image camera camera-hall" id="monitor-view" role="img" aria-label="Pasillo principal con taquillas y luces verdes">
-            <div class="monitor-label mono"><span class="record-dot"></span><span id="monitor-label" aria-live="polite">CAM 01 · Pasillo</span></div>
+          <figure class="monitor-image" id="monitor-view">
+            <img id="monitor-shot" src="capturas/00-menu.webp" alt="Menú principal de la Beta 3.6" width="960" height="659" loading="lazy">
+            <figcaption class="monitor-label mono"><span class="record-dot"></span><span id="monitor-label" aria-live="polite">Menú principal</span></figcaption>
+          </figure>
+          <div class="monitor-controls" aria-label="Seleccionar vista de la galería">
+            <button type="button" aria-pressed="true" data-shot="capturas/00-menu.webp" data-label="Menú principal">Menú principal</button>
+            <button type="button" aria-pressed="false" data-shot="capturas/00-conserjeria-abierta.webp" data-label="Conserjería · puerta abierta">Conserjería <span>puerta abierta</span></button>
+            <button type="button" aria-pressed="false" data-shot="capturas/00-conserjeria-cerrada.webp" data-label="Conserjería · puerta cerrada">Conserjería <span>puerta cerrada</span></button>
+            <button type="button" aria-pressed="false" data-shot="capturas/01-pasillo.webp" data-label="CAM 01 · Pasillo">CAM 01 <span>Pasillo</span></button>
+            <button type="button" aria-pressed="false" data-shot="capturas/02-aula.webp" data-label="CAM 02 · Aula">CAM 02 <span>Aula</span></button>
+            <button type="button" aria-pressed="false" data-shot="capturas/03-gimnasio.webp" data-label="CAM 03 · Gimnasio">CAM 03 <span>Gimnasio</span></button>
+            <button type="button" aria-pressed="false" data-shot="capturas/04-escalera.webp" data-label="CAM 04 · Escalera">CAM 04 <span>Escalera</span></button>
+            <button type="button" aria-pressed="false" data-shot="capturas/05-biblioteca.webp" data-label="CAM 05 · Biblioteca">CAM 05 <span>Biblioteca</span></button>
+            <button type="button" aria-pressed="false" data-shot="capturas/06-cafeteria.webp" data-label="CAM 06 · Cafetería">CAM 06 <span>Cafetería</span></button>
+            <button type="button" aria-pressed="false" data-shot="capturas/07-banos.webp" data-label="CAM 07 · Baños">CAM 07 <span>Baños</span></button>
+            <button type="button" aria-pressed="false" data-shot="capturas/08-despacho.webp" data-label="CAM 08 · Despacho">CAM 08 <span>Despacho</span></button>
+            <button type="button" aria-pressed="false" data-shot="capturas/09-almacen.webp" data-label="CAM 09 · Almacén">CAM 09 <span>Almacén</span></button>
+            <button type="button" aria-pressed="false" data-shot="capturas/10-patio.webp" data-label="CAM 10 · Patio">CAM 10 <span>Patio</span></button>
+            <button type="button" aria-pressed="false" data-shot="capturas/11-profesores.webp" data-label="CAM 11 · Sala de profesores">CAM 11 <span>Sala de profesores</span></button>
+            <button type="button" aria-pressed="false" data-shot="capturas/12-ventilacion.webp" data-label="CAM 12 · Ventilación">CAM 12 <span>Ventilación</span></button>
+            <button type="button" aria-pressed="false" data-shot="capturas/13-habitacion-secreta.webp" data-label="CAM 13 · Habitación secreta">CAM 13 <span>Habitación secreta</span></button>
           </div>
-          <div class="monitor-controls" aria-label="Seleccionar cámara">
-            <button type="button" aria-pressed="true" data-camera="hall">01 <span>Pasillo</span></button>
-            <button type="button" aria-pressed="false" data-camera="classroom">02 <span>Aula</span></button>
-            <button type="button" aria-pressed="false" data-camera="gym">03 <span>Gimnasio</span></button>
-            <button type="button" aria-pressed="false" data-camera="stairs">04 <span>Escalera</span></button>
-            <button type="button" aria-pressed="false" data-camera="office">Puesto <span>Conserjería</span></button>
-          </div>
+          <a class="gallery-original" id="monitor-original" href="capturas/00-menu.webp">Abrir esta captura</a>
         </div>
       </div>
     </section>
+    <section class="wrap section" aria-labelledby="comparison-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Antes y después</p><h2 id="comparison-title">El mismo puesto de vigilancia</h2></div>
+        <p>La puerta del fondo es el acceso que cierras durante el turno. La luz del pasillo cambia al moverla y revela a los animatrónicos cuando se acercan.</p>
+      </div>
+      <div class="nights comparison">
+        <figure class="night"><a href="capturas/anterior-conserjeria.webp"><img src="capturas/anterior-conserjeria.webp" width="960" height="659" loading="lazy" alt="Conserjería abierta en la Beta 3.5"></a><figcaption class="night-copy">Beta 3.5 · Conserjería</figcaption></figure>
+        <figure class="night"><a href="capturas/00-conserjeria-abierta.webp"><img src="capturas/00-conserjeria-abierta.webp" width="960" height="659" loading="lazy" alt="Conserjería abierta en la Beta 3.6"></a><figcaption class="night-copy">Beta 3.6 · Conserjería</figcaption></figure>
+      </div>
+      <p class="comparison-links"><a href="capturas/anterior-menu.webp">Menú de la Beta 3.5</a> · <a href="capturas/00-menu.webp">Menú de la Beta 3.6</a> · <a href="capturas/conserjeria-amenaza.webp">Un acercamiento durante una inspección</a></p>
+    </section>
     <section class="wrap section" aria-labelledby="cast-title">
       <div class="section-head">
-        <div><p class="eyebrow">Animatrónicos</p><h2 id="cast-title">Los cinco de la feria</h2></div>
+        <div><p class="eyebrow">Animatrónicos</p><h2 id="cast-title">Los animatrónicos de Elmore</h2></div>
         <p>Cada uno recorre el instituto de forma distinta. Aprende sus rutinas antes de que lleguen a tu puerta.</p>
       </div>
       <div class="cast">
@@ -110,6 +139,9 @@
         <article><div class="cast-art brown" aria-hidden="true"></div><h3>Director Brown</h3><p>Te deja menos tiempo para reaccionar cuando llega a la puerta.</p></article>
         <article><div class="cast-art larry" aria-hidden="true"></div><h3>Larry</h3><p>Provoca interferencias en la cámara que ocupa.</p></article>
         <article><div class="cast-art clown" aria-hidden="true"></div><h3>El payaso</h3><p>Aparece tarde y solo retrocede con la linterna.</p></article>
+        <article><div class="cast-art"><img src="visual-renewal/actor5.webp" alt="" width="168" height="600" loading="lazy"></div><h3>Anais</h3><p>Su recorrido deja pistas sobre lo que pasó en el instituto.</p></article>
+        <article><div class="cast-art"><img src="visual-renewal/actor6.webp" alt="" width="247" height="600" loading="lazy"></div><h3>Nicole</h3><p>Cuando se acerca, cierra la puerta para proteger la conserjería.</p></article>
+        <article><div class="cast-art"><img src="visual-renewal/actor7.webp" alt="" width="396" height="600" loading="lazy"></div><h3>Richard</h3><p>Usa la rejilla si oyes que se acerca por el conducto.</p></article>
       </div>
     </section>
     <section class="manual" id="controles" aria-labelledby="guide-title">
@@ -120,38 +152,61 @@
           <h2 id="guide-title">Manual del turno</h2>
           <p>Abre el anuario desde el menú del juego o durante la pausa. Sus seis páginas ilustradas enseñan cómo usar cada control.</p>
           <dl class="key-list">
-            <div><dt><kbd>1</kbd>–<kbd>4</kbd></dt><dd>Cambiar de cámara.</dd></div>
+            <div><dt><kbd>1</kbd>–<kbd>4</kbd></dt><dd>Seleccionar una de las cuatro cámaras iniciales. El panel da acceso al resto.</dd></div>
             <div><dt><kbd>Espacio</kbd></dt><dd>Volver a conserjería.</dd></div>
             <div><dt><kbd>T</kbd></dt><dd>Desviar a los animatrónicos hacia la sala seleccionada.</dd></div>
             <div><dt><kbd>L</kbd></dt><dd>Ahuyentar a quien esté en la puerta con la linterna.</dd></div>
             <div><dt><kbd>R</kbd></dt><dd>Reparar el circuito desde conserjería cuando una cámara pierda la señal.</dd></div>
             <div><dt><kbd>E</kbd></dt><dd>Grabar una pista cuando aparezca REC en la cámara.</dd></div>
             <div><dt><kbd>V</kbd></dt><dd>Repetir la llamada del turno.</dd></div>
-            <div><dt><kbd>Esc</kbd></dt><dd>Pausar el turno y acceder al anuario.</dd></div>
+            <div><dt><kbd>Q</kbd></dt><dd>Abrir o cerrar la puerta de conserjería.</dd></div>
+            <div><dt><kbd>F</kbd></dt><dd>Abrir o sellar la rejilla cuando esté disponible.</dd></div>
+            <div><dt><kbd>Esc</kbd></dt><dd>Cerrar una inspección o pausar el turno. Puedes cambiar los atajos desde Ajustes.</dd></div>
           </dl>
         </div>
       </div>
     </section>
     <section class="wrap section" id="descargas" aria-labelledby="download-title">
       <div class="section-head">
-        <div><p class="eyebrow">Beta 3.1 · Gratuita</p><h2 id="download-title">Descarga el juego</h2></div>
-        <p>Las dos ediciones de escritorio funcionan sin conexión y usan un navegador instalado para mostrar el juego.</p>
+        <div><p class="eyebrow">Beta 3.6 · Gratuita</p><h2 id="download-title">Descarga el juego</h2></div>
+        <p>Descarga un ZIP gratuito con el juego sin conexión y los lanzadores de Windows y Linux. También puedes jugar directamente en el navegador.</p>
       </div>
       <div class="downloads">
-        <article><span class="mono">Windows · 64 bits</span><h3>Windows</h3><p>Abre el ejecutable con doble clic.</p><a class="button bright" download href="Elmore-Audio-Menu-Windows-x64.exe">Descargar EXE</a></article>
-        <article><span class="mono">Linux · x86_64</span><h3>Linux</h3><p>Concede permiso de ejecución al archivo y ábrelo. El arranque del AppImage aún está pendiente de prueba en Linux.</p><a class="button bright" download href="Elmore-Audio-Menu-Linux-x86_64.AppImage">Descargar AppImage</a></article>
-        <article><span class="mono">Sin instalación</span><h3>Navegador</h3><p>Prueba las siete noches directamente desde esta web. Hay botones en pantalla además de los atajos de teclado.</p><a class="button quiet" href="jugar.html?v=audio-31">Jugar en navegador</a></article>
+        <article>
+          <span class="mono">Windows · Linux · HTML</span><h3>Juego sin conexión</h3>
+          <p>Extrae el ZIP y sigue el archivo LEEME para abrir el juego con el mismo navegador y perfil de tus partidas anteriores.</p>
+          <button type="button" id="download-offline" class="button bright">Descargar ZIP offline</button>
+          <p class="download-status" id="download-status" role="status"></p>
+          <noscript><p>Activa JavaScript para preparar la descarga.</p></noscript>
+        </article>
+        <article>
+          <span class="mono">Sin instalación</span><h3>Navegador</h3>
+          <p>Juega la campaña y sus modos extra desde la misma dirección de la beta anterior.</p>
+          <a class="button quiet" href="jugar.html?v=beta-36">Jugar en navegador</a>
+        </article>
+        <article>
+          <span class="mono">GitHub Pages</span><h3>Archivos web</h3>
+          <p>Descarga la carpeta del sitio desde el repositorio. Abre <code>jugar.html</code> desde un servidor web para usar esta edición.</p>
+          <a class="button quiet" href="https://github.com/llamafbr/elmore-despues-del-timbre">Ver repositorio</a>
+        </article>
       </div>
       <div class="changelog" id="version">
-        <div><p class="eyebrow">Notas de la beta</p><h3>Qué trae la versión 3.1</h3></div>
+        <div><p class="eyebrow">Notas de la beta</p><h3>Qué trae la versión 3.6</h3></div>
         <ul>
-          <li>Entrada con logo animado de Rubén’s Team Games, aviso de contenido y pantalla de título antes del menú.</li>
-          <li>Pasillo animado en tiempo real con luces, sombras, apariciones, polvo, reflejos, puerta y reloj.</li>
-          <li>Menú con nueva partida, continuación, selección de noche, Archivo Elmore, manual, ajustes, extras, créditos y salida.</li>
-          <li>Guardado del turno en curso para volver a la misma cámara y recuperar los recursos que te quedaban.</li>
-          <li>Tres temas originales, ambiente por sala, efectos estéreo y mezcla que cambia con el peligro y baja durante las llamadas.</li>
-          <li>Volumen separado para música, ambiente, efectos y voces, subtítulos y ajustes para atenuar destellos y sonidos repentinos.</li>
-          <li>Siete noches, nueve grabaciones, anuario, tres minijuegos y seis finales de Archivo Elmore.</li>
+          <li>Fondos propios para los nueve canales desbloqueables. Las cuatro cámaras iniciales conservan sus escenarios con posiciones, luz e interferencia ajustadas.</li>
+          <li>Puerta y rejilla animadas en sus marcos. Inspecciona la lámpara, el teléfono, la carpeta, la fotografía, el reloj, las llaves y la taza.</li>
+          <li>Menú en la entrada del instituto con Nueva partida, Continuar, ranuras de guardado y acceso a noches, Archivo, manual, ajustes, extras y créditos.</li>
+          <li>Nuevos sprites de Anais, Nicole y Richard. Los ocho animatrónicos mantienen sus recorridos y patrones de comportamiento.</li>
+          <li>Vigilancia más legible con estados de cámara, energía de barreras, circuito, reloj y subtítulos visibles.</li>
+        </ul>
+      </div>
+      <div class="changelog">
+        <div><p class="eyebrow">Complete Experience</p><h3>Funciones de las betas 3.2 a 3.5</h3></div>
+        <ul>
+          <li>Siete noches con duración de 4:00 a 5:30, avisos anticipados y ataques escalonados. El progreso, las pistas y las secuencias en curso se pueden recuperar.</li>
+          <li>Archivo Elmore con seis recuerdos jugables y seis desenlaces. Partidas independientes, récords e historial de turnos.</li>
+          <li>Noche personalizada, supervivencia infinita, pesadilla, desafíos y reproductor Elmore Records.</li>
+          <li>Volumen separado, subtítulos, controles reasignables, reducción de destellos y límite opcional de 30 FPS.</li>
         </ul>
       </div>
     </section>

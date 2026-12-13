@@ -1,0 +1,20 @@
+DESPUÉS DEL TIMBRE · Beta 3.6
+Rubén’s Team Games
+
+Windows
+Extrae los archivos en una misma carpeta y ejecuta Actualizar-y-jugar-Windows.cmd.
+El lanzador instala esta edición en la misma ubicación que el ejecutable antiguo.
+Usa el mismo navegador y perfil con el que jugabas para cargar tus partidas.
+
+Linux
+Extrae los archivos y ejecuta Jugar-Linux.sh. Si tu gestor de archivos no permite
+ejecutarlo directamente, puedes abrirlo con sh ./Jugar-Linux.sh. El archivo usa
+la misma ubicación de datos que la versión AppImage anterior.
+
+Juego directo
+Abre index.html en tu navegador para jugar sin internet. Si ya tenías una
+partida de otra edición HTML, sustituye ese archivo con el mismo nombre y en
+la misma ruta. El navegador asocia los datos al perfil y la ubicación del juego.
+
+Beta 3.6 incluye 13 cámaras, la conserjería y el menú renovados. Conserva los
+datos de campaña, archivos, opciones y turnos de la Beta 3.5.

@@ -122,3 +122,18 @@ footer{background:#0b100a;border-top:1px solid var(--line);padding-block:23px}
   .hero-logo{grid-row:1;width:min(65%,240px)}
   .hero-caption{justify-self:end}
 }
+
+.hero-scene::before{background:url("visual-renewal/entrance.webp") center center/cover no-repeat;opacity:.88}
+.night-still.office{background-image:url("visual-renewal/reception.webp")}
+.monitor-image{aspect-ratio:auto;margin:0}
+.monitor-image img,.comparison img{display:block;width:100%;height:auto}
+.monitor-image::before{display:none}
+.monitor-controls{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))}
+.gallery-original{display:inline-block;margin-top:.7rem;color:var(--acid)}
+.comparison figure{margin:0}
+.cast{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cast-art:has(img)::before{display:none}
+.cast-art img{height:100%;width:100%;min-height:0;object-fit:contain}
+.download-status:empty{display:none}
+@media(max-width:850px){.cast{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}.monitor-controls{grid-template-columns:repeat(3,minmax(0,1fr))}}
