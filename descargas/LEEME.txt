@@ -1,4 +1,4 @@
-DESPUÉS DEL TIMBRE · Beta 3.6
+DESPUÉS DEL TIMBRE · Beta 3.7.1
 Rubén’s Team Games
 
 Windows
@@ -16,5 +16,7 @@ Abre index.html en tu navegador para jugar sin internet. Si ya tenías una
 partida de otra edición HTML, sustituye ese archivo con el mismo nombre y en
 la misma ruta. El navegador asocia los datos al perfil y la ubicación del juego.
 
-Beta 3.6 incluye 13 cámaras, la conserjería y el menú renovados. Conserva los
+Beta 3.7 incluye el menú cinematográfico aprobado y la interfaz integrada de campaña. Conserva los
 datos de campaña, archivos, opciones y turnos de la Beta 3.5.
+
+Beta 3.7.1 incorpora los MP3 originales de cierre de puerta y dos sustos alternos.

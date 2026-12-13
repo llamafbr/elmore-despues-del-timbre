@@ -85,40 +85,69 @@ async function makeOfflineZip(files) {
   return new Blob([...local,...directory,end], {type:'application/zip'});
 }
 
-async function assembleOffline() {
-  const [html, manifest] = await Promise.all([
-    responseFor('jugar.html?v=beta-36').then(response => response.text()),
-    responseFor('visual-renewal/assets.json').then(response => response.json())
+const versionQuery = '?v=beta-371';
+const archivePrefix = 'Elmore-Beta-3.7.1';
+
+async function loadGameFiles() {
+  const [html, manifestText] = await Promise.all([
+    responseFor('jugar.html'+versionQuery).then(response => response.text()),
+    responseFor('visual-renewal/assets.json'+versionQuery).then(response => response.text())
   ]);
-  const assets = [...sharedAssets, ...Object.values(manifest).map(name => 'visual-renewal/'+name)];
-  const replacements = await Promise.all(assets.map(async name => {
-    const bytes = await responseFor(name).then(response => response.arrayBuffer());
-    return [JSON.stringify(name), JSON.stringify(await dataURL(bytes,fileTypes[name.split('.').at(-1)]))];
-  }));
+  const visualAssets = [...Object.values(JSON.parse(manifestText)), 'cinematic-hall.webp'];
+  const paths = [...sharedAssets, ...visualAssets.map(name => 'visual-renewal/'+name)];
+  const assets = await Promise.all(paths.map(async name => [
+    name, new Uint8Array(await responseFor(name+versionQuery).then(response => response.arrayBuffer()))
+  ]));
+  return {html, manifestText, assets};
+}
+
+async function assembleOffline() {
+  const {html, assets} = await loadGameFiles();
+  const replacements = await Promise.all(assets.map(async ([name, bytes]) => [
+    JSON.stringify(name), JSON.stringify(await dataURL(bytes,fileTypes[name.split('.').at(-1)]))
+  ]));
   const portable = replacements.reduce((page,[resource,embedded]) => page.replaceAll(resource,embedded), html);
   const helpers = await Promise.all(offlineFiles.map(async name => [
-    name, new Uint8Array(await responseFor('descargas/'+name).then(response => response.arrayBuffer()))
+    name, new Uint8Array(await responseFor('descargas/'+name+versionQuery).then(response => response.arrayBuffer()))
   ]));
   return makeOfflineZip([['index.html', new TextEncoder().encode(portable)], ...helpers]);
 }
 
-downloadButton.addEventListener('click', async () => {
-  downloadButton.disabled = true;
-  downloadStatus.textContent = 'Preparando el juego sin conexión…';
-  try {
-    const zip = await assembleOffline();
-    const url = URL.createObjectURL(zip);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'Elmore-Beta-3.6-Juego-offline.zip';
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url),60_000);
-    downloadStatus.textContent = 'Descarga preparada. Extrae el ZIP antes de abrirlo.';
-  } catch {
-    downloadStatus.textContent = 'La descarga no se pudo preparar. Vuelve a intentarlo.';
-  } finally {
-    downloadButton.disabled = false;
-  }
-});
+async function assembleWeb() {
+  const {html, manifestText, assets} = await loadGameFiles();
+  const encoder = new TextEncoder();
+  const gamePage = encoder.encode(html);
+  return makeOfflineZip([
+    ['index.html', gamePage],
+    ['jugar.html', gamePage],
+    ['visual-renewal/assets.json', encoder.encode(manifestText)],
+    ...assets
+  ]);
+}
+
+function bindDownload(button, status, label, assemble) {
+  if (!button) return;
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    status.textContent = 'Preparando el ZIP…';
+    try {
+      const zip = await assemble();
+      const url = URL.createObjectURL(zip);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = archivePrefix+'-'+label+'.zip';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url),60_000);
+      status.textContent = 'Descarga preparada. Extrae el ZIP antes de abrirlo.';
+    } catch {
+      status.textContent = 'La descarga no se pudo preparar. Vuelve a intentarlo.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
+bindDownload(downloadButton, downloadStatus, 'Juego-offline', assembleOffline);
+bindDownload(document.getElementById('download-web'), document.getElementById('download-web-status'), 'Web', assembleWeb);
