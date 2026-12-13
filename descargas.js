@@ -85,8 +85,8 @@ async function makeOfflineZip(files) {
   return new Blob([...local,...directory,end], {type:'application/zip'});
 }
 
-const versionQuery = '?v=beta-372';
-const archivePrefix = 'Elmore-Beta-3.7.2';
+const versionQuery = '?v=beta-38';
+const archivePrefix = 'Elmore-Beta-3.8';
 
 async function loadGameFiles() {
   const [html, manifestText] = await Promise.all([

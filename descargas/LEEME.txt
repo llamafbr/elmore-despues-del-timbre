@@ -1,4 +1,4 @@
-DESPUÉS DEL TIMBRE · Beta 3.7.2
+DESPUÉS DEL TIMBRE · Beta 3.8
 Rubén’s Team Games
 
 Windows
@@ -19,6 +19,8 @@ la misma ruta. El navegador asocia los datos al perfil y la ubicación del juego
 Beta 3.7 incluye el menú cinematográfico aprobado y la interfaz integrada de campaña. Conserva los
 datos de campaña, archivos, opciones y turnos de la Beta 3.5.
 
-Beta 3.7.2 corrige la inspección de los siete objetos de la mesa y mueve el botón
+La Beta 3.8 inicia automáticamente la intro Premium Horror Edition de 18 segundos.
+Puedes saltarla con Esc. Esta edición también incluye la inspección corregida
+de los siete objetos de la mesa y el botón
 de pantalla completa a la barra superior. Incluye los MP3 originales de puerta
 y los dos sonidos de susto alternos.
