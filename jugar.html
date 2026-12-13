@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101311">
-<title>Después del timbre · El instituto de noche · Beta 3.7.1</title>
+<title>Después del timbre · El instituto de noche · Beta 3.7.2</title>
 <style>
 :root{color-scheme:dark;--ink:#eeece0;--quiet:#aab1a9;--line:#343f37;--signal:#c7e38b;--warn:#ffab87;--panel:#171d18}
 *{box-sizing:border-box}
@@ -258,8 +258,8 @@ aside{display:grid;gap:10px;align-content:start}
 [data-low-effects=true] .reel-operator,[data-low-effects=true] .reel-operator::after{animation:none}
 @media(prefers-reduced-motion:reduce){.reel-operator,.reel-operator::after{animation:none!important}}
 .desk-hotspots{position:absolute;inset:0;pointer-events:none;z-index:4}
-.desk-hit{position:absolute;pointer-events:auto;cursor:inspect;cursor:zoom-in;color:transparent;background:transparent!important;border:1px solid transparent;padding:0;min-height:0;font:700 clamp(8px,1vw,12px)/1.1 system-ui}
-.desk-hit:hover,.desk-hit:focus-visible{color:#fff3cb;background:#302a22b8!important;border:1px solid #e8c98c;outline:1px solid #26322b}
+.desk-hit{position:absolute;pointer-events:auto;cursor:zoom-in;color:transparent;background:transparent!important;border:1px solid transparent;padding:0;min-height:0;font:700 clamp(8px,1vw,12px)/1.1 system-ui}
+.desk-hit:is(:hover,:focus-visible){color:#fff3ec;text-shadow:0 1px 5px #000;background:linear-gradient(0deg,#120807db,transparent 58%)!important;border-color:#df8b77;outline:1px solid #180804}
 .desk-inspection{position:absolute;z-index:7;left:2%;top:19%;width:min(37%,18rem);max-height:58%;overflow:auto;background:#20251df5;border:1px solid #8e8962;padding:clamp(.3rem,1.3vw,.8rem);box-shadow:0 .4rem 1rem #000b;font-size:clamp(.68rem,1.2vw,.9rem)}
 .desk-inspection h3{margin:0 0 .4rem;color:#fcdf9d;font-size:1.04em}
 .desk-inspection p{margin:.25rem 0 .65rem}
@@ -267,8 +267,7 @@ aside{display:grid;gap:10px;align-content:start}
 .desk-danger{position:absolute;z-index:8;top:3%;left:28%;padding:.28rem .45rem;border:1px solid #cf855e;background:#361a14;color:#fff4d2;pointer-events:none;font-size:clamp(.72rem,1.45vw,1rem)}
 
 
-#office-fullscreen{position:absolute;right:2%;top:19%;z-index:8;min-height:30px;padding:.27rem .5rem;font-size:.74rem;opacity:.86}
-@media (max-width:550px){.desk-inspection{top:16%;width:45%;max-height:62%;font-size:.68rem}.desk-hit{font-size:8px}#office-fullscreen{font-size:.65rem}}
+@media (max-width:550px){.desk-inspection{top:16%;width:45%;max-height:62%;font-size:.68rem}.desk-hit{font-size:8px}}
 
 .screen:has(#desk-hotspots:not([hidden])){min-height:0}
 #shift-area:fullscreen{max-width:none;width:100%;height:100%;overflow:auto;background:#111713;padding:1rem clamp(.5rem,2vw,2rem)}
@@ -330,7 +329,7 @@ button[aria-pressed=true]:enabled {border-color:#b9d1a5;background:#374b37;color
 .scan {background:repeating-linear-gradient(transparent 0 4px,#040b0914 4px 5px);box-shadow:inset 0 0 24px #0005}
 .screen[data-signal="interference"] .scan {background:repeating-linear-gradient(transparent 0 3px,#0b171c3a 3px 4px)}
 .screen[data-signal="office"] .scan {background:none}
-.feed-label,.clock,#office-fullscreen {
+.feed-label,.clock {
   z-index:2;background:#101915e8;border:1px solid #7d978488;
   box-shadow:0 2px 8px #0006;color:#f5f0df;
 }
@@ -338,9 +337,6 @@ button[aria-pressed=true]:enabled {border-color:#b9d1a5;background:#374b37;color
 .feed-label::before {content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#c5e1b4;vertical-align:1px}
 .screen[data-signal="lost"] .feed-label::before,.screen[data-signal="interference"] .feed-label::before {background:#ffc08d}
 .clock {font-variant-numeric:tabular-nums;letter-spacing:-.035em;color:#ffe9bb}
-#office-fullscreen {top:auto;bottom:2.5%;right:2%;opacity:1;padding:.35rem .5rem}
-.screen:has(#lore-call:not([hidden])) #office-fullscreen {bottom:auto;top:15%}
-.screen[data-signal="office"] #office-fullscreen {bottom:auto;top:15%}
 .panel {background:linear-gradient(150deg,#1b2821,var(--panel));border-color:#3d5147;padding:10px}
 .panel h3 {color:#cbd6c8;letter-spacing:.15em}
 .camera-list button {min-height:39px;background:#19261f;border-color:#3c5145}
@@ -374,7 +370,7 @@ button[aria-pressed=true]:enabled {border-color:#b9d1a5;background:#374b37;color
 .desk-inspection {left:2%;top:16%;width:min(42%,21rem);max-height:59%;border-color:#b59e72}
 .desk-inspection p {color:#f2e9d4}
 .desk-inspection button {min-height:31px}
-.desk-hit:hover,.desk-hit:focus-visible {color:#fff3cb;background:linear-gradient(0deg,#0d1a12ed 0 22%,#182b1e20 50%,transparent 100%)!important;align-content:end;border:1px solid #ebd5a19c;outline-offset:0}
+.desk-hit:is(:hover,:focus-visible) {align-content:end;outline-offset:0}
 #desk-preview {max-height:94px;background:#111b17;border-color:#647468}
 #desk-danger {top:auto;bottom:3%;left:2%;right:auto}
 #shift-area:fullscreen {background:#0d1612}
@@ -389,12 +385,10 @@ button[aria-pressed=true]:enabled {border-color:#b9d1a5;background:#374b37;color
   .front-options button {font-size:.79rem}
   .front-options #menu-new,.front-options #menu-continue {min-height:46px;font-size:.88rem}
   .front-location {bottom:11px}
-  #office-fullscreen {font-size:.64rem;top:17%}
-  .screen[data-signal="office"] #office-fullscreen {top:18%}
   .feed-label {top:7px;left:8px;font-size:.61rem;padding:.3rem .44rem}
   .clock {top:7px;right:8px;padding:.3rem .43rem}
-  .screen:has(#desk-hotspots:not([hidden])) .lore-call {top:auto;bottom:31%;left:3%;right:3%}
-  .desk-inspection {width:54%;max-height:64%;top:18%}
+  .screen:has(#desk-hotspots:not([hidden])) .lore-call {top:auto;bottom:37%;left:3%;right:3%;max-height:34%}
+  .desk-inspection {width:65%;max-height:63%;top:13%}
   #desk-preview {max-height:63px}
   #desk-danger {bottom:2%}
 }
@@ -412,6 +406,10 @@ button[aria-pressed=true]:enabled {border-color:#b9d1a5;background:#374b37;color
   .camera-list:has([data-room="13"]:not([hidden])) #office {grid-column:span 2}
   .controls:has(#security-vent:not([hidden])) button {min-height:35px;padding:5px 10px}
 }
+
+.desk-inspection-heading {display:flex;align-items:center;justify-content:space-between;gap:.45rem;position:sticky;top:0;z-index:1;background:#1a0e0b}
+.desk-inspection-heading h3 {margin:0}
+#shift-area #desk-close {min-height:30px;padding:.2rem .38rem;font-size:.68rem;flex:none}
 
 #cinema-front{position:fixed;inset:0;overflow:hidden;background:#000;isolation:isolate;}
 #pasillo{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;}
@@ -519,14 +517,14 @@ button[aria-pressed=true]:enabled {border-color:#b9d1a5;background:#374b37;color
 #lore-dialog :is(p,label),.terminal-body p,.warning-panel p {color:var(--cinema-muted)}
 #lore-dialog #lore-heading {font:600 .68rem Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#a89b94}
 #lore-dialog .lore-intro,.cinematic-intro {max-width:38ch;line-height:1.55}
-#lore-dialog button,#shift-area button,.yearbook button,.warning-panel button,.front-title button,#front-mute {
+#lore-dialog button,#shift-area button:not(.desk-hit),.yearbook button,.warning-panel button,.front-title button,#front-mute {
   position:relative;text-align:left;background:none;border:0;border-left:2px solid transparent;
   border-radius:0;color:var(--cinema-muted);font:600 .86rem/1.3 Arial, sans-serif;
   letter-spacing:.085em;text-transform:uppercase;padding:8px 12px;min-height:36px;
   transition:background .22s,color .22s,border-color .22s,transform .22s;box-shadow:none;
 }
 #lore-dialog button.primary,#shift-area button.primary,.warning-panel button.primary,.front-title button.primary {color:var(--cinema-focus);border-left-color:var(--cinema-red);background:linear-gradient(90deg,#8b211d55,transparent 90%)}
-#lore-dialog button:is(:hover,:focus-visible):enabled,#shift-area button:is(:hover,:focus-visible,[aria-pressed=true]):enabled,.yearbook button:is(:hover,:focus-visible):enabled,.warning-panel button:is(:hover,:focus-visible):enabled,.front-title button:is(:hover,:focus-visible):enabled,#front-mute:is(:hover,:focus-visible) {
+#lore-dialog button:is(:hover,:focus-visible):enabled,#shift-area button:not(.desk-hit):is(:hover,:focus-visible,[aria-pressed=true]):enabled,.yearbook button:is(:hover,:focus-visible):enabled,.warning-panel button:is(:hover,:focus-visible):enabled,.front-title button:is(:hover,:focus-visible):enabled,#front-mute:is(:hover,:focus-visible) {
   color:var(--cinema-focus);border-left-color:var(--cinema-red);background:linear-gradient(90deg,#8b211d55,transparent 90%);
   text-shadow:0 0 14px #f62c2166,0 2px 6px #000;outline:0;transform:translateX(3px);
 }
@@ -542,16 +540,18 @@ button[aria-pressed=true]:enabled {border-color:#b9d1a5;background:#374b37;color
 .cinematic-settings{max-width:440px;margin-bottom:12px}
 #shift-area {color:var(--cinema-paper)}
 body:has(#shift-area:not([hidden])) {background:radial-gradient(ellipse at 38% 0%,#241614,#100c0b 55%,#090706)}
-#shift-area :is(.panel,.notice,.feed-label,.clock,#office-fullscreen,.desk-danger,.lore-call,.desk-inspection) {
+#shift-area :is(.panel,.notice,.feed-label,.clock,.desk-danger,.lore-call,.desk-inspection) {
   border-radius:0;border-color:#74302988;background:#130b09d9;color:var(--cinema-paper);box-shadow:none;
 }
 #shift-area .panel h3,#shift-area .room-number,#shift-area .keys,#shift-area .caption{color:var(--cinema-muted)}
 #shift-area .camera-list button[aria-pressed=true] .room-number,#shift-area .notice[data-danger=true] {color:#ffd0c3}
 #shift-area .screen{border-color:#5a3029;border-radius:0}
 #shift-area #security-power meter::-webkit-meter-optimum-value {background:#d27462}
-#shift-area .desk-hit {min-height:0;padding:0;border:1px solid transparent;color:transparent;font-size:clamp(8px,1vw,12px)}
-#shift-area .desk-hit:is(:hover,:focus-visible){color:#fff3ec;border-color:#d74132;transform:none}
-#shift-area #office-fullscreen{font-size:.68rem}
+@media (max-width:620px) {
+  #shift-area > header {flex-wrap:wrap}
+  #shift-area .top-controls {width:100%;max-width:none;margin-left:auto}
+  #shift-area .top-controls button {font-size:.71rem;padding:5px 7px;min-height:34px}
+}
 #shift-area .mask.terminal-layer {
   background:linear-gradient(90deg,#060302ef,#080302be 36%,#05020138 80%);
 }
@@ -579,7 +579,7 @@ body:has(#shift-area:not([hidden])) {background:radial-gradient(ellipse at 38% 0
   #shift-area .terminal-body h2 {font-size:clamp(26px,8vw,48px)}
 }
 @media(prefers-reduced-motion:reduce){
-  #menu-principal .menu-opcion,#lore-dialog button,#shift-area button,.yearbook button {transition:none}
+  #menu-principal .menu-opcion,#lore-dialog button,#shift-area button:not(.desk-hit),.yearbook button {transition:none}
 }
 @keyframes elmore-enter-turn {from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:no-preference){
@@ -665,18 +665,18 @@ body:has(#shift-area:not([hidden])) {background:radial-gradient(ellipse at 38% 0
 <main id="shift-area" hidden>
   <header>
     <div><small>Rubén’s Team Games <span class="divider">/</span> Instituto de Elmore</small><h1>Después del timbre</h1></div>
-    <div class="top-controls"><button id="sound" type="button" aria-pressed="false">Activar sonido</button><button id="pause" type="button" disabled>Pausa</button></div>
+    <div class="top-controls"><button id="sound" type="button" aria-pressed="false">Activar sonido</button><button id="pause" type="button" disabled>Pausa</button><button id="office-fullscreen" type="button" hidden aria-pressed="false">Pantalla completa</button></div>
   </header>
   <div class="console">
     <section aria-label="Monitor de vigilancia">
       <div class="screen" id="monitor-glass">
         <canvas id="scene" width="800" height="500" aria-hidden="true"></canvas><div id="desk-hotspots" class="desk-hotspots" hidden></div>
   <section id="desk-inspection" class="desk-inspection" aria-labelledby="desk-inspection-title" hidden>
-    <h3 id="desk-inspection-title"></h3><canvas id="desk-preview" width="216" height="96" aria-hidden="true"></canvas><p id="desk-detail"></p>
-    <button id="desk-action" type="button"></button><button id="desk-close" type="button">Cerrar</button>
+    <div class="desk-inspection-heading"><h3 id="desk-inspection-title"></h3><button id="desk-close" type="button">Cerrar</button></div>
+    <canvas id="desk-preview" width="216" height="96" aria-hidden="true"></canvas><p id="desk-detail"></p>
+    <button id="desk-action" type="button"></button>
   </section>
   <div id="desk-danger" class="desk-danger" aria-live="polite" hidden></div>
-  <button id="office-fullscreen" type="button" hidden aria-label="Cambiar pantalla completa">Pantalla completa</button>
         <div class="scan"></div><div class="lore-call" id="lore-call" hidden><strong id="call-speaker"></strong><p id="call-line"></p></div><div class="signal-loss" id="signal-loss" hidden>Sin señal <span>Reinicia el circuito desde conserjería</span></div>
         <div class="feed-label" id="feed">Conserjería</div>
         <time class="clock" id="clock">00:00</time>
@@ -4592,7 +4592,7 @@ function openDesk(object) {
   byId('desk-action').hidden=!object.action;
   refreshDeskDetail();
   restoredDeskPreview();
-  byId('desk-close').focus();
+  byId('desk-close').focus({preventScroll:true});
 }
 
 function closeDesk(returnFocus=true) {
@@ -4601,7 +4601,7 @@ function closeDesk(returnFocus=true) {
   inspectedDesk=null;
   byId('desk-inspection').hidden=true;
   byId('desk-danger').hidden=true;
-  if(returnFocus && game.room===OFFICE && game.phase==='playing')button?.focus();
+  if(returnFocus && game.room===OFFICE && game.phase==='playing')button?.focus({preventScroll:true});
 }
 
 function refreshDeskDetail() {
@@ -4655,10 +4655,14 @@ function setupOfficeInteractions(){
   });
   const fullscreen=byId('office-fullscreen');
   if(!fullscreen)return;
-  fullscreen.hidden=typeof document.documentElement?.requestFullscreen!=='function';
+  const shift=byId('shift-area');
+  fullscreen.hidden=!document.fullscreenEnabled || typeof shift.requestFullscreen!=='function';
   fullscreen.addEventListener('click',()=>{
     if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});return;}
-    byId('shift-area').requestFullscreen().catch(()=>{});
+    shift.requestFullscreen().catch(()=>{});
+  });
+  document.addEventListener('fullscreenchange',()=>{
+    fullscreen.setAttribute('aria-pressed',String(document.fullscreenElement===shift));
   });
 }
 
@@ -4951,33 +4955,74 @@ function receptionActor(character,slot,count,time,lit) {
 }
 
 const tabletop = {
-  phone:[126,380,116,68],
-  folder:[248,382,156,76],
-  photo:[414,400,86,52],
-  watch:[514,370,76,45],
-  keys:[573,420,81,35],
-  mug:[675,365,68,72]
+  phone:{image:[127,351,106,82],shade:.88},
+  folder:{image:[247,390,144,51],shear:-.36,slope:.035,shade:.85},
+  photo:{image:[418,400,79,47],shear:-.21,slope:-.052,shade:.76},
+  watch:{image:[535,352,81,56],shade:.69},
+  keys:{image:[553,424,79,26],shear:.24,slope:-.05,shade:.76},
+  mug:{image:[674,350,79,76],shade:.72}
 };
+const deskLayers = new Map();
+const deskLayerTop = 340;
 
-function drawOnDesk(ink,id,x,y,w,h) {
+function deskInteractionBounds(id) {
+  if(id==='lamp') return [3,172,111,219];
+  const {image:[x,y,w,h],shear=0,slope=0}=tabletop[id];
+  const left=x+Math.min(0,shear*h);
+  const top=y+Math.min(0,slope*w);
+  const height=h+Math.abs(slope*w);
+  const paddingY=Math.max(3,(55-height)/2);
+  return [left-5,top-paddingY,w+Math.abs(shear*h)+10,height+paddingY*2];
+}
+
+function drawPropPreview(ink,id,x,y,w,h) {
   const picture=art['prop'+id];
   const s=Math.min(w/picture.width,h/picture.height);
   const width=picture.width*s, height=picture.height*s;
   ink.drawImage(picture,x+(w-width)/2,y+h-height,width,height);
 }
 
+function drawDeskLayer(lampOn) {
+  if(deskLayers.has(lampOn)) return deskLayers.get(lampOn);
+  const surface=document.createElement('canvas');
+  surface.width=800;
+  surface.height=128;
+  const ink=surface.getContext('2d');
+  ink.translate(0,-deskLayerTop);
+  for(const [id,{image:[x,y,w,h],shear=0,slope=0,shade}] of Object.entries(tabletop)){
+    const flat=id==='folder' || id==='photo' || id==='keys';
+    const center=x+w*.5+shear*h;
+    const foot=y+h+slope*w*.5;
+    catchLight(ink,center+w*.12,foot-2,w*.69,flat?h*.51:15,'#160d08a8');
+    catchLight(ink,center,foot-2,w*.46,flat?h*.32:5,'#0e0907db');
+    ink.save();
+    ink.translate(x,y);
+    ink.transform(1,slope,shear,1,0,0);
+    const brightness=lampOn?shade:shade*(x<400?.74:.88);
+    ink.filter='brightness('+brightness+') saturate(.83) sepia('+(lampOn && x<420?.18:.07)+')';
+    ink.drawImage(art['prop'+id],0,0,w,h);
+    ink.restore();
+  }
+  deskLayers.set(lampOn,surface);
+  return surface;
+}
+
 function receptionForeground() {
   paintReceptionLeaf(receptionDoor,leafVisual.door);
   paintReceptionLeaf(receptionVent,leafVisual.vent,true);
-  for (const [id,box] of Object.entries(tabletop)) {
-    const [x,y,w,h]=box;
-    catchLight(ctx,x+w*.53,y+h-5,w*.55,Math.max(9,h*.19),'#080d0bbf');
-    drawOnDesk(ctx,id,...box);
+  ctx.drawImage(drawDeskLayer(deskLight),0,deskLayerTop);
+  if(game.callUntil>game.elapsed) {
+    catchLight(ctx,209,397,9,7,'#eb995c95');
+    ctx.fillStyle='#ffb879';
+    ctx.fillRect(208,396,2,2);
   }
-  if(game.callUntil>game.elapsed) catchLight(ctx,199,413,12,10,'#eeaa65a1');
-  inkMessage(byId('clock').textContent||'00:00',535,398,'#f5c279',10);
+  ctx.save();
+  ctx.translate(553,387);
+  ctx.rotate(.075);
+  inkMessage(byId('clock').textContent||'00:00',0,0,'#efbd76',11);
+  ctx.restore();
   if(game.night>=4 && game.phase!=='ready')
-    inkMessage(game.night>=6?'SALIDA · 06:00':'PROYECTO MARGEN',280,426,'#393022',11);
+    inkMessage(game.night>=6?'SALIDA · 06:00':'PROYECTO MARGEN',269,420,'#38291f',10);
 }
 
 function restoredDeskPreview() {
@@ -5019,7 +5064,7 @@ function restoredDeskPreview() {
   if(id==='lamp'){
     const scale=Math.min(190/w,90/h);
     ink.drawImage(canvas,x,y,w,h,(216-w*scale)/2,(96-h*scale)/2,w*scale,h*scale);
-  }else drawOnDesk(ink,id,17,5,182,85);
+  }else drawPropPreview(ink,id,17,5,182,85);
   if(id==='watch'){
     ink.fillStyle='#ffd28c';
     ink.font='700 18px monospace';
@@ -5068,7 +5113,7 @@ function cinematicEntrance(t) {
   ink.restore();
 }
 
-for(const object of deskObjects) object.box=tabletop[object.id]||[3,171,111,219];
+for(const object of deskObjects) object.box=deskInteractionBounds(object.id);
 setupOfficeInteractions();
 function createCinematicAtmosphere(){
 
