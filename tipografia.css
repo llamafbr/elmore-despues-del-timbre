@@ -1,0 +1,341 @@
+/* The approved cover's serif identity, shared by every promotional section.
+   Girassol is locally hosted under the SIL OFL in assets/fonts. */
+@font-face {
+  font-family: "Girassol";
+  src: url("assets/fonts/Girassol-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --display: "Girassol", Georgia, "Times New Roman", serif;
+  --body: Georgia, "Times New Roman", Times, serif;
+  --mono: Georgia, "Times New Roman", Times, serif;
+}
+
+body.hero-gumball {
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+/* Live text retains selection, zoom, accents and accessible heading names. */
+body.hero-gumball :is(h2, h3) {
+  font-family: var(--display);
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  letter-spacing: .012em;
+  line-height: 1.12;
+}
+
+body.hero-gumball :is(.section h2, .final-call h2) {
+  line-height: 1.08;
+  letter-spacing: .012em;
+}
+
+body.hero-gumball :is(.survival-steps h3, .night-track h3, .mode-grid h3, .update-list h3) {
+  font-size: 1.4rem;
+  line-height: 1.25;
+  letter-spacing: .015em;
+}
+
+body.hero-gumball .night-track h3 {
+  font-size: 1.25rem;
+  min-height: 0;
+}
+
+body.hero-gumball :is(.facts strong, .archive-facts strong, .night-number, .mode-index) {
+  font-family: var(--display);
+  font-weight: 400;
+  font-synthesis: none;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: .015em;
+}
+
+/* Reading text follows the same Georgia face used in the approved hero. */
+body.hero-gumball :is(
+  .story-copy > p:not(.eyebrow),
+  .section-head > p,
+  .survival-steps p,
+  #monitor-description,
+  .dossier-copy > p:not(.dossier-meta):not(.dossier-quote):not(.field-note),
+  .night-track p,
+  .modes-head > p:not(.eyebrow),
+  .mode-grid p,
+  .archive-copy > p:not(.eyebrow):not(.archive-note),
+  .version-heading > p:not(.eyebrow),
+  .update-list p,
+  .download-heading > p:not(.eyebrow),
+  .download-card > p:not(.download-meta):not(.status),
+  .faq-list details > p,
+  .final-call p:not(.eyebrow)
+) {
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: .008em;
+}
+
+body.hero-gumball :is(
+  .signal-bar p,
+  .story-scene figcaption > span:last-child,
+  .frame-bottom,
+  .survival-warning,
+  .dossier-facts dd,
+  .key-list dd,
+  .monitor-feedback,
+  .status
+) {
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+body.hero-gumball .dossier-quote {
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* Small labels remain readable at every existing layout breakpoint. */
+body.hero-gumball :is(
+  .eyebrow,
+  .section-number,
+  .mono,
+  .facts span,
+  .note-label,
+  .stamp,
+  .frame-top,
+  .monitor-toolbar .mono,
+  .monitor-image figcaption,
+  .monitor-time,
+  #monitor-kind,
+  .monitor-sidebar-title .mono,
+  .monitor-controls .channel-code,
+  .roster-number,
+  .portrait-code,
+  .dossier-meta,
+  .dossier-facts dt,
+  .mode-tag,
+  .archive-stamp,
+  .evidence-labels span,
+  .manual-panel > summary > .mono,
+  .update-list li > span,
+  .download-type
+) {
+  font-family: var(--body);
+  font-size: .75rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: .07em;
+}
+
+body.hero-gumball .eyebrow {
+  font-size: .8125rem;
+  letter-spacing: .16em;
+  line-height: 1.7;
+}
+
+body.hero-gumball :is(.facts span, .download-type, .frame-top, .note-label) {
+  font-size: .8125rem;
+}
+
+body.hero-gumball :is(
+  .monitor-help,
+  .field-note,
+  .archive-note,
+  .archive-facts span,
+  .manual-panel > p,
+  .download-card .download-meta,
+  .download-card noscript p,
+  .footer-grid > p,
+  .footer-legal
+) {
+  font-family: var(--body);
+  font-size: .875rem;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: .01em;
+}
+
+/* Controls echo the cover's serif lettering and open spacing. */
+body.hero-gumball :is(.button, .text-button, .button.text-button) {
+  font-family: var(--body);
+  font-weight: 400;
+}
+
+body.hero-gumball :is(.section .button, .final-call .button) {
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: .075em;
+}
+
+body.hero-gumball :is(.section .text-button, .signal-bar a, .frame-bottom a, #monitor-original) {
+  font-family: var(--body);
+  font-size: .875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: .045em;
+}
+
+body.hero-gumball :is(.monitor-controls button, .cast-roster button, .monitor-sidebar-title) {
+  font-family: var(--body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+body.hero-gumball .monitor-controls button {
+  grid-template-columns: 56px minmax(0, 1fr);
+  min-height: 48px;
+}
+
+body.hero-gumball :is(.monitor-controls .channel-code, .roster-number) {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .025em;
+}
+
+body.hero-gumball #filter-toggle {
+  min-height: 40px;
+  padding: 8px 10px;
+  font-family: var(--body);
+  font-size: .875rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+body.hero-gumball :is(.manual-panel > summary, .faq-list summary) {
+  font-family: var(--body);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+body.hero-gumball kbd {
+  font-family: var(--body);
+  font-size: .875rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+body.hero-gumball .dossier-facts > div {
+  grid-template-columns: 86px minmax(0, 1fr);
+}
+
+body.hero-gumball :is(.footer-links a, .back-top, .site-footer .brand > span) {
+  font-family: var(--body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+body.hero-gumball .site-footer .brand b {
+  font-weight: 400;
+}
+
+body.hero-gumball .footer-legal {
+  color: #9b8a73;
+}
+
+body.hero-gumball .roster-number {
+  color: #a18b75;
+}
+
+body.hero-gumball .note-label {
+  color: #493a2d;
+}
+
+body.hero-gumball .hero .scroll-cue {
+  font-family: var(--hero-serif);
+  font-size: .75rem;
+  line-height: 1.5;
+}
+
+/* Conserjería's promotional frame shares the same typographic hierarchy. */
+body.office-preview {
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+body.office-preview h1 {
+  font-family: var(--display);
+  font-size: clamp(2rem, 5vw, 3.875rem);
+  font-style: normal;
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1.1;
+  letter-spacing: .02em;
+}
+
+body.office-preview :is(.eyebrow, .edition) {
+  font-family: var(--body);
+  font-size: .8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: .14em;
+}
+
+body.office-preview .intro {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+body.office-preview :is(button, .play, .barrier-control, .keys, .status) {
+  font-family: var(--body);
+  font-size: .875rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+body.office-preview :is(button, .play) {
+  min-height: 44px;
+  letter-spacing: .06em;
+}
+
+@media (max-width: 700px) {
+  body.hero-gumball :is(.section h2, .final-call h2) {
+    font-size: clamp(2.2rem, 8.5vw, 3.4rem);
+  }
+
+  body.hero-gumball .monitor-toolbar {
+    flex-wrap: wrap;
+  }
+
+  body.hero-gumball :is(.monitor-controls button, .cast-roster button) {
+    font-size: .9375rem;
+    min-height: 64px;
+  }
+
+  body.hero-gumball .key-list > div {
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+
+  body.hero-gumball .dossier-facts > div {
+    grid-template-columns: 82px minmax(0, 1fr);
+  }
+
+  body.hero-gumball .incident-note {
+    padding-bottom: 82px;
+  }
+
+  body.hero-gumball .stamp {
+    max-width: calc(100% - 32px);
+    text-align: center;
+  }
+
+  body.office-preview .lighting {
+    justify-content: flex-start;
+    gap: 8px 20px;
+  }
+}
+
+@media (forced-colors: active) {
+  body.hero-gumball :is(h2, h3), body.office-preview h1 {
+    color: CanvasText;
+    text-shadow: none;
+  }
+}
