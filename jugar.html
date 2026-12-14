@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101311">
-<title>Después del timbre · El instituto de noche · Beta 3.9.1</title>
+<title>Después del timbre · El instituto de noche · Beta 3.10</title>
 <style>
 :root{color-scheme:dark;--ink:#eeece0;--quiet:#aab1a9;--line:#343f37;--signal:#c7e38b;--warn:#ffab87;--panel:#171d18}
 *{box-sizing:border-box}
@@ -1329,7 +1329,7 @@ function refreshShortcuts() {
   }
 }
 
-Object.assign(artSources,{"reception":"visual-renewal/reception-desk-v2.webp","receptionNight":"visual-renewal/reception-desk-v2-night.webp","receptionLampOff":"visual-renewal/reception-desk-v2-lamp-off.webp","feed6":"visual-renewal/feed6.webp","entrance":"visual-renewal/entrance.webp","feed7":"visual-renewal/feed7.webp","feed8":"visual-renewal/feed8.webp","feed9":"visual-renewal/feed9.webp","feed10":"visual-renewal/feed10.webp","feed11":"visual-renewal/feed11.webp","feed12":"visual-renewal/feed12.webp","feed13":"visual-renewal/feed13.webp","feed14":"visual-renewal/feed14.webp","actor5":"visual-renewal/actor5.webp","actor6":"visual-renewal/actor6.webp","actor7":"visual-renewal/actor7.webp","propphone":"visual-renewal/propphone.webp","propfolder":"visual-renewal/propfolder.webp","propphoto":"visual-renewal/propphoto.webp","propwatch":"visual-renewal/propwatch.webp","propkeys":"visual-renewal/propkeys.webp","propmug":"visual-renewal/propmug.webp"});
+Object.assign(artSources,{"reception":"visual-renewal/reception-desk-v2.webp","receptionNight":"visual-renewal/reception-desk-v2-night.webp","receptionLampOff":"visual-renewal/reception-desk-v2-lamp-off.webp","feed0":"visual-renewal/camera-hd-0.webp","feed1":"visual-renewal/camera-hd-1.webp","feed2":"visual-renewal/camera-hd-2.webp","feed3":"visual-renewal/camera-hd-3.webp","feed6":"visual-renewal/camera-hd-6.webp","entrance":"visual-renewal/entrance.webp","feed7":"visual-renewal/camera-hd-7.webp","feed8":"visual-renewal/camera-hd-8.webp","feed9":"visual-renewal/camera-hd-9.webp","feed10":"visual-renewal/camera-hd-10.webp","feed11":"visual-renewal/camera-hd-11.webp","feed12":"visual-renewal/camera-hd-12.webp","feed13":"visual-renewal/camera-hd-13.webp","feed14":"visual-renewal/camera-hd-14.webp","actor5":"visual-renewal/actor5.webp","actor6":"visual-renewal/actor6.webp","actor7":"visual-renewal/actor7.webp","propphone":"visual-renewal/propphone.webp","propfolder":"visual-renewal/propfolder.webp","propphoto":"visual-renewal/propphoto.webp","propwatch":"visual-renewal/propwatch.webp","propkeys":"visual-renewal/propkeys.webp","propmug":"visual-renewal/propmug.webp"});
 Object.assign(artSources,{
   receptionDoorLit:"visual-renewal/reception-door-v3.webp",
   receptionDoorUnlit:"visual-renewal/reception-door-v3-lamp-off.webp"
@@ -3141,10 +3141,17 @@ function frame(now) {
     writeCheckpoint();
   }
   lastFrame = now;
-  if(!document.hidden && frontMode==='turn' && (!mixPrefs.economy || now>=completeRenderAt)) {
+  if(!document.hidden && frontMode==='turn' && (!mixPrefs.economy || now+.5>=completeRenderAt)) {
     const resized = resizeSceneCanvas();
     if(game.phase!=='paused' || resized) { draw(now); drawHudBackdrop(); }
-    completeRenderAt=now+1000/30;
+    const interval=1000/30;
+    if(!mixPrefs.economy || !completeRenderAt || now-completeRenderAt>interval*4){
+      completeRenderAt=now+interval;
+    }else{
+      // Retain the cadence after a slightly late RAF instead of repeatedly
+      // postponing the next paint. The authoritative simulation clock is above.
+      completeRenderAt+=(Math.floor(Math.max(0,now-completeRenderAt)/interval)+1)*interval;
+    }
   }
   if(now-lastPaint >= 100) {
     refresh();
@@ -4548,6 +4555,7 @@ const actorMotion=[
 const preparedSprites=new WeakMap();
 
 function tintSprite(sprite,filter) {
+  if(!filter || filter==='none')return sprite;
   let variants=preparedSprites.get(sprite);
   if(!variants){variants=new Map();preparedSprites.set(sprite,variants);}
   let image=variants.get(filter);
@@ -4557,7 +4565,24 @@ function tintSprite(sprite,filter) {
     const ink=image.getContext('2d');
     ink.filter=filter;
     ink.drawImage(sprite,0,0);
+    // Resolve the static colour transform once into pixels. Reusing a canvas
+    // with an outstanding filter operation can repeat that work at every blit.
+    try{
+      const resolved=document.createElement('canvas');
+      resolved.width=image.width;resolved.height=image.height;
+      resolved.getContext('2d').putImageData(ink.getImageData(0,0,image.width,image.height),0,0);
+      image=resolved;
+    }catch{
+      // Some browsers make local file images unreadable to canvas scripts.
+      // The already filtered surface remains drawable in the downloaded game.
+      ink.filter='none';
+    }
+    // Lighting states are finite, but visiting every camera must not retain an
+    // unbounded set of full-resolution copies for every character.
+    if(variants.size>=6)variants.delete(variants.keys().next().value);
     variants.set(filter,image);
+  }else{
+    variants.delete(filter);variants.set(filter,image);
   }
   return image;
 }
@@ -5084,7 +5109,19 @@ const surveillanceStage = {
   9:{anchor:[421,372,157],entry:397,occlude:[[152,244],[626,244],[624,412],[168,412]]},
   10:{anchor:[448,394,145],entry:419,occlude:[[0,311],[85,315],[163,403],[209,500],[0,500]]},
   11:{anchor:[475,379,138],entry:392},
-  12:{anchor:[480,393,141],entry:407,occlude:[[218,221],[413,220],[470,280],[452,351],[246,349],[181,299]]},
+  12:{anchor:[480,393,141],entry:407,occludeParts:[
+    [[242,193],[440,193],[447,198],[433,248],[423,257],[184,257],[176,249],[177,242]],
+    [[243,234],[314,234],[326,239],[331,247],[342,330],[340,341],[331,350],[244,350],[233,344],[226,333],[225,248],[230,239]],
+    [[462,199],[469,202],[472,212],[458,274],[450,292],[440,293],[445,270],[454,218],[455,206]],
+    [[353,286],[430,283],[449,291],[449,302],[439,309],[354,309],[347,302]],
+    [[229,347],[235,348],[226,468],[221,468]],
+    [[331,347],[337,346],[361,448],[356,450]],
+    [[337,346],[342,346],[351,471],[346,473]],
+    [[441,303],[447,304],[474,405],[468,408]],
+    [[356,308],[361,308],[362,428],[358,430]],
+    [[178,256],[187,258],[183,407],[178,407]],
+    [[416,258],[425,258],[425,449],[419,449]]
+  ]},
   13:{anchor:[428,349,109],entry:403},
   14:{anchor:[463,375,148],entry:442}
 };
@@ -5137,6 +5174,13 @@ function drawRenewedPlate(ink, room, width, height) {
     ink.drawImage(deskLight ? art.reception : art.receptionLampOff,0,0,width,height);
     return;
   }
+  // Every camera has its own HD plate, aligned to the original 800×500 stage.
+  // Keep the live CCTV effects and foreground masks on top of this clean image.
+  const cameraPlate=art['feed'+room];
+  if (cameraPlate) {
+    ink.drawImage(cameraPlate,0,0,width,height);
+    return;
+  }
   if (room<4) {
     const w=art.rooms.naturalWidth/2, h=art.rooms.naturalHeight/2;
     ink.drawImage(art.rooms,(room%2)*w+3,Math.floor(room/2)*h+3,w-6,h-6,0,0,width,height);
@@ -5152,10 +5196,15 @@ function traceContour(ink, points) {
 }
 
 function cameraForeground(room, visible) {
-  const points = surveillanceStage[room]?.occlude;
-  if (!points || !visible.length) return;
+  const stage = surveillanceStage[room];
+  const contours = stage?.occludeParts || (stage?.occlude ? [stage.occlude] : []);
+  if (!contours.length || !visible.length) return;
   ctx.save();
-  traceContour(ctx,points);
+  ctx.beginPath();
+  for (const points of contours) {
+    points.forEach(([x,y],index) => index ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+    ctx.closePath();
+  }
   ctx.clip();
   drawRenewedPlate(ctx,room,800,500);
   ctx.restore();
@@ -6582,6 +6631,17 @@ function profile(id){return profiles[id]||profiles[0]}
 function connected(from,to){return from===to||Boolean(graph[from]?.includes(to))}
 // Do not fabricate an intermediate logical room: this only classifies what the engine has already done.
 function motionKind(m){if(!m)return 'idle';if(m.kind==='retreat')return 'retreat';if(m.kind==='rush')return 'rush';return connected(m.from,m.to)?'walk':'cut'}
+function motionTravel(u,peek,hold){
+ const a=Math.max(.001,peek),b=Math.max(a+.001,1-hold);
+ const first=Math.min(.12,a),last=1-Math.min(.07,1-b);
+ const d0=first/a,d1=(last-first)/(b-a),d2=(1-last)/(1-b);
+ const m1=2*d0*d1/(d0+d1),m2=2*d1*d2/(d1+d2);
+ const t0=u<a?0:u<b?a:b,t1=u<a?a:u<b?b:1;
+ const y0=u<a?0:u<b?first:last,y1=u<a?first:u<b?last:1;
+ const s0=u<a?0:u<b?m1:m2,s1=u<a?m1:u<b?m2:0;
+ const t=clamp((u-t0)/(t1-t0)),t2=t*t,t3=t2*t;
+ return clamp((2*t3-3*t2+1)*y0+(t3-2*t2+t)*(t1-t0)*s0+(-2*t3+3*t2)*y1+(t3-t2)*(t1-t0)*s1);
+}
 function pose(input){const {actor,room,time,office=false,slot=0,count=1,reduced=false,lit=false,fault=false,portal=null}=input; if(!actor||!Number.isFinite(time))return null;
  const p=profile(actor.id),m=actor.motion,valid=m&&Number.isFinite(m.start)&&Number.isFinite(m.duration)&&m.duration>0;const f=valid?clamp((time-m.start)/m.duration):1;
  const location=office?5:room, entering=valid&&m.to===location&&f<1,leaving=valid&&m.from===location&&f<1&&actor.room!==location;
@@ -6592,19 +6652,21 @@ function pose(input){const {actor,room,time,office=false,slot=0,count=1,reduced=
  // No added wait or delay. All phases fit inside the engine's existing motion.duration.
  const directional=leaving?1-f:f;const u=moving?clamp(directional):1;
  const peek=kind==='rush'?.03:p.peek,hold=kind==='rush'?.02:p.hold;
- let v= u<peek ? .12*smooth(u/Math.max(.001,peek)) : u>1-hold ? .93+.07*smooth((u-(1-hold))/Math.max(.001,hold)) : .12+.81*smooth((u-peek)/Math.max(.001,1-hold-peek));
+ let v=motionTravel(u,peek,hold);
  if(!moving)v=1;
  // A non-adjacent engine move is a justified off-screen cut, not an invented path.
  if(kind==='cut'&&moving)v=smooth(u);
  const startFeet=portal?.entryFeet??(office?(vent?144:271):base[1]-42);
  const startHeight=portal?.entryHeight??(office?(vent?54:62):base[2]*.49);
  const x=mix(entry,center,v),feet=mix(startFeet,base[1],v),height=mix(startHeight,base[2],v);
- const alpha=moving?clamp(u/.10):1;
- const stride=moving&&!reduced?(.28+.62*Math.sin(Math.PI*f))*Math.min(1.3,p.gait):0;
+ const alpha=moving?smooth(u/.10):1;
+ const contact=smooth(f/.12)*smooth((1-f)/.12);
+ const stride=moving&&!reduced?(.28+.62*Math.sin(Math.PI*f))*Math.min(1.3,p.gait)*contact:0;
+ const peekWeight=moving&&!reduced?Math.sin(Math.PI*clamp(u/Math.max(.001,peek))):0;
  const idle=reduced?0:(actor.id===1&&!office?0:1);
  const recoil=kind==='retreat'&&moving&&!reduced?f:0;
  const phase=!moving?'idle':leaving?'exit':u<peek?'peek':u>1-hold?'threshold':'approach';
- return {id:actor.id,name:p.name,room,phase,x,feet,height,alpha,stride,idle,recoil,direction:(Math.sign(center-entry)||1)*(leaving?-1:1),gait:p.gait,weight:p.weight,head:p.head,lean:reduced?0:p.sway*Math.sin(time*p.gait*TAU)*stride,progress:f,depth:v,vent,clip:office?(vent?[121,76,86,68]:[359,78,235,330]):null,portalClip: moving&&u<peek&&Array.isArray(portal?.clip)?portal.clip:null,filter:office?(lit?'brightness(1.05) saturate(.86)':fault?'brightness(.54) saturate(.65)':'brightness(.73) saturate(.75)'):null};
+ return {id:actor.id,name:p.name,room,phase,x,feet,height,alpha,stride,idle,recoil,layoutCenter:center,peekWeight,direction:(Math.sign(center-entry)||1)*(leaving?-1:1),gait:p.gait,weight:p.weight,head:p.head,lean:reduced?0:p.sway*Math.sin(time*p.gait*TAU)*stride,progress:f,depth:v,vent,clip:office?(vent?[121,76,86,68]:[359,78,235,330]):null,portalClip: moving&&u<peek&&Array.isArray(portal?.clip)?portal.clip:null,filter:office?(lit?'brightness(1.05) saturate(.86)':fault?'brightness(.54) saturate(.65)':'brightness(.73) saturate(.75)'):null};
 }
 // Only use a calibrated, decorative portal; a locked security barrier belongs to the engine.
 function portalPose({actor,room,time,portal}){if(!portal||portal.security||!actor?.motion)return null;const m=actor.motion;if(!Number.isFinite(m.start)||!Number.isFinite(m.duration)||m.duration<=0||!Number.isFinite(time))return null;if(m.to!==room&&m.from!==room)return null;const f=clamp((time-m.start)/m.duration);if(f>=1||!connected(m.from,m.to))return null;const p=profile(actor.id);const open=smooth(f/Math.max(.09,p.peek));const close=1-smooth((f-.72)/.28);return {opening:clamp(open*close),side:portal.side==='right'?'right':'left',phase:f<p.peek?'opening':f>.72?'closing':'open'};}
@@ -6634,8 +6696,8 @@ const ddtOfficeVent={entryX:164,entryFeet:114,entryHeight:29};
 const ddtDoorLayers=new Map();
 let ddtOpenPortal=null;
 
-// Regions cut from the production sprites in normalized coordinates. The rest of
-// the image forms the torso, so the upper limbs retain their real hands and props.
+// Anatomical guides on the unchanged sprites. Shared areas at each joint
+// overlap, and tight layer bounds avoid oversized offscreen copies.
 const ddtRigs=[
   [.445,.728,.494,[[.25,.48],[.13,.53],[.14,.62],[.28,.72],[.43,.68],[.43,.61],[.34,.57]],[[.71,.48],[.86,.53],[.9,.61],[.73,.72],[.60,.67],[.64,.60]]],
   [.40,.71,.50,[[.22,.33],[.11,.34],[.10,.42],[.25,.48],[.36,.42],[.31,.37]],[[.73,.32],[.88,.30],[.91,.37],[.83,.43],[.69,.41]]],
@@ -6646,85 +6708,140 @@ const ddtRigs=[
   [.23,.59,.49,[[.26,.27],[.18,.30],[.10,.49],[.02,.63],[.01,.70],[.12,.72],[.20,.64],[.22,.50],[.31,.33]],[[.73,.27],[.82,.31],[.88,.49],[.95,.63],[.99,.71],[.88,.73],[.81,.65],[.76,.50],[.68,.34]]],
   [.345,.68,.50,[[.26,.34],[.13,.40],[.05,.51],[0,.66],[0,.79],[.15,.81],[.22,.72],[.22,.58],[.28,.44]],[[.73,.34],[.86,.39],[.95,.52],[1,.65],[1,.79],[.85,.81],[.79,.72],[.78,.58],[.74,.44]]]
 ];
+// Calibrated against the unchanged source art: each seam follows the gap
+// between the legs, so local-file play needs no pixel readback for rigging.
+const ddtLegSeams=[
+  [[0.411685,0.752996],[0.408967,0.758322],[0.404891,0.760985],[0.421196,0.762317],[0.421196,0.791611],[0.407609,0.792943],[0.407609,0.795606],[0.404891,0.796937],[0.404891,0.812916],[0.557065,0.814248],[0.557065,0.819574],[0.558424,0.820905],[0.555707,0.822237],[0.557065,0.823569],[0.555707,0.8249],[0.558424,0.826232],[0.558424,0.828895],[0.557065,0.830226],[0.557065,0.840879],[0.558424,0.84221],[0.557065,0.844874],[0.557065,0.855526],[0.558424,0.856858],[0.555707,0.858189],[0.554348,0.860852],[0.557065,0.863515],[0.557065,0.882157],[0.559783,0.883489],[0.559783,0.891478],[0.557065,0.89281],[0.557065,0.899467],[0.555707,0.900799],[0.555707,0.911451],[0.554348,0.912783],[0.555707,0.914115],[0.555707,0.918109],[0.548913,0.920772],[0.548913,0.923435],[0.559783,0.924767],[0.559783,0.943409],[0.557065,0.94474],[0.558424,0.947403],[0.555707,0.948735],[0.555707,0.95273],[0.554348,0.954061],[0.557065,0.958056],[0.557065,0.962051],[0.559783,0.963382],[0.559783,0.964714],[0.563859,0.966045],[0.5625,0.967377],[0.5625,0.971372],[0.565217,0.972703],[0.566576,0.975366],[0.570652,0.979361],[0.576087,0.980692],[0.576087,0.999334]],
+  [[0.488506,0.734827],[0.488506,0.762283],[0.485632,0.763728],[0.485632,0.927023],[0.479885,0.928468],[0.482759,0.929913],[0.482759,0.931358],[0.481322,0.932803],[0.481322,0.935694],[0.482759,0.937139],[0.482759,0.947254],[0.484195,0.948699],[0.482759,0.950145],[0.482759,0.95737],[0.481322,0.958815],[0.481322,0.961705],[0.479885,0.96315],[0.482759,0.96604],[0.485632,0.967486],[0.482759,0.968931],[0.481322,0.970376],[0.484195,0.971821],[0.489943,0.977601],[0.485632,0.979046],[0.485632,0.999277]],
+  [[0.501078,0.77972],[0.5,0.781119],[0.501078,0.783916],[0.5,0.785315],[0.501078,0.786713],[0.501078,0.790909],[0.50431,0.797902],[0.50431,0.809091],[0.502155,0.816084],[0.503233,0.817483],[0.502155,0.82028],[0.502155,0.825874],[0.503233,0.827273],[0.502155,0.828671],[0.503233,0.831469],[0.503233,0.834266],[0.502155,0.835664],[0.502155,0.838462],[0.503233,0.83986],[0.503233,0.842657],[0.502155,0.844056],[0.502155,0.869231],[0.50431,0.874825],[0.50431,0.877622],[0.503233,0.879021],[0.50431,0.881818],[0.501078,0.884615],[0.502155,0.891608],[0.498922,0.894406],[0.502155,0.9],[0.501078,0.901399],[0.502155,0.902797],[0.501078,0.904196],[0.503233,0.908392],[0.502155,0.911189],[0.505388,0.916783],[0.505388,0.927972],[0.506466,0.929371],[0.506466,0.933566],[0.50431,0.936364],[0.506466,0.940559],[0.505388,0.95035],[0.506466,0.953147],[0.509698,0.955944],[0.515086,0.958741],[0.518319,0.961538],[0.525862,0.964336],[0.536638,0.971329],[0.537716,0.972727],[0.542026,0.974126],[0.546336,0.976923],[0.550647,0.978322],[0.546336,0.97972],[0.564655,0.981119],[0.564655,0.999301]],
+  [[0.449198,0.729271],[0.447861,0.730528],[0.447861,0.735553],[0.449198,0.738065],[0.447861,0.739322],[0.447861,0.754397],[0.446524,0.755653],[0.449198,0.75691],[0.447861,0.759422],[0.449198,0.761935],[0.447861,0.763191],[0.447861,0.770729],[0.446524,0.771985],[0.446524,0.780779],[0.449198,0.783291],[0.449198,0.788317],[0.446524,0.789573],[0.447861,0.790829],[0.447861,0.794598],[0.449198,0.795854],[0.446524,0.798367],[0.446524,0.802136],[0.449198,0.803392],[0.446524,0.804648],[0.447861,0.807161],[0.446524,0.808417],[0.446524,0.832286],[0.449198,0.833543],[0.446524,0.834799],[0.447861,0.836055],[0.447861,0.84108],[0.446524,0.842337],[0.446524,0.861181],[0.447861,0.862437],[0.447861,0.86495],[0.446524,0.866206],[0.446524,0.902638],[0.44385,0.903894],[0.44385,0.906407],[0.446524,0.907663],[0.446524,0.955402],[0.447861,0.956658],[0.446524,0.961683],[0.449198,0.96294],[0.449198,0.965452],[0.447861,0.966709],[0.449198,0.967965],[0.447861,0.969221],[0.450535,0.971734],[0.450535,0.97299],[0.449198,0.974246],[0.438503,0.975503],[0.447861,0.976759],[0.447861,0.999372]],
+  [[0.536932,0.858372],[0.534091,0.859518],[0.535511,0.860665],[0.535511,0.862959],[0.536932,0.864106],[0.534091,0.865252],[0.535511,0.866399],[0.534091,0.867546],[0.542614,0.868693],[0.539773,0.869839],[0.541193,0.870986],[0.541193,0.874427],[0.538352,0.87672],[0.538352,0.877867],[0.535511,0.879014],[0.535511,0.882454],[0.536932,0.883601],[0.534091,0.884748],[0.534091,0.887041],[0.53267,0.888188],[0.53267,0.899656],[0.53125,0.900803],[0.534091,0.904243],[0.534091,0.906537],[0.53267,0.907683],[0.534091,0.90883],[0.53267,0.909977],[0.53267,0.912271],[0.535511,0.913417],[0.53267,0.915711],[0.53267,0.916858],[0.534091,0.918005],[0.534091,0.920298],[0.53267,0.921445],[0.53267,0.922592],[0.534091,0.923739],[0.53267,0.924885],[0.53267,0.927179],[0.53125,0.928326],[0.53267,0.929472],[0.53267,0.93406],[0.53125,0.935206],[0.53125,0.938647],[0.53267,0.939794],[0.53267,0.950115],[0.53125,0.951261],[0.53125,0.965023],[0.534091,0.968463],[0.53267,0.971904],[0.542614,0.97305],[0.541193,0.974197],[0.535511,0.976491],[0.535511,0.977638],[0.53267,0.979931],[0.53267,0.981078],[0.534091,0.982225],[0.534091,0.999427]],
+  [[0.505952,0.725833],[0.505952,0.730833],[0.502976,0.7325],[0.502976,0.7425],[0.505952,0.744167],[0.505952,0.7475],[0.502976,0.749167],[0.505952,0.750833],[0.502976,0.7525],[0.502976,0.755833],[0.505952,0.7575],[0.502976,0.759167],[0.502976,0.764167],[0.5,0.765833],[0.502976,0.7675],[0.502976,0.779167],[0.505952,0.780833],[0.505952,0.7875],[0.502976,0.789167],[0.502976,0.800833],[0.497024,0.8025],[0.497024,0.804167],[0.502976,0.805833],[0.502976,0.810833],[0.497024,0.8125],[0.497024,0.814167],[0.502976,0.815833],[0.502976,0.824167],[0.505952,0.825833],[0.505952,0.830833],[0.502976,0.8325],[0.502976,0.844167],[0.505952,0.845833],[0.505952,0.8475],[0.502976,0.849167],[0.502976,0.854167],[0.505952,0.855833],[0.505952,0.859167],[0.502976,0.860833],[0.502976,0.864167],[0.505952,0.865833],[0.505952,0.870833],[0.502976,0.8725],[0.502976,0.8775],[0.505952,0.879167],[0.502976,0.880833],[0.502976,0.8825],[0.505952,0.884167],[0.505952,0.895833],[0.5,0.899167],[0.5,0.900833],[0.502976,0.9025],[0.502976,0.905833],[0.505952,0.9075],[0.505952,0.9325],[0.502976,0.934167],[0.505952,0.935833],[0.505952,0.9425],[0.502976,0.944167],[0.502976,0.945833],[0.497024,0.9475],[0.502976,0.949167],[0.505952,0.950833],[0.505952,0.9575],[0.502976,0.959167],[0.502976,0.9675],[0.497024,0.969167],[0.502976,0.970833],[0.502976,0.9775],[0.505952,0.979167],[0.502976,0.980833],[0.505952,0.9825],[0.505952,0.994167],[0.508929,0.995833],[0.505952,0.9975],[0.505952,0.999167]],
+  [[0.433198,0.615833],[0.433198,0.649167],[0.435223,0.650833],[0.435223,0.6575],[0.437247,0.659167],[0.437247,0.660833],[0.435223,0.6625],[0.439271,0.665833],[0.435223,0.6675],[0.435223,0.6875],[0.433198,0.689167],[0.433198,0.7025],[0.435223,0.704167],[0.435223,0.705833],[0.439271,0.7075],[0.439271,0.709167],[0.435223,0.710833],[0.435223,0.7225],[0.433198,0.724167],[0.433198,0.729167],[0.435223,0.730833],[0.435223,0.8125],[0.437247,0.814167],[0.437247,0.8275],[0.435223,0.829167],[0.435223,0.859167],[0.437247,0.860833],[0.437247,0.8675],[0.435223,0.869167],[0.435223,0.870833],[0.437247,0.8725],[0.435223,0.874167],[0.437247,0.875833],[0.437247,0.8825],[0.435223,0.884167],[0.435223,0.894167],[0.439271,0.899167],[0.437247,0.900833],[0.441296,0.9025],[0.441296,0.905833],[0.439271,0.9075],[0.439271,0.910833],[0.437247,0.9125],[0.437247,0.9175],[0.439271,0.919167],[0.437247,0.920833],[0.437247,0.9325],[0.439271,0.934167],[0.439271,0.9375],[0.437247,0.939167],[0.437247,0.940833],[0.439271,0.9425],[0.439271,0.955833],[0.437247,0.9575],[0.439271,0.959167],[0.439271,0.974167],[0.441296,0.975833],[0.439271,0.9775],[0.439271,0.984167],[0.44332,0.985833],[0.445344,0.9875],[0.44332,0.989167],[0.445344,0.990833],[0.445344,0.995833],[0.449393,0.9975],[0.449393,0.999167]],
+  [[0.492424,0.705833],[0.492424,0.810833],[0.491162,0.8125],[0.492424,0.814167],[0.491162,0.819167],[0.492424,0.820833],[0.491162,0.8225],[0.491162,0.830833],[0.489899,0.8325],[0.489899,0.8375],[0.491162,0.839167],[0.489899,0.840833],[0.489899,0.8475],[0.487374,0.849167],[0.487374,0.8525],[0.484848,0.855833],[0.486111,0.859167],[0.489899,0.860833],[0.487374,0.8625],[0.488636,0.865833],[0.488636,0.874167],[0.484848,0.879167],[0.482323,0.880833],[0.483586,0.8825],[0.483586,0.894167],[0.484848,0.895833],[0.484848,0.899167],[0.483586,0.900833],[0.483586,0.904167],[0.484848,0.905833],[0.483586,0.9075],[0.484848,0.910833],[0.481061,0.914167],[0.481061,0.949167],[0.482323,0.950833],[0.479798,0.955833],[0.481061,0.9575],[0.481061,0.970833],[0.479798,0.974167],[0.482323,0.979167],[0.482323,0.984167],[0.483586,0.985833],[0.493687,0.9875],[0.483586,0.989167],[0.483586,0.9925],[0.486111,0.995833],[0.484848,0.9975],[0.488636,0.999167]]
+];
 const ddtPartsBySprite=new WeakMap();
+const ddtLayoutByActor=new WeakMap();
 
 function ddtOutline(ink,outline,w,h){
   outline.forEach(([x,y],i)=>i?ink.lineTo(x*w,y*h):ink.moveTo(x*w,y*h));
   ink.closePath();
 }
 
+function ddtRigPart(sprite,outline,padding=0,joint=null){
+  const w=sprite.width,h=sprite.height;
+  const xs=outline.map(point=>point[0]*w),ys=outline.map(point=>point[1]*h);
+  if(joint){xs.push(joint[0]-joint[2],joint[0]+joint[2]);ys.push(joint[1]-joint[2],joint[1]+joint[2]);}
+  const x=Math.max(0,Math.floor(Math.min(...xs)-padding)),y=Math.max(0,Math.floor(Math.min(...ys)-padding));
+  const width=Math.min(w,Math.ceil(Math.max(...xs)+padding))-x,height=Math.min(h,Math.ceil(Math.max(...ys)+padding))-y;
+  const image=document.createElement('canvas');image.width=width;image.height=height;
+  const ink=image.getContext('2d');ink.translate(-x,-y);
+  ink.fillStyle='#fff';ink.strokeStyle='#fff';ink.lineJoin='round';
+  ink.beginPath();ddtOutline(ink,outline,w,h);ink.fill();
+  if(padding){ink.lineWidth=padding*2;ink.stroke();}
+  if(joint){ink.beginPath();ink.arc(...joint,0,Math.PI*2);ink.fill();}
+  ink.setTransform(1,0,0,1,0,0);
+  ink.globalCompositeOperation='source-in';ink.drawImage(sprite,x,y,width,height,0,0,width,height);
+  ink.globalCompositeOperation='source-over';
+  return {image,x,y};
+}
+
+function ddtFadeJoint(part,start,end,opening=false){
+  const ink=part.image.getContext('2d');
+  ink.save();ink.setTransform(1,0,0,1,0,0);ink.globalCompositeOperation='destination-in';
+  const fade=ink.createLinearGradient(0,start-part.y,0,end-part.y);
+  fade.addColorStop(0,opening?'#ffffff00':'#fff');fade.addColorStop(1,opening?'#fff':'#ffffff00');
+  ink.fillStyle=fade;ink.fillRect(0,0,part.image.width,part.image.height);ink.restore();
+}
+
+function ddtLegContours(id,hip,split,overlap){
+  const edge=ddtLegSeams[id]||[[split,hip+.025],[split,1]];
+  const first=edge[0][0],last=edge[edge.length-1][0];
+  return {
+    left:[[0,hip-overlap],[first+.035,hip-overlap],...edge,[last,1],[0,1]],
+    right:[[first-.035,hip-overlap],[1,hip-overlap],[1,1],[last,1],...edge.slice().reverse()],
+    split:first
+  };
+}
+
+function ddtExcludeArms(part,outlines,w,h){
+  const ink=part.image.getContext('2d');
+  ink.save();ink.setTransform(1,0,0,1,-part.x,-part.y);
+  ink.globalCompositeOperation='destination-out';ink.lineWidth=h*.012;ink.lineJoin='round';
+  for(const outline of outlines){ink.beginPath();ddtOutline(ink,outline,w,h);ink.fill();ink.stroke();}
+  ink.restore();
+}
+
 function ddtRigLayers(sprite,id){
   const stored=ddtPartsBySprite.get(sprite);
   if(stored)return stored;
   const [neck,hip,split,leftArm,rightArm]=ddtRigs[id];
-  const w=sprite.width,h=sprite.height;
-  const head=[[0,0],[1,0],[1,neck],[0,neck]];
-  const leftLeg=[[0,hip],[split,hip],[split,1],[0,1]];
-  const rightLeg=[[split,hip],[1,hip],[1,1],[split,1]];
-  const regions=[head,leftLeg,rightLeg,leftArm,rightArm];
-  const layers=regions.map(region=>{
-    const layer=document.createElement('canvas');
-    layer.width=w;layer.height=h;
-    const ink=layer.getContext('2d');
-    ink.beginPath();ddtOutline(ink,region,w,h);ink.clip();
-    ink.drawImage(sprite,0,0);
-    return layer;
-  });
-  const body=document.createElement('canvas');
-  body.width=w;body.height=h;
-  const ink=body.getContext('2d');
-  ink.drawImage(sprite,0,0);
-  ink.globalCompositeOperation='destination-out';
-  for(const layer of layers)ink.drawImage(layer,0,0);
-  const rig={head:layers[0],leftLeg:layers[1],rightLeg:layers[2],leftArm:layers[3],rightArm:layers[4],body,neck,hip,split};
+  const w=sprite.width,h=sprite.height,neckOverlap=.055,hipOverlap=.06;
+  const shoulder=Math.min(neck+.075,.60);
+  const head=ddtRigPart(sprite,[[0,0],[1,0],[1,neck+neckOverlap],[0,neck+neckOverlap]]);
+  const legs=ddtLegContours(id,hip,split,hipOverlap);
+  const leftLeg=ddtRigPart(sprite,legs.left),rightLeg=ddtRigPart(sprite,legs.right);
+  // Raised hands belong to the arms, and hanging hands must not be copied into
+  // the leg bands. Otherwise a second hand can travel with a head or a knee.
+  for(const part of [head,leftLeg,rightLeg])ddtExcludeArms(part,[leftArm,rightArm],w,h);
+  const body=ddtRigPart(sprite,[[0,neck-neckOverlap],[1,neck-neckOverlap],[1,hip+hipOverlap],[0,hip+hipOverlap]]);
+  // Keep the shoulder sockets and the real torso behind crossed arms. Erasing
+  // the entire limb polygon used to remove these joining pixels as well.
+  const holes=document.createElement('canvas');holes.width=body.image.width;holes.height=body.image.height;
+  const mask=holes.getContext('2d');mask.translate(-body.x,-body.y);mask.fillStyle='#fff';mask.strokeStyle='#fff';mask.lineJoin='round';
+  for(const outline of [leftArm,rightArm]){mask.beginPath();ddtOutline(mask,outline,w,h);mask.fill();}
+  mask.globalCompositeOperation='destination-out';mask.lineWidth=h*.008;
+  for(const outline of [leftArm,rightArm]){mask.beginPath();ddtOutline(mask,outline,w,h);mask.stroke();}
+  mask.fillRect(w*.31,h*neck,w*.38,h*(hip-neck));
+  for(const x of [.27,.73]){mask.beginPath();mask.arc(w*x,h*shoulder,h*.075,0,Math.PI*2);mask.fill();}
+  const torso=body.image.getContext('2d');torso.save();torso.setTransform(1,0,0,1,0,0);torso.globalCompositeOperation='destination-out';torso.drawImage(holes,0,0);torso.restore();
+  // Blend only the shared joining bands; the photographed surface and the
+  // silhouette remain sharp away from a neck or hip.
+  ddtFadeJoint(head,h*(neck+.012),h*(neck+neckOverlap));
+  ddtFadeJoint(body,h*(hip+.015),h*(hip+hipOverlap));
+  ddtFadeJoint(leftLeg,h*(hip-hipOverlap),h*(hip-.02),true);
+  ddtFadeJoint(rightLeg,h*(hip-hipOverlap),h*(hip-.02),true);
+  const rig={head,leftLeg,rightLeg,
+    leftArm:ddtRigPart(sprite,leftArm,h*.018,[w*.27,h*shoulder,h*.065]),
+    rightArm:ddtRigPart(sprite,rightArm,h*.018,[w*.73,h*shoulder,h*.065]),body,neck,hip,split:legs.split};
   ddtPartsBySprite.set(sprite,rig);
   return rig;
 }
 
-function ddtJoint(ink,layer,x,y,angle,dx=0,dy=0){
-  ink.save();
-  ink.translate(x+dx,y+dy);
-  ink.rotate(angle);
-  ink.drawImage(layer,-x,-y);
+function ddtJoint(ink,part,x,y,angle,dx=0,dy=0,filter='none'){
+  ink.save();ink.translate(x+dx,y+dy);ink.rotate(angle);
+  ink.drawImage(tintSprite(part.image,filter),part.x-x,part.y-y);
   ink.restore();
 }
 
 let ddtBodyCanvas,ddtBodyInk;
 const ddtBodyPadding=25;
 
-function ddtDrawBody(ink,character,pose,sprite,time){
-  const id=character.id;
-  const w=sprite.width,h=sprite.height;
-  const rig=ddtRigLayers(sprite,id);
-  const spec=DDTMotion.profile(id);
-  const stepping=pose.phase!=='idle';
-  // Same contact marks as createCueTracker: each half-cycle ends on a footfall.
+function ddtDrawBody(ink,character,pose,sprite,time,original=sprite,filter='none'){
+  const id=character.id,w=sprite.width,h=sprite.height;
+  const spec=DDTMotion.profile(id),stepping=pose.phase!=='idle';
   const gait=(pose.progress-.16)*Math.PI*(spec.steps-1)/.67;
-  const stride=pose.stride;
-  const axis=Math.sin(gait)*stride*pose.direction;
-  const retreat=character.motion?.kind==='retreat' && stepping ? .025 : 0;
+  const stride=pose.stride,axis=Math.sin(gait)*stride*pose.direction;
+  const retreat=character.motion?.kind==='retreat'&&stepping?.025*Math.sin(Math.PI*pose.progress):0;
   const tilt=(axis*.053+retreat)*spec.sway;
   const idle=pose.idle*Math.sin(time*(1+spec.gait*.55)+id)*.014;
-  const bob=Math.abs(Math.sin(gait))*h*.019*stride*(.9+spec.weight*.4);
-  const peek=pose.phase==='peek' && !reducedMotion;
-  ink.translate(ddtBodyPadding,ddtBodyPadding);
-  ink.scale(pose.height/h,pose.height/h);
-  if(!stepping&&!pose.idle){
-    ink.drawImage(sprite,0,0);
-    return;
-  }
-  // Opposed heel lift. The planted foot stays on the interpolated floor plane.
-  ddtJoint(ink,rig.leftLeg,w*(rig.split-.11),h*rig.hip,axis*.15,0,-Math.max(0,axis)*h*.036);
-  ddtJoint(ink,rig.rightLeg,w*(rig.split+.11),h*rig.hip,-axis*.15,0,Math.min(0,axis)*h*.036);
-  ink.translate(w*.5,h*rig.hip-bob);
-  ink.rotate(tilt+idle*.3);
-  ink.translate(-w*.5,-h*rig.hip);
-  ink.drawImage(rig.body,0,0);
-  const shoulder=h*Math.min(rig.neck+.075,.60);
-  const reach=peek?(pose.direction>0?.11:-.11):0;
-  ddtJoint(ink,rig.leftArm,w*.27,shoulder,-axis*.24+idle+Math.min(0,reach));
-  ddtJoint(ink,rig.rightArm,w*.73,shoulder,axis*.24-idle+Math.max(0,reach));
-  ddtJoint(ink,rig.head,w*.5,h*rig.neck,-tilt*.62+(idle+(peek?.022*pose.direction:0))*spec.head,0,-h*(peek?.009:0));
+  const bob=Math.abs(Math.sin(gait))*h*.019*stride*(.9+spec.weight*.4),peek=pose.peekWeight||0;
+  ink.translate(ddtBodyPadding,ddtBodyPadding);ink.scale(pose.height/h,pose.height/h);
+  if(!stride&&!pose.idle&&!peek){ink.drawImage(tintSprite(sprite,filter),0,0);return;}
+  const rig=ddtRigLayers(original,id);
+  // Broad shared hips keep both legs joined while the heels alternate. Their
+  // floor contact remains independent of the torso's small vertical movement.
+  ddtJoint(ink,rig.leftLeg,w*(rig.split-.11),h*rig.hip,axis*.15,0,-Math.max(0,axis)*h*.036,filter);
+  ddtJoint(ink,rig.rightLeg,w*(rig.split+.11),h*rig.hip,-axis*.15,0,Math.min(0,axis)*h*.036,filter);
+  ink.translate(w*.5,h*rig.hip-bob);ink.rotate(tilt+idle*.3);ink.translate(-w*.5,-h*rig.hip);
+  ink.drawImage(tintSprite(rig.body.image,filter),rig.body.x,rig.body.y);
+  const shoulder=h*Math.min(rig.neck+.075,.60),reach=.11*pose.direction*peek;
+  const armSwing=id===0?.12:.18;
+  // Anais keeps her folded arm against her coat; the free arm still follows her
+  // gait. The other profiles retain opposed arm gestures and their head motion.
+  ddtJoint(ink,rig.leftArm,w*.27,shoulder,id===5?0:-axis*armSwing+idle+Math.min(0,reach),0,0,filter);
+  ddtJoint(ink,rig.rightArm,w*.73,shoulder,axis*armSwing-idle+Math.max(0,reach),0,0,filter);
+  ddtJoint(ink,rig.head,w*.5,h*rig.neck,-tilt*.62+(idle+.022*peek*pose.direction)*spec.head,0,-h*.009*peek,filter);
 }
 
 function ddtMotionRoute(room,actor){
@@ -6739,10 +6856,34 @@ function ddtImageClip(outline){
   ctx.clip();
 }
 
+function ddtSettleLayout(p,character,time){
+  if(!Number.isFinite(p.layoutCenter))return;
+  let rooms=ddtLayoutByActor.get(character);
+  if(!rooms){rooms=new Map();ddtLayoutByActor.set(character,rooms);}
+  let state=rooms.get(p.room);
+  const target=p.layoutCenter;
+  if(!state){state={center:target,velocity:0,time,motion:character.motion,direction:p.direction};rooms.set(p.room,state);}
+  if(state.motion!==character.motion){state.motion=character.motion;state.direction=p.direction;}
+  const dt=time-state.time;
+  if(reducedMotion || dt<0 || dt>.25){state.center=target;state.velocity=0;}
+  else if(dt>0){
+    // A visual spring absorbs slot changes when another actor enters or leaves.
+    // Its position is external to the saved actor and never affects pathfinding.
+    const omega=16,decay=Math.exp(-omega*dt),delta=state.center-target;
+    const impulse=state.velocity+omega*delta;
+    state.center=target+(delta+impulse*dt)*decay;
+    state.velocity=(state.velocity-omega*impulse*dt)*decay;
+  }
+  state.time=time;
+  if(p.phase!=='idle')p.direction=state.direction;
+  p.x+=(state.center-target)*p.depth;
+}
+
 function ddtRenderActor(p,character,time,filter,route){
   if(!p||p.alpha<=0)return;
   const source=character.id<5?sprites[character.id]:restoredActors[character.id];
   if(!source)return;
+  ddtSettleLayout(p,character,time);
   p.width=p.height*source.width/source.height;
   if(p.room===14)p.feet+=p.depth*43;
   if(route.stair && p.phase!=='idle'){
@@ -6753,24 +6894,22 @@ function ddtRenderActor(p,character,time,filter,route){
     ddtBodyCanvas.width=300;ddtBodyCanvas.height=272;
     ddtBodyInk=ddtBodyCanvas.getContext('2d');
   }
+  // Actor composites retain their calibrated logical resolution. The room and
+  // final scene keep their HD backing without multiplying six joint draws by
+  // the display pixel ratio on every animation frame.
+  ddtBodyInk.setTransform(1,0,0,1,0,0);
   ddtBodyInk.clearRect(0,0,ddtBodyCanvas.width,ddtBodyCanvas.height);
   ddtBodyInk.save();
-  ddtDrawBody(ddtBodyInk,character,p,source,time);
+  ddtDrawBody(ddtBodyInk,character,p,source,time,source,filter);
   ddtBodyInk.restore();
   ctx.save();
   try{
     if(p.clip){ctx.beginPath();ctx.rect(...p.clip);ctx.clip();}
     if(route.clip)ddtImageClip(route.clip);
     const depth=p.depth;
-    // The remote opening masks the early body silhouette, leaving the head
-    // and the reaching limb visible before the rest clears the actual jamb.
-    if(p.phase!=='idle' && depth<.44 && (route.edge || route.door || p.room===OFFICE&&!p.vent)){
-      const extension=clamp(depth/.44,0,1);
-      const side=route.edge||1;
-      const span=p.width*(.30+extension*1.1);
-      const start=p.x-(side>0?span*.84:span*.16);
-      ctx.beginPath();ctx.rect(start,0,span,500);ctx.clip();
-    }
+    // Only the calibrated room foreground, door and vent may occlude the body.
+    // A moving slice across the sprite has no corresponding physical jamb.
+    ctx.filter='none';
     ctx.globalAlpha*=p.alpha;
     if(!p.vent){
       if(route.wet && depth>.25){
@@ -6778,7 +6917,6 @@ function ddtRenderActor(p,character,time,filter,route){
         ctx.globalAlpha*=.12*depth;
         ctx.translate(p.x-p.width*.5,p.feet+2);
         ctx.scale(1,-.16);
-        ctx.filter=filter;
         ctx.drawImage(ddtBodyCanvas,-ddtBodyPadding,-p.height-ddtBodyPadding);
         ctx.restore();
       }
@@ -6788,7 +6926,6 @@ function ddtRenderActor(p,character,time,filter,route){
     }else{
       catchLight(ctx,p.x,p.feet,p.width*.52,p.height*.07,'#080b0bbf');
     }
-    ctx.filter=filter;
     ctx.drawImage(ddtBodyCanvas,p.x-p.width*.5-ddtBodyPadding,p.feet-p.height-ddtBodyPadding);
   }finally{ctx.restore();}
 }
