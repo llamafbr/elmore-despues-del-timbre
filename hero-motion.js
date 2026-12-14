@@ -11,6 +11,8 @@
     hero.dataset.motionMounted = 'true';
     hero.dataset.motionReady = 'false';
     hero.dataset.motionState = 'static';
+    hero.dataset.figureReady = 'false';
+    hero.dataset.figureState = 'static';
     button.hidden = true;
 
     let context;
@@ -34,6 +36,9 @@
     let failed = false;
     let loading = false;
     let backgroundReady = false;
+    let backgroundImage = null;
+    let figureRenderer = null;
+    let figureAttempted = false;
     let backgroundURL = 'visual-renewal/hero-gumball-bathroom-v1.webp';
     let effects = null;
     let visible = true;
@@ -74,25 +79,98 @@
       return surface;
     }
 
+    // Irregular cloud density is prepared once. Each bank has its own noise,
+    // silhouette and depth; no blur filter or noise generation runs per frame.
+    function mistTexture(variant) {
+      const surface = document.createElement('canvas');
+      surface.width = 512;
+      surface.height = 192;
+      const paint = surface.getContext('2d');
+      if (!paint) throw new Error('Mist surface unavailable');
+      const pixels = paint.createImageData(surface.width, surface.height);
+      let noiseSeed = (variant + 1) * 15485863;
+      function noiseRandom() {
+        noiseSeed = (Math.imul(noiseSeed, 1664525) + 1013904223) >>> 0;
+        return noiseSeed / 4294967296;
+      }
+      const grids = [[6, 4], [16, 9], [40, 22]].map(([columns, rows]) => ({
+        columns, rows, values: Float32Array.from({ length: (columns + 1) * (rows + 1) }, noiseRandom)
+      }));
+      function sample(grid, u, v) {
+        const x = u * grid.columns;
+        const y = v * grid.rows;
+        const column = Math.min(grid.columns - 1, Math.floor(x));
+        const row = Math.min(grid.rows - 1, Math.floor(y));
+        const fx = smooth(x - column);
+        const fy = smooth(y - row);
+        const index = row * (grid.columns + 1) + column;
+        const a = grid.values[index] * (1 - fx) + grid.values[index + 1] * fx;
+        const b = grid.values[index + grid.columns + 1] * (1 - fx) + grid.values[index + grid.columns + 2] * fx;
+        return a * (1 - fy) + b * fy;
+      }
+      for (let y = 0; y < surface.height; y++) {
+        const v = y / (surface.height - 1);
+        for (let x = 0; x < surface.width; x++) {
+          const u = x / (surface.width - 1);
+          const noise = sample(grids[0], u, v) * 0.56 + sample(grids[1], u, v) * 0.30 + sample(grids[2], u, v) * 0.14;
+          const spine = 0.5 + Math.sin(u * TAU * (1.15 + variant * 0.17) + variant) * 0.1;
+          const distance = (v - spine) / 0.46;
+          const envelope = Math.pow(Math.max(0, 1 - distance * distance), 1.25) * smooth(u / 0.12) * smooth((1 - u) / 0.12);
+          const density = smooth((noise - 0.22) / 0.62) * envelope;
+          const index = (y * surface.width + x) * 4;
+          pixels.data[index] = 125 + noise * 30;
+          pixels.data[index + 1] = 151 + noise * 25;
+          pixels.data[index + 2] = 158 + noise * 22;
+          pixels.data[index + 3] = Math.round(density * 244);
+        }
+      }
+      paint.putImageData(pixels, 0, 0);
+      return surface;
+    }
+
+    function updateSideMask() {
+      if (!effects || !layout || !layout.width) return;
+      const paint = effects.sideMask.getContext('2d');
+      const end = Math.min(560, layout.width * 0.52);
+      const start = Math.max(0, end - 140);
+      const gradient = paint.createLinearGradient(start / layout.width * 256, 0, end / layout.width * 256, 0);
+      gradient.addColorStop(0, 'rgba(255,255,255,0)');
+      gradient.addColorStop(1, 'rgba(255,255,255,1)');
+      paint.clearRect(0, 0, 256, 1);
+      paint.fillStyle = gradient;
+      paint.fillRect(0, 0, 256, 1);
+    }
+
     function prepareEffects() {
       if (effects) return;
+      const sideMask = document.createElement('canvas');
+      sideMask.width = 256;
+      sideMask.height = 1;
       effects = {
-        light: softSprite(256, '122,151,164', 0.13),
+        light: softSprite(256, '122,151,164', 0.34),
         shade: softSprite(256, '0,0,0', 1),
-        mist: softSprite(128, '132,155,161', 0.9),
-        mote: softSprite(24, '176,195,198', 0.7),
-        dust: Array.from({ length: 30 }, () => ({
+        mist: Array.from({ length: 4 }, (_, index) => mistTexture(index)),
+        fogBanks: [
+          { x: 760, y: 568, width: 660, height: 155, speed: 10, alpha: 0.12 },
+          { x: 560, y: 665, width: 790, height: 190, speed: 12, alpha: 0.17 },
+          { x: 980, y: 705, width: 640, height: 215, speed: -11, alpha: 0.15 },
+          { x: 650, y: 805, width: 920, height: 195, speed: 15, alpha: 0.20 }
+        ],
+        sideMask,
+        mote: softSprite(24, '182,202,205', 0.9),
+        dust: Array.from({ length: 76 }, () => ({
           x: 740 + random() * 690, y: 85 + random() * 720,
-          radius: 0.5 + random() * 0.9, speed: 4 + random() * 4,
-          drift: 4 + random() * 8, phase: random() * TAU,
-          alpha: 0.09 + random() * 0.13
+          diameter: 2 + random() * 2, speed: 10 + random() * 10,
+          drift: 16 + random() * 22, phase: random() * TAU,
+          alpha: 0.25 + random() * 0.25
         })),
-        reflections: Array.from({ length: 8 }, () => ({
+        reflections: Array.from({ length: 10 }, () => ({
           x: 885 + random() * 180, y: 737 + random() * 162,
-          width: 5 + random() * 17, phase: random() * TAU,
-          speed: 0.35 + random() * 0.7, alpha: 0.022 + random() * 0.035
+          width: 6 + random() * 20, phase: random() * TAU,
+          speed: 0.7 + random() * 0.8, alpha: 0.08 + random() * 0.07
         }))
       };
+      updateSideMask();
     }
 
     function loadImage(url) {
@@ -114,10 +192,10 @@
     function verifyBackground() {
       if (loading || backgroundReady || failed) return;
       loading = true;
-      // The exact CSS URL reuses the already-requested photograph. The photo
-      // stays in CSS; the transparent canvas never copies or replaces it.
-      loadImage(backgroundURL).then(() => {
+      // Reuse the exact CSS photograph for both native rendering layers.
+      loadImage(backgroundURL).then(image => {
         loading = false;
+        backgroundImage = image;
         backgroundReady = true;
         reconcile();
       }).catch(fallBack);
@@ -134,7 +212,29 @@
       loading = false;
       ready = false;
       hero.dataset.motionReady = 'false';
+      disableFigure();
       reconcile();
+    }
+
+    function disableFigure() {
+      if (figureRenderer) {
+        try { figureRenderer.dispose(); } catch (_) {}
+      }
+      figureRenderer = null;
+      hero.dataset.figureReady = 'false';
+      hero.dataset.figureState = 'static';
+    }
+
+    function prepareFigure() {
+      if (figureAttempted) return;
+      figureAttempted = true;
+      try {
+        const factory = window.DDTHeroFigure;
+        if (factory && typeof factory.create === 'function') {
+          figureRenderer = factory.create(scene, backgroundImage);
+          if (figureRenderer) figureRenderer.resize(layout);
+        }
+      } catch (_) { disableFigure(); }
     }
 
     function updateControl() {
@@ -181,6 +281,7 @@
       if (!ready) {
         try {
           prepareEffects();
+          prepareFigure();
           draw(time);
           ready = true;
           hero.dataset.motionReady = 'true';
@@ -242,6 +343,10 @@
         pageTop: box.top + window.scrollY, pageLeft: box.left + window.scrollX,
         viewportWidth: window.innerWidth, viewportHeight: window.innerHeight
       };
+      updateSideMask();
+      if (figureRenderer) {
+        try { figureRenderer.resize(layout); } catch (_) { disableFigure(); }
+      }
       if (!('IntersectionObserver' in window)) {
         updateFallbackVisibility();
       }
@@ -265,17 +370,25 @@
     }
 
     function drawDust(t, front) {
-      const count = layout.mobile ? 14 : effects.dust.length;
+      const count = layout.mobile ? 28 : effects.dust.length;
+      context.fillStyle = '#c2d0d0';
       for (let i = 0; i < count; i++) {
         if ((i % 3 === 0) !== front) continue;
         const mote = effects.dust[i];
-        const x = mote.x + Math.sin(t * 0.25 + mote.phase) * mote.drift;
+        const x = mote.x + Math.sin(t * 0.45 + mote.phase) * mote.drift;
         const y = 85 + ((mote.y - 85 + t * mote.speed) % 720);
         const light = Math.max(0, 1 - Math.hypot((x - 930) / 590, (y - 230) / 680));
-        const edge = Math.max(0, Math.min(1, (y - 85) / 60, (805 - y) / 60));
-        context.globalAlpha = mote.alpha * light * edge * (0.8 + 0.2 * Math.sin(t * 0.7 + mote.phase));
-        const size = mote.radius * 5;
-        context.drawImage(effects.mote, x - size / 2, y - size / 2, size, size);
+        const edge = Math.max(0, Math.min(1, (y - 85) / 40, (805 - y) / 40));
+        const alpha = mote.alpha * (0.55 + light * 0.45) * edge * (0.86 + 0.14 * Math.sin(t * 0.7 + mote.phase));
+        const diameter = Math.max(mote.diameter, (layout.mobile ? 1.2 : 1.75) / layout.scale);
+        const halo = diameter * 3.4;
+        context.globalAlpha = alpha * 0.4;
+        context.drawImage(effects.mote, x - halo / 2, y - halo / 2, halo, halo);
+        context.globalAlpha = alpha;
+        context.beginPath();
+        context.ellipse(x, y, diameter * 0.5, diameter * 0.34,
+          Math.sin(t * 0.3 + mote.phase) * 0.7, 0, TAU);
+        context.fill();
       }
     }
 
@@ -327,6 +440,9 @@
 
     function draw(t) {
       if (!backgroundReady || !layout) return;
+      if (figureRenderer) {
+        try { figureRenderer.render(t); } catch (_) { disableFigure(); }
+      }
       const { scale, x, y, pixelX, pixelY } = layout;
       context.setTransform(1, 0, 0, 1, 0, 0);
       context.globalAlpha = 1;
@@ -334,38 +450,48 @@
       context.clearRect(0, 0, canvas.width, canvas.height);
       context.setTransform(pixelX * scale, 0, 0, pixelY * scale, pixelX * x, pixelY * y);
 
-      const lightPhase = t % 22;
-      const dip = lightPhase < 17 ? 0 : lightPhase < 19
-        ? smooth((lightPhase - 17) / 2) : 1 - smooth((lightPhase - 19) / 3);
+      const lightPhase = t % 14;
+      const dip = lightPhase < 8 ? 0 : lightPhase < 10
+        ? smooth((lightPhase - 8) / 2) : lightPhase < 11 ? 1 : 1 - smooth((lightPhase - 11) / 3);
+      const lightLevel = 0.24 + 0.36 * (0.5 + 0.5 * Math.sin(t * TAU / 5.6));
       context.globalCompositeOperation = 'screen';
-      context.globalAlpha = (0.48 + 0.11 * Math.sin(t * TAU / 6.7)) * (1 - dip * 0.1);
+      context.globalAlpha = lightLevel * (1 - dip * 0.68);
       context.drawImage(effects.light, WINDOW_LIGHT.x - WINDOW_LIGHT.width / 2,
         WINDOW_LIGHT.y - WINDOW_LIGHT.height / 2, WINDOW_LIGHT.width, WINDOW_LIGHT.height);
+      context.globalAlpha = lightLevel * 0.65 * (1 - dip * 0.6);
+      context.drawImage(effects.light, 820, 555, 300, 450);
       drawDust(t, false);
 
       // A slow, local loss of window light; never a full-frame flash or blackout.
       context.globalCompositeOperation = 'source-over';
-      context.globalAlpha = dip * 0.1;
+      context.globalAlpha = dip * 0.28;
       context.drawImage(effects.shade, WINDOW_LIGHT.x - 280, WINDOW_LIGHT.y - 285, 560, 570);
       context.globalCompositeOperation = 'screen';
-      drawDust(t, true);
-      const mistCount = layout.mobile ? 2 : 3;
+      const mistCount = layout.mobile ? 3 : 4;
       for (let i = 0; i < mistCount; i++) {
-        const fogX = 1050 + i * 115 + Math.sin(t * 0.115 + i * 2.1) * 54;
-        const fogY = 815 + i * 31 + Math.sin(t * 0.18 + i) * 4;
-        const width = 460 + i * 110;
-        context.globalAlpha = 0.035 + 0.012 * Math.sin(t * 0.16 + i);
-        context.drawImage(effects.mist, fogX - width / 2, fogY - 30, width, 54 + i * 12);
+        const bank = effects.fogBanks[i];
+        const travel = WORLD.width + bank.width;
+        const fogX = ((bank.x + t * bank.speed + bank.width) % travel + travel) % travel - bank.width;
+        const fogY = bank.y + Math.sin(t * 0.23 + i * 1.7) * 9;
+        context.globalAlpha = bank.alpha * (0.9 + 0.1 * Math.sin(t * 0.31 + i * 1.8));
+        context.drawImage(effects.mist[i], fogX, fogY, bank.width, bank.height);
       }
+      drawDust(t, true);
       context.fillStyle = '#8fa8ae';
       for (const reflection of effects.reflections) {
         const phase = (1 + Math.sin(t * reflection.speed + reflection.phase)) / 2;
         context.globalAlpha = reflection.alpha * phase * phase;
-        context.fillRect(reflection.x + Math.sin(t * 0.45 + reflection.phase) * 2,
-          reflection.y, reflection.width * (0.75 + phase * 0.25), 0.7 + phase * 0.4);
+        context.fillRect(reflection.x + Math.sin(t * 0.75 + reflection.phase) * 4,
+          reflection.y, reflection.width * (0.65 + phase * 0.35), 1 + phase * 0.65);
       }
       drawWater(t);
       context.globalAlpha = 1;
+      if (!layout.mobile) {
+        // Remove effects behind the copy; this mask never paints over the photo.
+        context.setTransform(1, 0, 0, 1, 0, 0);
+        context.globalCompositeOperation = 'destination-in';
+        context.drawImage(effects.sideMask, 0, 0, canvas.width, canvas.height);
+      }
       context.globalCompositeOperation = 'source-over';
     }
 

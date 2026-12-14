@@ -1,5 +1,6 @@
 /* Atmospheric animation is confined to the artwork; the approved layout stays still. */
-body.hero-gumball #inicio .hero-atmosphere {
+body.hero-gumball #inicio .hero-atmosphere,
+body.hero-gumball #inicio .hero-figure-motion {
   position: absolute;
   inset: 0;
   display: block;
@@ -13,8 +14,20 @@ body.hero-gumball #inicio[data-motion-ready="true"] .hero-atmosphere {
   opacity: 1;
 }
 
-body.hero-gumball #inicio .hero-scene::after {
+body.hero-gumball #inicio[data-motion-ready="true"][data-figure-ready="true"] .hero-figure-motion {
+  opacity: 1;
+}
+
+body.hero-gumball #inicio .hero-figure-motion {
+  z-index: 0;
+}
+
+body.hero-gumball #inicio .hero-atmosphere {
   z-index: 1;
+}
+
+body.hero-gumball #inicio .hero-scene::after {
+  z-index: 2;
 }
 
 body.hero-gumball #inicio .hero-bottom {
@@ -93,6 +106,7 @@ body.hero-gumball #inicio .hero-content {
 
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   body.hero-gumball #inicio .hero-atmosphere,
+  body.hero-gumball #inicio .hero-figure-motion,
   body.hero-gumball #inicio .hero-motion-toggle {
     display: none;
   }
