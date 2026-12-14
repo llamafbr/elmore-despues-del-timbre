@@ -85,7 +85,7 @@ async function makeOfflineZip(files) {
   return new Blob([...local,...directory,end], {type:'application/zip'});
 }
 
-const versionQuery = '?v=door-v3';
+const versionQuery = '?v=beta-3.9.1';
 const archivePrefix = 'Elmore-Beta-3.9.1-Conserjeria-Renovada';
 
 async function loadGameFiles() {

@@ -1,52 +1,51 @@
-DESPUÉS DEL TIMBRE · Beta 3.8
+DESPUÉS DEL TIMBRE · Beta 3.9.1
 Rubén’s Team Games
 
-Windows
-Extrae los archivos en una misma carpeta y ejecuta Actualizar-y-jugar-Windows.cmd.
-El lanzador instala esta edición en la misma ubicación que el ejecutable antiguo.
+CONTENIDO DEL ZIP OFFLINE
+index.html: juego completo con sus gráficos y sonidos incorporados.
+Actualizar-y-jugar-Windows.cmd: lanzador para Windows.
+Jugar-Linux.sh: lanzador para Linux.
+LEEME.txt: estas instrucciones.
+
+WINDOWS
+Extrae todos los archivos del ZIP en una misma carpeta y ejecuta
+Actualizar-y-jugar-Windows.cmd. El lanzador copia el juego a
+%LOCALAPPDATA%\RubensTeamGames\Elmore\index.html y lo abre en un navegador.
 Usa el mismo navegador y perfil con el que jugabas para cargar tus partidas.
 
-Linux
-Extrae los archivos y ejecuta Jugar-Linux.sh. Si tu gestor de archivos no permite
-ejecutarlo directamente, puedes abrirlo con sh ./Jugar-Linux.sh. El archivo usa
-la misma ubicación de datos que la versión AppImage anterior.
+LINUX
+Extrae todos los archivos y ejecuta Jugar-Linux.sh. También puedes abrirlo
+desde una terminal con:
+sh ./Jugar-Linux.sh
+El lanzador usa la ubicación de datos de la versión AppImage anterior:
+$XDG_DATA_HOME/rubens-team-games/elmore o, si XDG_DATA_HOME no está definido,
+$HOME/.local/share/rubens-team-games/elmore.
 
-Juego directo
+ABRIR EL HTML DIRECTAMENTE
 Abre index.html en tu navegador para jugar sin internet. Si ya tenías una
-partida de otra edición HTML, sustituye ese archivo con el mismo nombre y en
-la misma ruta. El navegador asocia los datos al perfil y la ubicación del juego.
+partida de otra edición HTML, sustituye ese archivo con el mismo nombre y
+en la misma ruta. El navegador asocia los datos al perfil y la ubicación
+del juego. Las partidas de la web y de un archivo local tienen ubicaciones
+distintas y no se trasladan automáticamente entre ambas.
 
-Beta 3.7 incluye el menú cinematográfico aprobado y la interfaz integrada de campaña. Conserva los
-datos de campaña, archivos, opciones y turnos de la Beta 3.5.
+NOVEDADES DE LA BETA 3.9.1
+- Mesa más compacta y objetos integrados en la perspectiva de la sala.
+- Puerta de acero envejecido, guías fijas y cierre animado.
+- Reflejos de la puerta acordes con la lámpara encendida o apagada.
+- Indicador de barreras fino y segmentado, con tonos ámbar y rojo al bajar.
+- Más nitidez al ampliar la escena.
+- Lámpara encendida, lámpara apagada con el pasillo iluminado y apagón
+  nocturno con luz de luna.
 
-La Beta 3.8 inicia automáticamente la intro Premium Horror Edition de 18 segundos.
-Puedes saltarla con Esc. Esta edición también incluye la inspección corregida
-de los siete objetos de la mesa y el botón
-de pantalla completa a la barra superior. Incluye los MP3 originales de puerta
-y los dos sonidos de susto alternos.
+Esta edición mantiene el menú cinematográfico, la intro Premium Horror
+Edition, los ocho animatrónicos, las cámaras, los modos y los controles.
+La intro se puede saltar con Esc. Los volúmenes se ajustan en Ajustes > Sonido.
 
-Immersive HUD V1
-En conserjería, pulsa el monitor o Cámaras para abrir la vigilancia. Espacio
-abre el monitor o vuelve a conserjería según la vista. Los rótulos muestran tus
-atajos actuales. El timbre consume usos cuando puedes activarlo desde una
-cámara, según las reglas de la campaña.
+CONTROLES DEL PUESTO
+Pulsa los objetos de la mesa para inspeccionarlos. El monitor abre las
+cámaras, el pulsador acciona la puerta y Esc cierra una inspección o pausa
+el turno. Los rótulos del juego muestran tus atajos actuales, incluidos
+los que hayas personalizado en Ajustes.
 
-Actualización del HUD
-La conserjería y las cámaras llenan el ancho en panorámico. La puerta se
-acciona en su pulsador original. El selector indica cuándo se abre cada canal.
-
-THEY ARE ALIVE
-La compilación incluye la renovación visual de los ocho animatrónicos.
-El archivo INFORME.md detalla el alcance y las pruebas. Las capturas son del
-render integrado en el juego. La carpeta integracion contiene el módulo
-original, el adaptador y los cambios de compilación sobre el proyecto base.
-
-Audio de linterna y menús
-La linterna reproduce los dos MP3 originales al encenderse y al terminar el
-destello. Las opciones de los menús tienen sonidos distintos para el cursor
-y la pulsación. Los cuatro efectos se regulan en Ajustes > Sonido > Efectos.
-
-Sustos e inspección del escritorio
-Los dos sonidos de susto empiezan en el impacto del ataque. El nivel es más
-alto y se puede regular en Ajustes > Sonido > Sustos. La ventana de inspección
-se abre debajo del indicador de barreras y se sigue cerrando con Esc.
+VERSIÓN PUBLICADA Y DESCARGAS
+https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.9.1#descargas
