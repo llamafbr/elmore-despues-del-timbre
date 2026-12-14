@@ -61,6 +61,34 @@ input[type="range"]::-moz-range-thumb{width:10px;height:10px;border:0;border-rad
 </style>
 <link rel="preload" href="assets/fonts/Girassol-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="tipografia.css?v=1">
+<style id="desk-crt-live-style">
+/* Always visible in the preview: no dependence on animation-loop canvases. */
+#review .desk-crt-live {
+  position:absolute; left:32.82%; top:68.77%; width:8.48%; height:9.22%;
+  z-index:3; pointer-events:none; overflow:hidden; isolation:isolate;
+  border-radius:17% 15% 13% 17% / 11% 13% 12% 15%;
+  transform:rotate(-1.5deg) skewY(-.55deg);
+  background:linear-gradient(180deg,#0d5f61,#0a292d);
+  box-shadow:0 0 .42rem rgba(63,207,191,.30),inset 0 0 .25rem rgba(6,21,24,.87);
+}
+#review .desk-crt-feed {
+  position:absolute; inset:-2%; background:linear-gradient(180deg,rgba(3,68,73,.06),rgba(2,38,44,.12)),url('visual-renewal/camera-hd-0.webp') center/cover no-repeat;
+  filter:grayscale(.52) sepia(.35) hue-rotate(135deg) saturate(.95) brightness(1.48) contrast(1.42);
+}
+#review .desk-crt-live::after {
+  content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,7,9,.22) 0px,rgba(0,7,9,.22) 1px,transparent 1px,transparent 3px),
+   radial-gradient(ellipse at 49% 49%,transparent 24%,rgba(0,12,16,.72) 100%);
+}
+#review .desk-crt-label,#review .desk-crt-time {
+  position:absolute; top:7%; z-index:3; font:700 clamp(4px,.48vw,9px)/1 monospace;
+  color:#c7ffe6; text-shadow:0 0 3px #8af0dd; white-space:nowrap;
+}
+#review .desk-crt-label{left:6%}#review .desk-crt-time{right:5%}
+#review .scene[data-light="hall"] .desk-crt-live{left:33.66%;top:70.25%;width:8.36%;height:9%}
+#review .scene[data-light="dark"] .desk-crt-live{display:none!important}
+#review #monitor-preview{display:none!important}
+</style>
 </head>
 <body class="office-preview">
 <main>
@@ -75,6 +103,7 @@ input[type="range"]::-moz-range-thumb{width:10px;height:10px;border:0;border-rad
       <img class="plate" data-state="hall" src="visual-renewal/reception-desk-v2-lamp-off.webp" width="1586" height="992" alt="La misma conserjería con la lámpara apagada y la luz del pasillo al fondo." aria-hidden="true" decoding="async">
       <img class="plate" data-state="dark" src="visual-renewal/reception-desk-v2-night.webp" width="1586" height="992" alt="La misma conserjería durante un apagón, con el escritorio y el pasillo apenas visibles." aria-hidden="true" decoding="async">
       <canvas class="monitor-layer" id="monitor-preview" width="800" height="500" aria-hidden="true"></canvas>
+      <div class="desk-crt-live" aria-hidden="true"><div class="desk-crt-feed"></div><span class="desk-crt-label">CAM 01</span><span class="desk-crt-time">00:00</span></div>
       <canvas class="door-layer" id="door-preview" width="1600" height="1000" aria-hidden="true"></canvas>
       <div class="energy">
         <div id="security-power"><span id="power-label">Barreras · 100 %</span><div class="barrier-gauge" id="power-gauge" role="meter" aria-label="Energía de barreras" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100 por ciento" data-level="normal"></div></div>

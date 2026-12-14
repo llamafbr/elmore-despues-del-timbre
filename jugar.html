@@ -889,6 +889,47 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
 }
 
 </style>
+<style id="desk-crt-live-style">
+/* CRT visible as a separate video surface, unaffected by scene repaint order. */
+#shift-area.immersive-hud .desk-crt-live {
+  position:absolute; left:32.82%; top:68.77%; width:8.48%; height:9.22%;
+  z-index:3; pointer-events:none; overflow:hidden; isolation:isolate;
+  border-radius:17% 15% 13% 17% / 11% 13% 12% 15%;
+  transform:rotate(-1.5deg) skewY(-.55deg);
+  background:linear-gradient(180deg,#0d5f61,#0a292d);
+  box-shadow:0 0 .42rem rgba(63,207,191,.30),inset 0 0 .25rem rgba(6,21,24,.87);
+}
+#shift-area.immersive-hud .desk-crt-live[data-light="off"] {
+  left:33.66%; top:70.25%; width:8.36%; height:9.00%;
+}
+#shift-area.immersive-hud .desk-crt-live::after {
+  content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,7,9,.22) 0px,rgba(0,7,9,.22) 1px,transparent 1px,transparent 3px),
+  radial-gradient(ellipse at 49% 49%,transparent 24%,rgba(0,12,16,.72) 100%);
+}
+#shift-area.immersive-hud .desk-crt-feed {
+  position:absolute; inset:-2%; 
+  background:linear-gradient(180deg,rgba(3,68,73,.06),rgba(2,38,44,.12)),url('visual-renewal/camera-hd-0.webp') center / cover no-repeat;
+  filter:grayscale(.52) sepia(.35) hue-rotate(135deg) saturate(.95) brightness(1.48) contrast(1.42);
+}
+#shift-area.immersive-hud .desk-crt-label,
+#shift-area.immersive-hud .desk-crt-time {
+  position:absolute; z-index:3; top:7%; font:700 clamp(4px,.48vw,9px)/1 monospace;
+  color:#c7ffe6; white-space:nowrap; text-shadow:0 0 3px #8af0dd;
+}
+#shift-area.immersive-hud .desk-crt-label {left:6%}
+#shift-area.immersive-hud .desk-crt-time {right:5%}
+#shift-area.immersive-hud .desk-crt-live::before {
+  content:""; z-index:3; position:absolute; left:1%; right:1%; height:3%;
+  top:20%; pointer-events:none; opacity:.2; background:#b8f4dc;
+  animation:desk-crt-tracking 8s linear infinite;
+}
+@keyframes desk-crt-tracking {from{transform:translateY(0)}to{transform:translateY(1700%)}}
+#shift-area.immersive-hud[data-view="camera"] .desk-crt-live,
+#shift-area.immersive-hud[data-blackout] .desk-crt-live {display:none!important}
+:root[data-low-effects=true] #shift-area .desk-crt-live::before {animation:none}
+@media (prefers-reduced-motion: reduce) {#shift-area .desk-crt-live::before {animation:none!important}}
+</style>
 </head>
 <body>
 <section id="ddt-intro" class="premium" aria-label="Introducción cinematográfica" role="dialog" aria-modal="true">
@@ -978,7 +1019,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
   <div class="screen" id="monitor-glass" tabindex="-1" aria-label="Escena del turno">
     <canvas id="hud-backdrop" width="160" height="100" aria-hidden="true"></canvas>
     <div id="hud-stage" class="hud-stage">
-      <canvas id="scene" width="800" height="500" aria-hidden="true"></canvas><div id="desk-hotspots" class="desk-hotspots" hidden></div>
+      <canvas id="scene" width="800" height="500" aria-hidden="true"></canvas><div id="desk-crt-live" class="desk-crt-live" data-light="on" aria-hidden="true"><div class="desk-crt-feed"></div><span class="desk-crt-label">CAM 01</span><span id="desk-crt-time" class="desk-crt-time">00:00</span></div><div id="desk-hotspots" class="desk-hotspots" hidden></div>
 
       <div class="hud-vignette" aria-hidden="true"></div>
       <div class="scan" aria-hidden="true"></div>
@@ -1426,6 +1467,8 @@ function refresh() {
   refreshNarrative();
   const hour = String(Math.min(6, Math.floor(game.elapsed * 6 / (game.duration || nightLength)))).padStart(2,'0');
   byId('clock').textContent = hour + ':00';
+  byId('desk-crt-time').textContent = hour + ':00';
+  byId('desk-crt-live').dataset.light = deskLight ? 'on' : 'off';
   byId('feed').textContent = game.room === OFFICE ? 'Conserjería' : 'CAM '+cameraNumber(game.room)+' · '+rooms[game.room].name;
   byId('pause').disabled = game.phase !== 'playing' && game.phase !== 'paused';
   byId('pause').textContent = game.phase === 'paused' ? 'Continuar' : 'Pausa';
@@ -5242,7 +5285,7 @@ function drawPoweredDeskMonitor(ink) {
 function drawRenewedPlate(ink, room, width, height) {
   if (room===OFFICE) {
     ink.drawImage(deskLight ? art.reception : art.receptionLampOff,0,0,width,height);
-    if(width===800 && height===500) drawPoweredDeskMonitor(ink);
+    // The glass is now a dedicated HTML layer above the stage canvas.
     return;
   }
   // Every camera has its own HD plate, aligned to the original 800×500 stage.
