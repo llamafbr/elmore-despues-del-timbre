@@ -24,3 +24,9 @@ Puedes saltarla con Esc. Esta edición también incluye la inspección corregida
 de los siete objetos de la mesa y el botón
 de pantalla completa a la barra superior. Incluye los MP3 originales de puerta
 y los dos sonidos de susto alternos.
+
+Immersive HUD V1
+En conserjería, pulsa el monitor o Cámaras para abrir la vigilancia. Espacio
+abre el monitor o vuelve a conserjería según la vista. Los rótulos muestran tus
+atajos actuales. El timbre consume usos cuando puedes activarlo desde una
+cámara, según las reglas de la campaña.
