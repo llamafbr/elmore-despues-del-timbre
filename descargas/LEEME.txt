@@ -30,3 +30,7 @@ En conserjería, pulsa el monitor o Cámaras para abrir la vigilancia. Espacio
 abre el monitor o vuelve a conserjería según la vista. Los rótulos muestran tus
 atajos actuales. El timbre consume usos cuando puedes activarlo desde una
 cámara, según las reglas de la campaña.
+
+Actualización del HUD
+La conserjería y las cámaras llenan el ancho en panorámico. La puerta se
+acciona en su pulsador original. El selector indica cuándo se abre cada canal.

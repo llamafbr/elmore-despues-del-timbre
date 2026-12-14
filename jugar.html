@@ -683,6 +683,10 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
 #shift-area.immersive-hud .hud-stage {
   position:relative;width:min(100%,152dvh);aspect-ratio:8/5;isolation:isolate;
 }
+#shift-area.immersive-hud #hud-backdrop {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transform:scale(1.09);filter:blur(20px) brightness(.46);pointer-events:none;
+}
 #shift-area.immersive-hud #scene {object-fit:fill;inset:0;width:100%;height:100%}
 #shift-area.immersive-hud .hud-vignette {
   position:absolute;inset:0;pointer-events:none;z-index:2;
@@ -762,6 +766,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
 }
 #shift-area.immersive-hud #cameras button:is([aria-pressed=true],:focus-visible,:hover) {background:#76302b;border-color:#e47e6d;color:#fff3ec}
 #shift-area.immersive-hud #cameras button[data-fault=true] {border-style:dashed;border-color:#e68f71}
+#shift-area.immersive-hud #cameras button[data-locked=true] {opacity:.55;border-style:dashed;cursor:default}
 #shift-area.immersive-hud #cameras .room-number {display:block;font:700 clamp(7px,.65vw,10px) monospace;color:#e2e8d9;margin:0 0 2px}
 #shift-area.immersive-hud .legend {display:flex;align-items:center;justify-content:space-between;gap:7px;color:#9eb0a0;font:9px monospace}
 #shift-area.immersive-hud .legend select {background:#101b15;color:#d0dace;border:1px solid #61776b;font:inherit;width:56%;min-height:25px}
@@ -823,8 +828,8 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
 :root[data-low-effects=true] #shift-area.immersive-hud #monitor-glass .hud-stage {animation:none}
 #shift-area.immersive-hud[data-phase=paused] .hud-stage {animation-play-state:paused!important}
 @media(min-aspect-ratio:8/5) {
-  #shift-area.immersive-hud .screen {padding-bottom:clamp(34px,6dvh,56px)}
-  #shift-area.immersive-hud .hud-stage {width:min(100%,calc(160dvh - 96px));transform-origin:center}
+  #shift-area.immersive-hud .screen {display:flex;align-items:flex-end;justify-content:center;padding-bottom:24px}
+  #shift-area.immersive-hud .hud-stage {flex:none;width:min(100%,215dvh);transform-origin:center}
 }
 @media(max-width:720px) {
   #shift-area.immersive-hud {--hud-margin:12px;--hud-bottom:clamp(96px,16vh,128px)}
@@ -941,6 +946,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
 
 <main id="shift-area" class="immersive-hud" hidden>
   <div class="screen" id="monitor-glass" tabindex="-1" aria-label="Escena del turno">
+    <canvas id="hud-backdrop" width="160" height="100" aria-hidden="true"></canvas>
     <div id="hud-stage" class="hud-stage">
       <canvas id="scene" width="800" height="500" aria-hidden="true"></canvas><div id="desk-hotspots" class="desk-hotspots" hidden></div>
   <section id="desk-inspection" class="desk-inspection" aria-labelledby="desk-inspection-title" hidden>
@@ -981,7 +987,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
       <div class="camera-list" id="cameras">
         <svg id="hud-routes" viewBox="0 0 360 236" preserveAspectRatio="none" aria-hidden="true"></svg>
       </div>
-      <div class="legend"><span>● Canal activo</span><label for="hud-camera-list" class="hud-visually-hidden">Seleccionar cámara de la lista</label><select id="hud-camera-list" aria-label="Seleccionar cámara de la lista"></select></div>
+      <div class="legend"><span id="hud-channel-count"></span><label for="hud-camera-list" class="hud-visually-hidden">Todos los canales</label><select id="hud-camera-list" aria-label="Todos los canales"></select></div>
     </aside>
     <div class="bottom">
       <div class="actions">
@@ -3056,7 +3062,7 @@ function frame(now) {
   }
   lastFrame = now;
   if(!document.hidden && frontMode==='turn' && (!mixPrefs.economy || now>=completeRenderAt)) {
-    if(game.phase!=='paused') draw(now);
+    if(game.phase!=='paused') { draw(now); drawHudBackdrop(); }
     completeRenderAt=now+1000/30;
   }
   if(now-lastPaint >= 100) {
@@ -5435,7 +5441,7 @@ const hudFixtures = [
   {id:'monitorProp',box:[266,286,83,91],text:'Monitor',key:' ',action:()=>toggleHudMonitor()},
   {id:'bellProp',box:[467,359,43,38],text:'Timbre',key:'t',action:()=>{toggleHudMonitor();alertPlayer('Selecciona la cámara antes de usar el timbre.');}},
   {id:'lightProp',box:[397,363,65,31],text:'Linterna',key:'l',action:()=>byId('light').click()},
-  {id:'doorProp',box:[625,181,31,50],text:'Puerta',key:'q',action:()=>byId('security-door').click()},
+  {id:'doorProp',box:[622,198,36,45],text:'Puerta',key:'q',action:()=>byId('security-door').click()},
   {id:'phoneProp',box:[151,433,69,26],text:'Recepción',key:'v',action:readCall}
 ];
 let hudMounted=false;
@@ -5444,6 +5450,11 @@ let hudLastFeed=null;
 let hudNoticeUntil=0;
 let hudTopology='';
 let hudPreviousFocus=null;
+let hudBackdrop;
+
+function drawHudBackdrop() {
+  if(hudBackdrop)hudBackdrop.drawImage(canvas,0,0,160,100);
+}
 
 function markHudNotice() {
   hudNoticeUntil=game.elapsed+3.7;
@@ -5478,6 +5489,7 @@ function toggleHudMonitor() {
 
 function mountImmersiveHud() {
   if(!hud?.querySelector || !document.createElementNS) return;
+  hudBackdrop=byId('hud-backdrop').getContext('2d',{alpha:false});
   for(const [id,key,detail] of [
     ['openCams',' ','monitor'],['closeCams',' ','conserjería'],['bell','t','señuelo'],
     ['light','l','iluminar'],['security-door','q','barrera'],['security-vent','f','rejilla'],
@@ -5536,7 +5548,18 @@ function mountImmersiveHud() {
 }
 
 function renderHudMap() {
-  const available=cameras.flatMap((button,id)=>button && !button.hidden && hudPositions[id]?[id]:[]);
+  const available=[];
+  const visible=[];
+  cameras.forEach((button,id)=>{
+    if(!button || !hudPositions[id])return;
+    const unlocked=availableFeed(id);
+    if(unlocked)available.push(id);
+    button.hidden=!unlocked && id===14;
+    if(button.hidden)return;
+    button.dataset.locked=String(!unlocked);
+    button.disabled=game.phase!=='playing'||!unlocked;
+    visible.push(id);
+  });
   const signature=available.join(',')+':'+game.fault;
   const list=byId('hud-camera-list');
   if(hudTopology!==signature){
@@ -5544,13 +5567,23 @@ function renderHudMap() {
     const routes=byId('hud-routes');
     routes.replaceChildren();
     list.replaceChildren();
+    const groups=['Conserjería y canales iniciales','Canales de ampliación'].map(label=>{
+      const group=document.createElement('optgroup');
+      group.label=label;
+      list.append(group);
+      return group;
+    });
     const seen=new Set();
-    for(const id of available){
+    for(const id of visible){
+      const unlocked=available.includes(id);
       const option=document.createElement('option');
       option.value=id;
-      option.textContent=(id===OFFICE?'':('CAM '+cameraNumber(id)+' · '))+rooms[id].name+(id===game.fault?' · Sin señal':'');
+      option.disabled=!unlocked;
+      option.textContent=(id===OFFICE?'':('CAM '+cameraNumber(id)+' · '))+rooms[id].name+
+        (id===game.fault?' · Sin señal':!unlocked?' · Noche '+extendedFeeds[id].first:'');
       cameras[id].setAttribute('aria-label',option.textContent);
-      list.append(option);
+      groups[+(id>OFFICE)].append(option);
+      if(!unlocked)continue;
       for(const to of entrances[id]){
         if(!available.includes(to))continue;
         const key=[Math.min(id,to),Math.max(id,to)].join('/');
@@ -5563,6 +5596,7 @@ function renderHudMap() {
         routes.append(line);
       }
     }
+    byId('hud-channel-count').textContent=(available.length-1)+' / '+(cameras.filter(Boolean).length-1)+' canales';
   }
   if(list.value!==String(game.room))list.value=game.room;
   list.disabled=game.phase!=='playing';
@@ -5622,6 +5656,7 @@ function refreshImmersiveHud() {
     fixture.tag.textContent=(fixture.id==='doorProp'?(game.doorClosed?'Abrir puerta':'Cerrar puerta'):fixture.text)+' · '+shortcut(fixture.key);
   }
   byId('doorProp').setAttribute('aria-pressed',String(Boolean(game.doorClosed)));
+  byId('doorProp').setAttribute('aria-label',(game.doorClosed?'Abrir':'Cerrar')+' puerta desde el pulsador');
   renderHudMap();
 }
 
@@ -5641,6 +5676,17 @@ function drawHudFixtures(ink,lit){
       surface.addColorStop(0,top);surface.addColorStop(1,bottom);
       paint.fillStyle=surface;paint.fillRect(x,y,w,h);
     }
+    // Sample the original office photograph so the new objects share its wear and grain.
+    function officeTexture(sample,rect,opacity){
+      const source=art.reception;
+      const [x,y,w,h]=sample;
+      paint.save();
+      paint.globalCompositeOperation='soft-light';
+      paint.globalAlpha=opacity;
+      paint.drawImage(source,x*source.width/800,y*source.height/500,
+        w*source.width/800,h*source.height/500,...rect);
+      paint.restore();
+    }
     const edge=lit?'#766957':'#3e4740';
     // Angled CRT housing, recessed glass and a footprint on the wood.
     catchLight(paint,303,368,58,12,'#080705bd');
@@ -5649,10 +5695,20 @@ function drawHudFixtures(ink,lit){
     paint.save();
     paint.transform(1,-.068,.10,1,266,299);
     metal(0,0,74,57,edge,'#252824');
-    metal(4,4,65,45,'#322c25','#131813');
-    metal(7,7,59,39,'#2a4239','#121d19');
-    paint.fillStyle='#748b753b';paint.fillRect(10,9,47,1);
-    paint.fillStyle='#bdba85';paint.fillRect(58,51,4,2);
+    officeTexture([111,197,72,31],[0,0,74,57],.88);
+    paint.fillStyle='#d3bd8f42';paint.fillRect(1,1,71,1);
+    paint.fillStyle='#181b17';paint.fillRect(2,55,69,2);
+    metal(4,4,65,45,'#171a16','#3d382f');
+    paint.save();
+    paint.beginPath();paint.roundRect(7,7,59,39,5);paint.clip();
+    metal(7,7,59,39,lit?'#334d42':'#273832','#101713');
+    for(let i=8;i<46;i+=2){paint.fillStyle='#1321195c';paint.fillRect(7,i,59,1);}
+    catchLight(paint,18,16,36,23,lit?'#a0b7a851':'#62796e44');
+    paint.strokeStyle='#c2d1af32';
+    paint.beginPath();paint.moveTo(12,13);paint.quadraticCurveTo(32,8,56,11);paint.stroke();
+    paint.restore();
+    for(let i=0;i<5;i++){paint.fillStyle='#151b16';paint.fillRect(8+i*3,51,2,2);}
+    paint.fillStyle='#b8a67c';paint.fillRect(58,51,2,1);
     paint.restore();
     // Bell control and torch sit behind the original papers.
     catchLight(paint,483,393,25,8,'#080705bf');
@@ -5662,16 +5718,19 @@ function drawHudFixtures(ink,lit){
     catchLight(paint,431,388,36,8,'#080705b9');
     paint.save();
     paint.translate(404,378);paint.rotate(-.16);
-    metal(0,0,49,10,edge,'#202421');
-    for(let i=4;i<27;i+=4){paint.fillStyle='#20231f';paint.fillRect(i,1,1,8);}
-    metal(36,-3,19,16,'#7f7561','#333a34');
-    metal(52,-2,4,14,'#a6ab89','#3d5a4d');
+    metal(0,0,49,10,edge,'#151c18');
+    officeTexture([53,214,44,21],[0,0,36,10],.78);
+    for(let i=4;i<27;i+=3){
+      paint.fillStyle='#171d19';paint.fillRect(i,1,1,8);
+      paint.fillStyle='#c5aa7d40';paint.fillRect(i+1,2,1,6);
+    }
+    paint.fillStyle='#141812';paint.fillRect(24,-1,6,2);
+    metal(35,-3,18,16,'#a29479','#303832');
+    officeTexture([2,372,72,12],[35,-3,18,16],.8);
+    for(const x of [37,40,47,51])metal(x,-3,1,16,'#b3a78a','#282d26');
+    metal(52,-2,4,14,'#939a83','#344c41');
+    paint.fillStyle='#a5af9670';paint.fillRect(54,0,1,8);
     paint.restore();
-    // Wall station. The engine draws its own status light below this plate.
-    metal(633,184,17,27,'#696757','#2e352e');
-    metal(637,189,9,16,'#333b32','#1c241d');
-    paint.fillStyle='#a7a28a';paint.fillRect(639,192,5,7);
-    paint.fillStyle='#b19a79';paint.fillRect(641,186,1,1);paint.fillRect(641,208,1,1);
   }
   ink.drawImage(hudFixtureLayer,0,0);
 }
