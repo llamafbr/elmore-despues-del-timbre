@@ -1,6 +1,8 @@
 {
   "reception": "reception-desk-v2.webp",
   "receptionNight": "reception-desk-v2-night.webp",
+  "receptionDoorLit": "reception-door-v3.webp",
+  "receptionDoorUnlit": "reception-door-v3-lamp-off.webp",
   "feed6": "feed6.webp",
   "entrance": "entrance.webp",
   "feed7": "feed7.webp",

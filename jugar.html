@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101311">
-<title>Después del timbre · El instituto de noche · Beta 3.9</title>
+<title>Después del timbre · El instituto de noche · Beta 3.9.1</title>
 <style>
 :root{color-scheme:dark;--ink:#eeece0;--quiet:#aab1a9;--line:#343f37;--signal:#c7e38b;--warn:#ffab87;--panel:#171d18}
 *{box-sizing:border-box}
@@ -1330,6 +1330,10 @@ function refreshShortcuts() {
 }
 
 Object.assign(artSources,{"reception":"visual-renewal/reception-desk-v2.webp","receptionNight":"visual-renewal/reception-desk-v2-night.webp","receptionLampOff":"visual-renewal/reception-desk-v2-lamp-off.webp","feed6":"visual-renewal/feed6.webp","entrance":"visual-renewal/entrance.webp","feed7":"visual-renewal/feed7.webp","feed8":"visual-renewal/feed8.webp","feed9":"visual-renewal/feed9.webp","feed10":"visual-renewal/feed10.webp","feed11":"visual-renewal/feed11.webp","feed12":"visual-renewal/feed12.webp","feed13":"visual-renewal/feed13.webp","feed14":"visual-renewal/feed14.webp","actor5":"visual-renewal/actor5.webp","actor6":"visual-renewal/actor6.webp","actor7":"visual-renewal/actor7.webp","propphone":"visual-renewal/propphone.webp","propfolder":"visual-renewal/propfolder.webp","propphoto":"visual-renewal/propphoto.webp","propwatch":"visual-renewal/propwatch.webp","propkeys":"visual-renewal/propkeys.webp","propmug":"visual-renewal/propmug.webp"});
+Object.assign(artSources,{
+  receptionDoorLit:"visual-renewal/reception-door-v3.webp",
+  receptionDoorUnlit:"visual-renewal/reception-door-v3-lamp-off.webp"
+});
 const rooms = [
   {name:'Pasillo', sign:'SALIDA', hue:111},
   {name:'Aula', sign:'2º B', hue:160},
@@ -5205,6 +5209,26 @@ function updateReceptionLeaves(now) {
 }
 
 function doorTexture(width,height,isVent) {
+  if(!isVent) {
+    const key=deskLight?'door-lit':'door-unlit';
+    if(shutterTextures.has(key)) return shutterTextures.get(key);
+    const picture=deskLight?art.receptionDoorLit:art.receptionDoorUnlit;
+    const sourceWidth=picture?.naturalWidth||picture?.width;
+    const sourceHeight=picture?.naturalHeight||picture?.height;
+    if(!sourceWidth || !sourceHeight) return null;
+    const [x,y,w,h]=receptionDoor;
+    const scaleX=sourceWidth/800,scaleY=sourceHeight/500;
+    const texture=document.createElement('canvas');
+    texture.width=Math.round(w*scaleX);
+    texture.height=Math.round(h*scaleY);
+    const ink=texture.getContext('2d');
+    ink.imageSmoothingEnabled=true;
+    ink.imageSmoothingQuality='high';
+    ink.drawImage(picture,x*scaleX,y*scaleY,w*scaleX,h*scaleY,
+      0,0,texture.width,texture.height);
+    shutterTextures.set(key,texture);
+    return texture;
+  }
   const key = isVent ? 'vent' : 'door';
   if (shutterTextures.has(key)) return shutterTextures.get(key);
   const texture=document.createElement('canvas');
@@ -5272,13 +5296,40 @@ function receptionShell(now) {
 }
 
 function paintReceptionLeaf(box, progress, vent=false) {
-  if(progress<=0) return;
+  if(vent && progress<=0) return;
+  progress=clamp(progress,0,1);
   const [x,y,w,h]=box;
   ctx.save();
   ctx.beginPath();
   ctx.rect(x,y,w,h);
   ctx.clip();
   const texture=doorTexture(w,h,vent);
+  if(!texture){ctx.restore();return;}
+  if(!vent) {
+    // The thin guides stay attached to the jambs while the steel leaf descends.
+    // All three pieces come from the same lit/unlit photograph and stay inside
+    // the existing opening; the rest of the reception plate is never replaced.
+    const guide=6;
+    const sampleGuide=guide*texture.width/w;
+    const leafY=y-h*(1-progress);
+    if(progress>0) {
+      ctx.drawImage(texture,sampleGuide,0,texture.width-2*sampleGuide,texture.height,
+        x+guide,leafY,w-2*guide,h);
+      if(progress<1) {
+        const seam=leafY+h;
+        const edge=ctx.createLinearGradient(0,seam,0,seam+15);
+        edge.addColorStop(0,'#0817159c');
+        edge.addColorStop(1,'#07130c00');
+        ctx.fillStyle=edge;
+        ctx.fillRect(x+guide,seam,w-2*guide,15);
+      }
+    }
+    ctx.drawImage(texture,0,0,sampleGuide,texture.height,x,y,guide,h);
+    ctx.drawImage(texture,texture.width-sampleGuide,0,sampleGuide,texture.height,
+      x+w-guide,y,guide,h);
+    ctx.restore();
+    return;
+  }
   const leafX=vent ? x+w*(1-progress) : x;
   const leafY=vent ? y : y-h*(1-progress);
   ctx.drawImage(texture,leafX,leafY,w,h);
@@ -5387,6 +5438,7 @@ function drawReceptionForegroundPlate(ink,picture) {
     [[254,338],[330,332],[341,403],[331,424],[269,425]],
     [[122,406],[133,394],[171,388],[204,393],[214,409],[206,424],[208,463],[143,464],[123,456]],
     [[527,403],[542,391],[586,395],[600,402],[601,433],[592,442],[525,437]],
+    [[400,408],[403.5,407.3],[413.8,406.7],[416.4,406.2],[420,405.7],[422.5,405.2],[423.5,404.7],[426.5,404.2],[427.5,403.7],[428.5,403.1],[431.3,403.1],[432.8,404.1],[433.8,405.7],[434.4,407.1],[436.2,408.5],[400,409]],
     [[657,401],[665,394],[687,391],[704,395],[713,407],[725,410],[729,424],[723,435],[712,437],[704,456],[666,458]]
   ];
   for(const points of silhouettes){
