@@ -415,3 +415,589 @@ kbd{display:inline-block;min-width:26px;padding:3px 6px;border:1px solid #685743
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.button:hover{transform:none}}
 @media(forced-colors:active){.hero-scene,.hero-grain,.scanlines{display:none}.button,.header-button,.monitor-controls button,.cast-roster button{border:1px solid ButtonText}.monitor-controls button[aria-pressed="true"],.cast-roster button[aria-pressed="true"]{outline:2px solid Highlight;outline-offset:-4px}.incident-note{border:1px solid CanvasText}}
+
+/* Approved Gumball bathroom hero.
+   Append after the current landing stylesheet.
+   Scope is limited to the masthead and hero under body.hero-gumball. */
+body.hero-gumball {
+  --hero-serif: Georgia, "Times New Roman", Times, serif;
+  --hero-header-height: 55px;
+  --hero-stage-height: clamp(790px, calc(100svh - var(--hero-header-height)), 980px);
+  --hero-title-width: 400px;
+  --hero-ivory: #eadcc0;
+}
+
+/* Compact serif wordmark and navigation, matching the approved frame. */
+body.hero-gumball .masthead {
+  background: #030303f5;
+  border-bottom: 1px solid #82755d65;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body.hero-gumball .masthead-inner {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1.1fr) minmax(0, 2.3fr) auto;
+  align-items: center;
+  gap: clamp(18px, 2vw, 36px);
+  width: min(1800px, calc(100% - clamp(40px, 7.3vw, 122px)));
+  min-height: var(--hero-header-height);
+  padding-block: 0;
+}
+body.hero-gumball .masthead .brand {
+  gap: 0;
+  margin-right: 0;
+}
+body.hero-gumball .masthead .brand img {
+  display: none;
+}
+body.hero-gumball .masthead .brand > span {
+  display: block;
+  max-width: none;
+  color: var(--hero-ivory);
+  font: 400 clamp(17px, 1.35vw, 23px)/1.2 var(--hero-serif);
+  letter-spacing: .015em;
+  white-space: nowrap;
+}
+body.hero-gumball .masthead .brand b {
+  display: inline;
+  color: inherit;
+  font-weight: 400;
+}
+body.hero-gumball .masthead #site-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px clamp(14px, 1.8vw, 30px);
+  padding: 0 0 0 clamp(20px, 2.3vw, 39px);
+  margin: 0;
+  border-top: 0;
+  border-left: 1px solid #93846a70;
+}
+body.hero-gumball .masthead #site-nav a {
+  padding: 3px 0;
+  color: #e4d6bb;
+  font: 400 clamp(14px, 1.2vw, 19px)/1.35 var(--hero-serif);
+  letter-spacing: .01em;
+  text-transform: none;
+}
+body.hero-gumball .masthead #site-nav a::after {
+  display: none;
+}
+body.hero-gumball .masthead #site-nav a:hover {
+  color: #fff3d8;
+  text-decoration: underline;
+  text-decoration-color: #b6a385;
+}
+body.hero-gumball .masthead .header-button {
+  gap: 0;
+  min-height: 36px;
+  padding: 6px 21px;
+  border: 1px solid #78231c;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #6d100c, #550a07);
+  box-shadow: inset 0 1px #c34a2420;
+  color: #f0dfc0;
+  font: 400 clamp(14px, 1.08vw, 18px)/1.2 var(--hero-serif);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+body.hero-gumball .masthead .header-button > span[aria-hidden] {
+  display: none;
+}
+body.hero-gumball .masthead .header-button:hover {
+  border-color: #ad5140;
+  background: #7e1710;
+}
+body.hero-gumball .masthead .nav-toggle {
+  color: var(--hero-ivory);
+  font-family: var(--hero-serif);
+}
+
+/* The artwork carries the darkness: no full-image veil, drift or grain. */
+body.hero-gumball .hero {
+  isolation: isolate;
+  min-height: var(--hero-stage-height);
+  background: #020404;
+}
+body.hero-gumball .hero-scene {
+  z-index: -2;
+  inset: 0;
+  height: auto;
+  opacity: 1;
+  background-color: #020404;
+  background-image: url("visual-renewal/hero-gumball-bathroom-v1.webp");
+  background-position: center bottom;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: none;
+  transform: none;
+}
+body.hero-gumball .hero-scene::before,
+body.hero-gumball .hero-scene::after,
+body.hero-gumball .hero-grain {
+  display: none;
+  content: none;
+  background: none;
+  box-shadow: none;
+}
+body.hero-gumball .hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 86%;
+  max-width: none;
+  min-height: var(--hero-stage-height);
+  margin-inline: auto;
+  padding-top: 42px;
+  padding-bottom: 64px;
+  color: var(--hero-ivory);
+  font-family: var(--hero-serif);
+}
+body.hero-gumball .hero-tag {
+  position: relative;
+  display: block;
+  max-width: 430px;
+  margin: 0 0 24px;
+  padding: 0 0 17px;
+  color: #e7d8b8;
+  font: 400 15px/1.5 var(--hero-serif);
+  letter-spacing: .29em;
+  text-transform: uppercase;
+}
+body.hero-gumball .hero-tag::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 190px;
+  height: 1px;
+  background: linear-gradient(90deg, #95170f, #67100975 70%, transparent);
+}
+body.hero-gumball .hero h1 {
+  width: var(--hero-title-width);
+  max-width: 100%;
+  margin: 0;
+  color: var(--hero-ivory);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  text-shadow: none;
+  overflow: visible;
+}
+body.hero-gumball .hero .title-pre {
+  display: block;
+  margin: 0;
+  color: #eadcc0;
+  font: 400 24px/1.16 var(--hero-serif);
+  letter-spacing: .54em;
+  text-transform: uppercase;
+}
+/* Asset canvas 1563×1006; visible glyph bounds (83,66)–(1474,952).
+   These dimensions align the visible left edge and remove only alpha padding. */
+body.hero-gumball .hero-title-art {
+  display: block;
+  width: calc(var(--hero-title-width) * 1563 / 1391);
+  max-width: none;
+  height: auto;
+  margin-top: 0;
+  margin-left: calc(var(--hero-title-width) * -83 / 1391);
+  margin-bottom: calc(var(--hero-title-width) * -54 / 1391);
+  padding: 0;
+  border: 0;
+  object-fit: contain;
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+body.hero-gumball .hero-hook {
+  max-width: 440px;
+  margin: 25px 0 0;
+  color: #efdfbf;
+  font: 400 clamp(26px, 1.85vw, 32px)/1.35 var(--hero-serif);
+  letter-spacing: 0;
+}
+body.hero-gumball .hero-hook em {
+  color: #aa140f;
+  font-style: italic;
+}
+body.hero-gumball .hero-description {
+  max-width: 430px;
+  margin: 17px 0 0;
+  color: #d7c6a6;
+  font: 400 18px/1.5 var(--hero-serif);
+  letter-spacing: .035em;
+}
+body.hero-gumball .hero .actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: min(384px, 100%);
+  gap: 19px;
+  margin-top: 29px;
+}
+body.hero-gumball .hero .button {
+  display: flex;
+  width: 100%;
+  min-height: 55px;
+  padding: 11px 20px;
+  border-radius: 2px;
+  font: 400 22px/1.25 var(--hero-serif);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: none;
+}
+body.hero-gumball .hero .button > span[aria-hidden] {
+  display: none;
+}
+body.hero-gumball .hero .button.primary {
+  border: 1px solid #ad2c20;
+  background: linear-gradient(165deg, #96140d, #710c07 70%);
+  box-shadow: inset 0 1px #e75b2e35, inset 0 -12px 25px #20000028;
+  color: #f1dfbf;
+}
+body.hero-gumball .hero .button.primary:hover {
+  border-color: #c65a43;
+  background: #981a11;
+}
+body.hero-gumball .hero .button.secondary {
+  border: 1px solid #d6c6a5;
+  background: #05060570;
+  box-shadow: inset 0 0 0 1px #e6d3ac18;
+  color: #e7d6b3;
+  font-size: 19px;
+  letter-spacing: .1em;
+}
+body.hero-gumball .hero .button.secondary:hover {
+  border-color: #f5e4bd;
+  background: #201912b0;
+}
+body.hero-gumball .hero-notes {
+  max-width: 430px;
+  margin: 21px 0 0;
+  color: #d5c4a4;
+  font: italic 400 18px/1.4 var(--hero-serif);
+  letter-spacing: .025em;
+}
+body.hero-gumball .hero-bottom {
+  right: auto;
+  bottom: 18px;
+  left: 50%;
+  justify-content: flex-end;
+  width: 86%;
+  max-width: none;
+  transform: translateX(-50%);
+}
+body.hero-gumball .hero-coordinate {
+  display: none;
+}
+body.hero-gumball .hero .scroll-cue {
+  color: #9c917d;
+  font: 400 10px/1.5 var(--mono);
+  letter-spacing: .025em;
+}
+body.hero-gumball .hero .scroll-cue > span {
+  width: 25px;
+  height: 25px;
+  border-color: #685b4660;
+  color: #bbaa8c;
+}
+body.hero-gumball .hero .scroll-cue:hover {
+  color: #eadcc0;
+}
+
+/* All states stay still. Hover changes color, never position or luminance over time. */
+body.hero-gumball .hero,
+body.hero-gumball .hero *,
+body.hero-gumball .hero *::before,
+body.hero-gumball .hero *::after,
+body.hero-gumball .masthead,
+body.hero-gumball .masthead *,
+body.hero-gumball .masthead *::before,
+body.hero-gumball .masthead *::after {
+  animation: none !important;
+  transition: none !important;
+}
+body.hero-gumball .hero .button:hover {
+  transform: none;
+}
+body.hero-gumball .hero :where(a, button):focus-visible,
+body.hero-gumball .masthead :where(a, button):focus-visible {
+  outline: 2px solid #f4e3bc;
+  outline-offset: 5px;
+}
+
+/* Shared 1000px navigation threshold: no JavaScript remains fully navigable. */
+@media (max-width: 1100px) and (min-width: 761px) {
+  body.hero-gumball {
+    --hero-title-width: 350px;
+  }
+  body.hero-gumball .hero-scene {
+    background-position: 76% bottom;
+  }
+  body.hero-gumball .hero-content {
+    padding-top: 47px;
+  }
+  body.hero-gumball .hero-tag {
+    max-width: 370px;
+    font-size: 13px;
+    letter-spacing: .24em;
+  }
+  body.hero-gumball .hero .title-pre {
+    font-size: 22px;
+  }
+  body.hero-gumball .hero-hook {
+    max-width: 370px;
+    font-size: 27px;
+  }
+  body.hero-gumball .hero-description {
+    max-width: 370px;
+    font-size: 17px;
+  }
+  body.hero-gumball .hero .actions {
+    width: 340px;
+  }
+  body.hero-gumball .hero .button {
+    min-height: 53px;
+    font-size: 20px;
+  }
+  body.hero-gumball .hero .button.secondary {
+    font-size: 17px;
+  }
+}
+@media (max-width: 1000px) {
+  body.hero-gumball {
+    --hero-header-height: 64px;
+  }
+  body.hero-gumball .masthead {
+    position: relative;
+  }
+  body.hero-gumball[data-enhanced] .masthead {
+    position: sticky;
+  }
+  body.hero-gumball .masthead-inner {
+    display: flex;
+    flex-wrap: wrap;
+    width: calc(100% - 36px);
+    min-height: var(--hero-header-height);
+    gap: 0 17px;
+    padding-block: 8px;
+  }
+  body.hero-gumball .masthead .brand {
+    margin-right: auto;
+  }
+  body.hero-gumball .masthead .brand > span {
+    font-size: 19px;
+  }
+  body.hero-gumball .masthead .header-button {
+    order: 2;
+    min-height: 36px;
+    padding: 8px 13px;
+    font-size: 14px;
+  }
+  body.hero-gumball .masthead .nav-toggle {
+    order: 3;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 7px 0 7px 5px;
+    font-size: 13px;
+    letter-spacing: .025em;
+  }
+  body.hero-gumball .masthead #site-nav {
+    order: 4;
+    display: flex;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 7px 24px;
+    margin-top: 10px;
+    padding: 12px 0 2px;
+    border-left: 0;
+    border-top: 1px solid #82755d55;
+  }
+  body.hero-gumball .masthead #site-nav a {
+    padding: 9px 0;
+    font-size: 17px;
+    line-height: 1.35;
+  }
+  body.hero-gumball[data-enhanced] .masthead #site-nav {
+    display: none;
+  }
+  body.hero-gumball[data-enhanced].is-nav-open .masthead #site-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.hero-gumball[data-enhanced].is-nav-open .masthead #site-nav a {
+    min-height: 44px;
+    padding: 10px 0;
+  }
+}
+
+/* Preserve Gumball's face when a wide viewport crops the cover vertically. */
+@media (min-width: 1800px) {
+  body.hero-gumball .hero-scene {
+    background-position: center 12%;
+  }
+}
+
+/* Portrait composition: Gumball occupies the upper frame, copy follows below. */
+@media (max-width: 760px) {
+  body.hero-gumball {
+    --hero-title-width: min(330px, 76vw);
+    --hero-art-height: clamp(430px, 65vw, 520px);
+    --hero-stage-height: clamp(980px, calc(100svh - var(--hero-header-height)), 1100px);
+  }
+  body.hero-gumball .hero {
+    min-height: var(--hero-stage-height);
+    background: #020404;
+  }
+  body.hero-gumball .hero-scene {
+    inset: 0 0 auto;
+    height: var(--hero-art-height);
+    background-position: 80% top;
+    background-size: auto 100%;
+  }
+  body.hero-gumball .hero-scene::after {
+    content: "";
+    position: absolute;
+    display: block;
+    inset: auto 0 0;
+    height: 105px;
+    background: linear-gradient(180deg, transparent, #020404);
+    pointer-events: none;
+  }
+  body.hero-gumball .hero-content {
+    justify-content: flex-start;
+    width: 86%;
+    min-height: var(--hero-stage-height);
+    padding-top: calc(var(--hero-art-height) - 48px);
+    padding-bottom: 60px;
+  }
+  body.hero-gumball .hero-tag {
+    max-width: 430px;
+    margin-bottom: 17px;
+    padding-bottom: 13px;
+    font-size: 12px;
+    letter-spacing: .23em;
+  }
+  body.hero-gumball .hero-tag::after {
+    width: 155px;
+  }
+  body.hero-gumball .hero .title-pre {
+    font-size: 19px;
+    line-height: 1.15;
+    letter-spacing: .48em;
+  }
+  body.hero-gumball .hero-hook {
+    max-width: 430px;
+    margin-top: 21px;
+    font-size: clamp(21px, 5.6vw, 26px);
+    line-height: 1.35;
+  }
+  body.hero-gumball .hero-description {
+    max-width: 430px;
+    margin-top: 13px;
+    font-size: 16px;
+    line-height: 1.55;
+    letter-spacing: .02em;
+  }
+  body.hero-gumball .hero .actions {
+    width: min(350px, 100%);
+    gap: 14px;
+    margin-top: 24px;
+  }
+  body.hero-gumball .hero .button {
+    min-height: 51px;
+    padding: 11px 14px;
+    font-size: 19px;
+    letter-spacing: .1em;
+  }
+  body.hero-gumball .hero .button.secondary {
+    font-size: 16px;
+    letter-spacing: .075em;
+  }
+  body.hero-gumball .hero-notes {
+    margin-top: 17px;
+    font-size: 16px;
+    line-height: 1.45;
+    letter-spacing: .015em;
+  }
+  body.hero-gumball .hero-bottom {
+    bottom: 17px;
+  }
+  body.hero-gumball .hero .scroll-cue {
+    justify-content: space-between;
+    max-width: none;
+    width: 100%;
+    font-size: 9px;
+  }
+}
+@media (max-width: 560px) {
+  body.hero-gumball .masthead-inner {
+    width: calc(100% - 28px);
+    gap: 0 11px;
+  }
+  body.hero-gumball .masthead .brand > span {
+    max-width: 133px;
+    font-size: 16px;
+    line-height: 1.1;
+    white-space: normal;
+  }
+  body.hero-gumball .masthead .brand b {
+    display: block;
+  }
+  body.hero-gumball .masthead .header-button {
+    min-height: 35px;
+    padding: 7px 10px;
+    font-size: 12px;
+    letter-spacing: .065em;
+  }
+  body.hero-gumball .masthead .nav-toggle {
+    min-width: 34px;
+    min-height: 40px;
+    padding-left: 1px;
+  }
+  body.hero-gumball .masthead .nav-toggle > span:last-child {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  body.hero-gumball .hero-tag {
+    font-size: 11px;
+    letter-spacing: .2em;
+  }
+  body.hero-gumball .hero-hook {
+    font-size: 21px;
+  }
+  body.hero-gumball .hero .button.secondary {
+    font-size: 14px;
+    letter-spacing: .07em;
+  }
+  body.hero-gumball .hero-notes {
+    font-size: 15px;
+  }
+}
+@media (forced-colors: active) {
+  body.hero-gumball .hero-scene,
+  body.hero-gumball .hero-title-art {
+    display: none;
+  }
+  body.hero-gumball .hero h1 > .sr-only {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 12px 0 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    font: 700 2.5rem/1.05 var(--hero-serif);
+  }
+  body.hero-gumball .hero .button,
+  body.hero-gumball .masthead .header-button {
+    border: 1px solid ButtonText;
+  }
+}
