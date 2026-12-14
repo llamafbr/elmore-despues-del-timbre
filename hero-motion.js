@@ -116,7 +116,7 @@
           const spine = 0.5 + Math.sin(u * TAU * (1.15 + variant * 0.17) + variant) * 0.1;
           const distance = (v - spine) / 0.46;
           const envelope = Math.pow(Math.max(0, 1 - distance * distance), 1.25) * smooth(u / 0.12) * smooth((1 - u) / 0.12);
-          const density = smooth((noise - 0.22) / 0.62) * envelope;
+          const density = Math.pow(smooth((noise - 0.16) / 0.56), 0.7) * envelope;
           const index = (y * surface.width + x) * 4;
           pixels.data[index] = 125 + noise * 30;
           pixels.data[index + 1] = 151 + noise * 25;
@@ -149,20 +149,20 @@
       effects = {
         light: softSprite(256, '122,151,164', 0.34),
         shade: softSprite(256, '0,0,0', 1),
-        mist: Array.from({ length: 4 }, (_, index) => mistTexture(index)),
+        mist: Array.from({ length: 3 }, (_, index) => mistTexture(index)),
         fogBanks: [
-          { x: 760, y: 568, width: 660, height: 155, speed: 10, alpha: 0.12 },
-          { x: 560, y: 665, width: 790, height: 190, speed: 12, alpha: 0.17 },
-          { x: 980, y: 705, width: 640, height: 215, speed: -11, alpha: 0.15 },
-          { x: 650, y: 805, width: 920, height: 195, speed: 15, alpha: 0.20 }
+          { x: 750, y: 622, width: 700, height: 216, speed: 10, alpha: 0.30, viewTop: 0.65, viewHeight: 0.23 },
+          { x: 995, y: 712, width: 720, height: 220, speed: -8, alpha: 0.26, viewTop: 0.74, viewHeight: 0.26 },
+          { x: 600, y: 790, width: 900, height: 205, speed: 12, alpha: 0.34, viewTop: 0.80, viewHeight: 0.30 }
         ],
         sideMask,
-        mote: softSprite(24, '182,202,205', 0.9),
-        dust: Array.from({ length: 76 }, () => ({
-          x: 740 + random() * 690, y: 85 + random() * 720,
-          diameter: 2 + random() * 2, speed: 10 + random() * 10,
-          drift: 16 + random() * 22, phase: random() * TAU,
-          alpha: 0.25 + random() * 0.25
+        mote: softSprite(24, '164,183,187', 0.8),
+        dust: Array.from({ length: 44 }, (_, index) => ({
+          x: 760 + random() * 580, y: 110 + random() * 660,
+          diameter: index % 11 === 0 ? 1.4 + random() * 0.6 : 0.6 + random() * 0.9,
+          rate: 0.15 + random() * 0.15, drift: 12 + random() * 18,
+          lift: 12 + random() * 8, phase: random() * TAU,
+          alpha: 0.12 + random() * 0.16
         })),
         reflections: Array.from({ length: 10 }, () => ({
           x: 885 + random() * 180, y: 737 + random() * 162,
@@ -339,6 +339,7 @@
       context.imageSmoothingQuality = 'high';
       layout = {
         width, height, scale, x, y, mobile: width <= 760,
+        worldTop: -y / scale, worldHeight: height / scale, worldBottom: (height - y) / scale,
         pixelX: pixelWidth / (width || 1), pixelY: pixelHeight / (height || 1),
         pageTop: box.top + window.scrollY, pageLeft: box.left + window.scrollX,
         viewportWidth: window.innerWidth, viewportHeight: window.innerHeight
@@ -370,25 +371,19 @@
     }
 
     function drawDust(t, front) {
-      const count = layout.mobile ? 28 : effects.dust.length;
-      context.fillStyle = '#c2d0d0';
+      const count = layout.mobile ? 20 : effects.dust.length;
       for (let i = 0; i < count; i++) {
         if ((i % 3 === 0) !== front) continue;
         const mote = effects.dust[i];
-        const x = mote.x + Math.sin(t * 0.45 + mote.phase) * mote.drift;
-        const y = 85 + ((mote.y - 85 + t * mote.speed) % 720);
-        const light = Math.max(0, 1 - Math.hypot((x - 930) / 590, (y - 230) / 680));
-        const edge = Math.max(0, Math.min(1, (y - 85) / 40, (805 - y) / 40));
-        const alpha = mote.alpha * (0.55 + light * 0.45) * edge * (0.86 + 0.14 * Math.sin(t * 0.7 + mote.phase));
-        const diameter = Math.max(mote.diameter, (layout.mobile ? 1.2 : 1.75) / layout.scale);
-        const halo = diameter * 3.4;
-        context.globalAlpha = alpha * 0.4;
+        const x = mote.x + Math.sin(t * mote.rate + mote.phase) * mote.drift + Math.cos(t * 0.17 + mote.phase * 1.7) * 5;
+        const y = mote.y + Math.sin(t * mote.rate * 0.78 + mote.phase * 1.3) * mote.lift + Math.cos(t * 0.11 + mote.phase) * 4;
+        const light = Math.pow(Math.max(0, 1 - Math.hypot((x - 955) / 365, (y - 345) / 470)), 0.65);
+        const edge = Math.max(0, Math.min(1, (y - 80) / 45, (810 - y) / 45));
+        const driftIntoLight = 0.5 + 0.5 * Math.sin(t * 0.19 + mote.phase * 1.7);
+        const diameter = Math.max(mote.diameter, 0.5 / layout.scale);
+        const halo = diameter * 2.7;
+        context.globalAlpha = mote.alpha * light * edge * (0.5 + driftIntoLight * 0.5);
         context.drawImage(effects.mote, x - halo / 2, y - halo / 2, halo, halo);
-        context.globalAlpha = alpha;
-        context.beginPath();
-        context.ellipse(x, y, diameter * 0.5, diameter * 0.34,
-          Math.sin(t * 0.3 + mote.phase) * 0.7, 0, TAU);
-        context.fill();
       }
     }
 
@@ -467,14 +462,17 @@
       context.globalAlpha = dip * 0.28;
       context.drawImage(effects.shade, WINDOW_LIGHT.x - 280, WINDOW_LIGHT.y - 285, 560, 570);
       context.globalCompositeOperation = 'screen';
-      const mistCount = layout.mobile ? 3 : 4;
+      const mistCount = layout.mobile ? 2 : 3;
       for (let i = 0; i < mistCount; i++) {
         const bank = effects.fogBanks[i];
         const travel = WORLD.width + bank.width;
         const fogX = ((bank.x + t * bank.speed + bank.width) % travel + travel) % travel - bank.width;
-        const fogY = bank.y + Math.sin(t * 0.23 + i * 1.7) * 9;
-        context.globalAlpha = bank.alpha * (0.9 + 0.1 * Math.sin(t * 0.31 + i * 1.8));
-        context.drawImage(effects.mist[i], fogX, fogY, bank.width, bank.height);
+        const croppedFloor = layout.worldBottom < 920;
+        const top = croppedFloor ? layout.worldTop + layout.worldHeight * bank.viewTop : bank.y;
+        const height = croppedFloor ? layout.worldHeight * bank.viewHeight : bank.height;
+        const fogY = top + Math.sin(t * 0.23 + i * 1.7) * 7;
+        context.globalAlpha = bank.alpha * (0.96 + 0.04 * Math.sin(t * 0.31 + i * 1.8));
+        context.drawImage(effects.mist[i], fogX, fogY, bank.width, height);
       }
       drawDust(t, true);
       context.fillStyle = '#8fa8ae';

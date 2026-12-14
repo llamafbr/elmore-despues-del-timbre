@@ -61,7 +61,7 @@
     }
   `;
 
-  function create(scene, image) {
+  function createWebGL(scene, image) {
     const canvas = scene.querySelector('.hero-figure-motion');
     if (!canvas || !image || !image.naturalWidth) return null;
     const hero = scene.closest('#inicio');
@@ -118,7 +118,10 @@
         premultipliedAlpha: false, preserveDrawingBuffer: true,
         powerPreference: 'low-power'
       });
-      if (!gl) return null;
+      if (!gl) {
+        if (hero) hero.dataset.figureFallbackReason = 'webgl-unavailable';
+        return null;
+      }
       vertex = compile(gl.VERTEX_SHADER, VERTEX);
       fragment = compile(gl.FRAGMENT_SHADER, FRAGMENT);
       program = gl.createProgram();
@@ -179,16 +182,173 @@
             if (hero) {
               hero.dataset.figureReady = 'true';
               hero.dataset.figureState = 'rendered';
+              hero.dataset.figureMode = 'webgl';
             }
           }
         },
+        healthy: () => !lost && !disposed,
         dispose
       };
-    } catch (_) {
+    } catch (error) {
+      if (hero) hero.dataset.figureFallbackReason = error.message || 'webgl-error';
       dispose();
       fail();
       return null;
     }
+  }
+
+  // The same joined deformation has a native Canvas path for browsers that
+  // cannot create or compile a WebGL context. It shares the main scene clock.
+  function createCanvas(scene, image) {
+    const canvas = scene.querySelector('.hero-figure-fallback');
+    const hero = scene.closest('#inicio');
+    if (!canvas || !image) return null;
+    let paint;
+    try { paint = canvas.getContext('2d', { alpha: true }); } catch (_) { return null; }
+    if (!paint) return null;
+    let layout = null;
+    let lastDraw = null;
+    let disposed = false;
+    const box = { x: 1020, y: 55, width: 370, height: 690 };
+    const xs = [1020, 1035, 1070, 1110, 1150, 1190, 1230, 1270, 1310, 1345, 1375, 1390];
+    const ys = [55, 80, 110, 145, 180, 215, 250, 285, 320, 355, 390, 425, 460, 495, 530, 565, 600, 630, 660, 690, 710, 730, 745];
+    const smooth = (a, b, x) => {
+      const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+      return t * t * (3 - 2 * t);
+    };
+    const ellipse = (x, y, cx, cy, rx, ry) => 1 - smooth(0.82, 1.17, Math.hypot((x - cx) / rx, (y - cy) / ry));
+    const points = ys.flatMap(y => xs.map(x => {
+      const head = ellipse(x, y, 1216, 262, 165, 171);
+      const body = ellipse(x, y, 1224, 520, 132, 202);
+      const edge = smooth(1035, 1070, x) * (1 - smooth(1345, 1375, x));
+      const feet = 1 - smooth(612, 730, y);
+      return {
+        sx: x, sy: y, x, y, head, body,
+        weight: (1 - (1 - head) * (1 - body)) * edge * feet,
+        upper: Math.max(0, Math.min(1, (730 - y) / 440))
+      };
+    }));
+    const triangles = [];
+    for (let row = 0; row < ys.length - 1; row++) {
+      for (let col = 0; col < xs.length - 1; col++) {
+        const a = row * xs.length + col, b = a + 1, c = a + xs.length, d = c + 1;
+        triangles.push([points[a], points[b], points[c]], [points[b], points[d], points[c]]);
+      }
+    }
+    for (const triangle of triangles) {
+      const left = Math.min(...triangle.map(p => p.sx)) - 2;
+      const top = Math.min(...triangle.map(p => p.sy)) - 2;
+      triangle.crop = {
+        x: left, y: top,
+        width: Math.max(...triangle.map(p => p.sx)) - left + 2,
+        height: Math.max(...triangle.map(p => p.sy)) - top + 2
+      };
+    }
+
+    function drawTriangle(triangle, overlap) {
+      const [a, b, c] = triangle;
+      const ux = b.sx - a.sx, uy = b.sy - a.sy;
+      const vx = c.sx - a.sx, vy = c.sy - a.sy;
+      const inv = 1 / (ux * vy - vx * uy);
+      const ma = ((b.x - a.x) * vy - (c.x - a.x) * uy) * inv;
+      const mb = ((b.y - a.y) * vy - (c.y - a.y) * uy) * inv;
+      const mc = ((c.x - a.x) * ux - (b.x - a.x) * vx) * inv;
+      const md = ((c.y - a.y) * ux - (b.y - a.y) * vx) * inv;
+      const me = a.x - ma * a.sx - mc * a.sy;
+      const mf = a.y - mb * a.sx - md * a.sy;
+      const centerX = (a.x + b.x + c.x) / 3;
+      const centerY = (a.y + b.y + c.y) / 3;
+      paint.save();
+      paint.beginPath();
+      for (let i = 0; i < 3; i++) {
+        const p = triangle[i];
+        const dx = p.x - centerX, dy = p.y - centerY;
+        const factor = 1 + overlap / Math.max(1, Math.hypot(dx, dy));
+        const x = centerX + dx * factor, y = centerY + dy * factor;
+        if (i === 0) paint.moveTo(x, y); else paint.lineTo(x, y);
+      }
+      paint.closePath();
+      paint.clip();
+      paint.transform(ma, mb, mc, md, me, mf);
+      const crop = triangle.crop;
+      paint.drawImage(image, crop.x, crop.y, crop.width, crop.height,
+        crop.x, crop.y, crop.width, crop.height);
+      paint.restore();
+    }
+
+    return {
+      resize(next) {
+        if (disposed) return;
+        layout = next;
+        lastDraw = null;
+        if (!next.width || !next.height) { canvas.width = canvas.height = 1; return; }
+        const ratio = Math.min(1.25, window.devicePixelRatio || 1,
+          Math.sqrt(2000000 / Math.max(1, next.width * next.height)));
+        canvas.width = Math.max(1, Math.floor(next.width * ratio));
+        canvas.height = Math.max(1, Math.floor(next.height * ratio));
+        paint.imageSmoothingEnabled = true;
+        paint.imageSmoothingQuality = 'high';
+      },
+      render(t) {
+        if (disposed || !layout || !layout.width || !layout.height) return;
+        if (lastDraw !== null && t >= lastDraw && t - lastDraw < 1 / 30 - 0.002) return;
+        lastDraw = t;
+        const breath = Math.sin(t * 1.38), sway = Math.sin(t * 0.87), tilt = Math.sin(t * 0.56) * 0.017;
+        for (const p of points) {
+          let dx = (4.6 * sway * p.upper + (p.sx - 1224) * 0.016 * breath * p.body
+            - (p.sy - 395) * tilt * p.head) * p.weight;
+          let dy = (-2.6 * breath * p.upper - breath * p.body
+            + (p.sx - 1220) * tilt * p.head) * p.weight;
+          const cap = Math.min(1, 10 / Math.max(0.001, Math.hypot(dx, dy)));
+          p.x = p.sx + dx * cap;
+          p.y = p.sy + dy * cap;
+        }
+        const px = canvas.width / layout.width, py = canvas.height / layout.height;
+        paint.setTransform(1, 0, 0, 1, 0, 0);
+        paint.clearRect(0, 0, canvas.width, canvas.height);
+        paint.setTransform(px * layout.scale, 0, 0, py * layout.scale, px * layout.x, py * layout.y);
+        // A matched base prevents hairline gaps; expanded shared edges cover it.
+        paint.drawImage(image, box.x, box.y, box.width, box.height,
+          box.x, box.y, box.width, box.height);
+        const overlap = Math.min(1.2, 0.6 / layout.scale);
+        for (const triangle of triangles) drawTriangle(triangle, overlap);
+        if (hero) {
+          hero.dataset.figureReady = 'true';
+          hero.dataset.figureState = 'rendered';
+          hero.dataset.figureMode = 'canvas';
+        }
+      },
+      healthy: () => !disposed,
+      dispose() {
+        disposed = true;
+        if (hero) hero.dataset.figureReady = 'false';
+      }
+    };
+  }
+
+  function create(scene, image) {
+    let renderer = createWebGL(scene, image);
+    let software = false;
+    let layout = null;
+    let disposed = false;
+    if (!renderer) { renderer = createCanvas(scene, image); software = true; }
+    if (!renderer) return null;
+    return {
+      resize(next) { if (disposed) return; layout = next; renderer.resize(next); },
+      render(t) {
+        if (disposed) return;
+        renderer.render(t);
+        if (!software && !renderer.healthy()) {
+          renderer.dispose();
+          renderer = createCanvas(scene, image);
+          software = true;
+          if (!renderer) throw new Error('Hero renderer unavailable');
+          if (layout) renderer.resize(layout);
+          renderer.render(t);
+        }
+      },
+      dispose() { if (disposed) return; disposed = true; if (renderer) renderer.dispose(); }
+    };
   }
 
   window.DDTHeroFigure = Object.freeze({ create });
