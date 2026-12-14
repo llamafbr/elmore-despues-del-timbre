@@ -85,8 +85,8 @@ async function makeOfflineZip(files) {
   return new Blob([...local,...directory,end], {type:'application/zip'});
 }
 
-const versionQuery = '?v=no-escape-night';
-const archivePrefix = 'Elmore-Beta-3.8-NO-ESCAPE-Conserjeria-Nocturna';
+const versionQuery = '?v=desk-v2';
+const archivePrefix = 'Elmore-Beta-3.9-Conserjeria-Renovada';
 
 async function loadGameFiles() {
   const [html, manifestText] = await Promise.all([

@@ -124,7 +124,7 @@ footer{background:#0b100a;border-top:1px solid var(--line);padding-block:23px}
 }
 
 .hero-scene::before{background:url("visual-renewal/entrance.webp") center center/cover no-repeat;opacity:.88}
-.night-still.office{background-image:url("visual-renewal/reception.webp")}
+.night-still.office{background-image:url("visual-renewal/reception-desk-v2.webp")}
 .monitor-image{aspect-ratio:auto;margin:0}
 .monitor-image img,.comparison img{display:block;width:100%;height:auto}
 .monitor-image::before{display:none}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101311">
-<title>Después del timbre · El instituto de noche · Beta 3.8</title>
+<title>Después del timbre · El instituto de noche · Beta 3.9</title>
 <style>
 :root{color-scheme:dark;--ink:#eeece0;--quiet:#aab1a9;--line:#343f37;--signal:#c7e38b;--warn:#ffab87;--panel:#171d18}
 *{box-sizing:border-box}
@@ -343,10 +343,19 @@ button[aria-pressed=true]:enabled {border-color:#b9d1a5;background:#374b37;color
 .camera-list button[aria-pressed=true] {border-left:3px solid #c8daac;background:#354d3d;color:#faffec}
 .camera-list button[data-fault=true] .room-number {color:var(--warn)}
 .controls button {min-height:38px}
-#security-power {color:#dbe5d1;font-variant-numeric:tabular-nums}
-#security-power meter {display:block;width:100%;height:10px;accent-color:#b3ca87;margin:.2rem 0 .45rem}
-#security-power meter::-webkit-meter-optimum-value {background:#accb92}
-#security-power meter::-webkit-meter-suboptimum-value,#security-power meter::-webkit-meter-even-less-good-value {background:#f4bd82}
+#security-power {color:#d2c8b7;font-variant-numeric:tabular-nums}
+#security-power .barrier-gauge {
+  --barrier-level:100%;position:relative;display:block;width:min(100%,112px);height:2px;margin:8px 0 0;
+  color:#c5baa8;background:repeating-linear-gradient(90deg,#c5baa82b 0 calc(10% - 3px),transparent calc(10% - 3px) 10%);
+}
+#security-power .barrier-gauge::after {
+  content:"";position:absolute;inset:0;opacity:.72;
+  background:repeating-linear-gradient(90deg,currentColor 0 calc(10% - 3px),transparent calc(10% - 3px) 10%);
+  clip-path:inset(0 calc(100% - var(--barrier-level)) 0 0);transition:clip-path .18s linear,color .25s ease;
+}
+#security-power .barrier-gauge[data-level="low"] {color:#c3a079}
+#security-power .barrier-gauge[data-level="critical"] {color:#ce7564}
+@media (prefers-reduced-motion:reduce) {#security-power .barrier-gauge::after {transition:none}}
 #breaker[data-fault=true] {border-color:#ba7b57;color:#ffd2ac;background:#3e2e24;opacity:1}
 .notice {min-height:40px;padding:7px 11px;background:#152019;border-color:#465c50}
 .notice[data-danger=true] {border-color:#b47456;background:#38271e}
@@ -546,7 +555,6 @@ body:has(#shift-area:not([hidden])) {background:radial-gradient(ellipse at 38% 0
 #shift-area .panel h3,#shift-area .room-number,#shift-area .keys,#shift-area .caption{color:var(--cinema-muted)}
 #shift-area .camera-list button[aria-pressed=true] .room-number,#shift-area .notice[data-danger=true] {color:#ffd0c3}
 #shift-area .screen{border-color:#5a3029;border-radius:0}
-#shift-area #security-power meter::-webkit-meter-optimum-value {background:#d27462}
 @media (max-width:620px) {
   #shift-area > header {flex-wrap:wrap}
   #shift-area .top-controls {width:100%;max-width:none;margin-left:auto}
@@ -720,13 +728,11 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
 }
 #shift-area.immersive-hud .top-actions button:is(:hover,:focus-visible),#shift-area.immersive-hud .hud-guide summary:is(:hover,:focus-visible) {color:white}
 #shift-area.immersive-hud .energy {
-  position:absolute;top:17%;left:var(--hud-margin);width:clamp(106px,13vw,205px);text-shadow:0 2px 6px #000;
+  position:absolute;top:17%;left:var(--hud-margin);width:clamp(112px,9vw,140px);text-shadow:0 2px 6px #000;
 }
-#shift-area.immersive-hud #security-power {margin:0;color:#d6baa7}
-#shift-area.immersive-hud #security-power meter {block-size:3px;margin:9px 0 0;border-radius:0}
-#shift-area.immersive-hud #security-power meter::-webkit-meter-bar {background:#d6c5b62a;border:0;border-radius:0}
-#shift-area.immersive-hud #security-power meter::-webkit-meter-optimum-value {background:#d6baa7;border-radius:0}
-#shift-area.immersive-hud #security-power meter::-webkit-meter-suboptimum-value,#shift-area.immersive-hud #security-power meter::-webkit-meter-even-less-good-value {background:#db4638;border-radius:0}
+#shift-area.immersive-hud #security-power {
+  margin:0;color:#d2c8b7;font:600 clamp(8px,.67vw,10px)/1.2 monospace;letter-spacing:.12em;white-space:nowrap;
+}
 #shift-area.immersive-hud .bottom {
   position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:20px var(--hud-margin) 25px;background:linear-gradient(transparent,#000d 44%,#000f);
@@ -791,17 +797,19 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
 #shift-area.immersive-hud .hud-messages .signal-loss span {display:block}
 #shift-area.immersive-hud .hud-messages .lore-call strong {color:#dfb9a6}
 #shift-area.immersive-hud .desk-hotspots {z-index:4}
-#shift-area.immersive-hud .desk-hit {border:0;outline-offset:1px}
+#shift-area.immersive-hud .desk-hit {border:0;outline-offset:3px}
+#shift-area.immersive-hud .desk-hit:hover {background:transparent!important;outline:0}
+#shift-area.immersive-hud .desk-hit:focus-visible {background:transparent!important;outline:1px solid #d5c4b180}
 #shift-area.immersive-hud .desk-hit .tag {
   position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;
   color:#f0e2d5;font:600 clamp(8px,.8vw,13px) Arial;letter-spacing:.11em;text-transform:uppercase;text-shadow:0 2px 6px #000,0 0 7px #000;
   pointer-events:none;opacity:0;
 }
-#shift-area.immersive-hud .desk-hit:focus-visible .tag,#shift-area.immersive-hud .desk-hit:hover .tag,#shift-area.immersive-hud .hud-fixture .tag {opacity:1}
+#shift-area.immersive-hud .desk-hit:focus-visible .tag,#shift-area.immersive-hud .desk-hit:hover .tag {opacity:1}
 #shift-area.immersive-hud .desk-hit .tag::after {content:"";position:absolute;left:50%;top:100%;height:7px;border-left:1px solid #d5c4b1a0}
 #shift-area.immersive-hud .desk-hit[data-object="lamp"] .tag {left:60%;bottom:88%}
 #shift-area.immersive-hud .desk-hit.hud-fixture {opacity:1}
-#shift-area.immersive-hud .desk-hit.hud-fixture:disabled .tag {opacity:.55}
+#shift-area.immersive-hud .desk-hit.hud-fixture:disabled .tag {opacity:0}
 #shift-area.immersive-hud .desk-inspection {
   --desk-top:max(112px,24%);
   z-index:9;left:var(--hud-margin);top:var(--desk-top);width:min(21rem,calc(100% - 2 * var(--hud-margin)));
@@ -1321,7 +1329,7 @@ function refreshShortcuts() {
   }
 }
 
-Object.assign(artSources,{"reception":"visual-renewal/reception.webp","receptionNight":"visual-renewal/reception-night.webp","feed6":"visual-renewal/feed6.webp","entrance":"visual-renewal/entrance.webp","feed7":"visual-renewal/feed7.webp","feed8":"visual-renewal/feed8.webp","feed9":"visual-renewal/feed9.webp","feed10":"visual-renewal/feed10.webp","feed11":"visual-renewal/feed11.webp","feed12":"visual-renewal/feed12.webp","feed13":"visual-renewal/feed13.webp","feed14":"visual-renewal/feed14.webp","actor5":"visual-renewal/actor5.webp","actor6":"visual-renewal/actor6.webp","actor7":"visual-renewal/actor7.webp","propphone":"visual-renewal/propphone.webp","propfolder":"visual-renewal/propfolder.webp","propphoto":"visual-renewal/propphoto.webp","propwatch":"visual-renewal/propwatch.webp","propkeys":"visual-renewal/propkeys.webp","propmug":"visual-renewal/propmug.webp"});
+Object.assign(artSources,{"reception":"visual-renewal/reception-desk-v2.webp","receptionNight":"visual-renewal/reception-desk-v2-night.webp","receptionLampOff":"visual-renewal/reception-desk-v2-lamp-off.webp","feed6":"visual-renewal/feed6.webp","entrance":"visual-renewal/entrance.webp","feed7":"visual-renewal/feed7.webp","feed8":"visual-renewal/feed8.webp","feed9":"visual-renewal/feed9.webp","feed10":"visual-renewal/feed10.webp","feed11":"visual-renewal/feed11.webp","feed12":"visual-renewal/feed12.webp","feed13":"visual-renewal/feed13.webp","feed14":"visual-renewal/feed14.webp","actor5":"visual-renewal/actor5.webp","actor6":"visual-renewal/actor6.webp","actor7":"visual-renewal/actor7.webp","propphone":"visual-renewal/propphone.webp","propfolder":"visual-renewal/propfolder.webp","propphoto":"visual-renewal/propphoto.webp","propwatch":"visual-renewal/propwatch.webp","propkeys":"visual-renewal/propkeys.webp","propmug":"visual-renewal/propmug.webp"});
 const rooms = [
   {name:'Pasillo', sign:'SALIDA', hue:111},
   {name:'Aula', sign:'2º B', hue:160},
@@ -1346,6 +1354,37 @@ const nightLength = 125;
 const byId = id => document.getElementById(id);
 const canvas = byId('scene');
 const ctx = canvas.getContext('2d');
+// Render at the displayed pixel density while every scene and hotspot keeps its
+// original 800 × 500 coordinate system. Cap allocation on large/retina screens.
+const sceneLogicalWidth = 800;
+const sceneLogicalHeight = 500;
+let sceneResizePending = true;
+let sceneResolutionDpr = 0;
+function requestSceneResize() { sceneResizePending = true; }
+function resizeSceneCanvas() {
+  const dpr = Math.min(2,Math.max(1,window.devicePixelRatio || 1));
+  if(!sceneResizePending && dpr===sceneResolutionDpr) return false;
+  // Layout size ignores the temporary scale of the monitor's opening animation.
+  const width = canvas.clientWidth, height = canvas.clientHeight;
+  if(!width || !height) return false;
+  sceneResizePending = false;
+  sceneResolutionDpr = dpr;
+  const scale = Math.min(mixPrefs.economy ? 1.5 : 2.4,
+    Math.max(1,Math.max(width/sceneLogicalWidth,height/sceneLogicalHeight)*dpr));
+  // Multiples of 8 × 5 preserve the intrinsic aspect ratio on every resize.
+  const units = Math.round(scale*100);
+  const pixelWidth = units*8, pixelHeight = units*5;
+  if(canvas.width===pixelWidth && canvas.height===pixelHeight) return false;
+  canvas.width = pixelWidth;
+  canvas.height = pixelHeight;
+  return true;
+}
+if(typeof ResizeObserver==='function') {
+  const sceneResizeObserver = new ResizeObserver(requestSceneResize);
+  sceneResizeObserver.observe(canvas);
+}
+window.addEventListener('resize',requestSceneResize);
+document.addEventListener('fullscreenchange',requestSceneResize);
 const cameraNumber = index => String(index >= 6 ? index-1 : index+1).padStart(2,'0');
 const cameras = rooms.map((room, index) => {
     if(index===DOOR) return null;
@@ -1820,6 +1859,9 @@ function draw(now=0) {
   const {room,elapsed,phase} = game;
   const time = phase==='paused' ? game.elapsed : now/1000;
   ctx.save();
+  ctx.setTransform(canvas.width/sceneLogicalWidth,0,0,canvas.height/sceneLogicalHeight,0,0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
   if(drawScare(now)) { ctx.restore(); return; }
   cameraMotion(room,now);
   if(room === game.fault && (phase === 'playing' || phase === 'paused')) {
@@ -3096,7 +3138,8 @@ function frame(now) {
   }
   lastFrame = now;
   if(!document.hidden && frontMode==='turn' && (!mixPrefs.economy || now>=completeRenderAt)) {
-    if(game.phase!=='paused') { draw(now); drawHudBackdrop(); }
+    const resized = resizeSceneCanvas();
+    if(game.phase!=='paused' || resized) { draw(now); drawHudBackdrop(); }
     completeRenderAt=now+1000/30;
   }
   if(now-lastPaint >= 100) {
@@ -3138,6 +3181,7 @@ function readMixer() {
 }
 
 function applyPreferences() {
+  requestSceneResize();
   reducedMotion=systemReducedMotion || mixPrefs.lowEffects;
   document.documentElement.dataset.lowEffects=String(reducedMotion);
   if(byId('warning-effects')) byId('warning-effects').checked=mixPrefs.lowEffects;
@@ -4719,7 +4763,7 @@ function updateShiftPacing() {
 
 
 const deskObjects=[
-  {id:'lamp',name:'Lámpara',box:[48,280,118,108],detail:'La pantalla verde deja una franja de luz sobre el escritorio.',action:'Apagar luz'},
+  {id:'lamp',name:'Lámpara',box:[48,280,118,108],detail:'Una lámpara de metal gastado ilumina los papeles del turno.',action:'Apagar luz'},
   {id:'phone',name:'Teléfono',box:[165,375,107,55],detail:'La recepción ha dejado una grabación para este turno.',action:'Reproducir mensaje'},
   {id:'folder',name:'Carpeta',box:[297,384,145,72],detail:'Expediente Elmore · Hoja de mantenimiento.',action:'Abrir expediente'},
   {id:'photo',name:'Fotografía',box:[452,388,78,56],detail:'La fotografía de la feria conserva marcas en el reverso.',action:'Girar foto'},
@@ -5017,7 +5061,9 @@ function drawDeskPreview() {
     return;
   }
   const scale=Math.min(192/w,88/h);
-  ink.drawImage(canvas,x,y,w,h,(216-w*scale)/2,(96-h*scale)/2,w*scale,h*scale);
+  const pixelX=canvas.width/sceneLogicalWidth, pixelY=canvas.height/sceneLogicalHeight;
+  ink.drawImage(canvas,x*pixelX,y*pixelY,w*pixelX,h*pixelY,
+    (216-w*scale)/2,(96-h*scale)/2,w*scale,h*scale);
 }
 
 
@@ -5053,18 +5099,23 @@ const renewalLook = {
   13:'brightness(.75) saturate(.61)',
   14:'brightness(.73) saturate(.77)'
 };
-const receptionDoor = [360,79,227,283];
-const receptionVent = [123,73,84,71];
+const receptionDoor = [359,78,235,330];
+const receptionVent = [121,76,86,68];
+const receptionDeskBack = 408;
 const shutterTextures = new Map();
 const monitorGlass = byId('monitor-glass');
 const restoredActors = [];
 const powerLabel = document.createElement('span');
-const scenePower = document.createElement('meter');
+const scenePower = document.createElement('div');
+scenePower.className = 'barrier-gauge';
 byId('security-power').append(powerLabel,scenePower);
-scenePower.max = 100;
-scenePower.low = 24;
-scenePower.optimum = 100;
+scenePower.setAttribute('role','meter');
+scenePower.setAttribute('aria-valuemin','0');
+scenePower.setAttribute('aria-valuemax','100');
+scenePower.setAttribute('aria-valuenow','100');
+scenePower.setAttribute('aria-valuetext','100 por ciento');
 scenePower.setAttribute('aria-label','Energía de barreras');
+scenePower.dataset.level = 'normal';
 
 for (const [room,stage] of Object.entries(surveillanceStage)) {
   cameraAnchors[room] = stage.anchor;
@@ -5079,7 +5130,7 @@ function coverPlate(ink, picture, width, height) {
 
 function drawRenewedPlate(ink, room, width, height) {
   if (room===OFFICE) {
-    ink.drawImage(art.reception,0,0,width,height);
+    ink.drawImage(deskLight ? art.reception : art.receptionLampOff,0,0,width,height);
     return;
   }
   if (room<4) {
@@ -5157,9 +5208,10 @@ function doorTexture(width,height,isVent) {
   const key = isVent ? 'vent' : 'door';
   if (shutterTextures.has(key)) return shutterTextures.get(key);
   const texture=document.createElement('canvas');
-  texture.width=width;
-  texture.height=height;
+  texture.width=width*2;
+  texture.height=height*2;
   const ink=texture.getContext('2d');
+  ink.scale(2,2);
   const pitch=isVent?9:18;
   ink.fillStyle='#192725';
   ink.fillRect(0,0,width,height);
@@ -5210,10 +5262,6 @@ function doorTexture(width,height,isVent) {
 function receptionShell(now) {
   updateReceptionLeaves(now);
   drawRenewedPlate(ctx,OFFICE,800,500);
-  if (!deskLight) {
-    catchLight(ctx,45,282,360,338,'#111817d9');
-    catchLight(ctx,89,421,275,126,'#101715a3');
-  }
   const spill = 1-leafVisual.door;
   if(spill<1) catchLight(ctx,480,425,247,83,'rgba(22,33,29,'+((1-spill)*.65)+')');
   if(game.fault!=null){
@@ -5233,7 +5281,7 @@ function paintReceptionLeaf(box, progress, vent=false) {
   const texture=doorTexture(w,h,vent);
   const leafX=vent ? x+w*(1-progress) : x;
   const leafY=vent ? y : y-h*(1-progress);
-  ctx.drawImage(texture,leafX,leafY);
+  ctx.drawImage(texture,leafX,leafY,w,h);
   if(!vent && progress<1){
     const seam=leafY+h;
     const edge=ctx.createLinearGradient(0,seam,0,seam+15);
@@ -5274,31 +5322,34 @@ function receptionActor(character,slot,count,time,lit) {
 }
 
 const tabletop = {
-  phone:{image:[127,351,106,82],shade:.88},
-  folder:{image:[247,390,144,51],shear:-.36,slope:.035,shade:.85},
-  photo:{image:[418,400,79,47],shear:-.21,slope:-.052,shade:.76},
-  watch:{image:[535,352,81,56],shade:.69},
-  keys:{image:[553,424,79,26],shear:.24,slope:-.05,shade:.76},
-  mug:{image:[674,350,79,76],shade:.72}
+  phone:{image:[121,387,94,77],shade:1},
+  folder:{image:[220,432,141,45],shade:1},
+  photo:{image:[393,438,83,44],shade:1},
+  watch:{image:[523,390,79,55],shade:1},
+  keys:{image:[544,451,77,32],shade:1},
+  mug:{image:[655,391,74,68],shade:1}
 };
 const deskLayers = new Map();
 const deskLayerTop = 340;
 
 function deskInteractionBounds(id) {
-  if(id==='lamp') return [3,172,111,219];
+  if(id==='lamp') return [0,233,124,213];
   const {image:[x,y,w,h],shear=0,slope=0}=tabletop[id];
   const left=x+Math.min(0,shear*h);
   const top=y+Math.min(0,slope*w);
   const height=h+Math.abs(slope*w);
-  const paddingY=Math.max(3,(55-height)/2);
+  const paddingY=Math.max(3,(42-height)/2);
   return [left-5,top-paddingY,w+Math.abs(shear*h)+10,height+paddingY*2];
 }
 
 function drawPropPreview(ink,id,x,y,w,h) {
-  const picture=art['prop'+id];
-  const s=Math.min(w/picture.width,h/picture.height);
-  const width=picture.width*s, height=picture.height*s;
-  ink.drawImage(picture,x+(w-width)/2,y+h-height,width,height);
+  // Inspect the same photographed object that is visible on the new desk.
+  const picture=art.reception;
+  const [sx,sy,sw,sh]=tabletop[id].image;
+  const scale=Math.min(w/sw,h/sh);
+  const width=sw*scale, height=sh*scale;
+  ink.drawImage(picture,sx*picture.width/800,sy*picture.height/500,
+    sw*picture.width/800,sh*picture.height/500,x+(w-width)/2,y+h-height,width,height);
 }
 
 function drawDeskLayer(lampOn) {
@@ -5326,23 +5377,44 @@ function drawDeskLayer(lampOn) {
   return surface;
 }
 
+// Repaint only the physical foreground, so characters stay behind the desk
+// until the rush. The props are part of the high-resolution plate, not sprites.
+function drawReceptionForegroundPlate(ink,picture) {
+  ink.save();
+  ink.beginPath();
+  ink.rect(0,receptionDeskBack,800,500-receptionDeskBack);
+  const silhouettes=[
+    [[254,338],[330,332],[341,403],[331,424],[269,425]],
+    [[122,406],[133,394],[171,388],[204,393],[214,409],[206,424],[208,463],[143,464],[123,456]],
+    [[527,403],[542,391],[586,395],[600,402],[601,433],[592,442],[525,437]],
+    [[657,401],[665,394],[687,391],[704,395],[713,407],[725,410],[729,424],[723,435],[712,437],[704,456],[666,458]]
+  ];
+  for(const points of silhouettes){
+    points.forEach(([x,y],i)=>i ? ink.lineTo(x,y) : ink.moveTo(x,y));
+    ink.closePath();
+  }
+  ink.clip();
+  ink.drawImage(picture,0,0,800,500);
+  ink.restore();
+}
+
 function receptionForeground() {
   paintReceptionLeaf(receptionDoor,leafVisual.door);
   paintReceptionLeaf(receptionVent,leafVisual.vent,true);
-  drawHudFixtures(ctx,deskLight);
-  ctx.drawImage(drawDeskLayer(deskLight),0,deskLayerTop);
+  drawReceptionForegroundPlate(ctx,deskLight ? art.reception : art.receptionLampOff);
   if(game.callUntil>game.elapsed) {
-    catchLight(ctx,209,397,9,7,'#eb995c95');
-    ctx.fillStyle='#ffb879';
-    ctx.fillRect(208,396,2,2);
+    catchLight(ctx,201,414,5,4,'#c28f5966');
+    ctx.fillStyle='#d5ac78';
+    ctx.fillRect(200,413,1.3,1.3);
   }
   ctx.save();
-  ctx.translate(553,387);
-  ctx.rotate(.075);
-  inkMessage(byId('clock').textContent||'00:00',0,0,'#efbd76',11);
+  ctx.translate(559,424);
+  ctx.rotate(.055);
+  ctx.textAlign='center';
+  inkMessage(byId('clock').textContent||'00:00',0,0,'#d7bc87',9.5);
   ctx.restore();
   if(game.night>=4 && game.phase!=='ready')
-    inkMessage(game.night>=6?'SALIDA · 06:00':'PROYECTO MARGEN',269,420,'#38291f',10);
+    inkMessage(game.night>=6?'SALIDA · 06:00':'PROYECTO MARGEN',246,450,'#4d3927',8.5);
 }
 
 function restoredDeskPreview() {
@@ -5383,7 +5455,9 @@ function restoredDeskPreview() {
   }
   if(id==='lamp'){
     const scale=Math.min(190/w,90/h);
-    ink.drawImage(canvas,x,y,w,h,(216-w*scale)/2,(96-h*scale)/2,w*scale,h*scale);
+    const pixelX=canvas.width/sceneLogicalWidth, pixelY=canvas.height/sceneLogicalHeight;
+    ink.drawImage(canvas,x*pixelX,y*pixelY,w*pixelX,h*pixelY,
+      (216-w*scale)/2,(96-h*scale)/2,w*scale,h*scale);
   }else drawPropPreview(ink,id,17,5,182,85);
   if(id==='watch'){
     ink.fillStyle='#ffd28c';
@@ -5408,7 +5482,13 @@ function updateMonitorSkin() {
   const fault=String(game.fault!=null);
   if(breaker.dataset.fault!==fault) breaker.dataset.fault=fault;
   const value=game.power??100;
-  if(scenePower.value!==value) scenePower.value=value;
+  const percentage=Math.ceil(clamp(value,0,100));
+  if(scenePower.getAttribute('aria-valuenow')!==String(percentage)) {
+    scenePower.setAttribute('aria-valuenow',String(percentage));
+    scenePower.setAttribute('aria-valuetext',percentage+' por ciento');
+    scenePower.style.setProperty('--barrier-level',percentage+'%');
+    scenePower.dataset.level=percentage<=20?'critical':percentage<=40?'low':'normal';
+  }
 }
 
 function cinematicEntrance(t) {
@@ -5443,11 +5523,11 @@ const hudPositions = {
 };
 const hudShortRoomNames = {4:'Oficina',6:'Bibliot.',12:'Profes.',13:'Conducto',14:'Sin reg.'};
 const hudFixtures = [
-  {id:'monitorProp',box:[266,286,83,91],text:'Monitor',key:' ',action:()=>toggleHudMonitor()},
-  {id:'bellProp',box:[467,359,43,38],text:'Timbre',key:'t',action:()=>{toggleHudMonitor();alertPlayer('Selecciona la cámara antes de usar el timbre.');}},
-  {id:'lightProp',box:[397,363,65,31],text:'Linterna',key:'l',action:()=>byId('light').click()},
-  {id:'doorProp',box:[622,198,36,45],text:'Puerta',key:'q',action:()=>byId('security-door').click()},
-  {id:'phoneProp',box:[151,433,69,26],text:'Recepción',key:'v',action:readCall}
+  {id:'monitorProp',box:[251,329,92,98],text:'Monitor',key:' ',action:()=>toggleHudMonitor()},
+  {id:'bellProp',box:[459,404,45,34],text:'Timbre',key:'t',action:()=>{toggleHudMonitor();alertPlayer('Selecciona la cámara antes de usar el timbre.');}},
+  {id:'lightProp',box:[375,400,67,35],text:'Linterna',key:'l',action:()=>byId('light').click()},
+  {id:'doorProp',box:[626,204,29,33],text:'Puerta',key:'q',action:()=>byId('security-door').click()},
+  {id:'phoneProp',box:[154,418,38,28],text:'Recepción',key:'v',action:readCall}
 ];
 let hudMounted=false;
 let hudRoom=null;
@@ -6444,7 +6524,7 @@ const profiles=Object.freeze([
  {id:6,name:'Nicole',style:'Avance decidido',gait:1.72,steps:6,sway:.70,peek:.07,hold:.06,weight:.80,head:.5,volume:.83},
  {id:7,name:'Richard',style:'Pasos pesados y ventilación',gait:.64,steps:3,sway:.50,peek:.15,hold:.12,weight:1,head:.4,volume:1}
 ].map(Object.freeze));
-const rooms=Object.freeze({0:{name:'Pasillo',anchor:[437,352,131],entry:420,mask:[[0,327],[102,327],[158,400],[179,500],[0,500]]},1:{name:'Aula',anchor:[435,387,145],entry:392,mask:[[537,425],[621,376],[800,349],[800,500],[529,500]]},2:{name:'Gimnasio',anchor:[495,388,137],entry:665},3:{name:'Escalera',anchor:[608,345,120],entry:540,mask:[[0,271],[80,333],[259,456],[308,500],[0,500]]},4:{name:'Conserjería',anchor:[473,361,197],entry:473,clip:[360,79,227,283]},5:{name:'Acceso',anchor:[473,361,197],entry:473,clip:[360,79,227,283]},6:{name:'Biblioteca',anchor:[438,383,154],entry:449,mask:[[0,283],[181,287],[288,329],[226,500],[0,500]]},7:{name:'Cafetería',anchor:[460,365,136],entry:411,mask:[[0,141],[288,131],[377,168],[360,244],[84,500],[0,500]]},8:{name:'Baños',anchor:[459,385,146],entry:447,mask:[[0,194],[245,193],[237,240],[120,300],[0,298]]},9:{name:'Despacho',anchor:[421,372,157],entry:397,mask:[[152,244],[626,244],[624,412],[168,412]]},10:{name:'Almacén',anchor:[448,394,145],entry:419,mask:[[0,311],[85,315],[163,403],[209,500],[0,500]]},11:{name:'Patio',anchor:[475,379,138],entry:392},12:{name:'Sala de profesores',anchor:[480,393,141],entry:407,mask:[[218,221],[413,220],[470,280],[452,351],[246,349],[181,299]]},13:{name:'Ventilación',anchor:[428,349,109],entry:403},14:{name:'Habitación secreta',anchor:[463,375,148],entry:442}});
+const rooms=Object.freeze({0:{name:'Pasillo',anchor:[437,352,131],entry:420,mask:[[0,327],[102,327],[158,400],[179,500],[0,500]]},1:{name:'Aula',anchor:[435,387,145],entry:392,mask:[[537,425],[621,376],[800,349],[800,500],[529,500]]},2:{name:'Gimnasio',anchor:[495,388,137],entry:665},3:{name:'Escalera',anchor:[608,345,120],entry:540,mask:[[0,271],[80,333],[259,456],[308,500],[0,500]]},4:{name:'Conserjería',anchor:[473,361,197],entry:473,clip:[359,78,235,330]},5:{name:'Acceso',anchor:[473,361,197],entry:473,clip:[359,78,235,330]},6:{name:'Biblioteca',anchor:[438,383,154],entry:449,mask:[[0,283],[181,287],[288,329],[226,500],[0,500]]},7:{name:'Cafetería',anchor:[460,365,136],entry:411,mask:[[0,141],[288,131],[377,168],[360,244],[84,500],[0,500]]},8:{name:'Baños',anchor:[459,385,146],entry:447,mask:[[0,194],[245,193],[237,240],[120,300],[0,298]]},9:{name:'Despacho',anchor:[421,372,157],entry:397,mask:[[152,244],[626,244],[624,412],[168,412]]},10:{name:'Almacén',anchor:[448,394,145],entry:419,mask:[[0,311],[85,315],[163,403],[209,500],[0,500]]},11:{name:'Patio',anchor:[475,379,138],entry:392},12:{name:'Sala de profesores',anchor:[480,393,141],entry:407,mask:[[218,221],[413,220],[470,280],[452,351],[246,349],[181,299]]},13:{name:'Ventilación',anchor:[428,349,109],entry:403},14:{name:'Habitación secreta',anchor:[463,375,148],entry:442}});
 const graph=Object.freeze([[5,1,2,6,9],[0,3,7],[0,3,8,11],[1,2,10,12],[0],[0,13],[0,10],[1,8],[2,7,9],[0,8,13],[3,6,14],[2,12],[3,11,14],[5,9],[10,12]]);
 function profile(id){return profiles[id]||profiles[0]}
 function connected(from,to){return from===to||Boolean(graph[from]?.includes(to))}
@@ -6472,7 +6552,7 @@ function pose(input){const {actor,room,time,office=false,slot=0,count=1,reduced=
  const idle=reduced?0:(actor.id===1&&!office?0:1);
  const recoil=kind==='retreat'&&moving&&!reduced?f:0;
  const phase=!moving?'idle':leaving?'exit':u<peek?'peek':u>1-hold?'threshold':'approach';
- return {id:actor.id,name:p.name,room,phase,x,feet,height,alpha,stride,idle,recoil,direction:(Math.sign(center-entry)||1)*(leaving?-1:1),gait:p.gait,weight:p.weight,head:p.head,lean:reduced?0:p.sway*Math.sin(time*p.gait*TAU)*stride,progress:f,depth:v,vent,clip:office?(vent?[123,73,84,71]:[360,79,227,283]):null,portalClip: moving&&u<peek&&Array.isArray(portal?.clip)?portal.clip:null,filter:office?(lit?'brightness(1.05) saturate(.86)':fault?'brightness(.54) saturate(.65)':'brightness(.73) saturate(.75)'):null};
+ return {id:actor.id,name:p.name,room,phase,x,feet,height,alpha,stride,idle,recoil,direction:(Math.sign(center-entry)||1)*(leaving?-1:1),gait:p.gait,weight:p.weight,head:p.head,lean:reduced?0:p.sway*Math.sin(time*p.gait*TAU)*stride,progress:f,depth:v,vent,clip:office?(vent?[121,76,86,68]:[359,78,235,330]):null,portalClip: moving&&u<peek&&Array.isArray(portal?.clip)?portal.clip:null,filter:office?(lit?'brightness(1.05) saturate(.86)':fault?'brightness(.54) saturate(.65)':'brightness(.73) saturate(.75)'):null};
 }
 // Only use a calibrated, decorative portal; a locked security barrier belongs to the engine.
 function portalPose({actor,room,time,portal}){if(!portal||portal.security||!actor?.motion)return null;const m=actor.motion;if(!Number.isFinite(m.start)||!Number.isFinite(m.duration)||m.duration<=0||!Number.isFinite(time))return null;if(m.to!==room&&m.from!==room)return null;const f=clamp((time-m.start)/m.duration);if(f>=1||!connected(m.from,m.to))return null;const p=profile(actor.id);const open=smooth(f/Math.max(.09,p.peek));const close=1-smooth((f-.72)/.28);return {opening:clamp(open*close),side:portal.side==='right'?'right':'left',phase:f<p.peek?'opening':f>.72?'closing':'open'};}
@@ -6993,11 +7073,11 @@ function blackoutPose(t, state) {
   const approach = blackoutSegment(t,.75,profile.dark);
   const rush = blackoutSegment(t,attack,hit);
   let x = lerp(645,570,approach);
-  let feet = lerp(365,509,approach);
+  let feet = lerp(365,receptionDeskBack*blackoutHeight/500+2,approach);
   let height = lerp(72,360,approach);
   if (id === 7) {
     x = lerp(228,440,approach);
-    feet = lerp(205,530,approach);
+    feet = lerp(205,receptionDeskBack*blackoutHeight/500+20,approach);
     height = lerp(62,350,approach);
   } else if (id === 5) {
     x = lerp(635,540,approach);
@@ -7094,9 +7174,8 @@ function drawBlackoutCamera(state,t,power) {
 function drawBlackoutDesk(power) {
   ctx.save();
   ctx.scale(blackoutWidth/800,blackoutHeight/500);
-  ctx.filter = 'brightness('+lerp(.46,1,power)+') saturate('+lerp(.56,1,power)+')';
-  drawHudFixtures(ctx,false);
-  ctx.drawImage(drawDeskLayer(false),0,deskLayerTop);
+  ctx.filter = 'brightness(.67) saturate(.82)';
+  drawReceptionForegroundPlate(ctx,art.receptionNight);
   ctx.restore();
 }
 
@@ -7109,16 +7188,18 @@ function drawBlackoutApproach(state,pose,t) {
   const spill = Math.pow(Math.max(0,Math.sin(approach*3.1*Math.PI)),2);
   const light = lerp(.12+spill*.065,1.03,reveal)*(.7+.3*pose.rush);
 
-  if (!inVent && t < attack && pose.feet < 514) {
+  const deskEdge = receptionDeskBack*blackoutHeight/500;
+  if (!inVent && t < attack && pose.feet < deskEdge+7) {
     const spread = pose.height*(id === 7 ? .31 : .23);
     catchLight(ctx,pose.x,pose.feet-1,spread,spread*.24,
       'rgba(0,0,0,'+entry*.64+')');
   }
   ctx.save();
-  if (inVent || (t < attack && pose.feet >= 500)) {
+  if (inVent || (t < attack && pose.feet >= deskEdge)) {
     ctx.beginPath();
-    if (inVent) ctx.rect(167,98,124,111);
-    else ctx.rect(0,0,blackoutWidth,507);
+    if (inVent) ctx.rect(receptionVent[0]*blackoutWidth/800,receptionVent[1]*blackoutHeight/500,
+      receptionVent[2]*blackoutWidth/800,receptionVent[3]*blackoutHeight/500);
+    else ctx.rect(0,0,blackoutWidth,deskEdge);
     ctx.clip();
   }
   ctx.globalAlpha = entry*lerp(.38,1,reveal);

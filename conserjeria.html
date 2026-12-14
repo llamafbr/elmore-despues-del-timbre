@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0a">
+<meta name="description" content="Vista previa visual de la nueva conserjería de Después del timbre. Mesa más compacta y tres estados de iluminación.">
+<title>Conserjería 3.9 · Después del timbre</title>
+<style>
+:root{color-scheme:dark;--ink:#e7dfd4;--muted:#a59b90;--red:#a63d32;--paper:#c5baa8}
+*{box-sizing:border-box}
+body{margin:0;background:#090a0a;color:var(--ink);font:15px/1.5 Arial,sans-serif}
+main{width:min(1160px,calc(100% - 48px));margin:0 auto;padding:36px 0 28px}
+header{margin-bottom:23px}
+.eyebrow{margin:0 0 8px;color:#b27668;font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+h1{margin:0;font:normal clamp(30px,5vw,62px)/1.02 Impact,'Arial Narrow',Arial,sans-serif;letter-spacing:.035em;text-transform:uppercase;text-shadow:0 2px 0 #000}
+.edition{display:block;margin-top:8px;color:#b6aa9b;font:600 10px/1.4 Arial,sans-serif;letter-spacing:.28em}
+.intro{margin:15px 0 0;color:var(--muted);font-size:14px}
+.scene{position:relative;container-type:inline-size;isolation:isolate;width:100%;aspect-ratio:8/5;margin:0;overflow:hidden;background:#020303;box-shadow:0 14px 50px #0005}
+.plate{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .28s ease;pointer-events:none}
+.plate.is-active{opacity:1}
+.energy{position:absolute;z-index:2;top:5%;left:3.5%;width:140px;text-shadow:0 2px 6px #000}
+#security-power{margin:0;color:#d2c8b7;font:600 clamp(8px,.67vw,10px)/1.2 monospace;letter-spacing:.12em;white-space:nowrap;font-variant-numeric:tabular-nums;text-transform:uppercase}
+#security-power .barrier-gauge{--barrier-level:100%;position:relative;display:block;width:min(100%,112px);height:2px;margin:8px 0 0;color:#c5baa8;background:repeating-linear-gradient(90deg,#c5baa82b 0 calc(10% - 3px),transparent calc(10% - 3px) 10%)}
+#security-power .barrier-gauge::after{content:"";position:absolute;inset:0;opacity:.72;background:repeating-linear-gradient(90deg,currentColor 0 calc(10% - 3px),transparent calc(10% - 3px) 10%);clip-path:inset(0 calc(100% - var(--barrier-level)) 0 0);transition:clip-path .18s linear,color .25s ease}
+#security-power .barrier-gauge[data-level="low"]{color:#c3a079}
+#security-power .barrier-gauge[data-level="critical"]{color:#ce7564}
+.desk-clock{position:absolute;z-index:1;left:69.875%;top:84.8%;transform:translate(-50%,-82%) rotate(3.15deg);color:#d7bc87;font:600 1.18cqw/1 monospace;letter-spacing:0;white-space:nowrap;pointer-events:none}
+.scene[data-light="dark"] .desk-clock{visibility:hidden}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-top:16px}
+.lighting,.actions{display:flex;gap:clamp(12px,2.1vw,28px);align-items:center;flex-wrap:wrap}
+button,.play{position:relative;display:inline-block;border:0;border-radius:0;padding:9px 0 10px;background:transparent;color:#a89f95;font:700 11px/1.3 Arial,sans-serif;letter-spacing:.075em;text-decoration:none;text-transform:uppercase;cursor:pointer;min-height:36px}
+button::after,.play::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:linear-gradient(90deg,#b64b3c,transparent);transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
+button:hover,.play:hover,button[aria-pressed="true"]{color:#f0e5d8}
+button:hover::after,.play:hover::after,button[aria-pressed="true"]::after{transform:scaleX(1)}
+.play{color:#d8cab9}
+button:focus-visible,.play:focus-visible,input:focus-visible{outline:1px solid #d6bdad;outline-offset:5px}
+.settings{display:flex;justify-content:space-between;align-items:center;gap:15px 30px;flex-wrap:wrap;margin-top:13px;padding-top:13px;border-top:1px solid #bba99519}
+.barrier-control{display:flex;align-items:center;gap:13px;color:#b6aa9b;font-size:11px}
+.barrier-control label{white-space:nowrap}
+.barrier-control output{min-width:36px;text-align:right;font-variant-numeric:tabular-nums;color:#d2c8b7}
+input[type="range"]{appearance:none;-webkit-appearance:none;width:clamp(100px,18vw,200px);height:18px;margin:0;background:transparent;cursor:pointer;accent-color:#bca68c}
+input[type="range"]::-webkit-slider-runnable-track{height:2px;background:#75695b}
+input[type="range"]::-moz-range-track{height:2px;background:#75695b}
+input[type="range"]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:10px;height:10px;margin-top:-4px;border:0;border-radius:50%;background:#c9b9a2}
+input[type="range"]::-moz-range-thumb{width:10px;height:10px;border:0;border-radius:50%;background:#c9b9a2}
+.keys{margin:0;color:#817a71;font-size:11px}
+.keys span{color:#b4a797}
+.status{min-height:17px;margin:11px 0 0;color:#a89f95;font-size:11px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+#review:fullscreen{display:flex;flex-direction:column;justify-content:center;align-items:center;background:#050606;padding:16px 24px;overflow:auto}
+#review:fullscreen .scene{flex:none;width:min(100%,calc((100dvh - 165px) * 1.6))}
+#review:fullscreen .toolbar,#review:fullscreen .settings,#review:fullscreen .status{width:min(1160px,100%)}
+@media(max-width:600px){main{width:calc(100% - 24px);padding-top:23px}header{margin-bottom:18px}.intro{font-size:12px}.toolbar{gap:8px;margin-top:10px}.lighting{width:100%;justify-content:space-between;gap:8px}.actions{width:100%;justify-content:space-between}.settings{gap:13px;margin-top:8px}.barrier-control{width:100%}input[type="range"]{flex:1;width:auto}.energy{width:112px}.keys{font-size:10px}#review:fullscreen{padding:10px}#review:fullscreen .scene{width:min(100%,calc((100dvh - 230px) * 1.6))}}
+@media(prefers-reduced-motion:reduce){.plate,button::after,.play::after,#security-power .barrier-gauge::after{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Vista previa visual</p>
+    <h1>Después del timbre<span class="edition">Conserjería 3.9</span></h1>
+    <p class="intro">Mesa más compacta. El pasillo vuelve a dominar la escena.</p>
+  </header>
+  <section id="review" aria-label="Vista previa interactiva de la conserjería">
+    <figure class="scene" id="scene" data-light="on" aria-describedby="scene-caption">
+      <img class="plate is-active" data-state="on" src="visual-renewal/reception-desk-v2.webp" width="1586" height="992" alt="Conserjería renovada: mesa compacta, objetos desgastados y pasillo iluminado al fondo." decoding="async" fetchpriority="high">
+      <img class="plate" data-state="hall" src="visual-renewal/reception-desk-v2-lamp-off.webp" width="1586" height="992" alt="La misma conserjería con la lámpara apagada y la luz del pasillo al fondo." aria-hidden="true" decoding="async">
+      <img class="plate" data-state="dark" src="visual-renewal/reception-desk-v2-night.webp" width="1586" height="992" alt="La misma conserjería durante un apagón, con el escritorio y el pasillo apenas visibles." aria-hidden="true" decoding="async">
+      <div class="energy">
+        <div id="security-power"><span id="power-label">Barreras · 100 %</span><div class="barrier-gauge" id="power-gauge" role="meter" aria-label="Energía de barreras" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100 por ciento" data-level="normal"></div></div>
+      </div>
+      <span class="desk-clock" aria-hidden="true">00:00</span>
+      <figcaption class="sr-only" id="scene-caption">Vista previa visual. Cambia la iluminación con los controles situados debajo de la imagen.</figcaption>
+    </figure>
+    <div class="toolbar">
+      <div class="lighting" role="group" aria-label="Iluminación de la conserjería">
+        <button type="button" data-light="on" aria-pressed="true" aria-keyshortcuts="1">Luz encendida</button>
+        <button type="button" data-light="hall" aria-pressed="false" aria-keyshortcuts="2">Solo pasillo</button>
+        <button type="button" data-light="dark" aria-pressed="false" aria-keyshortcuts="3">Apagón</button>
+      </div>
+      <div class="actions">
+        <button type="button" id="fullscreen" aria-pressed="false">Pantalla completa</button>
+        <a class="play" href="jugar.html?v=desk-v2">Jugar a la Beta 3.9 ↗</a>
+      </div>
+    </div>
+    <div class="settings">
+      <div class="barrier-control">
+        <label for="barrier-level">Estado de las barreras</label>
+        <input id="barrier-level" type="range" min="0" max="100" value="100" step="1" aria-valuetext="100 por ciento">
+        <output for="barrier-level" id="barrier-value">100 %</output>
+      </div>
+      <p class="keys"><span>1</span> Luz encendida &nbsp;·&nbsp; <span>2</span> Solo pasillo &nbsp;·&nbsp; <span>3</span> Apagón</p>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite">Luz encendida.</p>
+  </section>
+</main>
+<script>
+'use strict';
+const scene=document.getElementById('scene');
+const review=document.getElementById('review');
+const lightButtons=Array.from(document.querySelectorAll('button[data-light]'));
+const plates=Array.from(document.querySelectorAll('.plate'));
+const status=document.getElementById('status');
+const labels={on:'Luz encendida.',hall:'Solo pasillo. La lámpara está apagada.',dark:'Apagón. El reloj permanece apagado.'};
+function setLight(state){
+  if(!Object.hasOwn(labels,state))return;
+  scene.dataset.light=state;
+  for(const plate of plates){const active=plate.dataset.state===state;plate.classList.toggle('is-active',active);plate.setAttribute('aria-hidden',String(!active));}
+  for(const button of lightButtons)button.setAttribute('aria-pressed',String(button.dataset.light===state));
+  status.textContent=labels[state];
+}
+for(const button of lightButtons)button.addEventListener('click',()=>setLight(button.dataset.light));
+document.addEventListener('keydown',event=>{
+  if(event.ctrlKey||event.metaKey||event.altKey||event.repeat||/^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)||event.target.isContentEditable)return;
+  const state={'1':'on','2':'hall','3':'dark'}[event.key];
+  if(state){event.preventDefault();setLight(state);}
+});
+const slider=document.getElementById('barrier-level');
+const gauge=document.getElementById('power-gauge');
+function setPower(){
+  const value=Math.max(0,Math.min(100,Number(slider.value)));
+  document.getElementById('power-label').textContent='Barreras · '+value+' %';
+  document.getElementById('barrier-value').textContent=value+' %';
+  slider.setAttribute('aria-valuetext',value+' por ciento');
+  gauge.setAttribute('aria-valuenow',String(value));
+  gauge.setAttribute('aria-valuetext',value+' por ciento');
+  gauge.style.setProperty('--barrier-level',value+'%');
+  gauge.dataset.level=value<=20?'critical':value<=40?'low':'normal';
+}
+slider.addEventListener('input',setPower);
+setPower();
+const fullscreen=document.getElementById('fullscreen');
+fullscreen.hidden=!document.fullscreenEnabled||typeof review.requestFullscreen!=='function';
+fullscreen.addEventListener('click',async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await review.requestFullscreen();}
+  catch{status.textContent='Tu navegador no ha podido abrir esta vista a pantalla completa.';}
+});
+document.addEventListener('fullscreenchange',()=>fullscreen.setAttribute('aria-pressed',String(document.fullscreenElement===review)));
+</script>
+</body>
+</html>
