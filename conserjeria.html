@@ -20,6 +20,8 @@ h1{margin:0;font:normal clamp(30px,5vw,62px)/1.02 Impact,'Arial Narrow',Arial,sa
 .plate{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .28s ease;pointer-events:none}
 .plate.is-active{opacity:1}
 .door-layer{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.monitor-layer{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.scene[data-light="dark"] .monitor-layer{opacity:0}
 .energy{position:absolute;z-index:2;top:5%;left:3.5%;width:140px;text-shadow:0 2px 6px #000}
 #security-power{margin:0;color:#d2c8b7;font:600 clamp(8px,.67vw,10px)/1.2 monospace;letter-spacing:.12em;white-space:nowrap;font-variant-numeric:tabular-nums;text-transform:uppercase}
 #security-power .barrier-gauge{--barrier-level:100%;position:relative;display:block;width:min(100%,112px);height:2px;margin:8px 0 0;color:#c5baa8;background:repeating-linear-gradient(90deg,#c5baa82b 0 calc(10% - 3px),transparent calc(10% - 3px) 10%)}
@@ -72,6 +74,7 @@ input[type="range"]::-moz-range-thumb{width:10px;height:10px;border:0;border-rad
       <img class="plate is-active" data-state="on" src="visual-renewal/reception-desk-v2.webp" width="1586" height="992" alt="Conserjería renovada: mesa compacta, objetos desgastados y pasillo iluminado al fondo." decoding="async" fetchpriority="high">
       <img class="plate" data-state="hall" src="visual-renewal/reception-desk-v2-lamp-off.webp" width="1586" height="992" alt="La misma conserjería con la lámpara apagada y la luz del pasillo al fondo." aria-hidden="true" decoding="async">
       <img class="plate" data-state="dark" src="visual-renewal/reception-desk-v2-night.webp" width="1586" height="992" alt="La misma conserjería durante un apagón, con el escritorio y el pasillo apenas visibles." aria-hidden="true" decoding="async">
+      <canvas class="monitor-layer" id="monitor-preview" width="800" height="500" aria-hidden="true"></canvas>
       <canvas class="door-layer" id="door-preview" width="1600" height="1000" aria-hidden="true"></canvas>
       <div class="energy">
         <div id="security-power"><span id="power-label">Barreras · 100 %</span><div class="barrier-gauge" id="power-gauge" role="meter" aria-label="Energía de barreras" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100 por ciento" data-level="normal"></div></div>
@@ -114,6 +117,44 @@ const slider=document.getElementById('barrier-level');
 const gauge=document.getElementById('power-gauge');
 const doorButton=document.getElementById('door-toggle');
 const doorInk=document.getElementById('door-preview').getContext('2d');
+// Keep the inspection page in sync with the live game's powered CRT.
+const monitorInk=document.getElementById('monitor-preview').getContext('2d');
+const monitorFeed=new Image();
+function drawPreviewMonitor(){
+  monitorInk.clearRect(0,0,800,500);
+  if(!monitorFeed.naturalWidth || scene.dataset.light==='dark')return;
+  const {x,y,w,h}=scene.dataset.light==='on'
+    ?{x:264,y:349.1,w:64.3,h:42.6}:{x:269.7,y:353.7,w:64.6,h:43.8};
+  monitorInk.save();
+  monitorInk.beginPath();
+  monitorInk.moveTo(x+5,y+1);
+  monitorInk.quadraticCurveTo(x+w*.52,y-1,x+w-5,y+1);
+  monitorInk.quadraticCurveTo(x+w,y+2,x+w,y+7);
+  monitorInk.lineTo(x+w,y+h-6);
+  monitorInk.quadraticCurveTo(x+w,y+h,x+w-7,y+h);
+  monitorInk.quadraticCurveTo(x+w*.5,y+h+1,x+5,y+h);
+  monitorInk.quadraticCurveTo(x,y+h,x,y+h-6);
+  monitorInk.lineTo(x,y+7);
+  monitorInk.quadraticCurveTo(x,y+2,x+5,y+1);
+  monitorInk.clip();
+  monitorInk.fillStyle='#09282c';monitorInk.fillRect(x,y,w,h);
+  monitorInk.filter='grayscale(.45) sepia(.30) hue-rotate(127deg) saturate(.90) brightness(.96) contrast(1.37)';
+  monitorInk.drawImage(monitorFeed,x-.5,y-.5,w+1,h+1);
+  monitorInk.filter='none';
+  monitorInk.fillStyle='rgba(13,71,77,.18)';monitorInk.fillRect(x,y,w,h);
+  const halo=monitorInk.createRadialGradient(x+w/2,y+h/2,1,x+w/2,y+h/2,w*.68);
+  halo.addColorStop(0,'rgba(72,194,179,.10)');halo.addColorStop(1,'rgba(0,8,11,.60)');
+  monitorInk.fillStyle=halo;monitorInk.fillRect(x,y,w,h);
+  monitorInk.fillStyle='rgba(6,23,26,.14)';
+  for(let scan=y+1;scan<y+h;scan+=2.6)monitorInk.fillRect(x,scan,w,.5);
+  monitorInk.fillStyle='#baf7dd';monitorInk.font='bold 5px monospace';
+  monitorInk.fillText('CAM 01',x+3,y+7.5);
+  monitorInk.textAlign='right';monitorInk.font='4.4px monospace';monitorInk.fillText('00:00',x+w-3,y+7.5);
+  monitorInk.restore();
+}
+monitorFeed.addEventListener('load',drawPreviewMonitor);
+monitorFeed.src='visual-renewal/camera-hd-0.webp';
+
 const doorBox=[359,78,235,330];
 const doorPictures={on:new Image(),hall:new Image()};
 const doorTextures=new Map();
@@ -198,7 +239,7 @@ function setLight(state){
   for(const plate of plates){const active=plate.dataset.state===state;plate.classList.toggle('is-active',active);plate.setAttribute('aria-hidden',String(!active));}
   for(const button of lightButtons)button.setAttribute('aria-pressed',String(button.dataset.light===state));
   if(state==='dark')setDoor(false,false);
-  refreshDoorButton();drawPreviewDoor();
+  refreshDoorButton();drawPreviewDoor();drawPreviewMonitor();
   status.textContent=labels[state];
 }
 for(const button of lightButtons)button.addEventListener('click',()=>setLight(button.dataset.light));
