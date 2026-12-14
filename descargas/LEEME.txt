@@ -34,3 +34,19 @@ cámara, según las reglas de la campaña.
 Actualización del HUD
 La conserjería y las cámaras llenan el ancho en panorámico. La puerta se
 acciona en su pulsador original. El selector indica cuándo se abre cada canal.
+
+THEY ARE ALIVE
+La compilación incluye la renovación visual de los ocho animatrónicos.
+El archivo INFORME.md detalla el alcance y las pruebas. Las capturas son del
+render integrado en el juego. La carpeta integracion contiene el módulo
+original, el adaptador y los cambios de compilación sobre el proyecto base.
+
+Audio de linterna y menús
+La linterna reproduce los dos MP3 originales al encenderse y al terminar el
+destello. Las opciones de los menús tienen sonidos distintos para el cursor
+y la pulsación. Los cuatro efectos se regulan en Ajustes > Sonido > Efectos.
+
+Sustos e inspección del escritorio
+Los dos sonidos de susto empiezan en el impacto del ataque. El nivel es más
+alto y se puede regular en Ajustes > Sonido > Sustos. La ventana de inspección
+se abre debajo del indicador de barreras y se sigue cerrando con Esc.
