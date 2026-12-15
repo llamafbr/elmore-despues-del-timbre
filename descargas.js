@@ -85,15 +85,17 @@ async function makeOfflineZip(files) {
   return new Blob([...local,...directory,end], {type:'application/zip'});
 }
 
-const versionQuery = '?v=beta-3.10';
-const archivePrefix = 'Elmore-Beta-3.10-Camaras-HD';
+const versionQuery = '?v=beta-3.10.1';
+const archivePrefix = 'Elmore-Beta-3.10.1-Monitor-CRT';
 
 async function loadGameFiles() {
   const [html, manifestText] = await Promise.all([
     responseFor('jugar.html'+versionQuery).then(response => response.text()),
     responseFor('visual-renewal/assets.json'+versionQuery).then(response => response.text())
   ]);
+  if (!html.includes('id="desk-crt-live"')) throw new Error('La versión descargable todavía no contiene el monitor CRT.');
   const visualAssets = [...Object.values(JSON.parse(manifestText)), 'cinematic-hall.webp'];
+  if (!visualAssets.includes('camera-hd-0.webp')) throw new Error('Falta el recurso de cámara del CRT.');
   const paths = [...sharedAssets, ...visualAssets.map(name => 'visual-renewal/'+name)];
   const assets = await Promise.all(paths.map(async name => [
     name, new Uint8Array(await responseFor(name+versionQuery).then(response => response.arrayBuffer()))
@@ -104,8 +106,10 @@ async function loadGameFiles() {
 async function assembleOffline() {
   const {html, assets} = await loadGameFiles();
   const replacements = await Promise.all(assets.map(async ([name, bytes]) => [
-    JSON.stringify(name), JSON.stringify(await dataURL(bytes,fileTypes[name.split('.').at(-1)]))
+    name, await dataURL(bytes,fileTypes[name.split('.').at(-1)])
   ]));
+  // Embed references in JavaScript strings, HTML attributes AND CSS url('...').
+  // Replacing raw asset paths avoids leaving the CRT background unbundled offline.
   const portable = replacements.reduce((page,[resource,embedded]) => page.replaceAll(resource,embedded), html);
   const helpers = await Promise.all(offlineFiles.map(async name => [
     name, new Uint8Array(await responseFor('descargas/'+name+versionQuery).then(response => response.arrayBuffer()))
