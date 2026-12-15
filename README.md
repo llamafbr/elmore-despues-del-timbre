@@ -1,8 +1,8 @@
-# DESPUÉS DEL TIMBRE · Beta 3.15.0 · LOS SIETE RECUERDOS DAÑADOS
+# DESPUÉS DEL TIMBRE · Beta 3.15.1 · LOS SIETE RECUERDOS DAÑADOS
 
 ## Finales de noche — TV vintage y siete recuerdos dañados
 
-La Beta 3.15.0 conserva **el reloj cinematográfico 05:59→06:00 y seis campanadas profundas**. Después se enciende una **televisión de madera sobre la mesa de la conserjería apagada**. La escena está construida sobre el fondo original de Elmore y utiliza un CRT curvado con reflejos y botones. La pantalla es real e interactiva: no se trata de una imagen fija.
+La Beta 3.15.1 conserva **el reloj cinematográfico 05:59→06:00 y seis campanadas profundas**. Después se enciende una **televisión de madera sobre la mesa de la conserjería apagada**. La escena está construida sobre el fondo original de Elmore y utiliza un CRT curvado con reflejos y botones. La pantalla es real e interactiva: no se trata de una imagen fija.
 
 Cada noche presenta un minijuego **de mecánica diferente**, manteniendo la identidad retro: 1) Detrás del horario, laberinto original con sombras y fotografía; 2) Asistencia, sigilo y búsqueda de nombres con Darwin; 3) Papel cuadriculado, espejos con Anais; 4) Sellado, reconstrucción de documentos; 5) Páginas arrancadas, ritmo y silencios; 6) Hoja suelta, grabaciones de cámaras; 7) Margen interior, habitación de escape y pistas de los seis archivos anteriores.
 
@@ -20,7 +20,7 @@ El primer turno dura dos minutos y medio. Puedes aprender a desviar a Gumball, v
 
 Nicole y el payaso pueden romper la puerta. Cada encuentro hace una sola tirada del 30 % si llegan a golpear la hoja cerrada. El motor se rearma a los seis segundos. La luz repele al payaso y también a Nicole cuando ha roto la hoja. Los demás actores tienen respuestas propias al timbre y a la linterna.
 
-## Roturas cinematográficas realistas — Beta 3.15.0
+## Roturas cinematográficas realistas — Beta 3.15.1
 
 **Corrección de diciembre:** eliminados el zigzag luminoso de la puerta, las marcas verticales sobre el rostro del Payaso y los recuadros decorativos que no encajaban con la perspectiva. Se conservan las texturas fotográficas, las abolladuras, el polvo y los restos metálicos.
 
@@ -44,7 +44,7 @@ Al activar **Esconderse bajo la mesa** durante el encuentro de Brown, aparece un
 - Durante la animación se detienen el reloj de juego, la batería y la IA enemiga. La pausa y el sonido respetan los ajustes; al acabar se llama a la misma retirada y guardado originales.
 - Si faltan recursos, se vuelve al escondite funcional anterior sin perder la partida. Se conservan las partidas guardadas de versiones previas.
 
-La escena se carga solo cuando hace falta mediante `underdesk-integration.js`. Los recursos V4 se incluyen en el ZIP offline y en el paquete web de la Beta 3.15.0.
+La escena se carga solo cuando hace falta mediante `underdesk-integration.js`. Los recursos V4 se incluyen en el ZIP offline y en el paquete web de la Beta 3.15.1.
 
 ## Ocho encuentros rediseñados
 
@@ -69,17 +69,17 @@ Juego gratuito de terror y supervivencia de Rubén’s Team Games.
 
 ## Descargar la versión actual
 
-**[Descargas de la Beta 3.15.0 para Windows, Linux y web](https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.15.0#descargas)**
+**[Descargas de la Beta 3.15.1 para Windows, Linux y web](https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.15.1#descargas)**
 
 En la página de descargas puedes elegir:
 
-- **ZIP offline · 3.15.0:** incluye el juego completo sin conexión, todos sus gráficos y sonidos, las instrucciones y los lanzadores de Windows y Linux. Extrae el ZIP antes de abrirlo.
-- **ZIP web · 3.15.0:** incluye el juego y sus recursos para alojarlo en un servidor web.
+- **ZIP offline · 3.15.1:** incluye el juego completo sin conexión, todos sus gráficos y sonidos, las instrucciones y los lanzadores de Windows y Linux. Extrae el ZIP antes de abrirlo.
+- **ZIP web · 3.15.1:** incluye el juego y sus recursos para alojarlo en un servidor web.
 
-Los paquetes se preparan desde la versión publicada. Sus nombres incluyen `Beta-3.15.0`.
+Los paquetes se preparan desde la versión publicada. Sus nombres incluyen `Beta-3.15.1`.
 Los archivos `.exe` y `.AppImage` conservados en la raíz corresponden a ediciones anteriores.
 
-**[Jugar en el navegador](https://llamafbr.github.io/elmore-despues-del-timbre/jugar.html?v=beta-3.15.0)** · **[Probar la nueva conserjería](https://llamafbr.github.io/elmore-despues-del-timbre/conserjeria.html?v=beta-3.15.0)**
+**[Jugar en el navegador](https://llamafbr.github.io/elmore-despues-del-timbre/jugar.html?v=beta-3.15.1)** · **[Probar la nueva conserjería](https://llamafbr.github.io/elmore-despues-del-timbre/conserjeria.html?v=beta-3.15.1)**
 
 ## Novedades de la Beta 3.10.3
 
