@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img"><defs>
+<linearGradient id="wood" x1="0" x2="1" y2="1"><stop stop-color="#251510"/><stop offset=".48" stop-color="#3b241b"/><stop offset="1" stop-color="#100c0b"/></linearGradient>
+<linearGradient id="paper" x1="0" x2=".8" y2="1"><stop stop-color="#f0ddba"/><stop offset=".48" stop-color="#dcc59f"/><stop offset="1" stop-color="#bca17c"/></linearGradient>
+<linearGradient id="dark" x1="0" x2="1" y2="1"><stop stop-color="#222b2c"/><stop offset="1" stop-color="#070b0b"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#db7150" stop-opacity=".85"/><stop offset="1" stop-color="#58150c" stop-opacity="0"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="12" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".10"/></feComponentTransfer></filter>
+<filter id="shadow"><feDropShadow dx="7" dy="13" stdDeviation="13" flood-opacity=".5"/></filter>
+<pattern id="crt" height="7" width="7" patternUnits="userSpaceOnUse"><rect width="7" height="3" fill="#060809" opacity=".32"/></pattern>
+</defs><rect width="960" height="640" fill="url(#wood)"/>
+<g transform="rotate(1 488 311)" filter="url(#shadow)">
+<rect x="78" y="39" width="818" height="555" fill="#c0ab85" stroke="#8e765d" stroke-width="5"/>
+<rect x="116" y="75" width="742" height="483" fill="none" stroke="#6e5f4d" stroke-width="2"/>
+<text x="139" y="121" fill="#48566a" font-family="Georgia,serif" font-size="29" >PLAN DE EVACUACIÓN · PLANTA BAJA</text>
+<line x1="140" y1="173" x2="829" y2="173" stroke="#54667a" stroke-width="2"/><line x1="140" y1="234" x2="829" y2="234" stroke="#54667a" stroke-width="2"/><line x1="140" y1="295" x2="829" y2="295" stroke="#54667a" stroke-width="2"/><line x1="140" y1="356" x2="829" y2="356" stroke="#54667a" stroke-width="2"/><line x1="140" y1="417" x2="829" y2="417" stroke="#54667a" stroke-width="2"/><line x1="140" y1="478" x2="829" y2="478" stroke="#54667a" stroke-width="2"/>
+<line x1="141" y1="167" x2="141" y2="521" stroke="#54667a" stroke-width="2"/><line x1="227" y1="167" x2="227" y2="521" stroke="#54667a" stroke-width="2"/><line x1="313" y1="167" x2="313" y2="521" stroke="#54667a" stroke-width="2"/><line x1="399" y1="167" x2="399" y2="521" stroke="#54667a" stroke-width="2"/><line x1="485" y1="167" x2="485" y2="521" stroke="#54667a" stroke-width="2"/><line x1="571" y1="167" x2="571" y2="521" stroke="#54667a" stroke-width="2"/><line x1="657" y1="167" x2="657" y2="521" stroke="#54667a" stroke-width="2"/><line x1="743" y1="167" x2="743" y2="521" stroke="#54667a" stroke-width="2"/><line x1="829" y1="167" x2="829" y2="521" stroke="#54667a" stroke-width="2"/>
+<rect x="147" y="196" width="230" height="126" fill="none" stroke="#374e6d" stroke-width="8"/>
+<rect x="400" y="195" width="192" height="185" fill="none" stroke="#374e6d" stroke-width="8"/>
+<rect x="616" y="197" width="173" height="128" fill="none" stroke="#374e6d" stroke-width="8"/>
+<rect x="475" y="399" width="305" height="108" fill="none" stroke="#374e6d" stroke-width="8"/>
+<path d="M181 265 L280 265 L280 365 L503 365 L503 464 L691 464" stroke="#a73d32" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="27 11"/>
+<rect x="693" y="406" width="98" height="93" fill="#a34d3d50" stroke="#b4473b" stroke-width="6"/>
+<line x1="713" y1="422" x2="775" y2="483" stroke="#ad3c33" stroke-width="8"/><line x1="775" y1="422" x2="713" y2="483" stroke="#ad3c33" stroke-width="8"/>
+<text x="687" y="394" fill="#a53b32" font-family="Georgia,serif" font-size="19" >ANEXO 00</text>
+<text x="150" y="543" fill="#4d596a" font-family="Georgia,serif" font-size="18" >COPIA 2 / PASILLO NO REGISTRADO</text>
+</g>
+<rect width="960" height="640" filter="url(#grain)" opacity=".34" pointer-events="none"/></svg>
