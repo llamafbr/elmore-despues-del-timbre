@@ -31,7 +31,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      # Verifica HUD CRT aprobado, mando fisico de ampliacion, icono, siete recuerdos, audio original y ZIP offline/web.
+      # Verifica puente 06:00 v7, HUD CRT aprobado, mandos, icono, recuerdos y ZIP offline/web.
       - name: Validar versión
         run: |
           [[ "$ELMORE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
