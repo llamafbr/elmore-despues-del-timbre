@@ -1,5 +1,9 @@
 # DESPUÉS DEL TIMBRE · Beta 3.12.0
 
+## Las siete cintas retro después de las 06:00
+
+Tras sobrevivir a una noche de campaña aparece el reloj 06:00 con seis campanadas y, después, una cinta jugable exclusiva de esa noche: 1) La lista de ausentes (laberinto), 2) El pasillo prohibido (sigilo), 3) El reloj detenido (mecánica), 4) La llamada perdida (radio), 5) Rebobinar (memoria), 6) El parte censurado (deducción), 7) La salida imposible (corredores conectados). Cada cinta contiene un fragmento narrativo; al completarla se regresa al desenlace cinematográfico ya existente. Se puede saltar la cinta sin perder el progreso de la noche. Acceso directo de prueba: `night-minigames.html?night=1` (cambiar del 1 al 7).
+
 ## Una campaña que sube de dificultad
 
 El primer turno dura dos minutos y medio. Puedes aprender a desviar a Gumball, vigilar a Darwin y esconderte de Brown con tiempo entre avisos. Las noches siguientes incorporan animatrónicos, comprimen las pausas, adelantan las averías y reducen las reservas. [Ver la progresión noche a noche](FICHAS_ANIMATRONICOS.md#progresión-y-guardados).
