@@ -1,4 +1,4 @@
-# Fichas de vigilancia · Beta 3.11.1
+# Fichas de vigilancia · Beta 3.11.2
 
 El aviso de vigilancia identifica la amenaza activa y la respuesta disponible. Los ocho motivos se sintetizan dentro del juego y usan el mezclador de efectos. Los tiempos se miden en segundos de juego y se detienen mientras se consulta un expediente.
 
@@ -30,7 +30,18 @@ Nicole y el payaso comprueban la rotura tras 1,1 segundos de contacto con la hoj
 
 ## Progresión y guardados
 
-- Cinco animatrónicos pueden actuar en la primera noche. Anais se incorpora en la segunda, y Nicole y Richard en la quinta. El turno reduce gradualmente los tiempos de patrulla y recuperación y mantiene al menos 3,6 segundos entre encuentros resueltos.
+| Noche | Duración | Nuevas presiones |
+| --- | --- | --- |
+| 1 | 2:30 | Gumball, Darwin y Brown. Primer aviso tras la llamada, descansos largos y circuito estable. |
+| 2 | 3:00 | Se incorporan Anais y Larry. Primera avería programada y defensa con lámpara y circuito. |
+| 3 | 3:25 | Se incorpora el payaso. Dos averías y menos tiempo entre avisos. |
+| 4 | 3:50 | Los seis animatrónicos vuelven antes y se programan tres averías. |
+| 5 | 4:20 | Se incorporan Nicole y Richard. Hay que atender el acceso principal, el conducto y el teléfono. |
+| 6 | 4:55 | Los ocho animatrónicos patrullan más deprisa. Cuatro averías y una reposición programada. |
+| 7 | 5:30 | Los avisos dejan el menor margen y se programan cinco averías. Dos timbres y dos destellos al empezar. |
+
+La nueva progresión se aplica al iniciar un turno de campaña. Los turnos anteriores recuperan su reloj, su duración y su ritmo original, y los modos extra conservan sus propias reglas.
+
 - El motor escalona los ataques que requieren una respuesta. Si agotas los avisos o la linterna, el equipo recupera un uso de emergencia tras cuatro segundos de la amenaza correspondiente. Abrir ambos cierres recarga la reserva de las barreras hasta el 18 %.
 - Los desafíos sin timbre y sin linterna desactivan a Gumball y al payaso respectivamente. Se conservan el resto de restricciones del desafío.
 - Los turnos anteriores recuperan su reloj, cámara, pruebas y recursos. Las amenazas que estaban en el umbral pasan al último tramo de la ruta para que su primer aviso pueda recibirse con la defensa nueva. En la 3.11.0 también se guardan el encuentro activo, el progreso de su defensa y el estado de la lámpara.

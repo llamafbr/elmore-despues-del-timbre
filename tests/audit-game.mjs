@@ -17,7 +17,7 @@ for(const [i,s] of getScript(site).entries())new vm.Script(s,{filename:'web:inli
 for(const name of ['descargas.js','galeria.js','expedientes-web.js','hero-figure-motion.js','hero-motion.js'])
  new vm.Script(await fs.readFile(path.join(root,name),'utf8'),{filename:name});
 assert.match(game,/id="desk-crt-live"/,'Falta el CRT encendido en el juego');
-assert.match(site,/Beta 3.11.1/,'Version del sitio desfasada');
+assert.match(site,/Beta 3.11.2/,'Version del sitio desfasada');
 for(const [name,file] of Object.entries(manifest)){
  assert.ok(existsSync(path.join(root,'visual-renewal',file)),name+' falta del manifiesto');
 }
@@ -82,12 +82,12 @@ try{
    await page.locator('#case-close').click();
    assert.equal(await page.locator('#case-file').evaluate(el=>el.classList.contains('is-open')),false);
    assert.equal(await page.locator('#case-open').getAttribute('aria-expanded'),'false');
-   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.11.1"]'])
+   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.11.2"]'])
      assert.ok(await page.locator(selector).count()>0,selector+' ausente');
    const siteVersion=await page.locator('#version').innerText();
    assert.match(siteVersion,/Ocho formas de sobrevivir/i);
    const downloadText=await page.locator('#descargas').innerText();
-   assert.match(downloadText,/3.11.1/);
+   assert.match(downloadText,/3.11.2/);
    assert.match(downloadText,/expedientes/i);
   });
  await run('Expedientes de la web accesibles en movil',async()=>{
@@ -454,17 +454,25 @@ try{
    for(let night=1;night<=7;night++){
     if(loreDialog.open)loreDialog.close();
     showFront('turn');selectedNight=night;startShift();
+    const initialStock=game.bells;
     game.charges=game.bells=0;
     const met=new Set(),routes=game.cast.map(()=>new Set());
     let last=null;
+    const starts=[];
     for(let i=0;i<game.duration*5+5 && game.phase==='playing';i++){
      advance(.2);
      if(game.phase!=='playing')break;
      game.cast.forEach(actor=>routes[actor.id].add(actor.room));
      const actor=activeEncounter();
      if(last && !actor && game.doorClosed)toggleBarrier(false);
+     if(actor && actor!==last)starts.push([actor.id,actor.started,actor.nextMove-actor.started]);
      last=actor;
-     if(!actor)continue;
+     if(!actor){
+      if(game.fault!=null){
+       switchRoom(OFFICE);refresh();byId('breaker').click();
+      }
+      continue;
+     }
      met.add(actor.id);
      const age=game.elapsed-actor.started;
      if(age<1)continue;
@@ -476,25 +484,40 @@ try{
      if(!control || actor.id===5&&!deskLight || actor.id===6&&game.doorClosed)continue;
      byId(control).click();
     }
-    reports.push({night,phase:game.phase,attacker:game.attacker?.name,met:[...met],routes:routes.map(r=>r.size)});
+    reports.push({night,phase:game.phase,attacker:game.attacker?.name,met:[...met],routes:routes.map(r=>r.size),starts,initialStock,timedFaults:game.nextFault,duration:game.duration});
    }
    return reports;
   });
   for(const report of results)assert.equal(report.phase,'won',JSON.stringify(report));
-  assert.equal(new Set(results.flatMap(r=>r.met)).size,8);
+  assert.deepEqual(results.map(r=>r.met.length),[3,5,6,6,8,8,8]);
+  const first=results[0];
+  assert.equal(first.duration,150);
+  assert.deepEqual(first.met,[0,1,2]);
+  assert.ok(first.starts.length>=4 && first.starts.length<=6,JSON.stringify(first.starts));
+  assert.ok(first.starts[0][1]>=20,JSON.stringify(first.starts[0]));
+  assert.equal(first.timedFaults,0);
+  const beats=[0,...first.starts.map(([,at])=>at),first.duration];
+  assert.ok(beats.slice(1).every((at,i)=>at-beats[i]<=40),JSON.stringify(beats));
+  for(let i=1;i<results.length;i++){
+   const prev=results[i-1],next=results[i];
+   assert.ok(next.starts.length/next.duration>prev.starts.length/prev.duration,
+     JSON.stringify(results.map(r=>[r.starts.length,r.duration])));
+   assert.ok(next.timedFaults>=prev.timedFaults,JSON.stringify(results.map(r=>r.timedFaults)));
+   assert.ok(next.initialStock<=prev.initialStock);
+  }
   assert.ok(results.at(-1).routes.every(count=>count>1),JSON.stringify(results.at(-1)));
-  console.log('Recorridos y defensas:',JSON.stringify(results));
+  console.log('Progresión:',JSON.stringify(results.map(r=>({noche:r.night,segundos:r.duration,encuentros:r.starts.length,fallos:r.timedFaults,reserva:r.initialStock}))));
  });
  await run('Migración del turno 3.10.3, lámpara y sabotaje de Larry guardados',async()=>{
   const result=await page.evaluate(()=>{
    showFront('turn');selectedNight=1;startShift();
-   game.elapsed=24;delete game.encounterVersion;
+   game.elapsed=24;game.shiftPacing=1;game.duration=240;delete game.encounterVersion;
    game.cast[4].room=DOOR;
    game.cast[4].nextMove=game.elapsed+.1;
    writeCheckpoint(true);
    checkpoint=readCheckpoint();
    prepareTurn(1,true);
-   const migration=game.elapsed===24 && game.cast[4].room===0 && game.cast[4].nextMove>game.elapsed && game.encounterVersion===2;
+   const migration=game.elapsed===24 && game.duration===240 && currentCampaignPacing()===null && game.cast[4].room===0 && game.cast[4].nextMove>game.elapsed && game.encounterVersion===2;
    toggleDeskLight();
    for(let i=0;i<20;i++)advance(.2);
    beginEncounter(game.cast[3]);
@@ -572,7 +595,7 @@ try{
   await page.locator('#download-offline').click();
   const item=await promise;
   const name=item.suggestedFilename();
-  assert.ok(name.includes('3.11.1'),name);
+  assert.ok(name.includes('3.11.2'),name);
   const target=path.join(process.cwd(),'qa-offline.zip');
   await item.saveAs(target);
   const bytes=await fs.readFile(target);

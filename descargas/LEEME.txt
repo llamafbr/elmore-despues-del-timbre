@@ -1,4 +1,4 @@
-DESPUÉS DEL TIMBRE · Beta 3.11.1
+DESPUÉS DEL TIMBRE · Beta 3.11.2
 Rubén’s Team Games
 
 CONTENIDO DEL ZIP OFFLINE
@@ -28,7 +28,12 @@ en la misma ruta. El navegador asocia los datos al perfil y la ubicación
 del juego. Las partidas de la web y de un archivo local tienen ubicaciones
 distintas y no se trasladan automáticamente entre ambas.
 
-NOVEDADES DE LA BETA 3.11.1
+NOVEDADES DE LA BETA 3.11.2
+El primer turno dura 2:30 y presenta a Gumball, Darwin y Brown. A partir
+de la segunda noche llegan más animatrónicos, averías más frecuentes,
+menos descanso entre avisos y menos reservas. Los turnos ya guardados
+conservan su duración y su ritmo.
+
 Los ocho animatrónicos tienen señales y respuestas diferentes. Si no
 reconoces un ruido, lee el aviso de vigilancia en pantalla.
 
@@ -57,4 +62,4 @@ el turno. Los rótulos del juego muestran tus atajos actuales, incluidos
 los que hayas personalizado en Ajustes.
 
 VERSIÓN PUBLICADA Y DESCARGAS
-https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.11.1#descargas
+https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.11.2#descargas

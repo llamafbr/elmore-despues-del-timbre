@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101311">
-<title>Después del timbre · El instituto de noche · Beta 3.11.1</title>
+<title>Después del timbre · El instituto de noche · Beta 3.11.2</title>
 <style>
 :root{color-scheme:dark;--ink:#eeece0;--quiet:#aab1a9;--line:#343f37;--signal:#c7e38b;--warn:#ffab87;--panel:#171d18}
 *{box-sizing:border-box}
@@ -3160,9 +3160,11 @@ function updateCircuit() {
     tone(370,.19,.04,'triangle');
     tone(510,.19,.04,'triangle',.15);
   }
-  const next = nights[game.night].faults[game.nextFault];
+  const pacing=currentCampaignPacing();
+  const next=(pacing?.faults??nights[game.night].faults)[game.nextFault];
+  const clock=pacing?game.elapsed/game.duration:timelineTime();
   const threat=activeEncounter();
-  if(!next || game.fault !== null || timelineTime() < next[0] ||
+  if(!next || game.fault !== null || clock<next[0] ||
     (threat?.id===1 && threat.room===next[1]) || threat?.id===3) return;
   game.fault = next[1];
   game.nextFault++;
@@ -4207,7 +4209,8 @@ function playEncounterCue(id,level=1) {
 }
 
 function beginEncounter(actor) {
-  if(activeEncounter() || game.elapsed<(game.lastEncounterEnd??-10)+3.6){
+  const spacing=currentCampaignPacing()?.spacing??3.6;
+  if(activeEncounter() || game.elapsed<(game.lastEncounterEnd??-20)+spacing){
     actor.nextMove=game.elapsed+.8;
     return;
   }
@@ -4875,6 +4878,7 @@ function drawMaintenanceManual() {
   const notes=[
     ['Puerta','q','Nicole golpea el cierre. Baja la puerta solo mientras dure el ataque.'],
     ['Conducto','f','Sellar la rejilla consume energía. Cuando Richard dé cuatro notas, completa la cuenta con el cinco en el teléfono.'],
+    ['Progresión',null,'El primer turno tiene tres amenazas y margen para aprender. Después se suman rutas, averías y ataques más seguidos.'],
     ['Batería',null,'En los turnos nuevos, la puerta gasta 1,25 % por segundo y el conducto 0,95 %. Los cierres se abren al llegar a cero. La reserva se recarga hasta el 18 % con ambos abiertos.']
   ];
   for(const [name,key,description] of notes) {
@@ -5189,9 +5193,21 @@ endings.truth.scenes.splice(2,0,['Registro de seguridad · Sala técnica',
 
 
 
-const shiftLengths=[0,240,255,270,285,300,315,330];
+// Arrival slots are in shift seconds. Faults and restocks are fractions of a shift.
+const campaignPacing=[
+  {duration:150, arrivals:[10,29,60,null,null,null,null,null], spacing:14, warning:6, patrol:1.04, recovery:1.38, stock:6, reserves:[.44,.76], faults:[]},
+  {duration:180, arrivals:[10,23,48,80,null,58,null,null], spacing:11, warning:4, patrol:.99, recovery:1.60, stock:6, reserves:[.44,.76], faults:[[.54,1]]},
+  {duration:205, arrivals:[9,19,40,63,104,51,null,null], spacing:8, warning:3, patrol:.95, recovery:1.25, stock:5, reserves:[.42,.74], faults:[[.32,2],[.71,1]]},
+  {duration:230, arrivals:[8,17,32,49,82,42,null,null], spacing:6, warning:1, patrol:.90, recovery:1.1, stock:4, reserves:[.43,.77], faults:[[.23,3],[.53,0],[.82,1]]},
+  {duration:260, arrivals:[7,15,28,44,74,37,93,131], spacing:4.8, warning:0, patrol:.84, recovery:1, stock:4, reserves:[.47,.80], faults:[[.20,0],[.47,2],[.75,3]]},
+  {duration:295, arrivals:[6,13,22,36,64,31,77,105], spacing:3.6, warning:-1, patrol:.78, recovery:.87, stock:3, reserves:[.60], faults:[[.17,1],[.39,3],[.64,2],[.83,6]]},
+  {duration:330, arrivals:[5,11,18,29,52,25,61,83], spacing:2.6, warning:-3, patrol:.72, recovery:.75, stock:2, reserves:[.66], faults:[[.12,3],[.31,0],[.49,2],[.68,6],[.86,13]]}
+];
+function currentCampaignPacing() {
+  return game.shiftPacing===2?campaignPacing[game.night-1]:null;
+}
 const openingSignals=[
-  'Un pupitre cruje en el aula. La oficina está despejada.',
+  'Cruje un pupitre en el aula. Si oyes tres golpes, abre una cámara y usa su timbre.',
   'La cámara del gimnasio recoge dos pasos y vuelve al silencio.',
   'Se oye el llavero del director al fondo de la escalera.',
   'El indicador cambia un instante. Todavía no hay nadie en el marco.',
@@ -5200,31 +5216,26 @@ const openingSignals=[
   'La cámara sin número se enciende y vuelve a negro.'
 ];
 const pacingActors=[
-  {offset:0,pace:1.04,warning:13,retreat:34},
-  {offset:20,pace:.93,warning:12,retreat:31},
-  {offset:43,pace:1.12,warning:10,retreat:37},
-  {offset:66,pace:1.08,warning:12,retreat:34},
-  {offset:96,pace:1.10,warning:14,retreat:40},
-  {offset:21,pace:1.21,warning:12,retreat:35},
-  {offset:77,pace:1.03,warning:14,retreat:41},
-  {offset:101,pace:.92,warning:15,retreat:37}
+  {pace:1.04,warning:13,retreat:34},
+  {pace:.93,warning:12,retreat:31},
+  {pace:1.12,warning:10,retreat:37},
+  {pace:1.08,warning:12,retreat:34},
+  {pace:1.10,warning:14,retreat:40},
+  {pace:1.21,warning:12,retreat:35},
+  {pace:1.03,warning:14,retreat:41},
+  {pace:.92,warning:15,retreat:37}
 ];
 
 function setupShiftPacing() {
   if(game.extra) return;
-  game.shiftPacing=1;
-  game.duration=shiftLengths[game.night];
-  const opening=42-(game.night-1)*2;
+  game.shiftPacing=2;
+  const pacing=currentCampaignPacing();
+  game.duration=pacing.duration;
+  game.charges=game.bells=pacing.stock;
   for(const actor of game.cast){
-    if(actor.arrival>=nights[game.night].duration){
-      actor.arrival=game.duration+1;
-      actor.nextMove=actor.arrival;
-      continue;
-    }
-    const profile=pacingActors[actor.id];
-    actor.arrival=opening+profile.offset;
+    actor.arrival=pacing.arrivals[actor.id]??game.duration+1;
     actor.nextMove=actor.arrival;
-    actor.warning=profile.warning+(game.night<=2?3:0);
+    actor.warning=pacingActors[actor.id].warning+pacing.warning;
   }
   game.reserveStage=0;
 }
@@ -5237,13 +5248,13 @@ function patrolDelay(actor,base=actor.pace) {
   if(!game.shiftPacing) return base-game.elapsed*.021-(game.night===2?.35:0);
   const fraction=game.elapsed/game.duration;
   const profile=pacingActors[actor.id];
-  const nightFactor=1-(game.night-1)*.025;
+  const nightFactor=currentCampaignPacing()?.patrol??1-(game.night-1)*.025;
   return Math.max(4,base*profile.pace*nightFactor*(1.79-fraction*.81));
 }
 
 function recoveryDelay(actor,legacy) {
   if(!game.shiftPacing) return legacy;
-  return pacingActors[actor.id].retreat*(1.30-game.elapsed/game.duration*.36);
+  return pacingActors[actor.id].retreat*(1.30-game.elapsed/game.duration*.36)*(currentCampaignPacing()?.recovery??1);
 }
 
 function updateShiftPacing() {
@@ -5254,7 +5265,9 @@ function updateShiftPacing() {
     if(!nearby().length) alertPlayer(openingSignals[game.night-1]);
     grit(.024,.68,315,-.36);
   }
-  const stage=fraction>=.85 && game.night>=5?3:fraction>=.67?2:fraction>=.36?1:0;
+  const pacing=currentCampaignPacing();
+  const stage=pacing?pacing.reserves.filter(mark=>fraction>=mark).length:
+    fraction>=.85 && game.night>=5?3:fraction>=.67?2:fraction>=.36?1:0;
   if(stage>(game.reserveStage??0)){
     game.reserveStage=stage;
     game.charges=Math.min(6,game.charges+2);
