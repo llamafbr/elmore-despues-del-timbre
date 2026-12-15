@@ -1,4 +1,4 @@
-DESPUÉS DEL TIMBRE · Beta 3.10.1
+DESPUÉS DEL TIMBRE · Beta 3.10.2
 Rubén’s Team Games
 
 CONTENIDO DEL ZIP OFFLINE
@@ -28,7 +28,7 @@ en la misma ruta. El navegador asocia los datos al perfil y la ubicación
 del juego. Las partidas de la web y de un archivo local tienen ubicaciones
 distintas y no se trasladan automáticamente entre ambas.
 
-NOVEDADES DE LA BETA 3.10.1
+NOVEDADES DE LA BETA 3.10.2
 - Trece fondos de cámara en alta resolución, con las mismas salas,
   encuadres y mobiliario.
 - Luces semiapagadas y sombras locales para reforzar el ambiente de terror.
@@ -51,4 +51,11 @@ el turno. Los rótulos del juego muestran tus atajos actuales, incluidos
 los que hayas personalizado en Ajustes.
 
 VERSIÓN PUBLICADA Y DESCARGAS
-https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.10.1#descargas
+https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.10.2#descargas
+
+CORRECCIONES DE ESTABILIDAD BETA 3.10.2
+- Se comprueban los datos de personajes y animaciones al recuperar un turno.
+- Las estadísticas incompletas o corruptas se recuperan con valores válidos.
+- El sonido se activa sin esperar a la decodificación de los efectos opcionales.
+- Pulsar rápidamente el botón de audio respeta la última elección.
+- Los ZIP offline y web han pasado una comprobación automática de integridad.

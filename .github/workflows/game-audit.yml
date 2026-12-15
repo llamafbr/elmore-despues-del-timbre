@@ -2,6 +2,7 @@ name: Auditoria del juego
 on:
   push:
     branches:
+      - main
       - audit/qa-3-10-1
   workflow_dispatch:
 permissions:
