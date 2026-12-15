@@ -168,7 +168,7 @@ body:has(#arcade:not([hidden]))>.topbar,body:has(#arcade:not([hidden])) #app>.to
  <div class="btn-group res-actions content"><button class="btn primary" id="result-next">PREVISUALIZAR SIGUIENTE NOCHE</button><button class="btn ghost" id="result-retry">VOLVER A LA CINTA</button><button class="btn ghost" id="result-home">SELECCIONAR NOCHE</button></div>
  <div class="content aftertext">PROTOTIPO INDEPENDIENTE PARA TU APROBACIÓN · NO SE HA INTEGRADO AL JUEGO PUBLICADO. Los archivos recuperados se guardan únicamente en esta demo de navegador.</div>
 </section>
-</div><script>(()=>{'use strict';
+</div><script src="campanada-original.js?v=1"></script><script>(()=>{'use strict';
 const episodes=[{"title": "Detrás del horario", "place": "Conserjería · 1998", "intro": "El turno termina. Una fotografía aparece debajo del horario.", "quote": "«Si vuelvo, dime que Darwin ya salió».", "body": "Tres rostros fueron recortados de una fotografía. Hay una anotación en el reverso que nadie recuerda haber escrito.", "clues": ["FOTOGRAFÍA", "RECORTE", "REVERSO"], "avatar": "GUARDIA", "enemy": "LA SOMBRA", "colors": ["#13302d", "#487165", "#edc799"], "hint": "Sigue los tres trozos del retrato y busca la salida. Los pasos se detienen cuando tú te detienes.", "seed": 101}, {"title": "Asistencia", "place": "Aula 2-B", "intro": "El registro de asistencia aparece reimpreso a las seis.", "quote": "«Traslado voluntario».", "body": "Las iniciales M. V., T. A. y A. S. permanecen en la lista, pero los pupitres nunca fueron vaciados.", "clues": ["M. V.", "T. A.", "A. S."], "avatar": "DARWIN", "enemy": "EL REGISTRO", "colors": ["#292d38", "#5f6c81", "#e8b48e"], "hint": "Los nombres se encuentran en corredores separados. Algo vigila las casillas tachadas.", "seed": 211}, {"title": "Papel cuadriculado", "place": "Gimnasio", "intro": "La cinta del gimnasio reproduce un segundo que no existía.", "quote": "«Si ves 7400, el espejo es parte de la pista».", "body": "El número 7400 se refleja como un fotograma perdido: 0047. Anais dejó la pista antes de que borraran la grabación.", "clues": ["7400", "ESPEJO", "0047"], "avatar": "ANAIS", "enemy": "EL REFLEJO", "colors": ["#242a3b", "#666c90", "#f0b5ba"], "hint": "Hay paredes que se parecen demasiado entre sí. No confundas el reflejo con una salida.", "seed": 377}, {"title": "Sellado", "place": "Dirección", "intro": "Un sello golpea la mesa del despacho sin que haya nadie dentro.", "quote": "«Reimprimir la lista».", "body": "La fecha de cierre y el trazo de un lápiz conducen a una copia del expediente. Alguien firmó antes de leer.", "clues": ["LÁPIZ", "FECHA", "ACTA"], "avatar": "GUMBALL", "enemy": "EL SELLO", "colors": ["#2f2c25", "#796b45", "#f4c47f"], "hint": "La dirección ha cerrado varios pasillos. Recupera las marcas para reconstruir el documento.", "seed": 499}, {"title": "Páginas arrancadas", "place": "Escaleras", "intro": "La voz de Richard cuenta hasta cuatro. Nunca llega al cinco.", "quote": "«Esperad detrás de mí».", "body": "Nicole tapó parte de la foto. El quinto golpe no aparece en ninguna cinta, pero alguien lo recuerda.", "clues": ["NICOLE", "RICHARD", "CINCO"], "avatar": "NICOLE", "enemy": "EL QUINTO", "colors": ["#31242b", "#8b5368", "#e7b6be"], "hint": "Escucha el quinto paso. Una presencia merodea las escaleras buscando el nombre perdido.", "seed": 607}, {"title": "Hoja suelta", "place": "Escalera · Reloj", "intro": "El reloj de la escalera marca las seis. El registro dice que sonó un timbre.", "quote": "«Timbre efectuado».", "body": "Las seis campanadas no coinciden con la grabación. La hora pudo haberse añadido después.", "clues": ["RELOJ", "CINTA", "TIMBRE"], "avatar": "RICHARD", "enemy": "EL RELOJERO", "colors": ["#28353a", "#5b838c", "#c4e6d8"], "hint": "Encuentra la cinta, el reloj y el timbre. Si fallan las luces, sigue el sonido.", "seed": 719}, {"title": "Margen interior", "place": "Habitación sin número", "intro": "Aparece una puerta entre dos salas. El plano nunca la incluyó.", "quote": "«Faltan tres nombres».", "body": "Anais dibujó un auricular junto a cada nombre. Una señal sale de una habitación que no figura en el mapa.", "clues": ["MARGEN", "NOMBRES", "AURICULAR"], "avatar": "ALGUIEN", "enemy": "EL AUSENTE", "colors": ["#19262e", "#506c7a", "#dfb5d4"], "hint": "Este pasillo no debería existir. Recupera las tres pruebas antes de cruzar el hueco.", "seed": 883}];
 const W=19,H=13,T=34,CW=760,CH=520,OX=Math.round((CW-W*T)/2),OY=Math.round((CH-H*T)/2);
 const $=id=>document.getElementById(id);const screens=['home','clock','arcade','result'];
@@ -176,6 +176,7 @@ const recoveredDemo=new Set();try{(JSON.parse(localStorage.getItem('ddt-seven-me
 const tvQuery=new URLSearchParams(location.search);const tvEmbed=tvQuery.get('embed')==='1';
 let night=Math.min(7,Math.max(1,Number(tvQuery.get('night'))||1));
 let phase='home',clockTimers=[],elapsed=0,frame=0,last=0,game=null,paused=false,pressed=new Set(),direction=null,audio=null,audioEnabled=true,audioBus=null,clockBus=null;
+let clockSequence=0,realBellBuffer=null,realBellLoading=null,realBellSources=[];
 const rng=seed=>()=>{seed|=0;seed=seed+0x6d2b79f5|0;let z=Math.imul(seed^(seed>>>15),1|seed);z=z+Math.imul(z^(z>>>7),61|z)^z;return((z^(z>>>14))>>>0)/4294967296};
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const cell=(x,y)=>x+','+y;
@@ -191,13 +192,64 @@ for(const [mul,volume,decay] of [[1,.28,2.15],[1.51,.10,1.42],[2.04,.07,1.4],[2.
 }
 bleep(42,.72,'sine',.10,0,35);
 }
-function stopTimers(){for(const t of clockTimers)clearTimeout(t);clockTimers=[];}
+function stopRealBells(){for(const source of realBellSources){try{source.stop()}catch(_){}try{source.disconnect()}catch(_){}}realBellSources=[];}
+function stopTimers(){clockSequence++;for(const t of clockTimers)clearTimeout(t);clockTimers=[];stopRealBells();}
 function later(fn,ms){clockTimers.push(setTimeout(fn,ms))}
+async function loadRecordedBell(){
+ if(!audioEnabled||!window.DDTClockBellAudio)return null;
+ if(realBellBuffer)return realBellBuffer;
+ if(!realBellLoading){
+  realBellLoading=(async()=>{const encoded=window.DDTClockBellAudio.split(',')[1];if(!encoded)throw Error('Grabación vacía');
+   const raw=atob(encoded),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+   const buffer=await audioCtx().decodeAudioData(bytes.buffer);
+   if(buffer.duration<3||buffer.duration>4)throw Error('Duración de campanada inesperada');
+   realBellBuffer=buffer;return buffer;
+  })().catch(()=>null);
+ }
+ return realBellLoading;
+}
+function playRecordedBells(){
+ if(!audioEnabled||!realBellBuffer)return false;
+ try{
+  const ctx=audioCtx(),start=ctx.currentTime+.012;
+  for(let n=0;n<6;n++){
+   const source=ctx.createBufferSource(),gain=ctx.createGain();
+   source.buffer=realBellBuffer;gain.gain.value=1.55;
+   source.connect(gain);gain.connect(audioBus);
+   source.start(start+n*3);realBellSources.push(source);
+  }
+  return true;
+ }catch(_){stopRealBells();return false}
+}
 function goHome(){stopTimers();layout('home');showNight();}
-function animateClock(){stopTimers();paused=false;layout('clock');const ep=episodes[night-1];$('clock-night').textContent='NOCHE '+String(night).padStart(2,'0');$('clock-digits').textContent='05:59';$('clock-title').textContent='NOCHE '+String(night).padStart(2,'0')+' SUPERADA';$('clock-subtitle').textContent=ep.intro;$('clock-counter').textContent='ESPERANDO LAS SEIS CAMPANADAS';document.querySelectorAll('#strikes i').forEach(n=>n.classList.remove('on'));$('clock-digits').classList.remove('flip');$('clock-case').classList.remove('strike');
-later(()=>{const dig=$('clock-digits');dig.textContent='06:00';dig.classList.remove('flip');void dig.offsetWidth;dig.classList.add('flip');$('clock-counter').textContent='06:00 · PRIMERA CAMPANADA';},1500);
-for(let i=0;i<6;i++)later(()=>{document.querySelectorAll('#strikes i')[i].classList.add('on');$('clock-counter').textContent='CAMPANADA '+(i+1)+' / 6';$('clock-case').classList.remove('strike');void $('clock-case').offsetWidth;$('clock-case').classList.add('strike');gong(i);},2300+i*1130);
-later(()=>{$('clock-counter').textContent='SE HA RECUPERADO UNA CINTA QUE NO FIGURA EN EL REGISTRO';},9300);later(()=>beginArcade(),10600)}
+async function animateClock(){
+ stopTimers();const sequence=clockSequence;paused=false;layout('clock');const ep=episodes[night-1];
+ $('clock-night').textContent='NOCHE '+String(night).padStart(2,'0');
+ $('clock-digits').textContent='05:59';
+ $('clock-title').textContent='NOCHE '+String(night).padStart(2,'0')+' SUPERADA';
+ $('clock-subtitle').textContent=ep.intro;
+ $('clock-counter').textContent='PREPARANDO LA GRABACIÓN DE LAS SEIS CAMPANADAS';
+ document.querySelectorAll('#strikes i').forEach(n=>n.classList.remove('on'));
+ $('clock-digits').classList.remove('flip');$('clock-case').classList.remove('strike');
+ await loadRecordedBell();
+ if(sequence!==clockSequence||phase!=='clock')return;
+ let realRecording=false;
+ later(()=>{
+  const dig=$('clock-digits');dig.textContent='06:00';dig.classList.remove('flip');void dig.offsetWidth;dig.classList.add('flip');
+  $('clock-counter').textContent='06:00 · COMIENZAN LAS CAMPANADAS';
+  realRecording=playRecordedBells();
+ },1500);
+ // La grabación aportada tiene un golpe aproximadamente cada 3 segundos,
+ // con el ataque 0,4 s después del comienzo del audio.
+ for(let i=0;i<6;i++)later(()=>{
+  const strike=document.querySelectorAll('#strikes i')[i];if(strike)strike.classList.add('on');
+  $('clock-counter').textContent='CAMPANADA '+(i+1)+' / 6';
+  $('clock-case').classList.remove('strike');void $('clock-case').offsetWidth;$('clock-case').classList.add('strike');
+  if(!realRecording)gong(i); // Solo si no se ha podido reproducir el archivo aportado.
+ },1900+i*3000);
+ later(()=>{$('clock-counter').textContent='SE HA RECUPERADO UNA CINTA QUE NO FIGURA EN EL REGISTRO';},19700);
+ later(()=>beginArcade(),21000);
+}
 function pathsFor(grid,x,y){const out=[];for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]){const nx=x+dx,ny=y+dy;if(nx>=0&&nx<W&&ny>=0&&ny<H&&grid[ny][nx]===0)out.push([nx,ny]);}return out}
 function distances(grid,x,y){const seen=new Map([[cell(x,y),0]]);const q=[[x,y]];for(let i=0;i<q.length;i++){const [cx,cy]=q[i];for(const [nx,ny] of pathsFor(grid,cx,cy)){const id=cell(nx,ny);if(!seen.has(id)){seen.set(id,seen.get(cell(cx,cy))+1);q.push([nx,ny]);}}}return seen}
 function makeMap(seed){const rand=rng(seed),grid=Array.from({length:H},()=>Array(W).fill(1));grid[1][1]=0;const stack=[[1,1]],visit=new Set(['1,1']);
@@ -244,7 +296,7 @@ function keyUp(e){pressed.delete(e.code);if(!pressed.size){direction=null;return
 function togglePause(){if(phase==='special'){specialTogglePause();return;}if(phase!=='arcade')return;paused=!paused;$('arcade-pause').hidden=!paused;$('pause-btn').textContent=paused?'CONTINUAR':'PAUSA · ESC';if(!paused)last=0}
 function showResult(success){if(tvEmbed){try{parent.postMessage({type:'DDT_NIGHT_MEMORY_RESULT',night,success:!!success},(location.protocol==='file:'||location.origin==='null')?'*':location.origin)}catch(_){}}if(success){recoveredDemo.add(night);try{if(!tvEmbed)localStorage.setItem('ddt-seven-memories-review-v1',JSON.stringify([...recoveredDemo].sort()))}catch(_){}}stopTimers();layout('result');const ep=episodes[night-1];$('result-night').textContent=String(night).padStart(2,'0');$('result-name').textContent=ep.title.toUpperCase();$('result-quote').textContent=ep.quote;$('result-story').textContent=success?ep.body:tvEmbed?'La cinta sigue corrupta: recupera las tres pruebas y vuelve a intentarlo para continuar la historia.':'Esta cinta no ha sido reconstruida. La noche sí se ha completado y el anuario puede recuperarse más adelante.';$('result-stamp').textContent=success?'ARCHIVO RESTAURADO':'ARCHIVO CORRUPTO';$('result-count').textContent=success?'3 FRAGMENTOS ARCHIVADOS · SIGUIENTE NOCHE DESBLOQUEADA':'RECUPERACIÓN INCOMPLETA · REINTÉNTALO';$('result-next').textContent=night===7?'VOLVER AL ARCHIVO':'CONTINUAR A LA NOCHE '+String(night+1).padStart(2,'0');$('result-next').disabled=!success;if(tvEmbed){$('result-next').textContent=success?'ARCHIVAR RECUERDO · CONTINUAR HISTORIA':'ARCHIVO BLOQUEADO · REINTÉNTALO';}}
 function controlEvents(){document.querySelectorAll('.night-option').forEach(btn=>btn.addEventListener('click',()=>selectNight(+btn.dataset.night)));
-$('play-btn').addEventListener('click',()=>{audioCtx();animateClock()});$('arcade-direct').addEventListener('click',()=>{audioCtx();beginArcade()});$('sound-toggle').addEventListener('click',()=>{audioEnabled=!audioEnabled;updateSoundLabel();if(audioEnabled)audioCtx()});$('clock-skip').addEventListener('click',beginArcade);
+$('play-btn').addEventListener('click',()=>{audioCtx();animateClock()});$('arcade-direct').addEventListener('click',()=>{audioCtx();beginArcade()});$('sound-toggle').addEventListener('click',()=>{audioEnabled=!audioEnabled;updateSoundLabel();if(audioEnabled)audioCtx();else stopRealBells()});$('clock-skip').addEventListener('click',beginArcade);
 $('back-home').addEventListener('click',goHome);$('pause-btn').addEventListener('click',togglePause);$('resume-btn').addEventListener('click',togglePause);$('restart-btn').addEventListener('click',beginArcade);$('skip-arcade').addEventListener('click',goHome);$('pause-skip').addEventListener('click',goHome);$('pulse-btn').addEventListener('click',pulse);
 $('result-retry').addEventListener('click',beginArcade);$('result-home').addEventListener('click',goHome);$('result-next').addEventListener('click',()=>{if(night<7){selectNight(night+1);animateClock()}else goHome()});
 window.addEventListener('keydown',onKey,true);window.addEventListener('keyup',keyUp,true);window.addEventListener('blur',()=>{if(phase==='arcade'&&!paused)togglePause()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&phase==='arcade'&&!paused)togglePause()});
