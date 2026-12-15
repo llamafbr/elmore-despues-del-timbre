@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101311">
-<title>Después del timbre · El instituto de noche · Beta 3.14.0</title>
+<title>Después del timbre · El instituto de noche · Beta 3.15.0</title>
 <style>
 :root{color-scheme:dark;--ink:#eeece0;--quiet:#aab1a9;--line:#343f37;--signal:#c7e38b;--warn:#ffab87;--panel:#171d18}
 *{box-sizing:border-box}
@@ -1568,7 +1568,10 @@ function finish(won, attacker) {
   if(finishExtra(won,attacker)) return;
   eraseCheckpoint();
   game.phase = won ? 'won' : 'lost';
-  if(won) saveWin();
+  if(won) {
+    saveWin(); // Se conserva la victoria, pero la siguiente noche exige restaurar el recuerdo.
+    if(!recoveredFinalMemory(game.night)) try {localStorage.setItem(slotKey('ddt-pending-memory-v315'),String(game.night));} catch {}
+  }
   setTerminal(won ? 'won' : 'lost');
   game.attacker = attacker;
   if(won) game.room = OFFICE;
@@ -1582,7 +1585,7 @@ function finish(won, attacker) {
   refresh();
   if(won) (byId('next-night').hidden ? byId('start') : byId('next-night')).focus();
   updateAmbient();
-  if(won && window.DDTNightFinale?.start({night:game.night,onComplete:()=>endChapter(true)})) return;
+  if(won && window.DDTNightFinale?.start({night:game.night,storageKey:slotKey('ddt-recovered-memories-v315'),pendingKey:slotKey('ddt-pending-memory-v315'),onComplete:()=>{renderFrontOptions();endChapter(true);}})) return;
   endChapter(won);
 }
 
@@ -2360,8 +2363,15 @@ function found(...keys) {
 
 function has(...keys) { return keys.every(key=>story.found.includes(key)); }
 function anyMemory(evidence=story.found) { return ['m1','m2','m3'].some(key=>evidence.includes(key)); }
+function pendingFinalMemory() {
+  try {return Number(localStorage.getItem(slotKey('ddt-pending-memory-v315')))||0;}catch{return 0;}
+}
+function recoveredFinalMemory(night) {
+  try {const saved=JSON.parse(localStorage.getItem(slotKey('ddt-recovered-memories-v315'))||'[]');return Array.isArray(saved)&&saved.includes(night);}catch{return false;}
+}
 function accessNight(night,records=progress,evidence=story.found) {
-  return night === 1 || (night === 7 ? Boolean(records[6] && evidence.includes('clock') && anyMemory(evidence)) : Boolean(records[night-1]));
+  const survives=night===1 || (night===7 ? Boolean(records[6] && evidence.includes('clock') && anyMemory(evidence)) : Boolean(records[night-1]));
+  return survives && (night===1 || pendingFinalMemory()!==night-1);
 }
 function unlockedSheets() { return [1,2,3,4,5,6,7].filter(night=>progress[night]); }
 
@@ -8077,6 +8087,18 @@ requestAnimationFrame(frame);
 </script>
 <script src="door-cinematics.js?v=3"></script>
 <script src="underdesk-integration.js?v=4"></script>
-<script src="night-finale-0600.js?v=4"></script>
+<script src="night-finale-0600.js?v=5"></script>
+<script>
+/* Recuperación segura al reabrir el juego: la victoria queda guardada y la cinta pendiente no se pierde. */
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const n=pendingFinalMemory();
+    if(n<1||n>7||!window.DDTNightFinale||window.DDTNightFinale.isActive())return;
+    if(game?.phase==='playing'||game?.phase==='paused')return;
+    window.DDTNightFinale.start({night:n,storageKey:slotKey('ddt-recovered-memories-v315'),pendingKey:slotKey('ddt-pending-memory-v315'),
+      onComplete:()=>{renderFrontOptions();if(game&&game.night===n)endChapter(true);}});
+  },650);
+});
+</script>
 </body>
 </html>
