@@ -31,7 +31,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      # La auditoria verifica los recuerdos obligatorios y el televisor retro en ambos ZIP.
+      # La auditoria verifica los recuerdos obligatorios, el televisor retro y sus paquetes en ambos ZIP.
       - name: Validar versión
         run: |
           [[ "$ELMORE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
