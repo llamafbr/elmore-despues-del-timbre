@@ -92,8 +92,8 @@ async function makeOfflineZip(files) {
   return new Blob([...local,...directory,end], {type:'application/zip'});
 }
 
-const versionQuery = '?v=beta-3.15.2';
-const archivePrefix = 'Elmore-Beta-3.15.2';
+const versionQuery = '?v=beta-3.15.3';
+const archivePrefix = 'Elmore-Beta-3.15.3';
 
 async function loadGameFiles() {
   const [html, manifestText, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript] = await Promise.all([
@@ -107,10 +107,10 @@ async function loadGameFiles() {
     responseFor('recuerdos-7.html'+versionQuery).then(response => response.text()),
     responseFor('campanada-original.js'+versionQuery).then(response => response.text())
   ]);
-  if (!html.includes('Beta 3.15.2') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
+  if (!html.includes('Beta 3.15.3') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
   if (!html.includes('id="desk-crt-live"')) throw new Error('La versión descargable todavía no contiene el monitor CRT.');
   if (!html.includes('underdesk-integration.js?v=4')) throw new Error('La escena V4 de Brown no está enlazada.');
-  if (!html.includes('night-finale-0600.js?v=6') || !sevenMemoriesHtml.includes('tv-theatre-integration') || !sevenMemoriesHtml.includes('DDT_NIGHT_MEMORY_COMPLETE') || !sevenMemoriesHtml.includes('campanada-original.js?v=2') || !bellsScript.includes('data:audio/mp4;base64,')) throw new Error('Faltan la televisión vintage y los siete recuerdos obligatorios de la Beta 3.15.2.');
+  if (!html.includes('night-finale-0600.js?v=6') || !sevenMemoriesHtml.includes('tv-theatre-integration') || !sevenMemoriesHtml.includes('DDT_NIGHT_MEMORY_COMPLETE') || !sevenMemoriesHtml.includes('DDTClockOriginalRecording') || !bellsScript.includes('data:audio/mp4;base64,')) throw new Error('Faltan la televisión vintage y los siete recuerdos obligatorios de la Beta 3.15.3.');
   const visualAssets = [...Object.values(JSON.parse(manifestText)), 'cinematic-hall.webp'];
   if (!visualAssets.includes('camera-hd-0.webp')) throw new Error('Falta el recurso de cámara del CRT.');
   const paths = [...sharedAssets, ...visualAssets.map(name => 'visual-renewal/'+name)];
