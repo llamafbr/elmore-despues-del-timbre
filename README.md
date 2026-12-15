@@ -8,6 +8,14 @@ El primer turno dura dos minutos y medio. Puedes aprender a desviar a Gumball, v
 
 Nicole y el payaso pueden romper la puerta. Cada encuentro hace una sola tirada del 30 % si llegan a golpear la hoja cerrada. El motor se rearma a los seis segundos. La luz repele al payaso y también a Nicole cuando ha roto la hoja. Los demás actores tienen respuestas propias al timbre y a la linterna.
 
+## Nuevas roturas cinematográficas
+
+**Falsa Calma (Payaso).** Si rompe la puerta después de la tirada ya existente del 30 %, golpea, se retira y vuelve para derribarla.
+
+**Doble Pesadilla (Payaso + Nicole).** Si alguno rompe la puerta cuando el otro ya se encuentra próximo al acceso, se evalúa una probabilidad adicional del **8 %**, solo para decidir si aparece la secuencia especial. La tirada original de rotura del 30 % no cambia.
+
+Durante la animación se detienen el reloj, el desgaste de batería y los ataques en curso. Tras la cinemática siguen vigentes el estado de puerta rota, las defensas y el rearme de seis segundos de juego. El módulo está incluido también en los ZIP offline y web.
+
 ## Ocho encuentros rediseñados
 
 Cada animatrónico tiene una señal sonora compuesta para el juego, una ruta y una defensa propia. Las luces, los objetos de mesa, el teléfono, el monitor y el marco responden a sus acciones. El aviso de vigilancia muestra la pista y el control correspondiente.
