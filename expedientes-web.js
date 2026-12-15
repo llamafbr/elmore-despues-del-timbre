@@ -87,6 +87,7 @@
   selectRecord('lamp');
   spread.inert=true;
   file.classList.remove('is-open');
+  openButton.setAttribute('aria-expanded','false');
   openButton.addEventListener('click',openCase);
   closeButton.addEventListener('click',closeCase);
   section.addEventListener('keydown',event=>{
