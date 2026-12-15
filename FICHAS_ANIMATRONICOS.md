@@ -26,7 +26,7 @@ El aviso de vigilancia identifica la amenaza activa y la respuesta disponible. L
 | Nicole | Se frena una vez. Si ha roto la puerta, el destello la repele. | Acelera en patrulla y acorta una vez su aviso cuando ya está en el acceso. | 30 % de rotura. Si la hoja aguanta, resiste su empujón 1,8 segundos. |
 | Richard | La luz se pierde en el conducto. | Mantiene su cuenta. | Usa el conducto y responde al teléfono. |
 
-Nicole y el payaso comprueban la rotura tras 1,1 segundos de contacto con la hoja cerrada. La tirada se guarda con el turno y solo cuenta una vez por encuentro. Si la puerta cede, queda abierta y el motor se rearma a los seis segundos. Durante el desafío sin linterna, espera el rearme y vuelve a cerrar cuando te ataque Nicole.
+Nicole y el payaso comprueban la rotura tras 1,1 segundos de contacto con la hoja cerrada. Si el payaso rompe la puerta, se reproduce **Falsa Calma**; cuando el otro animatrónico está cerca se evalúa además un **8 %** de posibilidad de activar **Doble Pesadilla**. La animación congela la simulación sin cambiar la tirada del 30 %. La tirada se guarda con el turno y solo cuenta una vez por encuentro. Si la puerta cede, queda abierta y el motor se rearma a los seis segundos. Durante el desafío sin linterna, espera el rearme y vuelve a cerrar cuando te ataque Nicole.
 
 ## Progresión y guardados
 
