@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage the verified v3.15.3 offline game for native desktop builds."""
+"""Stage the verified v3.17.0 offline game for native desktop builds."""
 from __future__ import annotations
 
 import shutil
@@ -17,6 +17,10 @@ REQUIRED = (
     "underdesk-integration.js",
     "underdesk/scene.html",
     "campanada-original.js",
+    "contrato-historia.css",
+    "expediente-investigacion.js",
+    "evidencias/01-contrato.svg",
+    "evidencias/09-plano.svg",
 )
 if len(sys.argv) != 2:
     raise SystemExit("Uso: python desktop/prepare_game.py ruta/al/ZIP-oficial.zip")
@@ -44,8 +48,8 @@ for name in REQUIRED:
         raise SystemExit(f"Falta recurso del juego: {name}")
 
 html = (destination / "index.html").read_text(encoding="utf-8")
-if 'night-finale-0600.js?v=7' not in html or "3.15.3" not in html:
-    raise SystemExit("El ZIP base no corresponde a la campaña 3.15.3 verificada.")
+if 'night-finale-0600.js?v=7' not in html or "3.17.0" not in html:
+    raise SystemExit("El ZIP base no corresponde a la campaña 3.17.0 verificada.")
 
 icon_source = ROOT / "elmore-icon.png"
 if not icon_source.exists():
