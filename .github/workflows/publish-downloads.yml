@@ -1,0 +1,76 @@
+name: Publicar ZIP de Elmore
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-downloads.yml']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Versión beta sin prefijo
+        default: '3.11.2'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: elmore-downloads
+
+env:
+  ELMORE_VERSION: ${{ inputs.version || '3.11.2' }}
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validar versión
+        run: |
+          [[ "$ELMORE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          rg --fixed-strings "const archivePrefix = 'Elmore-Beta-$ELMORE_VERSION';" descargas.js
+      - name: Construir y comprobar los ZIP en Chromium
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.58.2
+          node tests/audit-game.mjs
+          mkdir release
+          mv qa-offline.zip "release/Elmore-Beta-$ELMORE_VERSION-Juego-offline.zip"
+          mv qa-web.zip "release/Elmore-Beta-$ELMORE_VERSION-Web.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: elmore-downloads
+          path: release/*.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: elmore-downloads
+          path: release
+      - name: Publicar la descarga offline y el paquete web
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$ELMORE_VERSION"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            [[ "$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft')" == true ]]
+            gh release upload "$tag" release/*.zip --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false
+          else
+            gh release create "$tag" release/*.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+              --title "Elmore después del timbre · Beta $ELMORE_VERSION" \
+              --notes 'El ZIP offline incluye los lanzadores de Windows y Linux. El paquete web incluye el HTML y los recursos para alojar el juego.'
+          fi
