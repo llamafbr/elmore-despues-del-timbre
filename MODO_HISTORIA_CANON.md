@@ -76,3 +76,21 @@ La fotografía y los tres nombres anclan a los desaparecidos; la grabación demu
 - El anterior vigilante tiene nombre, motivación y destino verificable en la séptima noche.
 - Mantener la historia como misterio gradual: no revelar en la primera noche el destino de Julián.
 - Mantener compatibilidad con los siete recuerdos CRT obligatorios, los seis finales, el archivo, las cinco ranuras, los expedientes de la mesa y las partidas guardadas.
+
+## Apertura jugable: contrato de trabajo y primer audio
+
+Tras seleccionar una ranura nueva, aparece el formulario de contratación EV-07; exige nombre o alias y casilla de aceptación. Esta firma se guarda en `story.contract` dentro del Archivo de la ranura, antes de reproducir la primera noche. Rosa ofrece instrucciones por medio de narración sintetizada local y transcripción, sin necesidad de descargar otro MP3. Ambos pasos se pueden retomar si se cierra el juego. No se repiten al continuar una partida o al recuperar un turno. El contrato no sustituye ni altera el documento final de la noche 06/07: su relevancia inicial se comprende más adelante.
+
+## Casos del tablero de investigación
+
+| Noche | Caso | Pruebas necesarias | Conexión en la mesa |
+|---|---|---|---|
+| 1 | ¿Por qué te contrataron? | Contrato y bienvenida | Taza + Teléfono |
+| 2 | La baja sin firma | Credencial y lista | Llaves + Carpeta |
+| 3 | Las voces adelantadas | Cinta M-02 y nota de Julián | Teléfono + Reloj |
+| 4 | El experimento MARGEN | Informe de Brown y fecha | Lámpara + Carpeta |
+| 5 | Los que protegían | Fotografía familiar y Nicole | Carpeta + Fotografía |
+| 6 | La hora que no existió | Reloj y cámara 00 | Fotografía + Reloj |
+| 7 | La cámara sin número | Grieta, plano y lista | Llaves + Carpeta |
+
+Cada conclusión tiene una imagen investigable (nueve SVG originales en `evidencias/`). Las imágenes son pistas visuales con anotaciones legibles como texto del juego; la trama no depende de reconocer un detalle ambiguo en un dibujo. El tablero oculta los casos futuros. Los expedientes existentes y los enlaces antiguos se conservan; las notas de objetos y deducciones son independientes por ranura. Las seis opciones de final y sus condiciones originales no se modifican.
