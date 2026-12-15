@@ -1,4 +1,8 @@
-# DESPUÉS DEL TIMBRE · Beta 3.11.0
+# DESPUÉS DEL TIMBRE · Beta 3.11.1
+
+## Reacciones y rotura de la puerta
+
+Nicole y el payaso pueden romper la puerta. Cada encuentro hace una sola tirada del 30 % si llegan a golpear la hoja cerrada. El motor se rearma a los seis segundos. La luz repele al payaso y también a Nicole cuando ha roto la hoja. Los demás actores tienen respuestas propias al timbre y a la linterna.
 
 ## Ocho encuentros rediseñados
 
@@ -23,17 +27,17 @@ Juego gratuito de terror y supervivencia de Rubén’s Team Games.
 
 ## Descargar la versión actual
 
-**[Descargas de la Beta 3.11.0 para Windows, Linux y web](https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.11.0#descargas)**
+**[Descargas de la Beta 3.11.1 para Windows, Linux y web](https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.11.1#descargas)**
 
 En la página de descargas puedes elegir:
 
-- **ZIP offline · 3.11.0:** incluye el juego completo sin conexión, todos sus gráficos y sonidos, las instrucciones y los lanzadores de Windows y Linux. Extrae el ZIP antes de abrirlo.
-- **ZIP web · 3.11.0:** incluye el juego y sus recursos para alojarlo en un servidor web.
+- **ZIP offline · 3.11.1:** incluye el juego completo sin conexión, todos sus gráficos y sonidos, las instrucciones y los lanzadores de Windows y Linux. Extrae el ZIP antes de abrirlo.
+- **ZIP web · 3.11.1:** incluye el juego y sus recursos para alojarlo en un servidor web.
 
-Los paquetes se preparan desde la versión publicada. Sus nombres incluyen `Beta-3.11.0`.
+Los paquetes se preparan desde la versión publicada. Sus nombres incluyen `Beta-3.11.1`.
 Los archivos `.exe` y `.AppImage` conservados en la raíz corresponden a ediciones anteriores.
 
-**[Jugar en el navegador](https://llamafbr.github.io/elmore-despues-del-timbre/jugar.html?v=beta-3.11.0)** · **[Probar la nueva conserjería](https://llamafbr.github.io/elmore-despues-del-timbre/conserjeria.html?v=beta-3.11.0)**
+**[Jugar en el navegador](https://llamafbr.github.io/elmore-despues-del-timbre/jugar.html?v=beta-3.11.1)** · **[Probar la nueva conserjería](https://llamafbr.github.io/elmore-despues-del-timbre/conserjeria.html?v=beta-3.11.1)**
 
 ## Novedades de la Beta 3.10.3
 

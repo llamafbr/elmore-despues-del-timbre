@@ -85,15 +85,15 @@ async function makeOfflineZip(files) {
   return new Blob([...local,...directory,end], {type:'application/zip'});
 }
 
-const versionQuery = '?v=beta-3.11.0';
-const archivePrefix = 'Elmore-Beta-3.11.0';
+const versionQuery = '?v=beta-3.11.1';
+const archivePrefix = 'Elmore-Beta-3.11.1';
 
 async function loadGameFiles() {
   const [html, manifestText] = await Promise.all([
     responseFor('jugar.html'+versionQuery).then(response => response.text()),
     responseFor('visual-renewal/assets.json'+versionQuery).then(response => response.text())
   ]);
-  if (!html.includes('Beta 3.11.0') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
+  if (!html.includes('Beta 3.11.1') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
   if (!html.includes('id="desk-crt-live"')) throw new Error('La versión descargable todavía no contiene el monitor CRT.');
   const visualAssets = [...Object.values(JSON.parse(manifestText)), 'cinematic-hall.webp'];
   if (!visualAssets.includes('camera-hd-0.webp')) throw new Error('Falta el recurso de cámara del CRT.');

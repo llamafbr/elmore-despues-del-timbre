@@ -1,4 +1,4 @@
-DESPUÉS DEL TIMBRE · Beta 3.11.0
+DESPUÉS DEL TIMBRE · Beta 3.11.1
 Rubén’s Team Games
 
 CONTENIDO DEL ZIP OFFLINE
@@ -28,9 +28,14 @@ en la misma ruta. El navegador asocia los datos al perfil y la ubicación
 del juego. Las partidas de la web y de un archivo local tienen ubicaciones
 distintas y no se trasladan automáticamente entre ambas.
 
-NOVEDADES DE LA BETA 3.11.0
+NOVEDADES DE LA BETA 3.11.1
 Los ocho animatrónicos tienen señales y respuestas diferentes. Si no
 reconoces un ruido, lee el aviso de vigilancia en pantalla.
+
+Nicole y el payaso pueden romper la puerta con un 30 % de probabilidad
+por encuentro al golpear la hoja cerrada. El motor se rearma en seis
+segundos. El haz de la linterna repele al payaso y a Nicole si rompe
+la puerta. Richard y el payaso ignoran el timbre.
 
 - Gumball: usa el timbre desde una cámara y alterna las salas.
 - Darwin: mantén su cámara abierta tres segundos seguidos.
@@ -52,4 +57,4 @@ el turno. Los rótulos del juego muestran tus atajos actuales, incluidos
 los que hayas personalizado en Ajustes.
 
 VERSIÓN PUBLICADA Y DESCARGAS
-https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.11.0#descargas
+https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.11.1#descargas

@@ -17,7 +17,7 @@ for(const [i,s] of getScript(site).entries())new vm.Script(s,{filename:'web:inli
 for(const name of ['descargas.js','galeria.js','expedientes-web.js','hero-figure-motion.js','hero-motion.js'])
  new vm.Script(await fs.readFile(path.join(root,name),'utf8'),{filename:name});
 assert.match(game,/id="desk-crt-live"/,'Falta el CRT encendido en el juego');
-assert.match(site,/Beta 3.11.0/,'Version del sitio desfasada');
+assert.match(site,/Beta 3.11.1/,'Version del sitio desfasada');
 for(const [name,file] of Object.entries(manifest)){
  assert.ok(existsSync(path.join(root,'visual-renewal',file)),name+' falta del manifiesto');
 }
@@ -82,12 +82,12 @@ try{
    await page.locator('#case-close').click();
    assert.equal(await page.locator('#case-file').evaluate(el=>el.classList.contains('is-open')),false);
    assert.equal(await page.locator('#case-open').getAttribute('aria-expanded'),'false');
-   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.11.0"]'])
+   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.11.1"]'])
      assert.ok(await page.locator(selector).count()>0,selector+' ausente');
    const siteVersion=await page.locator('#version').innerText();
    assert.match(siteVersion,/Ocho formas de sobrevivir/i);
    const downloadText=await page.locator('#descargas').innerText();
-   assert.match(downloadText,/3.11.0/);
+   assert.match(downloadText,/3.11.1/);
    assert.match(downloadText,/expedientes/i);
   });
  await run('Expedientes de la web accesibles en movil',async()=>{
@@ -284,6 +284,7 @@ try{
     const actor=game.cast[id];
     for(const other of game.cast){other.arrival=0;other.nextMove=game.duration+10;}
     beginEncounter(actor);
+    actor.doorWillBreak=false;
     const warning=byId('encounter-status').textContent;
     const validRoom=actor.room;
     const started=actor.started;
@@ -329,7 +330,7 @@ try{
       break;
      }
      case 5:
-      click('anais-lamp');tick(1.8);
+      tick(.4);click('anais-lamp');tick(1.8);
       intermediate=!deskLight && activeEncounter()===actor;
       tick(.3);
       break;
@@ -360,6 +361,93 @@ try{
    assert.equal(entry.lostTo,entry.id,JSON.stringify(entry));
   }
  });
+ await run('30 % de rotura por encuentro, rescate y reparación tras cargar',async()=>{
+  const results=await page.evaluate(()=>{
+   const results=[];
+   const tick=s=>{for(let i=0;i<Math.round(s*20);i++)advance(.05);};
+   const click=id=>{refresh();byId(id).click();};
+   for(const id of [4,6]){
+    for(const roll of [.299,.30]){
+     if(loreDialog.open)loreDialog.close();
+     showFront('turn');selectedNight=7;startShift();
+     for(const actor of game.cast){actor.arrival=0;actor.nextMove=game.duration+10;}
+     const random=Math.random;
+     try {Math.random=()=>roll;beginEncounter(game.cast[id]);}
+     finally {Math.random=random;}
+     const before=readCheckpoint().cast[id].doorWillBreak;
+     click('security-door');tick(1.05);
+     const early=game.doorClosed && !game.cast[id].doorChecked;
+     tick(.15);
+     const broke=game.cast[id].doorBreached && !game.doorClosed && doorOutOfService();
+     checkpoint=readCheckpoint();prepareTurn(7,true);
+     const persisted=game.cast[id].doorChecked && game.cast[id].doorWillBreak===before && doorOutOfService()===broke;
+     let response;
+     if(broke){
+      click('security-door');
+      const locked=!game.doorClosed && activeEncounter()?.id===id;
+      if(id===4){
+       click('light');
+       response=locked && !activeEncounter();
+      }else{
+       // The no-flashlight challenge can rearm the motor and try again.
+       game.charges=0;
+       tick(6.1);
+       click('security-door');tick(1.9);
+       response=locked && !activeEncounter() && !doorOutOfService() && game.doorClosed;
+      }
+     }else{
+      tick(1.3);
+      response=game.doorClosed && !activeEncounter() && !doorOutOfService();
+     }
+     results.push({id,roll,before,early,broke,persisted,response});
+    }
+   }
+   showFront('turn');selectedNight=7;startShift();
+   for(const actor of game.cast)actor.nextMove=game.duration+10;
+   beginEncounter(game.cast[6]);game.cast[6].doorWillBreak=true;
+   click('security-door');tick(1.2);click('light');
+   return {results,nicoleFlash:!activeEncounter() && doorOutOfService()};
+  });
+  for(const entry of results.results){
+   assert.equal(entry.before,entry.roll<.3,JSON.stringify(entry));
+   assert.equal(entry.broke,entry.roll<.3,JSON.stringify(entry));
+   assert.ok(entry.early && entry.persisted && entry.response,JSON.stringify(entry));
+  }
+  assert.ok(results.nicoleFlash);
+ });
+ await run('Reacciones diferenciadas al timbre y a la linterna',async()=>{
+  const results=await page.evaluate(()=>{
+   const click=id=>{refresh();byId(id).click();};
+   return encounterProfiles.map((profile,id)=>{
+    showFront('turn');selectedNight=7;startShift();
+    game.cast.forEach(actor=>{actor.arrival=0;actor.nextMove=game.duration+10;});
+    const actor=game.cast[id];beginEncounter(actor);
+    if(id===4)advance(1);
+    if(id===5){click('anais-lamp');advance(1);}
+    const initial=actor.nextMove;
+    click('light');
+    const light={advance:actor.nextMove-initial,retreat:!activeEncounter(),progress:actor.progress,cue:game.toolResponse?.text};
+    if(id===4){showFront('turn');selectedNight=7;startShift();game.cast.forEach(actor=>{actor.arrival=0;actor.nextMove=game.duration+10;});beginEncounter(game.cast[4]);}
+    const current=game.cast[id];
+    switchRoom(id===1?current.room:1);
+    if(id===1)advance(1.3);
+    const before=current.nextMove;
+    click('bell');
+    return {id,light,bell:{advance:current.nextMove-before,cue:game.toolResponse?.text,progress:current.progress,lured:current.state==='lure'}};
+   });
+  });
+  const result=id=>results[id];
+  assert.ok(result(0).light.advance>0 && result(0).bell.lured);
+  assert.equal(result(1).bell.progress,0);
+  assert.ok(result(2).bell.advance>0);
+  assert.match(result(3).light.cue,/estática/);
+  assert.ok(result(4).light.retreat);
+  assert.match(result(4).bell.cue,/ignora/);
+  assert.equal(result(5).light.progress,0);
+  assert.ok(result(6).light.advance>0 && result(6).bell.advance<0);
+  assert.match(result(7).light.cue,/conducto/);
+  assert.equal(results.filter(entry=>entry.light.retreat).length,1);
+ });
  await run('Campaña completa con rutas reales y defensas ejecutadas desde los controles',async()=>{
   const results=await page.evaluate(()=>{
    const reports=[];
@@ -383,7 +471,8 @@ try{
      const lure=[1,2,3,0].find(room=>room!==game.lastTarget && room!==game.fault);
      switchRoom(actor.id===0?lure:actor.id===1?actor.room:OFFICE);
      refresh();
-     const control=['bell',null,'brown-cover','breaker','light','anais-lamp','security-door','richard-phone'][actor.id];
+     const control=actor.id===6&&actor.doorBreached&&game.charges>0&&!game.doorClosed?'light':
+       ['bell',null,'brown-cover','breaker','light','anais-lamp','security-door','richard-phone'][actor.id];
      if(!control || actor.id===5&&!deskLight || actor.id===6&&game.doorClosed)continue;
      byId(control).click();
     }
@@ -483,7 +572,7 @@ try{
   await page.locator('#download-offline').click();
   const item=await promise;
   const name=item.suggestedFilename();
-  assert.ok(name.includes('3.11.0'),name);
+  assert.ok(name.includes('3.11.1'),name);
   const target=path.join(process.cwd(),'qa-offline.zip');
   await item.saveAs(target);
   const bytes=await fs.readFile(target);

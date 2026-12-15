@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101311">
-<title>Después del timbre · El instituto de noche · Beta 3.11.0</title>
+<title>Después del timbre · El instituto de noche · Beta 3.11.1</title>
 <style>
 :root{color-scheme:dark;--ink:#eeece0;--quiet:#aab1a9;--line:#343f37;--signal:#c7e38b;--warn:#ffab87;--panel:#171d18}
 *{box-sizing:border-box}
@@ -1084,9 +1084,9 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
           <dt>Darwin</dt><dd>Dos chirridos. Mantén su cámara abierta tres segundos.</dd>
           <dt>Director Brown</dt><dd>Llaves en el marco. Escóndete bajo la mesa hasta que se alejen.</dd>
           <dt>Larry</dt><dd>Estática. Reinicia el circuito desde conserjería.</dd>
-          <dt>El payaso</dt><dd>Respiración de fuelle. Ilumina su asomo con la linterna.</dd>
+          <dt>El payaso</dt><dd>Ignora el timbre. Usa la linterna cuando se asome. Puede romper la puerta.</dd>
           <dt>Anais</dt><dd>Papel y lápiz. Apaga la lámpara de la mesa.</dd>
-          <dt>Nicole</dt><dd>Golpe grave. Mantén cerrada la puerta hasta que ceda.</dd>
+          <dt>Nicole</dt><dd>Golpe grave. Mantén cerrada la puerta. Si la rompe, ilumínala o espera a que el motor vuelva a responder.</dd>
           <dt>Richard</dt><dd>Cuatro notas descendentes. Completa la cuenta con el botón Responder: cinco.</dd>
         </dl>
       </details></div>
@@ -1173,7 +1173,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
           <h2>La linterna</h2>
           <figure><canvas data-plate="light" width="520" height="254" role="img" aria-label="Foto de un animatrónico iluminado en la puerta de conserjería"></canvas><figcaption>Apunta a la puerta desde conserjería.</figcaption></figure>
           <p>Pulsa <kbd>L</kbd> o <strong>Linterna</strong> cuando el payaso se asome. Dispones de seis cargas. Si la usas antes de tiempo, gastas una.</p>
-          <p class="book-note">El payaso no hace caso al timbre. Guarda una carga.</p>
+          <p class="book-note">El payaso ignora el timbre y puede romper la puerta. Guarda una carga.</p>
           <span class="book-folio">4</span>
         </article>
       </section>
@@ -1605,6 +1605,7 @@ function bell() {
   game.bellReady = game.elapsed + 9;
   const familiar = game.lastTarget === game.room;
   game.lastTarget = game.room;
+  const active=activeEncounter();
   const gumball=game.cast[0];
   if(game.elapsed>=gumball.arrival && gumball.state!=='recover'){
     const wasThreat=gumball.state==='track';
@@ -1616,6 +1617,22 @@ function bell() {
     if(gumball.room===DOOR)moveCharacter(gumball,0,'retreat');
   }
   alertPlayer('Timbre en '+rooms[game.room].name.toLowerCase()+'. '+(familiar?'Gumball reconoce esa llamada.':'La megafonía sigue abierta.'));
+  if(active && active.id!==0){
+    if(active.id===1 && active.room===game.room)active.progress=0;
+    if(active.id===2 && !active.bellHeard){
+      active.bellHeard=true;
+      active.nextMove+=1.2;
+      playEncounterCue(2,.34);
+    }
+    const response=active.id===6?'Nicole carga al oír el timbre.':
+      active.id===1 && active.room!==game.room?'Darwin mantiene la mirada en su cámara.':
+      encounterProfiles[active.id].bellResponse;
+    if(active.id===6 && !active.bellHeard && !active.doorBreached){
+      active.bellHeard=true;
+      if(active.nextMove-game.elapsed>3)active.nextMove=Math.max(game.elapsed+3,active.nextMove-1.2);
+    }
+    showToolResponse(active,response);
+  }
   cue('bell',(game.room-1.5)*.23);
   refresh();
   writeCheckpoint(true);
@@ -1627,8 +1644,8 @@ function flashlight() {
   const actor=activeEncounter();
   game.charges--;
   game.flashUntil=game.elapsed+.65;
-  if(actor?.id===4 && game.elapsed-actor.started>=.9)retreatFromEncounter(actor);
-  else alertPlayer(actor?.id===4?'El cristal está empañado. Espera a que se asome.':'La linterna barre el acceso.');
+  if(actor) reactToFlash(actor);
+  else alertPlayer('La linterna barre el acceso.');
   playFlashlightSound(true);
   refresh();
   writeCheckpoint(true);
@@ -3524,6 +3541,9 @@ function readCheckpoint(id) {
         (actor.id===3 && actor.state==='short' && (!Number.isInteger(actor.fault) || actor.fault!==run.fault))
       ) || run.cast.filter(actor=>actor.state===encounterProfiles[actor.id].stage).length>1)) ||
       ![run.bells,run.charges].every(n=>Number.isInteger(n) && n>=0 && n<=6) ||
+      (run.doorRepairAt!=null && (!Number.isFinite(run.doorRepairAt) || run.doorRepairAt<0 || run.doorClosed)) ||
+      run.cast.some(actor=>['doorWillBreak','doorChecked','doorBreached','flashStaggered','bellHeard']
+        .some(key=>actor[key]!=null && typeof actor[key]!=='boolean')) ||
       (run.power!=null && (!Number.isFinite(run.power) || run.power<0 || run.power>100)) ||
       (run.fault!=null && (!Number.isInteger(run.fault) || run.fault<0 || run.fault>=rooms.length)) ||
       (run.repairEnds!=null && !Number.isFinite(run.repairEnds)) ||
@@ -3944,7 +3964,8 @@ function restoreCompleteTurn() {
 }
 
 function toggleBarrier(vent) {
-  if(game.phase!=='playing' || game.room!==OFFICE || game.power<=0 || (vent&&game.night<5)) return;
+  if(game.phase!=='playing' || game.room!==OFFICE || game.power<=0 ||
+    (vent ? game.night<5 : doorOutOfService())) return;
   leaveCover();
   const key=vent?'ventClosed':'doorClosed';
   game[key]=!game[key];
@@ -3958,8 +3979,9 @@ function refreshSecurity() {
   const active=game.phase==='playing' || game.phase==='paused';
   const door=byId('security-door'),vent=byId('security-vent'),power=byId('security-power');
   door.hidden=!active;vent.hidden=!active || game.night<5;power.hidden=!active;
-  door.disabled=vent.disabled=game.phase!=='playing' || game.room!==OFFICE || !(game.power>0);
-  setHudControlLabel(door,game.doorClosed?'Abrir puerta':'Cerrar puerta');
+  vent.disabled=game.phase!=='playing' || game.room!==OFFICE || !(game.power>0);
+  door.disabled=vent.disabled || doorOutOfService();
+  setHudControlLabel(door,doorControlLabel());
   setHudControlLabel(vent,game.ventClosed?'Abrir conducto':'Sellar conducto');
   door.setAttribute('aria-pressed',String(Boolean(game.doorClosed)));
   vent.setAttribute('aria-pressed',String(Boolean(game.ventClosed)));
@@ -3967,8 +3989,22 @@ function refreshSecurity() {
   if(level!==powerLabel.textContent) powerLabel.textContent=level;
 }
 
+function doorOutOfService() {
+  return game.elapsed<(game.doorRepairAt??0);
+}
+
+function doorControlLabel() {
+  if(doorOutOfService())return 'Puerta averiada · '+Math.ceil(game.doorRepairAt-game.elapsed)+' s';
+  return game.doorClosed?'Abrir puerta':'Cerrar puerta';
+}
+
 function advanceSecurity(elapsed) {
   if(game.phase!=='playing') return;
+  if(game.doorRepairAt!=null && game.elapsed+elapsed>=game.doorRepairAt){
+    game.doorRepairAt=null;
+    cue('open',.55);
+    alertPlayer('El motor vuelve a responder. Ya puedes cerrar la puerta.');
+  }
   const drain=(game.doorClosed?(game.shiftPacing?1.25:2.8):0)+(game.ventClosed?(game.shiftPacing?.95:2.2):0);
   if(!drain){
     if(game.power<18)game.power=Math.min(18,game.power+elapsed*2.7);
@@ -3984,23 +4020,28 @@ function advanceSecurity(elapsed) {
 
 const encounterProfiles = [
   {stage:'track', route:[1,0], warning:'Tres golpes en las taquillas.', defense:'Abre una cámara y toca el timbre allí. Alterna salas.',
-    success:'Gumball sigue el timbre hacia '},
+    lightResponse:'Gumball se sobresalta y enseguida vuelve a buscarte.', success:'Gumball sigue el timbre hacia '},
   {stage:'stare', route:[2,3,2], warning:'Dos chirridos de goma.', defense:'Mira a Darwin en CAM {cam} durante 3 segundos seguidos.',
+    bellResponse:'Darwin mira al altavoz. Vuelve a fijar la cámara.', lightResponse:'Darwin solo reacciona al verse en su cámara.',
     success:'Darwin baja la mirada y retrocede.'},
   {stage:'search', route:[3,1,0], warning:'Tintinean unas llaves en el marco.', defense:'Baja el monitor y escóndete bajo la mesa hasta que se vaya.',
+    bellResponse:'Brown ladea la cabeza hacia el altavoz y sigue registrando el puesto.', lightResponse:'La luz delata el escondite. Brown sigue buscando.',
     success:'Las llaves se alejan. Ya puedes salir de debajo de la mesa.'},
   {stage:'short', route:[2,0,9], warning:'La estática de Larry corta CAM {cam}.', defense:'Vuelve a conserjería y reinicia el circuito.',
-    success:'El relé cambia de canal. Larry se retira.'},
+    bellResponse:'Larry sigue tirando del circuito.', lightResponse:'La estática de Larry sigue en la pantalla.', success:'El relé cambia de canal. Larry se retira.'},
   {stage:'peek', route:[3,3,0], warning:'Un fuelle respira detrás del cristal.', defense:'Cuando se asome, ilumínalo con la linterna desde conserjería.',
-    success:'El payaso se aparta de la luz.'},
+    doorHold:2.4, bellResponse:'El payaso ignora el timbre.', success:'El payaso se aparta de la luz.'},
   {stage:'listen', route:[6,1,7,1,0], warning:'Un lápiz raspa la mesa. Anais busca la luz.', defense:'Apaga la lámpara de la mesa durante 2 segundos.',
+    bellResponse:'Anais sigue pendiente de la lámpara.', lightResponse:'Anais vuelve la cabeza hacia el destello. Recupera la oscuridad.',
     success:'Anais deja la hoja y se aleja a oscuras.'},
-  {stage:'brace', route:[11,2,0], warning:'La puerta retumba. Nicole empuja la hoja.', defense:'Cierra la puerta y mantenla cerrada hasta que ceda.',
-    success:'La hoja aguanta y Nicole suelta el marco.'},
+  {stage:'brace', route:[11,2,0], warning:'La puerta retumba. Nicole empuja la hoja.', defense:'Cierra la puerta. Si rompe la hoja, usa la linterna.',
+    doorHold:1.8, lightResponse:'Nicole retrocede un instante y vuelve a embestir.', success:'La hoja aguanta y Nicole suelta el marco.'},
   {stage:'grate', route:[13,9,13], warning:'Cuatro notas bajan por el conducto.', defense:'Vuelve a conserjería y responde con el cinco cuando el teléfono se ilumine.',
+    bellResponse:'Richard mantiene la cuenta pese al timbre.', lightResponse:'La luz se pierde en el conducto. Richard sigue contando.',
     success:'El teléfono completa la cuenta. Richard retrocede por el conducto.'}
 ];
 const encounterVersion = 2;
+const doorBreakChance = .30;
 
 function restoreEncounters() {
   const legacy=game.encounterVersion!==encounterVersion;
@@ -4033,6 +4074,12 @@ function activeEncounter() {
 
 function encounterInstruction(actor) {
   const profile=encounterProfiles[actor.id];
+  if(actor.doorBreached){
+    const recovery=actor.id===6?
+      (doorOutOfService()?' Usa la linterna o espera a que el motor se rearme.':' Usa la linterna o vuelve a cerrar la puerta.'):
+      ' Ilumina al payaso desde conserjería.';
+    return '¡La puerta ha cedido!'+recovery;
+  }
   const cam=cameraNumber(actor.id===3?actor.fault??actor.room:actor.room);
   return (profile.warning+' '+profile.defense).replaceAll('{cam}',cam);
 }
@@ -4054,12 +4101,36 @@ function refreshEncounter() {
   phone.disabled=phone.hidden || game.room!==OFFICE || !richardListening(actor);
   const phoneLabel=phone.disabled?'Escucha las cuatro notas…':'Responder: cinco';
   if(phone.textContent!==phoneLabel)phone.textContent=phoneLabel;
-  const message=actor ? actor.covered?'Bajo la mesa. Quédate quieto hasta que se alejen las llaves.':
+  const instruction=actor ? actor.covered?'Bajo la mesa. Quédate quieto hasta que se alejen las llaves.':
     actor.id===7 && game.room===OFFICE && richardListening(actor)?'Richard espera la quinta nota. Responde ahora por teléfono.':
     actor.id===4 && game.elapsed-actor.started<.9?'El cristal se empaña. Espera a que el payaso se asome.':
     actor.id===3 && game.repairEnds!=null?'Reiniciando el circuito. Espera el cambio de relé.':encounterInstruction(actor) : '';
+  const reaction=actor && game.toolResponse?.actor===actor.id && game.elapsed<game.toolResponse.until ?
+    game.toolResponse.text : '';
+  const message=reaction?reaction+' '+instruction:instruction;
   if(status.textContent!==message) status.textContent=message;
   status.hidden=!message;
+}
+
+function showToolResponse(actor,text) {
+  game.toolResponse={actor:actor.id,text,until:game.elapsed+2.5};
+}
+
+function reactToFlash(actor) {
+  if((actor.id===4 || actor.id===6) && game.doorClosed){
+    showToolResponse(actor,'La hoja de acero corta el destello.');
+    return;
+  }
+  if((actor.id===4 && game.elapsed-actor.started>=.9) || (actor.id===6 && actor.doorBreached)){
+    retreatFromEncounter(actor,actor.origin,actor.id===6?'El destello alcanza a Nicole y la hace retroceder.':undefined);
+    return;
+  }
+  if((actor.id===0 || actor.id===6) && !actor.flashStaggered){
+    actor.flashStaggered=true;
+    actor.nextMove+=actor.id===0?1.4:1.8;
+  }
+  if(actor.id===5)actor.progress=0;
+  showToolResponse(actor,actor.id===4?'Espera a que el payaso se asome.':encounterProfiles[actor.id].lightResponse);
 }
 
 function richardListening(actor) {
@@ -4140,7 +4211,14 @@ function beginEncounter(actor) {
     actor.nextMove=game.elapsed+.8;
     return;
   }
-  actor.state=encounterProfiles[actor.id].stage;
+  const profile=encounterProfiles[actor.id];
+  actor.state=profile.stage;
+  actor.doorWillBreak=profile.doorHold?Math.random()<doorBreakChance:false;
+  actor.doorChecked=false;
+  actor.doorBreached=false;
+  actor.flashStaggered=false;
+  actor.bellHeard=false;
+  game.toolResponse=null;
   actor.progress=0;
   actor.covered=false;
   actor.started=game.elapsed;
@@ -4155,6 +4233,7 @@ function beginEncounter(actor) {
   }
   playEncounterCue(actor.id);
   refreshEncounter();
+  if(profile.doorHold)writeCheckpoint(true);
 }
 
 function retreatFromEncounter(actor, destination=actor.origin, message=encounterProfiles[actor.id].success) {
@@ -4174,7 +4253,38 @@ function retreatFromEncounter(actor, destination=actor.origin, message=encounter
   refreshEncounter();
 }
 
+function resolveDoorImpact(actor,elapsed) {
+  const profile=encounterProfiles[actor.id];
+  if(!profile.doorHold)return false;
+  actor.progress=game.doorClosed && game.power>0 ? actor.progress+elapsed : 0;
+  if(actor.progress>=1.1 && !actor.doorChecked){
+    actor.doorChecked=true;
+    // Older checkpoints can start mid-encounter without a recorded outcome.
+    actor.doorWillBreak ??= Math.random()<doorBreakChance;
+    if(actor.doorWillBreak){
+      actor.doorBreached=true;
+      actor.progress=0;
+      actor.nextMove=Math.max(actor.nextMove,game.elapsed+10);
+      game.doorClosed=false;
+      game.doorRepairAt=game.elapsed+6;
+      game.toolResponse=null;
+      grit(.19,.62,430,.64);
+      grit(.12,.42,2350,.62,.09);
+      tone(59,.46,.12,'triangle');
+      refresh();
+      writeCheckpoint(true);
+      return false;
+    }
+    barrierCue(false,true);
+    writeCheckpoint(true);
+  }
+  if(actor.progress<profile.doorHold)return false;
+  retreatFromEncounter(actor,actor.origin,actor.id===4?'El payaso deja de golpear. La puerta ha resistido.':undefined);
+  return true;
+}
+
 function updateEncounter(actor, elapsed) {
+  if(resolveDoorImpact(actor,elapsed))return;
   const inOffice=game.room===OFFICE;
   switch(actor.id){
     case 0:
@@ -4201,12 +4311,8 @@ function updateEncounter(actor, elapsed) {
       if(game.fault!==actor.fault){retreatFromEncounter(actor);return;}
       break;
     case 5:
-      actor.progress=!deskLight ? actor.progress+elapsed : 0;
+      actor.progress=!deskLight && game.elapsed>=game.flashUntil ? actor.progress+elapsed : 0;
       if(actor.progress>=2){retreatFromEncounter(actor);return;}
-      break;
-    case 6:
-      actor.progress=game.doorClosed && game.power>0 ? actor.progress+elapsed : 0;
-      if(actor.progress>=1.8){retreatFromEncounter(actor);return;}
       break;
     case 7:
       if(Math.floor((game.elapsed-actor.started)/3.6)>Math.floor((game.elapsed-actor.started-elapsed)/3.6))
@@ -4275,6 +4381,11 @@ function drawEncounterEnvironment(room) {
       ctx.save();ctx.translate(364,448);ctx.rotate(-.16);
       ctx.fillStyle='#bbad8a';ctx.fillRect(-18,-8,43,22);
       ctx.fillStyle='#57473e';ctx.fillRect(-11,-1,22,1);ctx.fillRect(-12,5,29,1);ctx.restore();
+    }
+    if(doorOutOfService()){
+      shade(578,145,92,'#de422c4d');
+      ctx.strokeStyle='#e49d72b6';ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(571,94);ctx.lineTo(557,127);ctx.lineTo(571,154);ctx.lineTo(555,203);ctx.stroke();
     }
     if(actor?.id===6){
       ctx.strokeStyle='#c8ad6088';ctx.lineWidth=2;
@@ -6205,10 +6316,10 @@ function refreshImmersiveHud() {
       (fixture.id==='lightProp' && byId('light').disabled) ||
       (fixture.id==='doorProp' && byId('security-door').disabled) ||
       (fixture.id==='bellProp' && !game.bells);
-    fixture.tag.textContent=(fixture.id==='doorProp'?(game.doorClosed?'Abrir puerta':'Cerrar puerta'):fixture.text)+' · '+shortcut(fixture.key);
+    fixture.tag.textContent=(fixture.id==='doorProp'?doorControlLabel():fixture.text)+' · '+shortcut(fixture.key);
   }
   byId('doorProp').setAttribute('aria-pressed',String(Boolean(game.doorClosed)));
-  byId('doorProp').setAttribute('aria-label',(game.doorClosed?'Abrir':'Cerrar')+' puerta desde el pulsador');
+  byId('doorProp').setAttribute('aria-label',doorControlLabel()+' desde el pulsador');
   renderHudMap();
 }
 

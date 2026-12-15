@@ -1,4 +1,4 @@
-# Fichas de vigilancia · Beta 3.11.0
+# Fichas de vigilancia · Beta 3.11.1
 
 El aviso de vigilancia identifica la amenaza activa y la respuesta disponible. Los ocho motivos se sintetizan dentro del juego y usan el mezclador de efectos. Los tiempos se miden en segundos de juego y se detienen mientras se consulta un expediente.
 
@@ -8,10 +8,25 @@ El aviso de vigilancia identifica la amenaza activa y la respuesta disponible. L
 | Darwin | Dos chirridos de goma con deslizamiento agudo. Un reflejo en la cámara y una barra muestran el seguimiento. | Va del gimnasio a la escalera y vuelve antes de fijar la mirada en un canal. Pasa al canal vecino si el final de su ruta está sin señal. Avanza contra el puesto si vence el plazo. | Mantenlo encuadrado tres segundos seguidos. Cambiar de canal interrumpe el seguimiento y pierdes la vista del resto del plano mientras lo vigilas. |
 | Director Brown | Cuatro tintineos breves. Las llaves brillan en el marco. | Baja de la escalera, cruza el aula y el pasillo y registra el puesto. La vista queda bajo el tablero de la mesa al esconderte. | Escóndete bajo la mesa durante 2,6 segundos. Abrir la vigilancia o usar el equipo del puesto rompe el escondite. La mesa tapa la vista mientras estás debajo. |
 | Larry | Dos ráfagas de estática y un zumbido descendente. El monitor pierde señal y el CRT se oscurece. | Pasa del gimnasio al pasillo y llega a Dirección cuando el canal está abierto. Interfiere en las cámaras a su paso. Usa una avería abierta o sabotea su canal al iniciar el ataque. | Reinicia el circuito desde conserjería. Tarda 3,2 segundos y el canal queda fuera de servicio durante la reparación. |
-| El payaso | Inhalación de fuelle, resonancia grave y un silbido. Se empaña el cristal antes del asomo. | Se demora en la escalera, cruza el pasillo y tantea el cristal. Asoma tras el primer aviso y permanece hasta atacar o retroceder. | Ilumínalo en conserjería tras el asomo. Cada destello gasta una carga, también si se dispara antes de que asome. |
+| El payaso | Inhalación de fuelle, resonancia grave y un silbido. Se empaña el cristal antes del asomo. | Se demora en la escalera, cruza el pasillo y tantea el cristal. Asoma tras el primer aviso y permanece hasta atacar o retroceder. | Ilumínalo en conserjería tras el asomo o confía en que resista la puerta. Cada destello temprano o bloqueado por la hoja también gasta una carga. |
 | Anais | Dos raspados de papel y un toque de lápiz. Aparecen hojas en las cámaras y sobre la mesa. | Recorre biblioteca, aula y cafetería cuando está disponible. Se acerca por el pasillo y prueba la lámpara si encuentra la mesa a oscuras. La hoja sigue unos segundos tras su retirada. | Apaga la lámpara de la mesa durante dos segundos. Trabajas con menos luz hasta volver a encenderla. Se puede usar el botón de vigilancia o la lámpara del expediente. |
-| Nicole | Un impacto grave seguido de roce metálico. El marco acusa el empujón. | Sale del patio, cruza gimnasio y pasillo y fuerza la hoja. Acelera si oye el timbre o encuentra la puerta cerrada. | Mantén cerrada la puerta 1,8 segundos durante el empujón. El motor consume batería mientras esté cerrado. Abrir antes de tiempo reinicia la defensa. |
+| Nicole | Un impacto grave seguido de roce metálico. El marco acusa el empujón. | Sale del patio, cruza gimnasio y pasillo y fuerza la hoja. Acelera si oye el timbre o encuentra la puerta cerrada. | Mantén cerrada la puerta 1,8 segundos durante el empujón. Si rompe la hoja, ilumínala o vuelve a cerrar tras el rearme. La hoja cerrada consume batería. |
 | Richard | Cuatro notas descendentes y una vibración de rejilla. El teléfono se ilumina al acabar la secuencia. | Va del conducto a Dirección y vuelve. Sellar la rejilla ralentiza su recorrido. Cuando llega, repite la cuenta cada 3,6 segundos, dejando una pausa antes de volver a contar. | Pulsa **Responder: cinco** en la pausa iluminada, desde conserjería. El teléfono queda ocupado cinco segundos. También puedes responder con el atajo de la llamada mientras dura el encuentro. |
+
+## Reacciones a la linterna, el timbre y la puerta
+
+| Animatrónico | Linterna | Timbre | Puerta |
+| --- | --- | --- | --- |
+| Gumball | Se sobresalta una vez y ganas 1,4 segundos. | Sigue el sonido. Si repites sala, la distracción dura menos. | Sigue esperando en el marco. |
+| Darwin | Sigue pendiente de su cámara. | En su propio canal, el ruido interrumpe el seguimiento. | Su encuentro ocurre en vigilancia. |
+| Director Brown | El destello delata tu escondite. | Gira una vez hacia el altavoz y te da 1,2 segundos más. | Sigue registrando el puesto. |
+| Larry | Continúa el sabotaje. | Sigue conectado al circuito. | La avería se resuelve en el cuadro eléctrico. |
+| El payaso | Retrocede si ya se ha asomado y tiene el acceso despejado. | Ignora el aviso. | 30 % de rotura. Si la hoja aguanta, se retira tras 2,4 segundos. |
+| Anais | El destello interrumpe el tiempo en oscuridad. | Sigue la luz de la mesa. | La lámpara determina su retirada. |
+| Nicole | Se frena una vez. Si ha roto la puerta, el destello la repele. | Acelera en patrulla y acorta una vez su aviso cuando ya está en el acceso. | 30 % de rotura. Si la hoja aguanta, resiste su empujón 1,8 segundos. |
+| Richard | La luz se pierde en el conducto. | Mantiene su cuenta. | Usa el conducto y responde al teléfono. |
+
+Nicole y el payaso comprueban la rotura tras 1,1 segundos de contacto con la hoja cerrada. La tirada se guarda con el turno y solo cuenta una vez por encuentro. Si la puerta cede, queda abierta y el motor se rearma a los seis segundos. Durante el desafío sin linterna, espera el rearme y vuelve a cerrar cuando te ataque Nicole.
 
 ## Progresión y guardados
 
