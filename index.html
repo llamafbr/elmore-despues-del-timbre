@@ -22,6 +22,7 @@
   <link rel="preload" href="assets/fonts/Girassol-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="tipografia.css?v=1">
   <link rel="stylesheet" href="hero-motion.css?v=3">
+  <link rel="stylesheet" href="descargas-layout.css?v=2">
   <script src="galeria.js?v=web-4" defer></script>
   <script src="expedientes-web.js?v=3.15.3" defer></script>
   <script src="descargas.js?v=beta-3.15.3" defer></script>
@@ -373,47 +374,94 @@
       </ul>
     </div></section>
 
-    <section class="download-section" id="descargas" aria-labelledby="download-title"><div class="wrap section">
-      <div class="download-heading"><p class="eyebrow">Escritorio 3.16.0 · Navegador 3.15.3 · NO ESCAPE · Gratis</p><h2 id="download-title">Tu turno empieza aquí.</h2><p><strong>Sin CMD ni terminales: descarga el .exe, .AppImage o .dmg y abre el juego directamente.</strong> La versión de navegador sigue disponible. Las cuatro opciones incluyen las siete noches, el HUD de televisión CRT y los recuerdos obligatorios.</p></div>
-      <div class="download-grid">
-        <article class="download-card featured"><span class="download-type">ACCESO INMEDIATO</span><h3>Jugar en navegador</h3><p>Entra en la campaña, investiga la mesa con los nuevos expedientes y descubre los modos extra. Sin instalación ni registro.</p><a class="button primary" href="jugar.html?v=beta-3.15.3">Entrar al instituto <span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="vertical-align:-2px"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span></a><p class="download-meta">Gratis · Teclado y ratón · Partidas locales</p></article>
-        <article class="download-card">
-          <article class="download-card">
-          <span class="download-type">WINDOWS · 64 BITS</span><h3>Jugar en Windows</h3>
-          <p>Ejecutable portátil <strong>.exe</strong>. Abre el juego con doble clic, sin consola, sin lanzar scripts y sin conexión. Incluye la campaña, las campanadas y los siete recuerdos.</p>
-          <a class="button secondary" href="https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.16.0/Despues-del-Timbre-3.16.0-Windows-x64.exe">Descargar .exe</a>
-          <p class="download-meta">Escritorio 3.16.0 · Windows x64 · Puede aparecer una advertencia de editor no verificado</p>
-        </article>
-        <article class="download-card">
-          <span class="download-type">LINUX · STEAM DECK · 64 BITS</span><h3>Jugar en Linux</h3>
-          <p>Archivo <strong>.AppImage</strong> autocontenido. En Linux o Steam Deck, marca el archivo como ejecutable desde Propiedades y ábrelo desde el escritorio. Puedes añadirlo como juego externo a Steam.</p>
-          <a class="button secondary" href="https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.16.0/Despues-del-Timbre-3.16.0-Linux-x86_64.AppImage">Descargar AppImage</a>
-          <p class="download-meta">Escritorio 3.16.0 · Linux x86_64 · Steam Deck sin certificación de hardware</p>
-        </article>
-        <article class="download-card">
-          <span class="download-type">MACOS · INTEL Y APPLE SILICON</span><h3>Jugar en Mac</h3>
-          <p>Descarga el archivo <strong>.dmg</strong>, ábrelo y arrastra el juego a Aplicaciones. Funciona como aplicación de escritorio; la primera apertura puede requerir autorización por ser una beta sin firmar.</p>
-          <a class="button secondary" href="https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.16.0/Despues-del-Timbre-3.16.0-macOS-universal.dmg">Descargar para macOS</a>
-          <p class="download-meta">Escritorio 3.16.0 · Universal · Sin firma ni notarización de Apple</p>
-        </article>
-        <article class="download-card">
-          <span class="download-type">ZIP HTML · COMPATIBILIDAD</span><h3>Juego sin conexión (ZIP)</h3>
-          <p>Extrae el ZIP de la Beta 3.15.3: incluye la televisión de la conserjería, los siete minijuegos diferentes, los recuerdos dañados y los lanzadores Windows y Linux.</p>
-          <a class="button secondary" id="download-offline-file" href="https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.15.3/Elmore-Beta-3.15.3-Juego-offline.zip">Descargar ZIP offline</a>
-          <p class="download-meta">Beta 3.15.3 · HTML, recursos y lanzadores</p>
-          <button type="button" class="text-button" id="download-offline" hidden>Preparar ZIP en el navegador</button>
-          <p class="status download-status" id="download-status" role="status" aria-live="polite"></p>
-        </article>
-        <article class="download-card">
-          <span class="download-type">ARCHIVOS PARA ALOJAMIENTO</span><h3>Paquete web</h3>
-          <p>Sube el HTML y los recursos de la Beta 3.15.3 a tu servidor. Incluye la campaña, las campanadas, el HUD integrado en la televisión antigua con los siete minijuegos y los expedientes de la conserjería.</p>
-          <a class="button secondary" id="download-web-file" href="https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.15.3/Elmore-Beta-3.15.3-Web.zip">Descargar ZIP web</a>
-          <p class="download-meta">Beta 3.15.3 · HTML y recursos web</p>
-          <button type="button" class="text-button" id="download-web" hidden>Preparar ZIP en el navegador</button>
-          <p class="status download-status" id="download-web-status" role="status" aria-live="polite"></p>
-        </article>
+    <section class="download-section" id="descargas" aria-labelledby="download-title">
+      <div class="wrap section">
+        <div class="download-heading">
+          <p class="eyebrow">Escritorio 3.16.0 · Navegador 3.15.3 · NO ESCAPE · Gratis</p>
+          <h2 id="download-title">Tu turno empieza aquí.</h2>
+          <p>Elige tu plataforma y entra en el instituto. <strong>Las ediciones de escritorio se abren sin comandos ni terminales.</strong> Todas incluyen las siete noches, las campanadas de las 06:00, la televisión CRT y los recuerdos obligatorios.</p>
+        </div>
+
+        <div class="download-platform-grid" aria-label="Elige tu plataforma">
+          <article class="platform-card platform-card--browser" data-number="01">
+            <div class="platform-card__top">
+              <span class="platform-card__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="2"/><path d="M3 11h26M7 8h1m3 0h1m3 8 8 5-8 5z"/></svg></span>
+              <div class="platform-card__classification"><span class="platform-card__eyebrow">SIN INSTALACIÓN</span><span class="platform-card__version">Navegador · Beta 3.15.3</span></div>
+            </div>
+            <h3>Jugar online</h3>
+            <p>Entra directamente a la campaña, explora los expedientes y continúa tu partida desde este navegador. Sin registro ni descargas.</p>
+            <div class="platform-card__footer">
+              <a class="platform-card__cta" href="jugar.html?v=beta-3.15.3"><span>Entrar al instituto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+              <p class="platform-card__note">Gratis · Teclado y ratón · Guardado local</p>
+            </div>
+          </article>
+
+          <article class="platform-card" data-number="02">
+            <div class="platform-card__top">
+              <span class="platform-card__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 7 14 5v10H3V7Zm14-2 12-2v12H17V5ZM3 18h11v10L3 26v-8Zm14 0h12v11l-12-2V18Z"/></svg></span>
+              <div class="platform-card__classification"><span class="platform-card__eyebrow">WINDOWS · 64 BITS</span><span class="platform-card__version">Escritorio · Beta 3.16.0</span></div>
+            </div>
+            <h3>Windows</h3>
+            <p>Un único archivo <strong>.exe</strong> portátil. Descárgalo, haz doble clic y juega sin conexión, sin consola ni scripts.</p>
+            <div class="platform-card__footer">
+              <a class="platform-card__cta" href="https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.16.0/Despues-del-Timbre-3.16.0-Windows-x64.exe"><span>Descargar .exe</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 18v3h16v-3"/></svg></a>
+              <p class="platform-card__note">128 MB · Puede aparecer una advertencia de editor no verificado</p>
+            </div>
+          </article>
+
+          <article class="platform-card" data-number="03">
+            <div class="platform-card__top">
+              <span class="platform-card__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3" y="9" width="26" height="15" rx="5"/><path d="M9 16h8m-4-4v8m9-4h.1m4 3h.1"/></svg></span>
+              <div class="platform-card__classification"><span class="platform-card__eyebrow">LINUX · STEAM DECK</span><span class="platform-card__version">Escritorio · Beta 3.16.0</span></div>
+            </div>
+            <h3>Linux / Steam Deck</h3>
+            <p>Edición <strong>.AppImage</strong> autocontenida. Activa el permiso de ejecución en Propiedades y abre el archivo. En Steam Deck puedes añadirlo a Steam.</p>
+            <div class="platform-card__footer">
+              <a class="platform-card__cta" href="https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.16.0/Despues-del-Timbre-3.16.0-Linux-x86_64.AppImage"><span>Descargar AppImage</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 18v3h16v-3"/></svg></a>
+              <p class="platform-card__note">145 MB · Steam Deck sin certificación de hardware</p>
+            </div>
+          </article>
+
+          <article class="platform-card" data-number="04">
+            <div class="platform-card__top">
+              <span class="platform-card__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="4" width="20" height="19" rx="1.5"/><path d="M3 27h26l-2-4H5l-2 4Zm11 0h4"/></svg></span>
+              <div class="platform-card__classification"><span class="platform-card__eyebrow">MACOS · INTEL / APPLE SILICON</span><span class="platform-card__version">Escritorio · Beta 3.16.0</span></div>
+            </div>
+            <h3>macOS</h3>
+            <p>Descarga el <strong>.dmg</strong>, ábrelo y arrastra el juego a Aplicaciones. La primera apertura puede solicitar permiso por tratarse de una beta sin firmar.</p>
+            <div class="platform-card__footer">
+              <a class="platform-card__cta" href="https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.16.0/Despues-del-Timbre-3.16.0-macOS-universal.dmg"><span>Descargar para Mac</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 18v3h16v-3"/></svg></a>
+              <p class="platform-card__note">242 MB · Aplicación universal · Sin notarizar</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="download-resources">
+          <div class="download-resources__heading">
+            <h3>Archivos adicionales</h3>
+            <p>Para jugar con el paquete HTML clásico o alojar una copia en tu servidor.</p>
+          </div>
+          <div class="download-resource-grid">
+            <article class="download-resource-card">
+              <span class="download-resource-card__label">COMPATIBILIDAD · ZIP OFFLINE</span>
+              <h4>Juego sin conexión</h4>
+              <p>Versión HTML completa de la Beta 3.15.3, con los siete recuerdos, recursos y lanzadores clásicos.</p>
+              <a class="download-resource-card__link" id="download-offline-file" href="https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.15.3/Elmore-Beta-3.15.3-Juego-offline.zip">Descargar ZIP offline <span aria-hidden="true">↗</span></a>
+              <button type="button" class="text-button" id="download-offline" hidden>Preparar ZIP en el navegador</button>
+              <p class="status download-status" id="download-status" role="status" aria-live="polite"></p>
+            </article>
+            <article class="download-resource-card">
+              <span class="download-resource-card__label">DESARROLLADORES · PAQUETE WEB</span>
+              <h4>Archivos para alojamiento</h4>
+              <p>HTML y recursos de la Beta 3.15.3 para instalar la experiencia en un servidor web propio.</p>
+              <a class="download-resource-card__link" id="download-web-file" href="https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.15.3/Elmore-Beta-3.15.3-Web.zip">Descargar ZIP web <span aria-hidden="true">↗</span></a>
+              <button type="button" class="text-button" id="download-web" hidden>Preparar ZIP en el navegador</button>
+              <p class="status download-status" id="download-web-status" role="status" aria-live="polite"></p>
+            </article>
+          </div>
+        </div>
       </div>
-    </div></section>
+    </section>
 
     <section class="wrap section" id="preguntas" aria-labelledby="faq-title"><div class="section-head"><div><p class="eyebrow">Antes de entrar</p><h2 id="faq-title">Unas últimas respuestas.</h2></div><p>Las demás están dentro del instituto.</p></div><div class="faq-list">
       <details><summary>¿Es gratis? ¿Necesito registrarme?</summary><p>Sí, la Beta 3.15.3 es gratuita. Puedes jugar desde esta web sin crear una cuenta o descargar el ZIP para usarlo sin conexión.</p></details>
