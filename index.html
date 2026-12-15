@@ -374,11 +374,30 @@
     </div></section>
 
     <section class="download-section" id="descargas" aria-labelledby="download-title"><div class="wrap section">
-      <div class="download-heading"><p class="eyebrow">Beta 3.15.3 · NO ESCAPE · Gratuita</p><h2 id="download-title">Tu turno empieza aquí.</h2><p><strong>Beta 3.15.3 con los siete recuerdos obligatorios, la televisión retro interactiva y ocho encuentros rediseñados.</strong> Juega directamente o llévate Elmore contigo para abrirlo sin conexión.</p></div>
+      <div class="download-heading"><p class="eyebrow">Escritorio 3.16.0 · Navegador 3.15.3 · NO ESCAPE · Gratis</p><h2 id="download-title">Tu turno empieza aquí.</h2><p><strong>Sin CMD ni terminales: descarga el .exe, .AppImage o .dmg y abre el juego directamente.</strong> La versión de navegador sigue disponible. Las cuatro opciones incluyen las siete noches, el HUD de televisión CRT y los recuerdos obligatorios.</p></div>
       <div class="download-grid">
         <article class="download-card featured"><span class="download-type">ACCESO INMEDIATO</span><h3>Jugar en navegador</h3><p>Entra en la campaña, investiga la mesa con los nuevos expedientes y descubre los modos extra. Sin instalación ni registro.</p><a class="button primary" href="jugar.html?v=beta-3.15.3">Entrar al instituto <span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="vertical-align:-2px"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span></a><p class="download-meta">Gratis · Teclado y ratón · Partidas locales</p></article>
         <article class="download-card">
-          <span class="download-type">WINDOWS / LINUX / HTML</span><h3>Juego sin conexión</h3>
+          <article class="download-card">
+          <span class="download-type">WINDOWS · 64 BITS</span><h3>Jugar en Windows</h3>
+          <p>Ejecutable portátil <strong>.exe</strong>. Abre el juego con doble clic, sin consola, sin lanzar scripts y sin conexión. Incluye la campaña, las campanadas y los siete recuerdos.</p>
+          <a class="button secondary" href="https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.16.0/Despues-del-Timbre-3.16.0-Windows-x64.exe">Descargar .exe</a>
+          <p class="download-meta">Escritorio 3.16.0 · Windows x64 · Puede aparecer una advertencia de editor no verificado</p>
+        </article>
+        <article class="download-card">
+          <span class="download-type">LINUX · STEAM DECK · 64 BITS</span><h3>Jugar en Linux</h3>
+          <p>Archivo <strong>.AppImage</strong> autocontenido. En Linux o Steam Deck, marca el archivo como ejecutable desde Propiedades y ábrelo desde el escritorio. Puedes añadirlo como juego externo a Steam.</p>
+          <a class="button secondary" href="https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.16.0/Despues-del-Timbre-3.16.0-Linux-x86_64.AppImage">Descargar AppImage</a>
+          <p class="download-meta">Escritorio 3.16.0 · Linux x86_64 · Steam Deck sin certificación de hardware</p>
+        </article>
+        <article class="download-card">
+          <span class="download-type">MACOS · INTEL Y APPLE SILICON</span><h3>Jugar en Mac</h3>
+          <p>Descarga el archivo <strong>.dmg</strong>, ábrelo y arrastra el juego a Aplicaciones. Funciona como aplicación de escritorio; la primera apertura puede requerir autorización por ser una beta sin firmar.</p>
+          <a class="button secondary" href="https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.16.0/Despues-del-Timbre-3.16.0-macOS-universal.dmg">Descargar para macOS</a>
+          <p class="download-meta">Escritorio 3.16.0 · Universal · Sin firma ni notarización de Apple</p>
+        </article>
+        <article class="download-card">
+          <span class="download-type">ZIP HTML · COMPATIBILIDAD</span><h3>Juego sin conexión (ZIP)</h3>
           <p>Extrae el ZIP de la Beta 3.15.3: incluye la televisión de la conserjería, los siete minijuegos diferentes, los recuerdos dañados y los lanzadores Windows y Linux.</p>
           <a class="button secondary" id="download-offline-file" href="https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.15.3/Elmore-Beta-3.15.3-Juego-offline.zip">Descargar ZIP offline</a>
           <p class="download-meta">Beta 3.15.3 · HTML, recursos y lanzadores</p>
@@ -386,7 +405,7 @@
           <p class="status download-status" id="download-status" role="status" aria-live="polite"></p>
         </article>
         <article class="download-card">
-          <span class="download-type">PARA ALOJAR EN UN SERVIDOR</span><h3>Paquete web</h3>
+          <span class="download-type">ARCHIVOS PARA ALOJAMIENTO</span><h3>Paquete web</h3>
           <p>Sube el HTML y los recursos de la Beta 3.15.3 a tu servidor. Incluye la campaña, las campanadas, el HUD integrado en la televisión antigua con los siete minijuegos y los expedientes de la conserjería.</p>
           <a class="button secondary" id="download-web-file" href="https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.15.3/Elmore-Beta-3.15.3-Web.zip">Descargar ZIP web</a>
           <p class="download-meta">Beta 3.15.3 · HTML y recursos web</p>
@@ -401,7 +420,8 @@
       <details><summary>¿Qué incluye la beta actual?</summary><p>Una campaña de siete noches, trece cámaras desbloqueables, ocho animatrónicos, siete expedientes de objetos, el Archivo Elmore, seis recuerdos jugables, seis desenlaces y cuatro modos extra. El contenido se va abriendo con tu progreso; la séptima noche también requiere avanzar en la investigación.</p></details>
       <details><summary>¿Cómo funcionan los nuevos expedientes de la mesa?</summary><p>Durante el turno, vuelve a conserjería y pulsa uno de los siete objetos. La carpeta se abre con una animación y muestra descripciones, pistas, conexiones y tus anotaciones. El tiempo del turno se pausa mientras investigas. Los avances se guardan localmente en la ranura activa y también están incluidos en el ZIP offline de la Beta 3.15.3.</p></details>
       <details><summary>¿Dónde se guardan mis partidas?</summary><p>En el almacenamiento local de tu navegador, con hasta cinco ranuras. Usa el mismo navegador, perfil y dirección del juego para continuar. La web y el paquete offline utilizan ubicaciones distintas y no transfieren las partidas automáticamente. Borrar los datos del navegador o cambiar de dispositivo tampoco las conserva; no hay sincronización en la nube.</p></details>
-      <details><summary>¿Cómo juego sin conexión?</summary><p>Pulsa «Descargar ZIP offline», espera a que se prepare y extrae el contenido. El archivo LEEME explica cómo abrirlo y cómo usar los lanzadores de Windows y Linux. El paquete contiene una versión HTML con los recursos del juego.</p></details>
+      <details><summary>¿Cómo juego sin conexión y sin comandos?</summary><p>En Windows descarga el .exe y haz doble clic. En Linux y Steam Deck utiliza el .AppImage (activa el permiso ejecutable desde las propiedades del archivo). En macOS abre el .dmg y arrastra la aplicación a Aplicaciones. El ZIP HTML sigue disponible para quien lo prefiera, pero no es necesario para jugar.</p></details>
+      <details><summary>¿Las partidas se transfieren entre navegador y escritorio?</summary><p>No automáticamente. La aplicación de escritorio guarda en su propio perfil local. La versión web sigue utilizando el almacenamiento del navegador. Antes de cambiar de edición, conserva el perfil de guardado de tu versión anterior.</p></details>
       <details><summary>¿Puedo ajustar los controles y los efectos?</summary><p>Sí. Desde Ajustes puedes reasignar teclas, regular el sonido por separado, activar subtítulos, reducir destellos y limitar el juego a 30 FPS. La web también respeta la preferencia del dispositivo de reducir el movimiento.</p></details>
       <details><summary>¿Es un juego oficial de Gumball?</summary><p>No. Es un proyecto de fans de Rubén’s Team Games inspirado en El asombroso mundo de Gumball, sin afiliación con Cartoon Network. Está en desarrollo e incluye oscuridad, sobresaltos y efectos de interferencia.</p></details>
     </div></section>
