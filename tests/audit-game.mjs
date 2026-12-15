@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {existsSync,createReadStream} from 'node:fs';
 import {createServer} from 'node:http';
+import {execFileSync} from 'node:child_process';
+import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import {chromium} from 'playwright-core';
@@ -151,6 +153,48 @@ try{
   assert.equal(results.length,7);
   for(const entry of results)assert.ok(['lost','won'].includes(entry.phase),'Noche '+entry.night+' sin terminar');
  });
+ await run('Victorias de las siete noches y finales',async()=>{
+  const results=await page.evaluate(()=>{
+    const reports=[];
+    for(let night=1;night<=7;night++){
+      if(typeof loreDialog!=='undefined' && loreDialog.open) loreDialog.close();
+      showFront('turn');selectedNight=night;startShift();
+      advance(game.duration);
+      reports.push({night,phase:game.phase,record:!!progress[night],endingOptions:night>=6?possibleEndings(night).length:0});
+      if(typeof loreDialog!=='undefined' && loreDialog.open) loreDialog.close();
+    }
+    return reports;
+  });
+  console.log('Victory simulations:',JSON.stringify(results));
+  assert.equal(results.length,7);
+  for(const entry of results){assert.equal(entry.phase,'won');assert.equal(entry.record,true);}
+  assert.equal(results[5].endingOptions,3);assert.equal(results[6].endingOptions,3);
+ });
+ await run('Pausa y reanudacion sin adelantar el reloj',async()=>{
+  const result=await page.evaluate(()=>{
+    if(typeof loreDialog!=='undefined' && loreDialog.open)loreDialog.close();
+    showFront('turn');selectedNight=2;startShift();advance(3);
+    const before=game.elapsed;
+    pauseGame();const paused=game.phase;
+    resumeGame();return {before,after:game.elapsed,paused,current:game.phase};
+  });
+  assert.equal(result.paused,'paused');assert.equal(result.current,'playing');
+  assert.equal(result.after,result.before);
+ });
+ await run('Estres de 13 camaras y botones con noche 7',async()=>{
+  const result=await page.evaluate(()=>{
+    showFront('turn');selectedNight=7;startShift();const views=[];
+    for(let i=0;i<75;i++){
+      const target=[0,1,2,3,6,7,8,9,10,11,12,13,14,4][i%14];
+      switchRoom(target);
+      views.push(game.room);
+      refresh();
+    }
+    return {views,room:game.room,phase:game.phase};
+  });
+  assert.equal(result.views.length,75);assert.equal(result.phase,'playing');
+  assert.ok(result.views.includes(14));assert.ok(result.views.includes(4));
+ });
  await run('Modos extra y ronda infinita',async()=>{
   const modes=await page.evaluate(()=>{
    const result=[];
@@ -178,6 +222,23 @@ try{
   const bytes=await fs.readFile(target);
   assert.ok(bytes.length>100000,'El ZIP offline esta vacio');
   assert.equal(bytes.readUInt32LE(0),0x04034b50);
+  execFileSync('unzip',['-t',target],{stdio:'pipe',timeout:45000});
+  const extracted=await fs.mkdtemp(path.join(os.tmpdir(),'elmore-offline-'));
+  execFileSync('unzip',['-o',target,'-d',extracted],{stdio:'pipe',timeout:45000});
+  const html=await fs.readFile(path.join(extracted,'index.html'),'utf8');
+  assert.match(html,/id="desk-crt-live"/);
+  assert.match(html,/url\('data:image\/webp;base64,/,'El CRT no esta incrustado en el ZIP');
+  assert.doesNotMatch(html,/url\('visual-renewal\/camera-hd-0.webp'/);
+  const offlinePage=await browser.newPage({viewport:{width:1366,height:768}});
+  const fileErrors=[];
+  offlinePage.on('pageerror',err=>fileErrors.push(err.message));
+  try{
+   await offlinePage.goto('file://'+path.join(extracted,'index.html'),{waitUntil:'domcontentloaded',timeout:45000});
+   await offlinePage.waitForFunction(()=>{try{return eval('artReady===true')}catch{return false}},{timeout:45000});
+   const ok=await offlinePage.evaluate(()=>{showFront('turn');selectedNight=1;startShift();return game.phase==='playing'&&!!document.getElementById('desk-crt-live');});
+   assert.equal(ok,true);
+   assert.deepEqual(fileErrors,[]);
+  } finally {await offlinePage.close();}
   console.log('Offline zip size:',bytes.length);
  });
  assert.deepEqual(absent.size===1&&absent.has('/favicon.ico')?[]:[...absent].filter(x=>x!=='/favicon.ico'),[], 'Recursos 404');
