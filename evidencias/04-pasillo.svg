@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img"><defs>
+<linearGradient id="wood" x1="0" x2="1" y2="1"><stop stop-color="#251510"/><stop offset=".48" stop-color="#3b241b"/><stop offset="1" stop-color="#100c0b"/></linearGradient>
+<linearGradient id="paper" x1="0" x2=".8" y2="1"><stop stop-color="#f0ddba"/><stop offset=".48" stop-color="#dcc59f"/><stop offset="1" stop-color="#bca17c"/></linearGradient>
+<linearGradient id="dark" x1="0" x2="1" y2="1"><stop stop-color="#222b2c"/><stop offset="1" stop-color="#070b0b"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#db7150" stop-opacity=".85"/><stop offset="1" stop-color="#58150c" stop-opacity="0"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="12" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".10"/></feComponentTransfer></filter>
+<filter id="shadow"><feDropShadow dx="7" dy="13" stdDeviation="13" flood-opacity=".5"/></filter>
+<pattern id="crt" height="7" width="7" patternUnits="userSpaceOnUse"><rect width="7" height="3" fill="#060809" opacity=".32"/></pattern>
+</defs><rect width="960" height="640" fill="url(#wood)"/>
+<rect x="48" y="39" width="864" height="561" fill="url(#dark)" stroke="#5d645e" stroke-width="7"/>
+<path d="M48 44 380 280 380 560 48 596 M912 44 580 280 580 560 912 596" stroke="#63706b" stroke-width="4" fill="none"/>
+<path d="M88 135 L284 260" stroke="#2f403d" stroke-width="3"/><path d="M172 177 L310 282" stroke="#2f403d" stroke-width="3"/><path d="M256 219 L336 304" stroke="#2f403d" stroke-width="3"/><path d="M340 261 L362 326" stroke="#2f403d" stroke-width="3"/>
+<path d="M872 135 L676 260" stroke="#2f403d" stroke-width="3"/><path d="M788 177 L650 282" stroke="#2f403d" stroke-width="3"/><path d="M704 219 L624 304" stroke="#2f403d" stroke-width="3"/><path d="M620 261 L598 326" stroke="#2f403d" stroke-width="3"/>
+<rect x="403" y="245" width="150" height="255" fill="#0e1717" stroke="#69726c" stroke-width="6"/><rect x="451" y="271" width="53" height="55" fill="#8c2922" stroke="none" stroke-width="1"/>
+<g transform="translate(475 370) scale(0.72)" opacity="0.19" fill="#e3e5d7"><circle cx="0" cy="0" r="31" fill="#e3e5d7" stroke="none" stroke-width="1"/><path d="M-25 31Q-59 40-61 112L-52 211H52L60 112Q59 40 25 31Z"/></g>
+<g transform="translate(500 365) scale(0.73)" opacity="0.75" fill="#1a2426"><circle cx="0" cy="0" r="31" fill="#1a2426" stroke="none" stroke-width="1"/><path d="M-25 31Q-59 40-61 112L-52 211H52L60 112Q59 40 25 31Z"/></g>
+<rect x="48" y="39" width="864" height="561" fill="url(#crt)" stroke="none" stroke-width="1"/>
+<circle cx="126" cy="103" r="10" fill="#c44131" stroke="none" stroke-width="1"/> <text x="151" y="111" fill="#d4a19a" font-family="Georgia,serif" font-size="24" >REC · M–02</text>
+<text x="666" y="110" fill="#b6cab7" font-family="Georgia,serif" font-size="32" >00:47</text>
+<text x="99" y="566" fill="#b8bcb2" font-family="Georgia,serif" font-size="25" >DESFASE DE VOZ +0,8 s</text>
+<rect width="960" height="640" filter="url(#grain)" opacity=".34" pointer-events="none"/></svg>
