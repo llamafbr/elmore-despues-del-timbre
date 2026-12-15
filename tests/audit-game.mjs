@@ -14,7 +14,7 @@ const manifest=JSON.parse(await fs.readFile(path.join(root,'visual-renewal/asset
 const getScript=(source)=>[...source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)].filter(m=>!m[1].includes('src=')&&!m[1].includes('application/ld+json')).map(m=>m[2]);
 for(const [i,s] of getScript(game).entries())new vm.Script(s,{filename:'jugar:inline:'+i});
 for(const [i,s] of getScript(site).entries())new vm.Script(s,{filename:'web:inline:'+i});
-for(const name of ['descargas.js','door-cinematics.js','underdesk-integration.js','underdesk/core-v4.js','galeria.js','expedientes-web.js','hero-figure-motion.js','hero-motion.js'])
+for(const name of ['descargas.js','door-cinematics.js','underdesk-integration.js','night-finale-0600.js','underdesk/core-v4.js','galeria.js','expedientes-web.js','hero-figure-motion.js','hero-motion.js'])
  new vm.Script(await fs.readFile(path.join(root,name),'utf8'),{filename:name});
 assert.match(game,/id="desk-crt-live"/,'Falta el CRT encendido en el juego');
 assert.match(game,/door-cinematics\.js\?v=3/,'La puerta sin trazos debe cargar la revisión 3');
@@ -24,8 +24,12 @@ assert.doesNotMatch(game,/moveTo\(571,94\)|moveTo\(444\+i\*13,191\)|strokeRect\(
 const doorScript=await fs.readFile(path.join(root,'door-cinematics.js'),'utf8');
 assert.doesNotMatch(doorScript,/const sparks=1-ease\(age\/\.24\)|ctx\.moveTo\(x\+w-18,y\+96\)|ctx\.moveTo\(x\+w-12,y\+126\)/,
   'Las roturas deben usar abolladuras y texturas, no líneas dibujadas a mano');
-assert.match(site,/Beta 3.12.0/,'Version del sitio desfasada');
+assert.match(site,/Beta 3.13.0/,'Version del sitio desfasada');
 assert.match(game,/underdesk-integration\.js\?v=4/,'No se carga el puente del escondite V4');
+assert.match(game,/night-finale-0600\.js\?v=3/,'El reloj de las 06:00 no está enlazado');
+const mini=await fs.readFile(path.join(root,'night-minigames.html'),'utf8');
+for(const script of getScript(mini))new vm.Script(script,{filename:'night-minigames:inline'});
+for(const name of ['maze','stealth','clock','radio','memory','documentPuzzle','route']) assert.match(mini,new RegExp('function '+name+'\\('),'Falta minijuego '+name);
 for(const name of [
   'underdesk/scene.html','underdesk/core-v4.js',
   'underdesk/assets/conserjeria_original.webp','underdesk/assets/bajo_mesa_fondo.webp',
@@ -79,9 +83,9 @@ try{
   await loaded('/index.html');
   assert.equal(await page.locator('#download-offline').count(),1);
   assert.equal(await page.locator('#download-web').count(),1);
-  const release='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.12.0/';
-  assert.equal(await page.locator('#download-offline-file').getAttribute('href'),release+'Elmore-Beta-3.12.0-Juego-offline.zip');
-  assert.equal(await page.locator('#download-web-file').getAttribute('href'),release+'Elmore-Beta-3.12.0-Web.zip');
+  const release='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.13.0/';
+  assert.equal(await page.locator('#download-offline-file').getAttribute('href'),release+'Elmore-Beta-3.13.0-Juego-offline.zip');
+  assert.equal(await page.locator('#download-web-file').getAttribute('href'),release+'Elmore-Beta-3.13.0-Web.zip');
   const noScript=await browser.newPage({javaScriptEnabled:false});
   try {
    await noScript.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
@@ -138,12 +142,12 @@ try{
    await page.locator('#case-close').click();
    assert.equal(await page.locator('#case-file').evaluate(el=>el.classList.contains('is-open')),false);
    assert.equal(await page.locator('#case-open').getAttribute('aria-expanded'),'false');
-   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.12.0"]'])
+   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.13.0"]'])
      assert.ok(await page.locator(selector).count()>0,selector+' ausente');
    const siteVersion=await page.locator('#version').innerText();
    assert.match(siteVersion,/Ocho formas de sobrevivir/i);
    const downloadText=await page.locator('#descargas').innerText();
-   assert.match(downloadText,/3.12.0/);
+   assert.match(downloadText,/3.13.0/);
    assert.match(downloadText,/expedientes/i);
   });
  await run('Expedientes de la web accesibles en movil',async()=>{
@@ -673,16 +677,41 @@ try{
   });
   assert.deepEqual(result,{migration:true,restored:true,repaired:true});
  });
+ await run('Finales 06:00 · siete cintas únicas y retorno al motor',async()=>{
+  await loaded('/jugar.html');
+  const check=await page.evaluate(()=>{
+    const result=[];
+    for(let n=1;n<=7;n++){
+      const starts=window.DDTNightFinale.start({night:n,onComplete:()=>{}});
+      if(!starts)throw new Error('No comienza el cierre de noche '+n);
+      document.querySelector('#ddt-finale-0600 .skip').click();
+      const iframe=document.querySelector('#ddt-finale-0600 iframe');
+      result.push({night:n,url:iframe?.getAttribute('src'),active:window.DDTNightFinale.isActive()});
+      window.DDTNightFinale.close();
+    }
+    return result;
+  });
+  assert.equal(check.length,7);
+  for(const entry of check){assert.equal(entry.active,true);assert.match(entry.url,new RegExp('night='+entry.night+'(?:&|$)'));}
+  assert.equal(await page.locator('#ddt-finale-0600').count(),0);
+  const child=await browser.newPage();
+  try{for(let n=1;n<=7;n++){
+    await child.goto(base+'/night-minigames.html?night='+n,{waitUntil:'domcontentloaded'});
+    assert.ok((await child.locator('#title').innerText()).length>4,'No carga el minijuego '+n);
+  }}finally{await child.close();}
+ });
  await run('Victorias de las siete noches y finales',async()=>{
   const results=await page.evaluate(()=>{
     const reports=[];
     for(let night=1;night<=7;night++){
+      if(window.DDTNightFinale?.isActive())window.DDTNightFinale.close();
       if(typeof loreDialog!=='undefined' && loreDialog.open) loreDialog.close();
       showFront('turn');selectedNight=night;startShift();
       advance(game.duration);
       reports.push({night,phase:game.phase,record:!!progress[night],endingOptions:night>=6?possibleEndings(night).length:0});
       if(typeof loreDialog!=='undefined' && loreDialog.open) loreDialog.close();
     }
+    if(window.DDTNightFinale?.isActive())window.DDTNightFinale.close();
     return reports;
   });
   console.log('Victory simulations:',JSON.stringify(results));
@@ -736,7 +765,7 @@ try{
   await page.locator('#download-offline').click();
   const item=await promise;
   const name=item.suggestedFilename();
-  assert.ok(name.includes('3.12.0'),name);
+  assert.ok(name.includes('3.13.0'),name);
   const target=path.join(process.cwd(),'qa-offline.zip');
   await item.saveAs(target);
   const bytes=await fs.readFile(target);
@@ -749,6 +778,9 @@ try{
   assert.match(html,/id="desk-crt-live"/);
   assert.match(html,/installDeskArchive/,'El nuevo sistema de expedientes no esta incluido en el ZIP offline');
   assert.match(html,/underdesk-integration\.js\?v=4/,'El escondite V4 no está enlazado desde el ZIP offline');
+  assert.match(html,/night-finale-0600\.js\?v=3/,'No se carga el reloj 06:00 offline');
+  assert.ok(existsSync(path.join(extracted,'night-minigames.html')),'Faltan los siete minijuegos en el ZIP offline');
+  assert.ok(existsSync(path.join(extracted,'night-finale-0600.js')),'Falta el reloj 06:00 en el ZIP offline');
   assert.ok(existsSync(path.join(extracted,'underdesk','assets','brown_espalda_photoreal_v4.png')),
     'La textura trasera de Brown V4 falta en el ZIP offline');
   assert.match(html,/url\('data:image\/webp;base64,/,'El CRT no esta incrustado en el ZIP');
@@ -774,7 +806,7 @@ try{
   await download.saveAs(target);
   execFileSync('unzip',['-t',target],{stdio:'pipe',timeout:45000});
   const listing=execFileSync('unzip',['-Z1',target],{encoding:'utf8'});
-  for(const file of ['index.html','jugar.html','visual-renewal/camera-hd-0.webp','visual-renewal/reception-desk-v2.webp','underdesk/scene.html','underdesk/core-v4.js','underdesk/assets/brown_espalda_photoreal_v4.png','underdesk-integration.js'])assert.ok(listing.includes(file),file);
+  for(const file of ['index.html','jugar.html','visual-renewal/camera-hd-0.webp','visual-renewal/reception-desk-v2.webp','underdesk/scene.html','underdesk/core-v4.js','underdesk/assets/brown_espalda_photoreal_v4.png','underdesk-integration.js','night-minigames.html','night-finale-0600.js'])assert.ok(listing.includes(file),file);
  });
  await run('Pantalla pequena y componentes principales',async()=>{
   const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
