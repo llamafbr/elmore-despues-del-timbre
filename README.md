@@ -8,6 +8,10 @@ El primer turno dura dos minutos y medio. Puedes aprender a desviar a Gumball, v
 
 Nicole y el payaso pueden romper la puerta. Cada encuentro hace una sola tirada del 30 % si llegan a golpear la hoja cerrada. El motor se rearma a los seis segundos. La luz repele al payaso y también a Nicole cuando ha roto la hoja. Los demás actores tienen respuestas propias al timbre y a la linterna.
 
+## Roturas cinematográficas realistas — revisión visual
+
+La puerta metálica **ya no dibuja tres placas gigantes por encima del monitor**. Ahora las lamas usan la textura fotográfica original, se abollan y se pliegan por gravedad **dentro del marco**. El efecto se compone en la capa real de la puerta, **por detrás del escritorio, los objetos y el CRT**. Nicole deja arañazos en la guía derecha; el Payaso golpea y cede la persiana. Los fragmentos son pequeños, tienen tonos de acero y óxido, y generan polvo localizado, sin partículas blancas flotantes. Se respetan los ajustes de movimiento reducido.
+
 ## Nuevas roturas cinematográficas
 
 **Falsa Calma (Payaso).** Si rompe la puerta después de la tirada ya existente del 30 %, golpea, se retira y vuelve para derribarla.

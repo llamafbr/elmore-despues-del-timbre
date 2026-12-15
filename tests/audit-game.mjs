@@ -17,6 +17,7 @@ for(const [i,s] of getScript(site).entries())new vm.Script(s,{filename:'web:inli
 for(const name of ['descargas.js','door-cinematics.js','galeria.js','expedientes-web.js','hero-figure-motion.js','hero-motion.js'])
  new vm.Script(await fs.readFile(path.join(root,name),'utf8'),{filename:name});
 assert.match(game,/id="desk-crt-live"/,'Falta el CRT encendido en el juego');
+assert.match(game,/door-cinematics\.js\?v=2/,'La revisión visual de la puerta no está enlazada');
 assert.match(site,/Beta 3.11.2/,'Version del sitio desfasada');
 for(const [name,file] of Object.entries(manifest)){
  assert.ok(existsSync(path.join(root,'visual-renewal',file)),name+' falta del manifiesto');
