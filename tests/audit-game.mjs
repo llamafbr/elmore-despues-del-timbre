@@ -152,6 +152,20 @@ try{
   });
   assert.equal(r,true,'Guardado corrupto aceptado y capaz de alterar la IA');
  });
+ await run('Animaciones guardadas con tiempos invalidos se rechazan',async()=>{
+   const r=await page.evaluate(()=>{
+    const key='rubens-team-games.elmore.turn.v1';
+    const old=localStorage.getItem(key);
+    if(!old)throw new Error('No existe checkpoint para ensayar corrupcion');
+    const invalid=JSON.parse(old);
+    invalid.game.cast[0].motion={from:1,to:0,start:3,duration:0,kind:'walk'};
+    localStorage.setItem(key,JSON.stringify(invalid));
+    const rejects=readCheckpoint()===null;
+    localStorage.setItem(key,old);
+    return rejects;
+   });
+   assert.equal(r,true,'Movimiento inconsistente recuperado con duracion 0');
+ });
  await run('Estadisticas corruptas se recuperan',async()=>{
   const r=await page.evaluate(()=>{
    const key='rubens-team-games.elmore.stats.v1';
