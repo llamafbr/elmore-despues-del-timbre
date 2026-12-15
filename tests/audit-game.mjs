@@ -291,7 +291,7 @@ try{
   await page.locator('#download-offline').click();
   const item=await promise;
   const name=item.suggestedFilename();
-  assert.ok(name.includes('3.10.2'),name);
+  assert.ok(name.includes('3.10.3'),name);
   const target=path.join(process.cwd(),'qa-offline.zip');
   await item.saveAs(target);
   const bytes=await fs.readFile(target);
