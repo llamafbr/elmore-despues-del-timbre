@@ -95,14 +95,17 @@ try{
   await page.evaluate(()=>loreDialog.close());
  });
  await run('Audio activable y desactivable con gesto',async()=>{
-  await page.locator('#sonido').click();
-  try {await page.waitForFunction(()=>eval('audible===true'),null,{timeout:16000});}
-  catch(error) {
-    const status=await page.evaluate(()=>({context:audio?.state||'absent',graph:!!soundGraph,pending:!!recordedEffectsLoading,enabled:mixPrefs.enabled}));
-    throw new Error('Audio no se activo: '+JSON.stringify(status)+' / '+error.message);
+  const initiallyWanted=await page.evaluate(()=>soundWanted);
+  for(const shouldEnable of [!initiallyWanted,initiallyWanted,true,false]){
+    if(shouldEnable!==await page.evaluate(()=>soundWanted))await page.locator('#sonido').click();
+    try{await page.waitForFunction(expected=>{
+      try{return eval('audible')===expected && eval('soundWanted')===expected;}catch{return false;}
+    },shouldEnable,{timeout:16000});}
+    catch(error){
+      const status=await page.evaluate(()=>({context:audio?.state||'absent',graph:!!soundGraph,pending:!!recordedEffectsLoading,enabled:mixPrefs.enabled,wanted:soundWanted,audible}));
+      throw new Error('Audio no alcanzo '+shouldEnable+': '+JSON.stringify(status)+' / '+error.message);
+    }
   }
-  await page.locator('#sonido').click();
-  await page.waitForFunction(()=>eval('audible===false'),null,{timeout:16000});
  });
  await run('Inicio del turno y pantalla CCTV',async()=>{
   await loaded('/jugar.html');
