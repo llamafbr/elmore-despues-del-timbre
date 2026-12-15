@@ -15,7 +15,7 @@ root.prepend(style);document.body.appendChild(root);
 const intro=root.querySelector('.intro'),game=root.querySelector('.game'),canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d');
 function bell(){try{audio ||= new (window.AudioContext||window.webkitAudioContext)();const osc=audio.createOscillator(),gain=audio.createGain(),now=audio.currentTime;osc.type='sine';osc.frequency.value=370;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.14,now+.03);gain.gain.exponentialRampToValueAtTime(.0001,now+.65);osc.connect(gain);gain.connect(audio.destination);osc.start(now);osc.stop(now+.7)}catch(e){}}
 function stop(){clockTimers.forEach(clearTimeout);clockTimers=[];clearInterval(stepTimer);stepTimer=null;}
-function done(){if(finished)return;finished=true;stop();window.removeEventListener('keydown',keyDown,true);root.remove();if(audio)audio.close().catch(()=>{});running=false;onComplete?.();}
+function done(){if(finished)return;finished=true;stop();window.removeEventListener('keydown',keyDown,true);window.removeEventListener('message',onMiniMessage);root.remove();if(audio)audio.close().catch(()=>{});running=false;onComplete?.();}
 function valid(x,y){return !!map[y]&&map[y][x]!==undefined&&map[y][x]!=='#';}
 function draw(){
 ctx.fillStyle='#080d11';ctx.fillRect(0,0,456,312);
@@ -29,7 +29,8 @@ const nx=player[0]+move[0],ny=player[1]+move[1];if(valid(nx,ny)){player=[nx,ny];
 if(steps%3===0){const dirs=[[1,0],[-1,0],[0,1],[0,-1]].filter(([x,y])=>valid(enemy[0]+x,enemy[1]+y));dirs.sort((a,b)=>(Math.abs(enemy[0]+a[0]-player[0])+Math.abs(enemy[1]+a[1]-player[1]))-(Math.abs(enemy[0]+b[0]-player[0])+Math.abs(enemy[1]+b[1]-player[1])));let d=dirs[Math.random()<.25?Math.floor(Math.random()*dirs.length):0];if(d)enemy=[enemy[0]+d[0],enemy[1]+d[1]];}
 if(player[0]===enemy[0]&&player[1]===enemy[1]){player=[1,1];enemy=[17,11];}
 if(!dots.size){done();return;}draw();}
-function arcade(){if(stage!==0)return;stage=1;stop();intro.hidden=true;game.hidden=false;draw();stepTimer=setInterval(tick,160);root.querySelector('.right').focus();}
+function onMiniMessage(event){if(event.origin!==location.origin||!event.data||event.data.night!==night)return;if(event.data.type==='DDT_NIGHT_MINIGAME_CONTINUE')done();}
+function arcade(){if(stage!==0)return;stage=1;stop();intro.hidden=true;game.hidden=false;game.innerHTML='';const iframe=document.createElement('iframe');iframe.title='Cinta de la noche '+night+' — minijuego retro';iframe.src='night-minigames.html?embed=1&night='+encodeURIComponent(night);iframe.style.cssText='display:block;width:100%;height:min(78vh,730px);min-height:440px;background:#07080c;border:1px solid #6b2b29;';iframe.setAttribute('allow','autoplay');game.appendChild(iframe);const skip=document.createElement('button');skip.textContent='SALTAR MINIJUEGO · CONTINUAR HISTORIA';skip.style.margin='12px auto';skip.addEventListener('click',done);game.appendChild(skip);window.addEventListener('message',onMiniMessage);iframe.focus();}
 function keyDown(e){if(finished)return;const dirs={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],a:[-1,0],s:[0,1],d:[1,0]};let k=e.key.toLowerCase();if(dirs[e.key]||dirs[k]||e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();e.stopImmediatePropagation();}if(e.key==='Escape')done();else if(stage===0&&(e.key==='Enter'||e.key===' '))arcade();else if(dirs[e.key]||dirs[k])move=dirs[e.key]||dirs[k];}
 window.addEventListener('keydown',keyDown,true);
 root.querySelector('.skip').addEventListener('click',arcade);
