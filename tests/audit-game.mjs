@@ -17,7 +17,7 @@ for(const [i,s] of getScript(site).entries())new vm.Script(s,{filename:'web:inli
 for(const name of ['descargas.js','galeria.js','expedientes-web.js','hero-figure-motion.js','hero-motion.js'])
  new vm.Script(await fs.readFile(path.join(root,name),'utf8'),{filename:name});
 assert.match(game,/id="desk-crt-live"/,'Falta el CRT encendido en el juego');
-assert.match(site,/Beta 3.10.3/,'Version del sitio desfasada');
+assert.match(site,/Beta 3.11.0/,'Version del sitio desfasada');
 for(const [name,file] of Object.entries(manifest)){
  assert.ok(existsSync(path.join(root,'visual-renewal',file)),name+' falta del manifiesto');
 }
@@ -42,7 +42,7 @@ const server=createServer(async (req,res)=>{
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base='http://127.0.0.1:'+server.address().port;
-const chrome=['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium','/opt/google/chrome/chrome'].find(existsSync);
+const chrome=[process.env.ELMORE_CHROME,'/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium','/opt/google/chrome/chrome'].find(candidate=>candidate && existsSync(candidate));
 assert.ok(chrome,'Chromium/Chrome no esta instalado en el runner');
 const browser=await chromium.launch({executablePath:chrome,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 const errors=[];
@@ -82,12 +82,12 @@ try{
    await page.locator('#case-close').click();
    assert.equal(await page.locator('#case-file').evaluate(el=>el.classList.contains('is-open')),false);
    assert.equal(await page.locator('#case-open').getAttribute('aria-expanded'),'false');
-   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.10.3"]'])
+   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.11.0"]'])
      assert.ok(await page.locator(selector).count()>0,selector+' ausente');
    const siteVersion=await page.locator('#version').innerText();
-   assert.match(siteVersion,/Expedientes detectivescos/i);
+   assert.match(siteVersion,/Ocho formas de sobrevivir/i);
    const downloadText=await page.locator('#descargas').innerText();
-   assert.match(downloadText,/3.10.3/);
+   assert.match(downloadText,/3.11.0/);
    assert.match(downloadText,/expedientes/i);
   });
  await run('Expedientes de la web accesibles en movil',async()=>{
@@ -273,6 +273,153 @@ try{
   assert.equal(results.length,7);
   for(const entry of results)assert.ok(['lost','won'].includes(entry.phase),'Noche '+entry.night+' sin terminar');
  });
+ await run('Ocho señales, defensas exclusivas, costes y derrota por omisión',async()=>{
+  const results=await page.evaluate(()=>{
+   const results=[];
+   const tick=(s)=>{for(let i=0;i<Math.round(s*20) && game.phase==='playing';i++)advance(.05);};
+   const click=id=>{refresh();byId(id).click();};
+   for(let id=0;id<8;id++){
+    if(loreDialog.open)loreDialog.close();
+    showFront('turn');selectedNight=7;startShift();
+    const actor=game.cast[id];
+    for(const other of game.cast){other.arrival=0;other.nextMove=game.duration+10;}
+    beginEncounter(actor);
+    const warning=byId('encounter-status').textContent;
+    const validRoom=actor.room;
+    const started=actor.started;
+    tick(1);
+    // Closed barriers and an unrelated tool never displace a different actor.
+    if(id!==6)click('security-door');
+    if(id!==4)click('light');
+    if(id!==7)click('security-vent');
+    tick(.3);
+    const resisted=activeEncounter()===actor;
+    if(id!==6)click('security-door');
+    if(id!==7)click('security-vent');
+    let intermediate=true;
+    switch(id){
+     case 0:
+      switchRoom(1);const bells=game.bells;click('bell');
+      intermediate=game.bells===bells-1 && actor.target===1 && actor.holdUntil-started>=14;
+      tick(4);
+      intermediate&&=actor.room===1;
+      break;
+     case 1:
+      switchRoom(validRoom);tick(2);switchRoom(OFFICE);switchRoom(validRoom);tick(2);
+      intermediate=activeEncounter()===actor && actor.progress<3;
+      tick(1.5);
+      break;
+     case 2:
+      click('brown-cover');tick(1);switchRoom(0);switchRoom(OFFICE);tick(1.7);
+      intermediate=activeEncounter()===actor && !actor.covered;
+      click('brown-cover');tick(2.7);
+      break;
+     case 3:
+      intermediate=game.fault===actor.fault && byId('desk-crt-live').dataset.jammed==='true';
+      switchRoom(actor.fault);refresh();
+      intermediate&&=byId('monitor-glass').dataset.signal==='lost';
+      switchRoom(OFFICE);click('breaker');tick(3);
+      intermediate&&=activeEncounter()===actor;
+      tick(.3);
+      intermediate&&=game.fault===null;
+      break;
+     case 4: {
+      const charges=game.charges;click('light');
+      intermediate=game.charges===charges-1 && game.flashUntil>game.elapsed;
+      break;
+     }
+     case 5:
+      click('anais-lamp');tick(1.8);
+      intermediate=!deskLight && activeEncounter()===actor;
+      tick(.3);
+      break;
+     case 6: {
+      const power=game.power;click('security-door');tick(1.7);
+      intermediate=activeEncounter()===actor && game.power<power;
+      tick(.2);
+      break;
+     }
+     case 7:
+      intermediate=!byId('richard-phone').disabled;
+      click('richard-phone');
+      intermediate&&=game.phoneBusyUntil>game.elapsed;
+      break;
+    }
+    const survived=activeEncounter()==null && game.phase==='playing';
+    showFront('turn');selectedNight=7;startShift();
+    for(const other of game.cast)other.nextMove=game.duration+10;
+    beginEncounter(game.cast[id]);
+    tick(game.cast[id].warning+5);
+    results.push({id,warning,resisted,intermediate,survived,lostTo:game.attacker?.id});
+   }
+   return results;
+  });
+  assert.equal(new Set(results.map(r=>r.warning)).size,8);
+  for(const entry of results){
+   assert.ok(entry.warning&&entry.resisted&&entry.intermediate&&entry.survived,JSON.stringify(entry));
+   assert.equal(entry.lostTo,entry.id,JSON.stringify(entry));
+  }
+ });
+ await run('Campaña completa con rutas reales y defensas ejecutadas desde los controles',async()=>{
+  const results=await page.evaluate(()=>{
+   const reports=[];
+   for(let night=1;night<=7;night++){
+    if(loreDialog.open)loreDialog.close();
+    showFront('turn');selectedNight=night;startShift();
+    game.charges=game.bells=0;
+    const met=new Set(),routes=game.cast.map(()=>new Set());
+    let last=null;
+    for(let i=0;i<game.duration*5+5 && game.phase==='playing';i++){
+     advance(.2);
+     if(game.phase!=='playing')break;
+     game.cast.forEach(actor=>routes[actor.id].add(actor.room));
+     const actor=activeEncounter();
+     if(last && !actor && game.doorClosed)toggleBarrier(false);
+     last=actor;
+     if(!actor)continue;
+     met.add(actor.id);
+     const age=game.elapsed-actor.started;
+     if(age<1)continue;
+     const lure=[1,2,3,0].find(room=>room!==game.lastTarget && room!==game.fault);
+     switchRoom(actor.id===0?lure:actor.id===1?actor.room:OFFICE);
+     refresh();
+     const control=['bell',null,'brown-cover','breaker','light','anais-lamp','security-door','richard-phone'][actor.id];
+     if(!control || actor.id===5&&!deskLight || actor.id===6&&game.doorClosed)continue;
+     byId(control).click();
+    }
+    reports.push({night,phase:game.phase,attacker:game.attacker?.name,met:[...met],routes:routes.map(r=>r.size)});
+   }
+   return reports;
+  });
+  for(const report of results)assert.equal(report.phase,'won',JSON.stringify(report));
+  assert.equal(new Set(results.flatMap(r=>r.met)).size,8);
+  assert.ok(results.at(-1).routes.every(count=>count>1),JSON.stringify(results.at(-1)));
+  console.log('Recorridos y defensas:',JSON.stringify(results));
+ });
+ await run('Migración del turno 3.10.3, lámpara y sabotaje de Larry guardados',async()=>{
+  const result=await page.evaluate(()=>{
+   showFront('turn');selectedNight=1;startShift();
+   game.elapsed=24;delete game.encounterVersion;
+   game.cast[4].room=DOOR;
+   game.cast[4].nextMove=game.elapsed+.1;
+   writeCheckpoint(true);
+   checkpoint=readCheckpoint();
+   prepareTurn(1,true);
+   const migration=game.elapsed===24 && game.cast[4].room===0 && game.cast[4].nextMove>game.elapsed && game.encounterVersion===2;
+   toggleDeskLight();
+   for(let i=0;i<20;i++)advance(.2);
+   beginEncounter(game.cast[3]);
+   refresh();
+   byId('breaker').click();
+   writeCheckpoint(true);
+   checkpoint=readCheckpoint();
+   prepareTurn(1,true);
+   const restored=!deskLight && activeEncounter()?.id===3 && game.repairEnds>game.elapsed;
+   for(let i=0;i<18;i++)advance(.2);
+   return {migration,restored,repaired:game.fault===null && activeEncounter()==null};
+  });
+  assert.deepEqual(result,{migration:true,restored:true,repaired:true});
+ });
  await run('Victorias de las siete noches y finales',async()=>{
   const results=await page.evaluate(()=>{
     const reports=[];
@@ -336,7 +483,7 @@ try{
   await page.locator('#download-offline').click();
   const item=await promise;
   const name=item.suggestedFilename();
-  assert.ok(name.includes('3.10.3'),name);
+  assert.ok(name.includes('3.11.0'),name);
   const target=path.join(process.cwd(),'qa-offline.zip');
   await item.saveAs(target);
   const bytes=await fs.readFile(target);
@@ -379,6 +526,7 @@ try{
   try{
     await mobile.goto(base+'/jugar.html',{waitUntil:'domcontentloaded'});
     await mobile.waitForFunction(()=>{try{return eval('artReady===true')}catch{return false}},{timeout:45000});
+    await mobile.locator('#intro-skip').tap();
     const result=await mobile.evaluate(()=>{
       showFront('turn');selectedNight=1;startShift();
       const stage=document.getElementById('hud-stage').getBoundingClientRect();
@@ -388,6 +536,18 @@ try{
     console.log('Mobile:',JSON.stringify(result));
     assert.equal(result.phase,'playing');assert.equal(result.visible,true);
     assert.ok(result.stage<=result.viewport+1,'La escena invade el ancho movil');
+    await mobile.evaluate(()=>{
+      showFront('turn');selectedNight=7;startShift();
+      for(const actor of game.cast)actor.nextMove=game.duration+10;
+      beginEncounter(game.cast[2]);
+    });
+    const button=mobile.locator('#brown-cover');
+    const status=mobile.locator('#encounter-status');
+    assert.match(await status.innerText(),/llaves/);
+    await button.tap();
+    assert.match(await status.innerText(),/Bajo la mesa/);
+    await mobile.waitForFunction(()=>eval('activeEncounter()==null'));
+
   }finally{await mobile.close();}
  });
  assert.deepEqual(absent.size===1&&absent.has('/favicon.ico')?[]:[...absent].filter(x=>x!=='/favicon.ico'),[], 'Recursos 404');

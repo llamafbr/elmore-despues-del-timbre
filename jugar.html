@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101311">
-<title>Después del timbre · El instituto de noche · Beta 3.10.3</title>
+<title>Después del timbre · El instituto de noche · Beta 3.11.0</title>
 <style>
 :root{color-scheme:dark;--ink:#eeece0;--quiet:#aab1a9;--line:#343f37;--signal:#c7e38b;--warn:#ffab87;--panel:#171d18}
 *{box-sizing:border-box}
@@ -673,6 +673,8 @@ body.intro-reveal #menu-principal,body.intro-reveal #menu-pie,body.intro-reveal 
 #ddt-intro.premium .tools{bottom:8%;opacity:.62;}
 @media(max-height:500px){#ddt-intro.premium .studio-mark{width:68px;height:68px;}#ddt-intro.premium .eyebrow{margin-top:8px;}}
 @media(prefers-reduced-motion:reduce){#ddt-intro.premium .studio-mark{transform:none;}#ddt-intro.premium .cinema-dust{display:none;}}
+.encounter-status{max-width:39ch;justify-self:center;margin:0;padding:.48rem .7rem;border-left:2px solid #d5a974;background:#161410ed;color:#f5e4c8;font-size:clamp(.72rem,1.3vw,.94rem);line-height:1.28}
+.encounter-status[hidden],#brown-cover[hidden],#anais-lamp[hidden],#richard-phone[hidden]{display:none}
 </style>
 <style>
 /* Immersive HUD V1. Only the running turn uses this layout. */
@@ -793,6 +795,9 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
 }
 #shift-area.immersive-hud .hud-messages .notice {opacity:0;transition:opacity .25s}
 #shift-area.immersive-hud .hud-messages .notice.show {opacity:1}
+#shift-area.immersive-hud .hud-messages:has(.encounter-status:not([hidden])) {bottom:calc(var(--hud-bottom) + 52px)}
+#shift-area.immersive-hud .hud-messages:has(.encounter-status:not([hidden])) .notice {display:none}
+
 #shift-area.immersive-hud .hud-messages :is(.notice[data-danger=true],.signal-loss) {color:#ffc7b6}
 #shift-area.immersive-hud .hud-messages .signal-loss span {display:block}
 #shift-area.immersive-hud .hud-messages .lore-call strong {color:#dfb9a6}
@@ -899,6 +904,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
   background:linear-gradient(180deg,#0d5f61,#0a292d);
   box-shadow:0 0 .42rem rgba(63,207,191,.30),inset 0 0 .25rem rgba(6,21,24,.87);
 }
+#shift-area.immersive-hud .desk-crt-live[data-jammed="true"] .desk-crt-feed{filter:grayscale(1) contrast(.45) brightness(.53)}
 #shift-area.immersive-hud .desk-crt-live[data-light="off"] {
   left:33.66%; top:70.25%; width:8.36%; height:9.00%;
 }
@@ -925,6 +931,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
   animation:desk-crt-tracking 8s linear infinite;
 }
 @keyframes desk-crt-tracking {from{transform:translateY(0)}to{transform:translateY(1700%)}}
+#shift-area.immersive-hud[data-under-desk] .desk-crt-live,
 #shift-area.immersive-hud[data-view="camera"] .desk-crt-live,
 #shift-area.immersive-hud[data-blackout] .desk-crt-live {display:none!important}
 :root[data-low-effects=true] #shift-area .desk-crt-live::before {animation:none}
@@ -1042,6 +1049,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
     </div>
     <div class="energy"><div id="security-power" class="eyebrow"></div></div>
     <div class="hud-messages">
+      <p class="encounter-status" id="encounter-status" role="status" hidden></p>
       <div class="lore-call" id="lore-call" hidden><strong id="call-speaker"></strong><p id="call-line"></p></div><div class="signal-loss" id="signal-loss" hidden>Sin señal <span>Reinicia el circuito desde conserjería</span></div>
 
       <p class="notice" role="status" id="notice"></p>
@@ -1064,16 +1072,22 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
         <button id="breaker" class="action office-only" type="button" hidden disabled>Circuito</button>
         <button id="security-vent" class="action office-only" type="button" disabled>Sellar conducto</button>
         <button id="trace" class="action cam-only" type="button" hidden disabled>Grabar pista</button>
+        <button id="brown-cover" class="action office-only" type="button" hidden>Esconderse bajo la mesa</button>
+        <button id="anais-lamp" class="action office-only" type="button" hidden>Apagar lámpara</button>
+        <button id="richard-phone" class="action office-only" type="button" hidden>Responder: cinco</button>
         <button id="hud-call" class="action office-only" type="button">Recepción</button>
       </div>
       <div class="office-only hud-guide"><details class="panel roster">
         <summary class="mono">Guía de vigilancia</summary>
         <dl>
-          <dt>Gumball</dt><dd>El timbre lo distrae. Si repites aula, vuelve antes.</dd>
-          <dt>Darwin</dt><dd>Se detiene mientras lo ves en una cámara.</dd>
-          <dt>Director Brown</dt><dd>Solo te da unos segundos al llegar a la puerta.</dd>
-          <dt>Larry</dt><dd>Provoca interferencias en la cámara que ocupa.</dd>
-          <dt>El payaso</dt><dd>Sale tarde. La linterna es tu única defensa contra él.</dd>
+          <dt>Gumball</dt><dd>Golpes en la taquilla. Usa el timbre desde una cámara y alterna las salas.</dd>
+          <dt>Darwin</dt><dd>Dos chirridos. Mantén su cámara abierta tres segundos.</dd>
+          <dt>Director Brown</dt><dd>Llaves en el marco. Escóndete bajo la mesa hasta que se alejen.</dd>
+          <dt>Larry</dt><dd>Estática. Reinicia el circuito desde conserjería.</dd>
+          <dt>El payaso</dt><dd>Respiración de fuelle. Ilumina su asomo con la linterna.</dd>
+          <dt>Anais</dt><dd>Papel y lápiz. Apaga la lámpara de la mesa.</dd>
+          <dt>Nicole</dt><dd>Golpe grave. Mantén cerrada la puerta hasta que ceda.</dd>
+          <dt>Richard</dt><dd>Cuatro notas descendentes. Completa la cuenta con el botón Responder: cinco.</dd>
         </dl>
       </details></div>
       <span class="helper cam-only" id="hud-camera-keys"></span>
@@ -1143,22 +1157,22 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
           <h2>Tu puesto de guardia</h2>
           <figure><canvas data-plate="office" width="520" height="254" role="img" aria-label="Foto de conserjería con el reloj de vigilancia y la puerta"></canvas><figcaption>La puerta está justo delante del escritorio.</figcaption></figure>
           <p>Vuelve a conserjería con <kbd>Espacio</kbd> o con su botón. El reloj marca el tiempo del turno. Aguanta hasta las <strong>06:00</strong>.</p>
-          <p class="book-note">Tres golpes. Mira la puerta enseguida.</p>
+          <p class="book-note">Cada ruido anuncia una amenaza diferente. Lee el aviso de vigilancia.</p>
           <span class="book-folio">2</span>
         </article>
       </section>
       <section class="book-spread" hidden>
         <article class="book-page">
           <h2>El timbre</h2>
-          <figure><canvas data-plate="bell" width="520" height="254" role="img" aria-label="Foto del interfono señalando que llamará a los animatrónicos al gimnasio"></canvas><figcaption>El timbre suena en la sala que tienes en pantalla.</figcaption></figure>
-          <p>Selecciona una cámara y pulsa <kbd>T</kbd> o <strong>Timbre</strong>. Te da unos segundos para desviar a los animatrónicos. Tienes seis avisos y debes esperar entre llamadas.</p>
+          <figure><canvas data-plate="bell" width="520" height="254" role="img" aria-label="Foto del interfono señalando que llamará a Gumball al gimnasio"></canvas><figcaption>El timbre suena en la sala que tienes en pantalla.</figcaption></figure>
+          <p>Selecciona una cámara y pulsa <kbd>T</kbd> o <strong>Timbre</strong>. Desvía a Gumball durante unos segundos. Tienes seis avisos y debes esperar entre llamadas.</p>
           <p class="book-note">Cambia de sala. Gumball aprende si repites.</p>
           <span class="book-folio">3</span>
         </article>
         <article class="book-page">
           <h2>La linterna</h2>
           <figure><canvas data-plate="light" width="520" height="254" role="img" aria-label="Foto de un animatrónico iluminado en la puerta de conserjería"></canvas><figcaption>Apunta a la puerta desde conserjería.</figcaption></figure>
-          <p>Pulsa <kbd>L</kbd> o <strong>Linterna</strong> si hay alguien en la puerta. Dispones de seis cargas. Si la usas antes de tiempo, gastas una.</p>
+          <p>Pulsa <kbd>L</kbd> o <strong>Linterna</strong> cuando el payaso se asome. Dispones de seis cargas. Si la usas antes de tiempo, gastas una.</p>
           <p class="book-note">El payaso no hace caso al timbre. Guarda una carga.</p>
           <span class="book-folio">4</span>
         </article>
@@ -1169,9 +1183,9 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
           <figure><canvas data-plate="cast" width="520" height="254" role="img" aria-label="Fotos de Gumball, Darwin, el director Brown, Larry y el payaso"></canvas></figure>
           <ul class="book-cast">
             <li><b>Gumball</b> aprende si repites sala.</li>
-            <li><b>Darwin</b> se detiene mientras lo ves en cámara.</li>
-            <li><b>Director Brown</b> entra antes que los demás.</li>
-            <li><b>Larry</b> provoca interferencias.</li>
+            <li><b>Darwin</b> retrocede tras tres segundos seguidos en su cámara.</li>
+            <li><b>Director Brown</b> busca bajo la luz del marco. Métete debajo de la mesa.</li>
+            <li><b>Larry</b> sabotea el circuito. Reinícialo desde conserjería.</li>
             <li><b>El payaso</b> aparece tarde. Usa la linterna.</li>
           </ul>
           <span class="book-folio">5</span>
@@ -1483,6 +1497,7 @@ function alertPlayer(text, danger = false) {
 
 function refresh() {
   refreshDesk();
+  refreshEncounter();
   refreshSecurity();
   updateMonitorSkin();
   refreshCircuit();
@@ -1491,6 +1506,7 @@ function refresh() {
   byId('clock').textContent = hour + ':00';
   byId('desk-crt-time').textContent = hour + ':00';
   byId('desk-crt-live').dataset.light = deskLight ? 'on' : 'off';
+  byId('desk-crt-live').dataset.jammed = String(activeEncounter()?.id===3);
   byId('feed').textContent = game.room === OFFICE ? 'Conserjería' : 'CAM '+cameraNumber(game.room)+' · '+rooms[game.room].name;
   byId('pause').disabled = game.phase !== 'playing' && game.phase !== 'paused';
   byId('pause').textContent = game.phase === 'paused' ? 'Continuar' : 'Pausa';
@@ -1523,6 +1539,7 @@ function startShift() {
   stopRecordedEffects();
   const rules = nights[selectedNight];
   game = {phase:'playing', room:OFFICE, elapsed:0, bells:6, charges:6, bellReady:0,
+    encounterVersion, deskLamp:true,
     lastTarget:null, flashUntil:0, retreating:[], switchAt:-1, night:selectedNight, duration:rules.duration, fault:null, repairEnds:null, nextFault:0, repairs:0,
     cast:cast.map((character,id) => {
     const arrival = rules.arrivals ? rules.arrivals[id] : character.arrival;
@@ -1533,6 +1550,7 @@ function startShift() {
   blurPaused = false;
   setupCompleteTurn();
   setupShiftPacing();
+  restoreEncounters();
   checkpointWrittenAt=-1;
   writeCheckpoint(true);
   alertPlayer(game.night>1?'Vigila los fallos de señal. REC marca las pistas que puedes archivar.':'Recepción dejará una llamada. Revisa las cámaras.');
@@ -1558,7 +1576,7 @@ function finish(won, attacker) {
   byId('mask').hidden = false;
   byId('shift').textContent = won ? 'Turno completado' : 'Fin del turno';
   byId('title').textContent = won ? 'Ya puedes salir' : attacker.name+' ha entrado';
-  byId('description').textContent = won ? (game.night<6?'Hay una hoja nueva en el anuario.':'Consulta la terminal de cierre.') : 'Cuando oigas tres golpes, vuelve a conserjería y usa la linterna.';
+  byId('description').textContent = won ? (game.night<6?'Hay una hoja nueva en el anuario.':'Consulta la terminal de cierre.') : encounterInstruction(attacker);
   byId('start').textContent = won ? 'Jugar otra vez' : 'Reintentar';
   alertPlayer(won ? '06:00 · Has sobrevivido a la noche 0'+game.night : 'El turno ha terminado.', !won);
   refresh();
@@ -1571,6 +1589,9 @@ function finish(won, attacker) {
 function switchRoom(index) {
   if(!availableFeed(index) || index===DOOR) return;
   if(game.phase !== 'playing' || index === game.room) return;
+  leaveCover();
+  const active=activeEncounter();
+  if(active?.id===1)active.progress=0;
   game.room = index;
   game.switchAt = game.elapsed;
   cue('camera',index===OFFICE?0:(index-1.5)*.24);
@@ -1584,33 +1605,33 @@ function bell() {
   game.bellReady = game.elapsed + 9;
   const familiar = game.lastTarget === game.room;
   game.lastTarget = game.room;
-  for(const character of game.cast) {
-    if(character.id === 4 || character.id === 5 || character.id === 7 || game.elapsed < character.arrival) continue;
-    character.target = game.room;
-    character.holdUntil = game.elapsed + (familiar && character.id === 0 ? 8 : 15);
-    character.nextMove = game.elapsed + .75;
-    if(character.room === DOOR) moveCharacter(character,0,'retreat');
+  const gumball=game.cast[0];
+  if(game.elapsed>=gumball.arrival && gumball.state!=='recover'){
+    const wasThreat=gumball.state==='track';
+    if(wasThreat)game.lastEncounterEnd=game.elapsed;
+    gumball.state='lure';
+    gumball.target=game.room;
+    gumball.holdUntil=game.elapsed+(familiar?6:14);
+    gumball.nextMove=game.elapsed+.15;
+    if(gumball.room===DOOR)moveCharacter(gumball,0,'retreat');
   }
-  alertPlayer('Timbre en '+rooms[game.room].name.toLowerCase()+'. '+(familiar ? 'Gumball reconoce la llamada.' : 'La megafonía sigue abierta.'));
+  alertPlayer('Timbre en '+rooms[game.room].name.toLowerCase()+'. '+(familiar?'Gumball reconoce esa llamada.':'La megafonía sigue abierta.'));
   cue('bell',(game.room-1.5)*.23);
   refresh();
+  writeCheckpoint(true);
 }
 
 function flashlight() {
   if(byId('light').disabled) return;
-  const atDoor = nearby();
+  leaveCover();
+  const actor=activeEncounter();
   game.charges--;
-  game.flashUntil = game.elapsed + .65;
-  const repelled = atDoor.filter(actor=>actor.id!==7 && (actor.id!==6 || game.doorClosed));
-  game.retreating = repelled.map(character => ({...character}));
-  for(const character of repelled) {
-    moveCharacter(character,character.origin,'retreat');
-    character.target = null;
-    character.nextMove = game.elapsed + recoveryDelay(character,character.id===4?25:19);
-  }
-  alertPlayer(repelled.length<atDoor.length ? (atDoor.some(a=>a.id===7) ? 'Richard sigue en el conducto. Sella la rejilla.' : 'Nicole no retrocede. Cierra la puerta.') : atDoor.length ? 'La puerta vuelve a estar despejada.' : 'No hay nadie en la puerta.');
+  game.flashUntil=game.elapsed+.65;
+  if(actor?.id===4 && game.elapsed-actor.started>=.9)retreatFromEncounter(actor);
+  else alertPlayer(actor?.id===4?'El cristal está empañado. Espera a que se asome.':'La linterna barre el acceso.');
   playFlashlightSound(true);
   refresh();
+  writeCheckpoint(true);
 }
 
 function nextRoom(from,to) {
@@ -1639,34 +1660,14 @@ function advance(elapsed) {
   if(game.elapsed >= game.duration) { finish(true); return; }
   updateCircuit();
   updateNarrative();
-  for(const character of game.cast) {
-    if(game.elapsed < character.nextMove) continue;
-    if(character.room === DOOR) {
-      if(blockAttack(character)) continue;
-      finish(false,character); return;
-    }
-    if(character.target !== null && game.elapsed < character.holdUntil) {
-      moveCharacter(character,nextRoom(character.room,character.target),'walk');
-      character.nextMove = character.room === character.target ? character.holdUntil : game.elapsed + 1.65;
-      continue;
-    }
-    character.target = null;
-    if(!officeApproachAllowed(character)) continue;
-    if(completeCharacterTurn(character)) continue;
-    if(character.id === 1 && game.room === character.room && game.fault !== character.room) {
-      character.nextMove = game.elapsed + .6;
-      continue;
-    }
-    moveCharacter(character,nextRoom(character.room,DOOR),character.id === 1 ? 'rush' : 'walk');
-    if(character.room === DOOR) {
-      character.nextMove = game.elapsed + character.warning;
-      alertPlayer(character.id === 4 ? 'Alguien respira detrás del cristal. ¡Linterna en conserjería!' : 'Tres golpes. '+character.name+' está en la puerta.',true);
-      arrivalCue(character);
-      announceOfficeApproach(character);
-    } else {
-      character.nextMove = game.elapsed + patrolDelay(character);
-      if(character.room === 0 && !nearby().length) alertPlayer('Se oyen pasos entre las taquillas.',true);
-    }
+  const threat=activeEncounter();
+  if(threat){
+    updateEncounter(threat,elapsed);
+    if(game.phase!=='playing')return;
+  }
+  for(const actor of game.cast) {
+    if(actor===threat || game.elapsed<actor.nextMove || game.elapsed<actor.arrival)continue;
+    patrolEncounter(actor);
   }
 }
 
@@ -1975,6 +1976,7 @@ function draw(now=0) {
     articulated(game.attacker,585,878,838,'brightness(.82) contrast(1.25)',{stride:0,idle:0,recoil:0},elapsed);
   }
   if(room===OFFICE && phase!=='lost') receptionForeground();
+  drawEncounterEnvironment(room);
   ctx.restore();
 }
 
@@ -2170,7 +2172,7 @@ const nightScripts = {
   1:{title:'El último timbre',intro:'Primer turno. Cuatro cámaras, un interfono y un anuario con las normas subrayadas.',duration:125,faults:[],scene:[
     ['Conserjería · 23:56','El conserje anterior ha dejado el anuario abierto. En la primera hoja hay un horario de salida escrito a lápiz.','office'],
     ['Mensaje de bienvenida','«No te preocupes por los de la feria. Déjalos donde los encuentres al acabar el turno».','hall']
-  ],call:['Rosa · Recepción','Buenas noches. El gimnasio cierra antes que el patio. Si ves a Gumball, prueba el timbre. La dirección dice que es un maniquí. Si aparece alguien en la puerta, usa la linterna.']},
+  ],call:['Rosa · Recepción','Buenas noches. El gimnasio cierra antes que el patio. Si ves a Gumball, prueba el timbre. La dirección dice que es un maniquí. La linterna sirve cuando el payaso se asoma. Para los demás, fíjate en el aviso de vigilancia.']},
   2:{title:'Los ausentes',intro:'Tres pupitres llevan dos semanas vacíos. El parte de asistencia sigue marcándolos en verde.',duration:142,arrivals:[2,17,26,42,69],faults:[[31,1],[72,3],[108,0]],scene:[
     ['Aula · antes del turno','La profesora cuenta los pupitres de memoria. El sustituto cuenta tres menos. Ambos firman el mismo parte.','classroom'],
     ['Anotación a lápiz','«Lo peor fue que nadie pidió que los buscáramos».','hall']
@@ -2436,6 +2438,11 @@ function radioCrackle(profile=0) {
 
 function readCall() {
   if(game.phase !== 'playing') return;
+  if(game.elapsed<(game.phoneBusyUntil??0)){
+    alertPlayer('La línea sigue ocupada. Inténtalo en unos segundos.');
+    return;
+  }
+  leaveCover();
   const [speaker,line] = nights[game.night].call;
   if(!story.heard.includes(game.night)) {
     story.heard.push(game.night);
@@ -3107,7 +3114,7 @@ function renderCampaign(mode) { campaignPicker(mode); }
 
 function refreshCircuit() {
   const station = byId('breaker');
-  const active = game.night >= 2 && (game.phase === 'playing' || game.phase === 'paused');
+  const active = (game.night >= 2 || game.fault!=null) && (game.phase === 'playing' || game.phase === 'paused');
   const broken = game.fault != null;
   const repairing = game.repairEnds != null;
   station.hidden = !active;
@@ -3119,10 +3126,12 @@ function refreshCircuit() {
 
 function resetCircuit() {
   if(byId('breaker').disabled) return;
+  leaveCover();
   game.repairEnds = game.elapsed + 3.2;
   alertPlayer('Reiniciando circuito. Mantente atento a los golpes.');
   tone(180,.2,.08,'triangle');
   refresh();
+  writeCheckpoint(true);
 }
 
 function updateCircuit() {
@@ -3135,7 +3144,9 @@ function updateCircuit() {
     tone(510,.19,.04,'triangle',.15);
   }
   const next = nights[game.night].faults[game.nextFault];
-  if(!next || game.fault !== null || timelineTime() < next[0]) return;
+  const threat=activeEncounter();
+  if(!next || game.fault !== null || timelineTime() < next[0] ||
+    (threat?.id===1 && threat.room===next[1]) || threat?.id===3) return;
   game.fault = next[1];
   game.nextFault++;
   if(!nearby().length) alertPlayer('CAM '+cameraNumber(game.fault)+' sin señal. Reinicia el circuito desde conserjería.',true);
@@ -3151,6 +3162,9 @@ cameras.forEach((button,index) => button?.addEventListener('click',() => switchR
 byId('start').addEventListener('click',()=>game.phase==='lost' || game.phase==='won'?confirmCinematicRestart():restartCompleteTurn());
 byId('bell').addEventListener('click',bell);
 byId('light').addEventListener('click',flashlight);
+byId('richard-phone').addEventListener('click',answerRichard);
+byId('brown-cover').addEventListener('click',hideUnderDesk);
+byId('anais-lamp').addEventListener('click',()=>{if(game.phase==='playing'&&game.room===OFFICE&&activeEncounter()?.id===5)toggleDeskLight();});
 byId('sound').addEventListener('click',toggleSound);
 document.addEventListener('visibilitychange',() => {
   lastFrame = 0;
@@ -3192,7 +3206,8 @@ document.addEventListener('keydown',event => {
   } else if(key === 'e') {
     recordTrace();
   } else if(key === 'v') {
-    readCall();
+    if(activeEncounter()?.id===7 && game.room===OFFICE)answerRichard();
+    else readCall();
   }
 });
 
@@ -3471,7 +3486,7 @@ function menuScore(now) {
 const turnKey='rubens-team-games.elmore.turn.v1';
 const checkpointStep=6;
 let frontMode='splash';
-let checkpoint=readCheckpoint();
+let checkpoint=null;
 let checkpointWrittenAt=-1;
 
 function readCheckpoint(id) {
@@ -3499,6 +3514,15 @@ function readCheckpoint(id) {
           !Number.isFinite(actor.motion.duration) || actor.motion.duration<=0 ||
           !['walk','rush','retreat'].includes(actor.motion.kind)
         ))) ||
+      (run.encounterVersion===2 && (run.cast.some(actor=>
+        (actor.state!=null && actor.state!==encounterProfiles[actor.id].stage &&
+          actor.state!=='recover' && !(actor.id===0 && actor.state==='lure' && actor.target!=null)) ||
+        (actor.routeStep!=null && (!Number.isInteger(actor.routeStep) || actor.routeStep<0 || actor.routeStep>encounterProfiles[actor.id].route.length)) ||
+        (actor.progress!=null && (!Number.isFinite(actor.progress) || actor.progress<0)) ||
+        (actor.state===encounterProfiles[actor.id].stage &&
+          (!Number.isFinite(actor.started) || actor.started<0 || actor.started>run.elapsed)) ||
+        (actor.id===3 && actor.state==='short' && (!Number.isInteger(actor.fault) || actor.fault!==run.fault))
+      ) || run.cast.filter(actor=>actor.state===encounterProfiles[actor.id].stage).length>1)) ||
       ![run.bells,run.charges].every(n=>Number.isInteger(n) && n>=0 && n<=6) ||
       (run.power!=null && (!Number.isFinite(run.power) || run.power<0 || run.power>100)) ||
       (run.fault!=null && (!Number.isInteger(run.fault) || run.fault<0 || run.fault>=rooms.length)) ||
@@ -3916,10 +3940,12 @@ function restoreCompleteTurn() {
   }
   if(game.night>=2 && game.cast.length===5) addFamilyActors();
   if(!game.runId) game.runId=newRunId();
+  restoreEncounters();
 }
 
 function toggleBarrier(vent) {
   if(game.phase!=='playing' || game.room!==OFFICE || game.power<=0 || (vent&&game.night<5)) return;
+  leaveCover();
   const key=vent?'ventClosed':'doorClosed';
   game[key]=!game[key];
   barrierCue(vent,game[key]);
@@ -3944,7 +3970,10 @@ function refreshSecurity() {
 function advanceSecurity(elapsed) {
   if(game.phase!=='playing') return;
   const drain=(game.doorClosed?(game.shiftPacing?1.25:2.8):0)+(game.ventClosed?(game.shiftPacing?.95:2.2):0);
-  if(!drain) return;
+  if(!drain){
+    if(game.power<18)game.power=Math.min(18,game.power+elapsed*2.7);
+    return;
+  }
   game.power=Math.max(0,game.power-elapsed*drain);
   if(game.power===0) {
     game.doorClosed=game.ventClosed=false;
@@ -3953,51 +3982,331 @@ function advanceSecurity(elapsed) {
   }
 }
 
-function completeCharacterTurn(actor) {
-  if(actor.id===5) {
-    const route=game.night>=3?[6,1,7,6]:[6,1];
-    actor.route=(actor.route??0)+1;
-    moveCharacter(actor,route[actor.route%route.length],'walk');
-    actor.nextMove=game.elapsed+actor.pace;
-    return true;
-  }
-  if(actor.id===6) {
-    const destination=nextRoom(actor.room,DOOR);
-    const agitated=game.bellReady>game.elapsed+5 || game.power<20;
-    moveCharacter(actor,destination,agitated?'rush':'walk');
-    actor.nextMove=game.elapsed+(destination===DOOR?actor.warning:game.shiftPacing?patrolDelay(actor)*(agitated?.82:1):actor.pace*(agitated?.73:1));
-    if(destination===DOOR) {
-      tone(53,.78,.13,'triangle');
-      alertPlayer('Nicole fuerza la puerta. Vuelve y ciérrala.',true);
-      announceOfficeApproach(actor);
+const encounterProfiles = [
+  {stage:'track', route:[1,0], warning:'Tres golpes en las taquillas.', defense:'Abre una cámara y toca el timbre allí. Alterna salas.',
+    success:'Gumball sigue el timbre hacia '},
+  {stage:'stare', route:[2,3,2], warning:'Dos chirridos de goma.', defense:'Mira a Darwin en CAM {cam} durante 3 segundos seguidos.',
+    success:'Darwin baja la mirada y retrocede.'},
+  {stage:'search', route:[3,1,0], warning:'Tintinean unas llaves en el marco.', defense:'Baja el monitor y escóndete bajo la mesa hasta que se vaya.',
+    success:'Las llaves se alejan. Ya puedes salir de debajo de la mesa.'},
+  {stage:'short', route:[2,0,9], warning:'La estática de Larry corta CAM {cam}.', defense:'Vuelve a conserjería y reinicia el circuito.',
+    success:'El relé cambia de canal. Larry se retira.'},
+  {stage:'peek', route:[3,3,0], warning:'Un fuelle respira detrás del cristal.', defense:'Cuando se asome, ilumínalo con la linterna desde conserjería.',
+    success:'El payaso se aparta de la luz.'},
+  {stage:'listen', route:[6,1,7,1,0], warning:'Un lápiz raspa la mesa. Anais busca la luz.', defense:'Apaga la lámpara de la mesa durante 2 segundos.',
+    success:'Anais deja la hoja y se aleja a oscuras.'},
+  {stage:'brace', route:[11,2,0], warning:'La puerta retumba. Nicole empuja la hoja.', defense:'Cierra la puerta y mantenla cerrada hasta que ceda.',
+    success:'La hoja aguanta y Nicole suelta el marco.'},
+  {stage:'grate', route:[13,9,13], warning:'Cuatro notas bajan por el conducto.', defense:'Vuelve a conserjería y responde con el cinco cuando el teléfono se ilumine.',
+    success:'El teléfono completa la cuenta. Richard retrocede por el conducto.'}
+];
+const encounterVersion = 2;
+
+function restoreEncounters() {
+  const legacy=game.encounterVersion!==encounterVersion;
+  if(legacy){
+    game.encounterVersion=encounterVersion;
+    game.lastEncounterEnd=game.elapsed;
+    game.deskLamp=true;
+    for(const actor of game.cast){
+      if(actor.room===DOOR){
+        actor.room=actor.id===7?13:0;
+        actor.motion=null;
+        actor.nextMove=game.elapsed+3+actor.id*.5;
+      }
+      actor.target=null;
+      actor.holdUntil=0;
+      delete actor.route;
+      actor.routeStep=0;
+      if(game.extra?.mode==='challenge' &&
+        (game.extra.challenge===0 && actor.id===0 || game.extra.challenge===2 && actor.id===4)){
+        actor.arrival=actor.nextMove=game.duration+1;
+      }
     }
-    return true;
   }
-  if(actor.id===7) {
-    if(actor.room===13 && game.room===13 && game.fault!==13) {
-      actor.nextMove=game.elapsed+1;
-      return true;
-    }
-    moveCharacter(actor,DOOR,'walk');
-    actor.nextMove=game.elapsed+actor.warning;
-    for(let i=0;i<4;i++) tone(105-i*8,.18,.065,'triangle',i*.36);
-    alertPlayer('Richard se ha saltado el cinco. Sella el conducto.',true);
-    announceOfficeApproach(actor);
-    return true;
-  }
-  return false;
+  deskLight=game.deskLamp!==false;
 }
 
-function blockAttack(actor) {
-  const protectedDoor=actor.id!==7 && game.doorClosed && game.power>0;
-  const protectedVent=actor.id===7 && game.ventClosed && game.power>0;
-  if(!protectedDoor && !protectedVent) return false;
-  moveCharacter(actor,actor.origin,'retreat');
-  actor.nextMove=game.elapsed+recoveryDelay(actor,actor.id===6?37:30);
+function activeEncounter() {
+  return game.cast?.find(actor=>actor.state===encounterProfiles[actor.id].stage);
+}
+
+function encounterInstruction(actor) {
+  const profile=encounterProfiles[actor.id];
+  const cam=cameraNumber(actor.id===3?actor.fault??actor.room:actor.room);
+  return (profile.warning+' '+profile.defense).replaceAll('{cam}',cam);
+}
+
+function refreshEncounter() {
+  const actor=game.phase==='playing'?activeEncounter():null;
+  const status=byId('encounter-status');
+  const cover=byId('brown-cover'), lamp=byId('anais-lamp'), phone=byId('richard-phone');
+  cover.hidden=actor?.id!==2;
+  cover.disabled=cover.hidden || game.room!==OFFICE || Boolean(actor.covered);
+  const coverLabel=actor?.covered?'Bajo la mesa…':'Esconderse bajo la mesa';
+  if(cover.textContent!==coverLabel)cover.textContent=coverLabel;
+  byId('shift-area').toggleAttribute('data-under-desk',Boolean(actor?.covered));
+  lamp.hidden=actor?.id!==5;
+  lamp.disabled=lamp.hidden || game.room!==OFFICE;
+  const lampLabel=deskLight?'Apagar lámpara':'Encender lámpara';
+  if(lamp.textContent!==lampLabel)lamp.textContent=lampLabel;
+  phone.hidden=actor?.id!==7;
+  phone.disabled=phone.hidden || game.room!==OFFICE || !richardListening(actor);
+  const phoneLabel=phone.disabled?'Escucha las cuatro notas…':'Responder: cinco';
+  if(phone.textContent!==phoneLabel)phone.textContent=phoneLabel;
+  const message=actor ? actor.covered?'Bajo la mesa. Quédate quieto hasta que se alejen las llaves.':
+    actor.id===7 && game.room===OFFICE && richardListening(actor)?'Richard espera la quinta nota. Responde ahora por teléfono.':
+    actor.id===4 && game.elapsed-actor.started<.9?'El cristal se empaña. Espera a que el payaso se asome.':
+    actor.id===3 && game.repairEnds!=null?'Reiniciando el circuito. Espera el cambio de relé.':encounterInstruction(actor) : '';
+  if(status.textContent!==message) status.textContent=message;
+  status.hidden=!message;
+}
+
+function richardListening(actor) {
+  const beat=(game.elapsed-actor.started)%3.6;
+  return beat>=.85 && beat<3.35;
+}
+
+function answerRichard() {
+  const actor=activeEncounter();
+  if(game.phase!=='playing'||game.room!==OFFICE||actor?.id!==7||!richardListening(actor))return;
+  game.phoneBusyUntil=game.elapsed+5;
+  tone(72,.3,.085,'triangle');
+  retreatFromEncounter(actor);
+  writeCheckpoint(true);
+}
+
+function leaveCover() {
+  const actor=activeEncounter();
+  if(actor?.id===2 && actor.covered){actor.covered=false;actor.progress=0;}
+}
+
+function hideUnderDesk() {
+  const actor=activeEncounter();
+  if(game.phase!=='playing'||game.room!==OFFICE||actor?.id!==2||actor.covered) return;
+  actor.covered=true;
+  game.flashUntil=0;
+  playEncounterCue(2,.38);
+  refreshEncounter();
+  writeCheckpoint(true);
+}
+
+function toggleDeskLight() {
+  deskLight=!deskLight;
+  game.deskLamp=deskLight;
+  cue('open');
+  refreshEncounter();
+  writeCheckpoint(true);
+}
+
+function playEncounterCue(id,level=1) {
+  if(!audible || !soundGraph) return;
+  const pan=[-.46,.36,.48,0,.24,-.26,.62,-.69][id];
+  const note=(frequency,duration,volume,type='triangle',delay=0,glide=0)=>voiceNote({
+    frequency,duration,volume:volume*level,type,when:audio.currentTime+delay,pan,glide
+  });
+  const noise=(volume,duration,hz,delay=0)=>grit(volume*level,duration,hz,pan,delay);
+  switch(id){
+    case 0:
+      [0,.19,.52].forEach(t=>{noise(.12,.12,520,t);note(112,.19,.09,'triangle',t,-41);});
+      break;
+    case 1:
+      note(750,.13,.055,'sine',0,330);note(980,.23,.069,'sine',.26,-482);noise(.052,.15,2560,.26);
+      break;
+    case 2:
+      [0,.08,.23,.51].forEach((t,i)=>{note(1900+i*177,.19,.038,'sine',t,-40);note(747+i*110,.11,.053,'triangle',t);});
+      break;
+    case 3:
+      noise(.13,.25,2100);noise(.10,.10,750,.31);note(198,.48,.057,'square',.07,-93);
+      break;
+    case 4:
+      noise(.16,.88,255);note(56,.85,.07,'sine',0,-19);note(278,.33,.041,'sine',.48,-55);
+      break;
+    case 5:
+      noise(.12,.32,3300);noise(.12,.20,4300,.38);note(340,.12,.033,'triangle',.58);
+      break;
+    case 6:
+      noise(.17,.48,174);note(48,.62,.14,'triangle',0,-17);noise(.08,.38,668,.49);
+      break;
+    case 7:
+      [180,144,117,91].forEach((f,i)=>note(f,.24,.082,'triangle',.22*i,-12));
+      noise(.08,.45,820,.77);
+      break;
+  }
+}
+
+function beginEncounter(actor) {
+  if(activeEncounter() || game.elapsed<(game.lastEncounterEnd??-10)+3.6){
+    actor.nextMove=game.elapsed+.8;
+    return;
+  }
+  actor.state=encounterProfiles[actor.id].stage;
+  actor.progress=0;
+  actor.covered=false;
+  actor.started=game.elapsed;
+  actor.nextMove=game.elapsed+Math.max(9,actor.warning)+(actor.id===0||actor.id===3?3:0);
+  if(actor.id===1 && game.fault===actor.room)moveCharacter(actor,actor.room===2?3:2,'walk');
+  if(actor.id===3){
+    game.fault ??= actor.room;
+    actor.fault=game.fault;
+  } else if(actor.id!==1){
+    moveCharacter(actor,DOOR,actor.id===6?'rush':'walk');
+    if(actor.id===5 && !deskLight)toggleDeskLight();
+  }
+  playEncounterCue(actor.id);
+  refreshEncounter();
+}
+
+function retreatFromEncounter(actor, destination=actor.origin, message=encounterProfiles[actor.id].success) {
+  actor.state='recover';
+  actor.progress=0;
+  actor.covered=false;
+  actor.traceUntil=game.elapsed+3;
+  actor.routeStep=0;
+  actor.fault=null;
   actor.target=null;
-  cue('knock',protectedVent?-.6:.58);
-  alertPlayer(protectedVent?'La rejilla aguanta. Richard se aleja.':'La puerta ha resistido. '+actor.name+' se aleja.');
-  return true;
+  actor.holdUntil=0;
+  actor.nextMove=game.elapsed+Math.max(12,recoveryDelay(actor,actor.id===4?25:22));
+  game.lastEncounterEnd=game.elapsed;
+  if(actor.room!==destination) moveCharacter(actor,destination,'retreat');
+  playEncounterCue(actor.id,.46);
+  alertPlayer(message);
+  refreshEncounter();
+}
+
+function updateEncounter(actor, elapsed) {
+  const inOffice=game.room===OFFICE;
+  switch(actor.id){
+    case 0:
+    case 4: {
+      const bellActor=actor.id===0;
+      const key=bellActor?'bells':'charges';
+      if(game[key]===0 && game.elapsed-actor.started>=4){
+        game[key]=1;
+        cue('open');
+        alertPlayer(bellActor?'El condensador del timbre ha recuperado un aviso.':'La batería de reserva ha recuperado un destello.');
+      }
+      break;
+    }
+    case 1:
+      actor.progress=game.room===actor.room && game.fault!==actor.room &&
+        game.elapsed-game.switchAt>=.24 ? actor.progress+elapsed : 0;
+      if(actor.progress>=3){retreatFromEncounter(actor);return;}
+      break;
+    case 2:
+      actor.progress=actor.covered && inOffice ? actor.progress+elapsed : 0;
+      if(actor.progress>=2.6){retreatFromEncounter(actor);return;}
+      break;
+    case 3:
+      if(game.fault!==actor.fault){retreatFromEncounter(actor);return;}
+      break;
+    case 5:
+      actor.progress=!deskLight ? actor.progress+elapsed : 0;
+      if(actor.progress>=2){retreatFromEncounter(actor);return;}
+      break;
+    case 6:
+      actor.progress=game.doorClosed && game.power>0 ? actor.progress+elapsed : 0;
+      if(actor.progress>=1.8){retreatFromEncounter(actor);return;}
+      break;
+    case 7:
+      if(Math.floor((game.elapsed-actor.started)/3.6)>Math.floor((game.elapsed-actor.started-elapsed)/3.6))
+        playEncounterCue(7,.72);
+      break;
+  }
+  if(game.elapsed>=actor.nextMove) finish(false,actor);
+}
+
+function patrolEncounter(actor) {
+  if(actor.state==='lure' && game.elapsed<actor.holdUntil){
+    if(actor.room!==actor.target)moveCharacter(actor,nextRoom(actor.room,actor.target),'walk');
+    actor.nextMove=actor.room===actor.target?actor.holdUntil:game.elapsed+1.25;
+    return;
+  }
+  if(actor.state==='lure'){
+    retreatFromEncounter(actor,actor.room,'El altavoz queda en silencio. Gumball vuelve a buscar.');
+    return;
+  }
+  const route=encounterProfiles[actor.id].route.filter(room=>availableFeed(room));
+  const step=actor.routeStep??0;
+  const target=route[step];
+  if(target===undefined){
+    beginEncounter(actor);
+    return;
+  }
+  const destination=nextRoom(actor.room,target);
+  if(destination!==actor.room) moveCharacter(actor,destination,actor.id===6?'rush':'walk');
+  if(destination===target) actor.routeStep=step+1;
+  const disturbed=actor.id===6 && (game.elapsed<(game.bellReady??0) || game.doorClosed);
+  const lingering=(actor.id===4 && step===1) || (actor.id===7 && game.ventClosed);
+  actor.state=null;
+  actor.nextMove=game.elapsed+Math.max(2.4,patrolDelay(actor)*(disturbed ? .44 : lingering ? 1.3 : .58));
+  actor.traceUntil=game.elapsed+3.4;
+  if(actor.room===game.room || (game.room===OFFICE && actor.room===0))playEncounterCue(actor.id,.53);
+}
+
+function drawEncounterEnvironment(room) {
+  if(game.phase!=='playing' && game.phase!=='paused')return;
+  const actor=activeEncounter();
+  const t=game.elapsed;
+  const visible=(id,location)=>game.cast.some(a=>a.id===id && a.room===location && t<(a.traceUntil??0));
+  const cueShade=reducedMotion?.24:.19+.09*Math.sin(t*7);
+  ctx.save();
+  if(room===OFFICE){
+    if(actor?.id===0){
+      const shake=reducedMotion?0:Math.sin(t*16)*2;
+      ctx.strokeStyle='#bd986a90';ctx.lineWidth=2;
+      ctx.strokeRect(418+shake,87,42,11);
+    }
+    if(actor?.id===2 && !actor.covered){
+      ctx.strokeStyle='#e3bc7388';ctx.lineWidth=1.3;
+      for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(543+i*4,206+i*4,4,8,-.25,0,Math.PI*2);ctx.stroke();}
+    }
+    if(actor?.id===2 && actor.covered){
+      ctx.fillStyle='#0a0c0be0';ctx.fillRect(0,0,800,312);
+      ctx.fillStyle='#32241b';ctx.fillRect(0,305,800,21);
+      ctx.fillStyle='#0a0c0b9c';ctx.fillRect(0,326,800,174);
+    }
+    if(actor?.id===4){
+      shade(475,195,139,'rgba(169,185,173,'+cueShade+')');
+      ctx.strokeStyle='#c1c6b051';ctx.lineWidth=1.5;
+      for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(444+i*13,191);ctx.lineTo(446+i*13,206+i*4);ctx.stroke();}
+    }
+    if(actor?.id===5 || game.cast.some(a=>a.id===5 && a.state==='recover' && t<a.traceUntil)){
+      ctx.save();ctx.translate(364,448);ctx.rotate(-.16);
+      ctx.fillStyle='#bbad8a';ctx.fillRect(-18,-8,43,22);
+      ctx.fillStyle='#57473e';ctx.fillRect(-11,-1,22,1);ctx.fillRect(-12,5,29,1);ctx.restore();
+    }
+    if(actor?.id===6){
+      ctx.strokeStyle='#c8ad6088';ctx.lineWidth=2;
+      ctx.strokeRect(358,78,228,284);
+      shade(580,190,92,'rgba(170,69,32,'+cueShade+')');
+    }
+    if(actor?.id===7){
+      const shake=reducedMotion?0:Math.sin(t*21)*2;
+      ctx.strokeStyle='#b9ccae99';ctx.lineWidth=1.4;
+      for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(119,103+i*8+shake);ctx.lineTo(206,103+i*8-shake);ctx.stroke();}
+      if(richardListening(actor)){
+        shade(200,414,43,'#e1aa63a0');
+        ctx.fillStyle='#ffcb84';ctx.fillRect(198,412,4,3);
+      }
+    }
+    if(actor?.id===3) shade(306,369,68,'rgba(147,201,156,'+cueShade+')');
+  } else if(room===actor?.room && actor.id===1){
+    shade(480,195,148,'rgba(192,168,96,'+cueShade+')');
+    if(actor.progress>0){
+      ctx.fillStyle='#c9dba46e';ctx.fillRect(293,433,214*Math.min(1,actor.progress/3),3);
+    }
+  } else if(visible(5,room)){
+    ctx.fillStyle='#b7ad88a0';ctx.fillRect(497,365,31,11);ctx.fillRect(516,369,25,11);
+  } else if(visible(0,room) || (room===0 && actor?.id===0)){
+    ctx.strokeStyle='#c2a7808a';ctx.lineWidth=1.3;
+    ctx.strokeRect(89,166,19,78);
+  } else if(visible(2,room)){
+    shade(421,230,102,'rgba(198,166,91,'+cueShade+')');
+  } else if(visible(7,room)){
+    shade(412,241,165,'rgba(168,196,160,'+cueShade+')');
+  }
+  ctx.restore();
 }
 
 function drawNewFeed(room,time) {
@@ -4378,7 +4687,7 @@ function extraSetup(mode,title) {
   const challenge=loreElement('select','','complete-select');
   if(mode==='challenge'){
     challenge.setAttribute('aria-label','Desafío');
-    for(const [index,name] of ['Sin timbre','Batería al límite','Sin linterna'].entries()) {
+    for(const [index,name] of ['Sin timbre (Gumball inactivo)','Batería al límite','Sin linterna (payaso inactivo)'].entries()) {
       const option=loreElement('option',name);option.value=String(index);challenge.append(option);
     }
     challenge.value='0';loreContent.append(challenge);
@@ -4405,7 +4714,8 @@ function configureExtra() {
   game.callPlayed=true;
   const intensity=mode==='nightmare'?1.5:mode==='infinite'?Math.min(1.7,1+(game.wave-1)*.14):1;
   for(const actor of game.cast) {
-    const level=mode==='custom'?game.extra.levels[actor.id]:1;
+    const restricted=mode==='challenge' && (game.extra.challenge===0 && actor.id===0 || game.extra.challenge===2 && actor.id===4);
+    const level=restricted?0:mode==='custom'?game.extra.levels[actor.id]:1;
     const speed=intensity*(level===2?1.38:1);
     actor.arrival=level===0?game.duration+1:Math.max(1,actor.arrival/speed);
     actor.pace/=speed;
@@ -4453,8 +4763,8 @@ function drawMaintenanceManual() {
   panel.replaceChildren();
   const notes=[
     ['Puerta','q','Nicole golpea el cierre. Baja la puerta solo mientras dure el ataque.'],
-    ['Conducto','f','Cuatro notas descendentes anuncian a Richard. Vigila su cámara para retrasarlo.'],
-    ['Batería',null,'En los turnos nuevos, la puerta gasta 1,25 % por segundo y el conducto 0,95 %. Los cierres se abren al llegar a cero.']
+    ['Conducto','f','Sellar la rejilla consume energía. Cuando Richard dé cuatro notas, completa la cuenta con el cinco en el teléfono.'],
+    ['Batería',null,'En los turnos nuevos, la puerta gasta 1,25 % por segundo y el conducto 0,95 %. Los cierres se abren al llegar a cero. La reserva se recarga hasta el 18 % con ambos abiertos.']
   ];
   for(const [name,key,description] of notes) {
     const figure=loreElement('figure','','maintenance-plate');
@@ -4482,7 +4792,7 @@ function drawMaintenanceManual() {
     panel.append(figure);
   }
   const note=has('clock')?'Apunte de Rosa: compara el reloj de la escalera con la hora de la cinta.':
-    progress[4]?'Apunte de Anais: a partir del turno 05, observa la rejilla antes de usar el cierre.':
+    progress[4]?'Apunte de Anais: a partir del turno 05, si la rejilla vibra cuatro veces, espera el aviso del teléfono y responde con el cinco.':
     'Apunte de mantenimiento: usa la puerta por intervalos y ahorra batería entre ataques.';
   panel.append(loreElement('p',note,'maintenance-note'));
 }
@@ -4705,20 +5015,6 @@ function silenceTurn() {
   musicClock.mode='';
 }
 
-const arrivalPitches=[84,155,66,167,42,160,52,105];
-function arrivalCue(actor) {
-  if(!audible) return;
-  const pan=actor.id%2===0?.45:-.45;
-  if(actor.id===4 || actor.id===3){
-    grit(.054,.45,actor.id===4?180:1460,pan);
-  }
-  const taps=actor.id===2?[0,.13,.26]:actor.id===4?[0,.34]:[0,.23,.47];
-  for(const delay of taps) {
-    voiceNote({frequency:arrivalPitches[actor.id],duration:.18,volume:.082,type:'triangle',pan,
-      when:audio.currentTime+delay,glide:actor.id===1?32:-22});
-  }
-}
-
 function barrierCue(vent,closed) {
   if(!vent && closed && playRecordedEffect('door',.48,.55)) return;
   const pan=vent?-.65:.55;
@@ -4837,36 +5133,6 @@ function patrolDelay(actor,base=actor.pace) {
 function recoveryDelay(actor,legacy) {
   if(!game.shiftPacing) return legacy;
   return pacingActors[actor.id].retreat*(1.30-game.elapsed/game.duration*.36);
-}
-
-function officeApproachAllowed(actor) {
-  if(!game.shiftPacing || actor.id===5) return true;
-  const preparing=actor.id===7?actor.room===13:nextRoom(actor.room,DOOR)===DOOR;
-  if(!preparing) return true;
-  const fraction=game.elapsed/game.duration;
-  const limit=fraction<.45?1:fraction<.79?2:3;
-  const spacing=fraction<.45?10:fraction<.79?6:3;
-  if(nearby().length>=limit || game.elapsed<(game.lastDoorArrival??-50)+spacing) {
-    actor.nextMove=game.elapsed+1.6;
-    return false;
-  }
-  return true;
-}
-
-function announceOfficeApproach(actor) {
-  if(!game.shiftPacing) return;
-  game.lastDoorArrival=game.elapsed;
-  const cues=[
-    'Tres golpes espaciados. Gumball está en la entrada.',
-    'Un golpeteo agudo. Si Darwin ya llegó, usa la linterna.',
-    'Las llaves de Brown chocan contra el marco. Reacciona ahora.',
-    'La señal chasquea junto a la entrada. Larry está en el umbral.',
-    'Una respiración grave en el cristal. Prepara la linterna.',
-    '',
-    'Un golpe seco en la hoja. Cierra la puerta para frenar a Nicole.',
-    'Cuatro notas descendentes. Cierra la rejilla para frenar a Richard.'
-  ];
-  if(cues[actor.id]) alertPlayer(cues[actor.id],true);
 }
 
 function updateShiftPacing() {
@@ -5058,15 +5324,17 @@ function refreshDesk() {
   if(!active)closeDesk(false);
   if(inspectedDesk?.id==='watch')refreshDeskDetail();
   const alert=byId('desk-danger');
-  alert.hidden=!active || !inspectedDesk || !nearby().length;
+  const threat=activeEncounter();
+  alert.hidden=!active || !inspectedDesk || !threat;
   if(!alert.hidden){
-    const names=nearby().map(actor=>actor.name+' · '+(actor.id===7?'rejilla':actor.id===6?'puerta':'linterna')).join(' / ');
+    const names=encounterInstruction(threat);
     if(alert.textContent!==names)alert.textContent=names;
   }
 }
 
 function openDesk(object) {
   if(game.room!==OFFICE || game.phase!=='playing')return;
+  leaveCover();
   if(window.DDTArchive?.open(object.id))return;
   inspectedDesk=object;deskFlipped=false;
   byId('desk-inspection').hidden=false;
@@ -5110,7 +5378,7 @@ function handleDeskAction() {
   const id=inspectedDesk?.id;
   if(id==='phone'){closeDesk();readCall();return;}
   if(id==='lamp'){
-    deskLight=!deskLight;cue('open');
+    toggleDeskLight();
     byId('desk-action').setAttribute('aria-pressed',String(deskLight));
     byId('desk-action').textContent=deskLight?'Apagar luz':'Encender luz';
     return;
@@ -5726,7 +5994,7 @@ const hudFixtures = [
   {id:'bellProp',box:[459,404,45,34],text:'Timbre',key:'t',action:()=>{toggleHudMonitor();alertPlayer('Selecciona la cámara antes de usar el timbre.');}},
   {id:'lightProp',box:[375,400,67,35],text:'Linterna',key:'l',action:()=>byId('light').click()},
   {id:'doorProp',box:[626,204,29,33],text:'Puerta',key:'q',action:()=>byId('security-door').click()},
-  {id:'phoneProp',box:[154,418,38,28],text:'Recepción',key:'v',action:readCall}
+  {id:'phoneProp',box:[154,418,38,28],text:'Recepción',key:'v',action:()=>activeEncounter()?.id===7?answerRichard():readCall()}
 ];
 let hudMounted=false;
 let hudRoom=null;
@@ -7644,8 +7912,8 @@ function selectObject(id){if(!objects.some(o=>o.id===id))return;active=id;flip=f
   }
   function toggleArchiveLight(){
     if(game.phase!=='paused'||!pauseByArchive)return;
-    deskLight=!deskLight;lightOn=deskLight;
-    cue('open');updateEvidence();refresh();
+    toggleDeskLight();lightOn=deskLight;
+    updateEvidence();refresh();
     alertToast(deskLight?'Lámpara encendida.':'Lámpara apagada.');
   }
   $('connection-action').addEventListener('click',makeConnection);
@@ -7678,6 +7946,7 @@ function selectObject(id){if(!objects.some(o=>o.id===id))return;active=id;flip=f
   window.DDTArchive={open:openArchive,close:()=>endArchive(true),isOpen:()=>!overlay.hidden,shadow};
 })();
 
+checkpoint=readCheckpoint();
 mountCinematicMenu();
 initFront();
 renderCampaign('start');

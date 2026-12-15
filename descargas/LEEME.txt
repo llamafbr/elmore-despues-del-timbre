@@ -1,4 +1,4 @@
-DESPUÉS DEL TIMBRE · Beta 3.10.2
+DESPUÉS DEL TIMBRE · Beta 3.11.0
 Rubén’s Team Games
 
 CONTENIDO DEL ZIP OFFLINE
@@ -28,17 +28,18 @@ en la misma ruta. El navegador asocia los datos al perfil y la ubicación
 del juego. Las partidas de la web y de un archivo local tienen ubicaciones
 distintas y no se trasladan automáticamente entre ambas.
 
-NOVEDADES DE LA BETA 3.10.2
-- Trece fondos de cámara en alta resolución, con las mismas salas,
-  encuadres y mobiliario.
-- Luces semiapagadas y sombras locales para reforzar el ambiente de terror.
-- Filtro CCTV, líneas de barrido e interferencias conservados.
-- Articulaciones corregidas para evitar piezas separadas o cortadas.
-- Entradas, desplazamientos y paradas suavizados.
-- Cadencia del modo de ahorro corregida y coloreado de personajes en caché.
-- Mesa compacta, puerta de acero y estados de iluminación conservados.
-- Monitor CRT encendido en la conserjería: CAM 01, luz azul verdosa y líneas de barrido.
-- El ZIP offline lleva también la imagen del monitor integrada, sin pedir conexión.
+NOVEDADES DE LA BETA 3.11.0
+Los ocho animatrónicos tienen señales y respuestas diferentes. Si no
+reconoces un ruido, lee el aviso de vigilancia en pantalla.
+
+- Gumball: usa el timbre desde una cámara y alterna las salas.
+- Darwin: mantén su cámara abierta tres segundos seguidos.
+- Director Brown: escóndete bajo la mesa hasta que se alejen sus llaves.
+- Larry: reinicia el circuito desde conserjería.
+- El payaso: usa la linterna cuando se asome.
+- Anais: apaga la lámpara de la mesa dos segundos.
+- Nicole: mantén cerrada la puerta hasta que ceda.
+- Richard: espera a que se ilumine el teléfono y pulsa Responder: cinco.
 
 Esta edición mantiene el menú cinematográfico, la intro Premium Horror
 Edition, los ocho animatrónicos, las cámaras, los modos y los controles.
@@ -51,11 +52,4 @@ el turno. Los rótulos del juego muestran tus atajos actuales, incluidos
 los que hayas personalizado en Ajustes.
 
 VERSIÓN PUBLICADA Y DESCARGAS
-https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.10.2#descargas
-
-CORRECCIONES DE ESTABILIDAD BETA 3.10.2
-- Se comprueban los datos de personajes y animaciones al recuperar un turno.
-- Las estadísticas incompletas o corruptas se recuperan con valores válidos.
-- El sonido se activa sin esperar a la decodificación de los efectos opcionales.
-- Pulsar rápidamente el botón de audio respeta la última elección.
-- Los ZIP offline y web han pasado una comprobación automática de integridad.
+https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.11.0#descargas
