@@ -14,7 +14,7 @@ const manifest=JSON.parse(await fs.readFile(path.join(root,'visual-renewal/asset
 const getScript=(source)=>[...source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)].filter(m=>!m[1].includes('src=')&&!m[1].includes('application/ld+json')).map(m=>m[2]);
 for(const [i,s] of getScript(game).entries())new vm.Script(s,{filename:'jugar:inline:'+i});
 for(const [i,s] of getScript(site).entries())new vm.Script(s,{filename:'web:inline:'+i});
-for(const name of ['descargas.js','galeria.js','expedientes-web.js','hero-figure-motion.js','hero-motion.js'])
+for(const name of ['descargas.js','door-cinematics.js','galeria.js','expedientes-web.js','hero-figure-motion.js','hero-motion.js'])
  new vm.Script(await fs.readFile(path.join(root,name),'utf8'),{filename:name});
 assert.match(game,/id="desk-crt-live"/,'Falta el CRT encendido en el juego');
 assert.match(site,/Beta 3.11.2/,'Version del sitio desfasada');
@@ -425,6 +425,33 @@ try{
    assert.ok(entry.early && entry.persisted && entry.response,JSON.stringify(entry));
   }
   assert.ok(results.nicoleFlash);
+ });
+ await run('Ruptura cinematográfica: variantes, estabilidad y pausa',async()=>{
+   const result=await page.evaluate(()=>{
+     const seed=()=>{
+       showFront('turn');selectedNight=7;startShift();
+       game.cast.forEach(actor=>{actor.arrival=0;actor.nextMove=game.duration+10;});
+     };
+     seed();
+     const clown=game.cast[4];
+     game.cast[6].room=11;
+     beginEncounter(clown);clown.doorWillBreak=true;
+     toggleBarrier(false);advance(1.2);
+     const solo=window.DDTDoorCinematics.active();
+     const broken=clown.doorBreached&&!game.doorClosed&&doorOutOfService();
+     pauseGame();resumeGame();
+     window.DDTDoorCinematics.flush();
+     const done=!window.DDTDoorCinematics.active();
+     seed();game.cast[6].room=0;
+     const leader=game.cast[4];beginEncounter(leader);leader.doorWillBreak=true;toggleBarrier(false);
+     const original=Math.random;
+     try {Math.random=()=>0;advance(1.2);}finally{Math.random=original;}
+     const double=window.DDTDoorCinematics.active();
+     const breached=leader.doorBreached&&!game.doorClosed&&doorOutOfService();
+     window.DDTDoorCinematics.flush();
+     return {solo,broken,done,double,breached,end:!window.DDTDoorCinematics.active()};
+   });
+   assert.deepEqual(result,{solo:'clown',broken:true,done:true,double:'dual',breached:true,end:true});
  });
  await run('Reacciones diferenciadas al timbre y a la linterna',async()=>{
   const results=await page.evaluate(()=>{
