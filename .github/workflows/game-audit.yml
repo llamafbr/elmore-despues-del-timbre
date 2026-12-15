@@ -1,0 +1,21 @@
+name: Auditoria del juego
+on:
+  push:
+    branches:
+      - audit/qa-3-10-1
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar controlador de Chromium
+        run: npm install --no-save --ignore-scripts playwright-core@1.58.2
+      - name: Sintaxis, recursos, jugabilidad y descargas
+        run: node tests/audit-game.mjs

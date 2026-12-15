@@ -1,0 +1,188 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {existsSync,createReadStream} from 'node:fs';
+import {createServer} from 'node:http';
+import path from 'node:path';
+import vm from 'node:vm';
+import {chromium} from 'playwright-core';
+const root=process.cwd();
+const game=await fs.readFile(path.join(root,'jugar.html'),'utf8');
+const site=await fs.readFile(path.join(root,'index.html'),'utf8');
+const manifest=JSON.parse(await fs.readFile(path.join(root,'visual-renewal/assets.json'),'utf8'));
+const getScript=(source)=>[...source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)].filter(m=>!m[1].includes('src=')&&!m[1].includes('application/ld+json')).map(m=>m[2]);
+for(const [i,s] of getScript(game).entries())new vm.Script(s,{filename:'jugar:inline:'+i});
+for(const [i,s] of getScript(site).entries())new vm.Script(s,{filename:'web:inline:'+i});
+for(const name of ['descargas.js','galeria.js','hero-figure-motion.js','hero-motion.js'])
+ new vm.Script(await fs.readFile(path.join(root,name),'utf8'),{filename:name});
+assert.match(game,/id="desk-crt-live"/,'Falta el CRT encendido en el juego');
+assert.match(site,/Beta 3\.10\.1/,'Version del sitio desfasada');
+for(const [name,file] of Object.entries(manifest)){
+ assert.ok(existsSync(path.join(root,'visual-renewal',file)),name+' falta del manifiesto');
+}
+const ids=new Set([...game.matchAll(/\bid=["']([^"']+)["']/g)].map(m=>m[1]));
+const refs=[...new Set(getScript(game).flatMap(s=>[...s.matchAll(/\bbyId\(\s*['"]([^'"]+)['"]\s*\)/g)].map(m=>m[1])))];
+const missing=refs.filter(id=>!ids.has(id)&&!['doorProp'].includes(id));
+assert.deepEqual(missing,[],'IDs de interfaz inexistentes');
+const mimetypes={'.html':'text/html;charset=utf-8','.js':'application/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.wav':'audio/wav','.ttf':'font/ttf','.txt':'text/plain'};
+const absent=new Set();
+const server=createServer(async (req,res)=>{
+ let pathname;
+ try{pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);}catch{res.writeHead(400).end();return;}
+ const file=path.resolve(root,'.'+pathname);
+ if(file!==root && !file.startsWith(root+path.sep)){res.writeHead(403).end();return;}
+ try{
+  const stat=await fs.stat(file);
+  if(!stat.isFile()){res.writeHead(404).end();return;}
+  res.setHeader('content-type',mimetypes[path.extname(file)]||'application/octet-stream');
+  res.setHeader('cache-control','no-store');
+  createReadStream(file).pipe(res);
+ }catch{absent.add(pathname);res.writeHead(404).end();}
+});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const base='http://127.0.0.1:'+server.address().port;
+const chrome=['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium','/opt/google/chrome/chrome'].find(existsSync);
+assert.ok(chrome,'Chromium/Chrome no esta instalado en el runner');
+const browser=await chromium.launch({executablePath:chrome,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+const errors=[];
+const page=await browser.newPage({viewport:{width:1366,height:768},acceptDownloads:true});
+page.on('pageerror',error=>errors.push(error.stack||error.message));
+async function loaded(url) {
+ await page.goto(base+url,{waitUntil:'domcontentloaded',timeout:45000});
+ await page.waitForTimeout(850);
+}
+const tasks=[];
+async function run(title,fn){
+ try{await fn();tasks.push([title,'PASS']);console.log('PASS',title);}
+ catch(err){tasks.push([title,'FAIL']);console.error('FAIL',title,err.stack||String(err));throw err;}
+}
+try{
+ await run('Portada y scripts externos',async()=>{
+  await loaded('/index.html');
+  assert.equal(await page.locator('#download-offline').count(),1);
+  assert.equal(await page.locator('#download-web').count(),1);
+ });
+ await run('Vista previa: CRT y luces',async()=>{
+  await loaded('/conserjeria.html');
+  assert.equal(await page.locator('.desk-crt-live').count(),1);
+  await page.waitForFunction(()=>{const i=new Image();i.src='visual-renewal/camera-hd-0.webp';return true;});
+  let display=await page.locator('.desk-crt-live').evaluate(el=>getComputedStyle(el).display);
+  assert.notEqual(display,'none');
+  await page.locator('button[data-light="hall"]').click();
+  assert.notEqual(await page.locator('.desk-crt-live').evaluate(el=>getComputedStyle(el).display),'none');
+  await page.locator('button[data-light="dark"]').click();
+  assert.equal(await page.locator('.desk-crt-live').evaluate(el=>getComputedStyle(el).display),'none');
+  await page.locator('button[data-light="on"]').click();
+  await page.locator('#door-toggle').click();
+  await page.waitForTimeout(900);
+  assert.match(await page.locator('#door-toggle').textContent(),/cerrada/);
+ });
+ await run('Inicio del turno y pantalla CCTV',async()=>{
+  await loaded('/jugar.html');
+  await page.waitForFunction(()=>{try{return eval('artReady === true')}catch{return false}},{timeout:45000});
+  const result=await page.evaluate(()=>{
+    showFront('turn');selectedNight=1;startShift();
+    return {phase:game.phase,room:game.room,cast:game.cast.length,monitor:!!document.getElementById('desk-crt-live'),style:getComputedStyle(document.getElementById('desk-crt-live')).display};
+  });
+  assert.equal(result.phase,'playing');assert.equal(result.room,4);assert.equal(result.cast,5);assert.equal(result.monitor,true);assert.notEqual(result.style,'none');
+ });
+ await run('Cambios de camara y retorno a conserjeria',async()=>{
+  const r=await page.evaluate(()=>{
+   switchRoom(0);const a=game.room;
+   switchRoom(4);return {a,b:game.room};
+  });
+  assert.deepEqual(r,{a:0,b:4});
+ });
+ await run('Barreras, consumo y reapertura',async()=>{
+  const r=await page.evaluate(()=>{
+   toggleBarrier(false);const closed=game.doorClosed;
+   advanceSecurity(1);const power=game.power;
+   game.power=.1;advanceSecurity(2);
+   return {closed,power,after:game.power,opened:!game.doorClosed};
+  });
+  assert.equal(r.closed,true);assert.ok(r.power<100);assert.equal(r.after,0);assert.equal(r.opened,true);
+ });
+ await run('Checkpoint de partida y carga',async()=>{
+  await page.evaluate(()=>{showFront('turn');selectedNight=1;startShift();advance(3);writeCheckpoint(true);});
+  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('rubens-team-games.elmore.turn.v1')));
+  assert.equal(saved.version,1);assert.ok(saved.game.elapsed>0);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>{try{return eval('artReady===true')}catch{return false}},{timeout:45000});
+  const r=await page.evaluate(()=>{
+    showFront('menu');prepareTurn(1,true);
+    return {phase:game.phase,elapsed:game.elapsed,room:game.room};
+  });
+  assert.equal(r.phase,'playing');assert.ok(r.elapsed>=saved.game.elapsed);
+ });
+ await run('Guardados corruptos se rechazan',async()=>{
+  const r=await page.evaluate(()=>{
+   const key='rubens-team-games.elmore.turn.v1';
+   const old=localStorage.getItem(key);
+   const payload=JSON.parse(old);payload.game.cast[0].pace=null;
+   localStorage.setItem(key,JSON.stringify(payload));
+   const rejected=readCheckpoint()===null;
+   localStorage.setItem(key,old);
+   return rejected;
+  });
+  assert.equal(r,true,'Guardado corrupto aceptado y capaz de alterar la IA');
+ });
+ await run('Estadisticas corruptas se recuperan',async()=>{
+  const r=await page.evaluate(()=>{
+   const key='rubens-team-games.elmore.stats.v1';
+   const old=localStorage.getItem(key);
+   localStorage.setItem(key,JSON.stringify({turns:2,runs:null,losses:42,seconds:"broken"}));
+   const stats=readStats();
+   if(old===null)localStorage.removeItem(key);else localStorage.setItem(key,old);
+   return {runs:typeof stats.runs,losses:typeof stats.losses,seconds:Number.isFinite(stats.seconds)};
+  });
+  assert.deepEqual(r,{runs:'object',losses:'object',seconds:true});
+ });
+ await run('Simulacion de las siete noches',async()=>{
+  const results=await page.evaluate(()=>{
+    const reports=[];
+    for(let night=1;night<=7;night++){
+      showFront('turn');selectedNight=night;startShift();
+      let steps=0;
+      while(game.phase==='playing'&&steps++<1000)advance(.25);
+      reports.push({night,phase:game.phase,steps,elapsed:game.elapsed,casts:game.cast.length});
+    }
+    return reports;
+  });
+  console.log('Night simulations:',JSON.stringify(results));
+  assert.equal(results.length,7);
+  for(const entry of results)assert.ok(['lost','won'].includes(entry.phase),'Noche '+entry.night+' sin terminar');
+ });
+ await run('Modos extra y ronda infinita',async()=>{
+  const modes=await page.evaluate(()=>{
+   const result=[];
+   for(const config of [{mode:'custom',levels:Array(8).fill(1)},{mode:'challenge',challenge:2},{mode:'nightmare'},{mode:'infinite',wave:1}]){
+    startExtra(config);
+    result.push({mode:game.extra?.mode,phase:game.phase,wave:game.wave});
+    if(config.mode==='infinite'){finish(true);result.push({mode:game.extra?.mode,phase:game.phase,wave:game.wave});}
+   }
+   return result;
+  });
+  console.log('Extra modes:',JSON.stringify(modes));
+  assert.equal(modes.length,5);
+  assert.equal(modes[4].wave,2);
+  assert.ok(modes.every(m=>m.phase==='playing'));
+ });
+ await run('ZIP offline con el CRT incluido',async()=>{
+  await loaded('/index.html');
+  const promise=page.waitForEvent('download',{timeout:120000});
+  await page.locator('#download-offline').click();
+  const item=await promise;
+  const name=item.suggestedFilename();
+  assert.ok(name.includes('3.10.1'),name);
+  const target=path.join(process.cwd(),'qa-offline.zip');
+  await item.saveAs(target);
+  const bytes=await fs.readFile(target);
+  assert.ok(bytes.length>100000,'El ZIP offline esta vacio');
+  assert.equal(bytes.readUInt32LE(0),0x04034b50);
+  console.log('Offline zip size:',bytes.length);
+ });
+ assert.deepEqual(absent.size===1&&absent.has('/favicon.ico')?[]:[...absent].filter(x=>x!=='/favicon.ico'),[], 'Recursos 404');
+ assert.deepEqual(errors,[],'Errores de JavaScript en consola: '+errors.join('; '));
+ console.log('QA SUCCESS',tasks.length,'test groups,',errors.length,'browser errors');
+}finally{
+ await browser.close();await new Promise(r=>server.close(r));
+}
