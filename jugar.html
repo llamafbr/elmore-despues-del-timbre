@@ -1672,7 +1672,7 @@ function advance(elapsed) {
 
 function tone(frequency,duration,volume,type,delay=0) { mixTone(frequency,duration,volume,type,delay); }
 function updateAmbient() { syncAmbience(); }
-async function toggleSound() { await setSound(!audible); }
+async function toggleSound() { await setSound(!soundWanted); }
 
 const art = {};
 const spriteBounds = [
@@ -3318,16 +3318,25 @@ function makeSoundGraph() {
   return {master,music,air,fx,voice,scare,limiter,fan,hum,wind,filter,noise,duck:false};
 }
 
+let soundChangeToken=0;
+let soundWanted=false;
 async function setSound(enabled) {
+  // A second click must win over an earlier async AudioContext resume.
+  const request=++soundChangeToken;
+  soundWanted=enabled;
   const Audio=window.AudioContext||window.webkitAudioContext;
-  if(!Audio && enabled) return false;
+  if(!Audio && enabled) {soundWanted=false;return false;}
   try {
     if(enabled) {
       audio ||= new Audio();
       await audio.resume();
+      if(request!==soundChangeToken) return false;
       soundGraph ||= makeSoundGraph();
-      await preloadRecordedEffects();
+      // MP3 decoding can be slow. Ambient and synthesized sounds are usable
+      // immediately while optional recorded effects finish in the background.
+      void preloadRecordedEffects();
     }
+    if(request!==soundChangeToken) return false;
     audible=enabled;
     if(!enabled) { stopVoice(); stopRecordedEffects(); stopBlackoutAudio(); }
     mixPrefs.enabled=enabled;
@@ -3335,8 +3344,11 @@ async function setSound(enabled) {
     syncAmbience();
     return true;
   } catch {
-    audible=false;
-    applyPreferences();
+    if(request===soundChangeToken) {
+      audible=false;
+      soundWanted=false;
+      applyPreferences();
+    }
     return false;
   }
 }
@@ -3678,7 +3690,7 @@ byId('enter-front').addEventListener('click',async()=>{
   cue('open');
   byId('menu-new').focus();
 });
-byId('front-mute').addEventListener('click',()=>setSound(!audible));
+byId('front-mute').addEventListener('click',()=>setSound(!soundWanted));
 byId('menu-new').addEventListener('click',()=>openCinematicSlots(false));
 byId('menu-continue').addEventListener('click',()=>openCinematicSlots(true));
 byId('menu-nights').addEventListener('click',()=>{cue('menu');selectNightMenu();});
@@ -6172,7 +6184,7 @@ function mountCinematicMenu() {
   });
   const sound=byId('sonido');
   sound.addEventListener('click',event=>{
-    setSound(!audible);
+    setSound(!soundWanted);
     if(event.detail>0) sound.blur();
   });
   document.addEventListener('visibilitychange',syncCinematicAudio);
@@ -6180,7 +6192,7 @@ function mountCinematicMenu() {
     if(frontMode!=='menu' || premiumIntroActive || loreDialog.open || yearbook.open || event.altKey || event.ctrlKey || event.metaKey) return;
     if(event.code==='KeyM' && !event.repeat){
       event.preventDefault();
-      setSound(!audible);
+      setSound(!soundWanted);
     }else if(event.key==='Escape'){
       event.preventDefault();
       exitMenu();
@@ -6358,7 +6370,7 @@ function openCinematicSettings(section='categories') {
   }
   loreContent.append(form);
   if(section==='sound') loreContent.append(loreButton(audible?'Silenciar audio':'Activar audio',async()=>{
-    await setSound(!audible);
+    await setSound(!soundWanted);
     openCinematicSettings('sound');
   }));
   cinematicBack(()=>openCinematicSettings());
@@ -6589,7 +6601,7 @@ function frame(){
  }
 
  skip.addEventListener('click',finish);
- mute.addEventListener('click',()=>setSound(!audible));
+ mute.addEventListener('click',()=>setSound(!soundWanted));
  window.addEventListener('keydown',handleKey,true);
  document.addEventListener('visibilitychange',sync);
  syncPremiumIntroAudio=sync;
