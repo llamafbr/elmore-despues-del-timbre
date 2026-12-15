@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img"><defs>
+<linearGradient id="wood" x1="0" x2="1" y2="1"><stop stop-color="#251510"/><stop offset=".48" stop-color="#3b241b"/><stop offset="1" stop-color="#100c0b"/></linearGradient>
+<linearGradient id="paper" x1="0" x2=".8" y2="1"><stop stop-color="#f0ddba"/><stop offset=".48" stop-color="#dcc59f"/><stop offset="1" stop-color="#bca17c"/></linearGradient>
+<linearGradient id="dark" x1="0" x2="1" y2="1"><stop stop-color="#222b2c"/><stop offset="1" stop-color="#070b0b"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#db7150" stop-opacity=".85"/><stop offset="1" stop-color="#58150c" stop-opacity="0"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="12" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".10"/></feComponentTransfer></filter>
+<filter id="shadow"><feDropShadow dx="7" dy="13" stdDeviation="13" flood-opacity=".5"/></filter>
+<pattern id="crt" height="7" width="7" patternUnits="userSpaceOnUse"><rect width="7" height="3" fill="#060809" opacity=".32"/></pattern>
+</defs><rect width="960" height="640" fill="url(#wood)"/>
+<rect x="110" y="84" width="750" height="450" fill="#140f0b" stroke="#80634a" stroke-width="7"/>
+<path d="M505-40Q468 109 486 145Q512 164 529 146Q547 107 505-40" fill="none" stroke="#3d3f37" stroke-width="30"/>
+<g transform="rotate(8 481 334)" filter="url(#shadow)">
+<rect x="260" y="105" width="446" height="416" fill="#d1b894" stroke="#8d6949" stroke-width="8"/>
+<rect x="270" y="115" width="426" height="93" fill="#652d27" stroke="none" stroke-width="1"/>
+<text x="310" y="173" fill="#f2dcb8" font-family="Georgia,serif" font-size="29" >ELMORE · PERSONAL</text>
+<rect x="302" y="235" width="150" height="194" fill="#362b25" stroke="#978368" stroke-width="3"/>
+<circle cx="378" cy="299" r="45" fill="#5b5146" stroke="none" stroke-width="1"/><g transform="translate(378 351) scale(0.52)" opacity="0.9" fill="#1d211e"><circle cx="0" cy="0" r="31" fill="#1d211e" stroke="none" stroke-width="1"/><path d="M-25 31Q-59 40-61 112L-52 211H52L60 112Q59 40 25 31Z"/></g>
+<text x="482" y="273" fill="#4b3929" font-family="Georgia,serif" font-size="22" >N.º 0116</text>
+<text x="482" y="324" fill="#4b3929" font-family="Georgia,serif" font-size="30" >JULIÁN</text><text x="482" y="361" fill="#4b3929" font-family="Georgia,serif" font-size="30" >SALCEDO</text>
+<text x="483" y="402" fill="#4b3929" font-family="Georgia,serif" font-size="17" >VIGILANCIA</text>
+<rect x="483" y="426" width="166" height="35" fill="#1e1b18" stroke="none" stroke-width="1"/>
+<text x="280" y="490" fill="#9b3429" font-family="Georgia,serif" font-size="18" >SIN FIRMA DE SALIDA</text>
+</g>
+<circle cx="775" cy="503" r="45" fill="#977b50" stroke="#493625" stroke-width="10"/><circle cx="775" cy="503" r="17" fill="#2a251e" stroke="none" stroke-width="1"/><rect x="814" y="493" width="120" height="18" fill="#bba077" stroke="#4e3d2c" stroke-width="4"/>
+<rect width="960" height="640" filter="url(#grain)" opacity=".34" pointer-events="none"/></svg>
