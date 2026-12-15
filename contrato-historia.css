@@ -1,0 +1,69 @@
+/* DESPUÉS DEL TIMBRE — Contrato de vigilancia + primer mensaje de Rosa.
+   Cinemática de papel firmado, coherente con la identidad visual aprobada. */
+#lore-dialog[data-screen="contract"]{width:min(920px,calc(100% - 24px));max-height:calc(100dvh - 26px);margin:auto;box-shadow:0 40px 130px #000b}
+#lore-dialog[data-screen="contract"]::backdrop{background:radial-gradient(ellipse at center,#1d0b09aa,#030202f2 83%);backdrop-filter:blur(5px)}
+#lore-dialog[data-screen="contract"] .lore-header,
+#lore-dialog[data-screen="welcome"] .lore-header{display:flex;padding:7px 4px;justify-content:space-between}
+#lore-dialog[data-screen="contract"] #lore-content{padding:9px 5px 16px}
+.contract-sheet{position:relative;isolation:isolate;width:100%;margin:2px auto 16px;padding:clamp(22px,4vw,47px);overflow:hidden;background:radial-gradient(ellipse at 18% 0%,#f0e2c4,#ded0ae 65%,#c6af8b);border:1px solid #bba37d;box-shadow:0 3px 4px #0005,0 20px 70px #000b,inset 0 0 65px #75543420;color:#322820;text-shadow:none}
+.contract-sheet::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.34;background:repeating-linear-gradient(3deg,transparent 0,transparent 34px,#48321b0a 35px),linear-gradient(90deg,transparent 0 96%,#3e2d161c 100%)}
+.contract-sheet::after{content:"NO COPIAR · ELMORE";position:absolute;right:-42px;top:50%;transform:rotate(-90deg);font:600 9px/1 monospace;letter-spacing:.25em;color:#735d4b80}
+.contract-sheet>*{position:relative;z-index:1}
+.contract-topline{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:15px;border-bottom:2px solid #56452c}
+.contract-school{font:800 clamp(1.25rem,3vw,2.1rem)/1.07 Georgia,serif;letter-spacing:.045em}
+.contract-school small{display:block;font:600 .64rem/1.5 monospace;letter-spacing:.18em;margin-top:8px;color:#63523e}
+.contract-id{text-align:right;font:700 .65rem/1.55 ui-monospace,monospace;letter-spacing:.1em;color:#705940}
+#lore-dialog .contract-sheet h2{margin:21px 0 8px;color:#36291e;font:800 clamp(1.55rem,4vw,2.5rem)/1 Georgia,serif;letter-spacing:-.03em;text-shadow:none;text-transform:uppercase}
+#lore-dialog .contract-sheet p,#lore-dialog .contract-sheet label{color:#463729;text-shadow:none;line-height:1.55}
+.contract-lead{font:600 .82rem/1.55 ui-monospace,monospace;letter-spacing:.07em;color:#55432f}
+.contract-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:17px 0;padding:13px 0;border-top:1px solid #9a8060;border-bottom:1px solid #9a8060}
+.contract-term{display:grid;gap:3px;min-width:0}
+.contract-term small{color:#75604a;font:700 .66rem/1.2 monospace;letter-spacing:.12em;text-transform:uppercase}
+.contract-term strong{color:#3c2b21;font:700 .91rem/1.45 Georgia,serif}
+.contract-conditions{padding-left:19px;margin:16px 0 18px;font:400 .94rem/1.6 Georgia,serif}
+.contract-conditions li{padding-left:3px;margin:4px 0}
+.contract-fineprint{font-size:.77rem!important;color:#684e3b!important;line-height:1.55!important}
+.contract-fineprint strong{color:#752b29}
+.contract-bottom{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end;gap:22px;margin-top:16px;border-top:1px solid #8e765a;padding-top:18px}
+.contract-signature label{display:block;margin-bottom:8px;font:700 .7rem/1.5 ui-monospace,monospace!important;letter-spacing:.07em;text-transform:uppercase}
+#lore-dialog .contract-signature input{display:block;width:100%;max-width:100%;height:44px;margin:0;padding:6px 5px 3px;border:0;border-bottom:1px solid #76503b;border-radius:0;color:#3f2420;background:transparent;font:400 clamp(1.18rem,2.5vw,1.55rem)/1.1 'Segoe Script','Brush Script MT',cursive;letter-spacing:.02em;outline-offset:3px}
+#lore-dialog .contract-signature input:focus-visible{outline:2px solid #74352a;outline-offset:2px}
+.contract-director{border-bottom:1px solid #76503b;padding:0 0 10px;color:#784339;font:italic 1.15rem/1.25 Georgia,serif}
+.contract-director small{display:block;margin-top:9px;color:#6b5144;font:400 .67rem/1.2 monospace;letter-spacing:.05em}
+.contract-accept{display:flex!important;align-items:flex-start;gap:11px;margin:16px 0 2px;color:#39291f!important;font:400 .9rem/1.5 Georgia,serif}
+#lore-dialog .contract-accept input{flex:0 0 17px;width:17px;height:17px;margin-top:2px;accent-color:#933a2f}
+.contract-stamp{position:absolute;right:9%;bottom:125px;z-index:3;transform:rotate(-13deg) scale(1.5);opacity:0;border:4px double #a4352fa8;padding:8px 14px;color:#9e3b37;font:800 1rem/1.3 Georgia,serif;letter-spacing:.14em;text-align:center;pointer-events:none}
+.contract-sheet.is-signed .contract-stamp{animation:contract-stamp .48s cubic-bezier(.15,.83,.3,1) both}
+@keyframes contract-stamp{0%{opacity:0;transform:rotate(-13deg) scale(1.8)}65%{opacity:.9;transform:rotate(-13deg) scale(.97)}100%{opacity:.8;transform:rotate(-13deg) scale(1)}}
+.contract-actions{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px}
+#lore-dialog .contract-actions button{min-height:44px}
+.contract-help{flex:1 1 270px;max-width:470px;font:.83rem/1.5 Arial,sans-serif;color:#c5a79a}
+.contract-help[role="status"]{display:block}
+#lore-dialog[data-screen="welcome"]{width:min(810px,calc(100% - 24px));margin:auto;max-height:90dvh}
+#lore-dialog[data-screen="welcome"]::backdrop{background:linear-gradient(100deg,#020202f5,#110806e9)}
+.welcome-tape{position:relative;overflow:hidden;padding:clamp(20px,4vw,40px);margin-top:12px;border:1px solid #613b33;background:radial-gradient(ellipse at 90% 0%,#50201a4a,transparent 45%),linear-gradient(147deg,#1d1310,#090808 85%);box-shadow:0 22px 65px #000c}
+.welcome-tape::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.17;background:repeating-linear-gradient(0deg,transparent 0 2px,#ffffff20 3px 4px)}
+.welcome-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:16px;border-bottom:1px solid #745048}
+.welcome-tag{color:#d39f83;font:700 .66rem/1.5 monospace;letter-spacing:.18em;text-transform:uppercase}
+.welcome-rec{color:#c45440;font:700 .7rem/1.5 monospace;letter-spacing:.16em}
+#lore-dialog .welcome-tape h2{margin:19px 0 10px;font-size:clamp(30px,5vw,54px);max-width:680px}
+.welcome-soundwave{height:36px;display:flex;align-items:center;gap:5px;margin:18px 0 16px}
+.welcome-soundwave i{display:block;width:3px;height:var(--height,13px);background:#ad5145;box-shadow:0 0 6px #d3433848}
+.welcome-tape.is-speaking .welcome-soundwave i{animation:welcome-wave .67s ease-in-out infinite alternate;animation-delay:calc(var(--bar)*-.08s)}
+@keyframes welcome-wave{to{height:6px;opacity:.42}}
+#lore-dialog .welcome-transcript{position:relative;margin:0;max-width:65ch;color:#e5cdc0;font:400 clamp(.95rem,2vw,1.08rem)/1.7 'Segoe UI',Arial,sans-serif;white-space:pre-line}
+.welcome-tip{margin:15px 0!important;font-size:.81rem!important;color:#c09f91!important}
+.welcome-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:21px}
+#lore-dialog .welcome-controls button{min-height:43px}
+.welcome-status{margin:14px 0 0;font-size:.83rem;color:#c4aa9d}
+@media(max-width:620px){
+  #lore-dialog[data-screen="contract"],#lore-dialog[data-screen="welcome"]{width:calc(100% - 12px);max-height:calc(100dvh - 14px)}
+  .contract-sheet{padding:20px 16px}
+  .contract-terms{grid-template-columns:1fr 1fr;gap:12px 8px}
+  .contract-bottom{grid-template-columns:1fr;gap:15px}
+  .contract-stamp{right:11px;bottom:115px;transform:rotate(-13deg)}
+  .contract-director{max-width:200px}
+  .contract-school{font-size:1.4rem}
+  .contract-id{font-size:.6rem}
+}
+@media(prefers-reduced-motion:reduce){.contract-sheet.is-signed .contract-stamp{animation:none;opacity:.85;transform:rotate(-13deg)}.welcome-tape.is-speaking .welcome-soundwave i{animation:none}}
