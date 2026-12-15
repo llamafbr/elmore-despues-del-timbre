@@ -1,14 +1,16 @@
-# DESPUÉS DEL TIMBRE · Beta 3.14.0 · FINALES 06:00
+# DESPUÉS DEL TIMBRE · Beta 3.15.0 · LOS SIETE RECUERDOS DAÑADOS
 
-## Finales cinematográficos originales después de las 06:00
+## Finales de noche — TV vintage y siete recuerdos dañados
 
-La Beta 3.14.0 incorpora **exactamente el diseño aprobado** del prototipo `Finales_Noche_0600_7_HTML_Concepto`: el reloj analógico y digital cambia de **05:59** a **06:00**, se escuchan **seis campanadas profundas** y se abre una cinta retro de Elmore. Cada noche presenta una combinación propia de escenario, personaje, enemigos, mapa y tres pruebas narrativas. Al recogerlas y alcanzar la salida aparece el recuerdo del Archivo Elmore, con su cita y documento de investigación, y después continúa el desenlace original de la campaña.
+La Beta 3.15.0 conserva **el reloj cinematográfico 05:59→06:00 y seis campanadas profundas**. Después se enciende una **televisión de madera sobre la mesa de la conserjería apagada**. La escena está construida sobre el fondo original de Elmore y utiliza un CRT curvado con reflejos y botones. La pantalla es real e interactiva: no se trata de una imagen fija.
 
-Las siete cintas narrativas son **Detrás del horario**, **Asistencia**, **Papel cuadriculado**, **Sellado**, **Páginas arrancadas**, **Hoja suelta** y **Margen interior**. Conservan los gráficos, el pixel art, la animación del reloj, los efectos CRT y la música sintetizada del prototipo adjunto. **Son siete variaciones narrativas del laberinto retro**, no siete mecánicas de minijuego diferentes.
+Cada noche presenta un minijuego **de mecánica diferente**, manteniendo la identidad retro: 1) Detrás del horario, laberinto original con sombras y fotografía; 2) Asistencia, sigilo y búsqueda de nombres con Darwin; 3) Papel cuadriculado, espejos con Anais; 4) Sellado, reconstrucción de documentos; 5) Páginas arrancadas, ritmo y silencios; 6) Hoja suelta, grabaciones de cámaras; 7) Margen interior, habitación de escape y pistas de los seis archivos anteriores.
 
-Las cintas pueden saltarse o repetirse sin perder la victoria ni modificar los guardados anteriores. Para probar el prototipo íntegro fuera de la campaña: `finales-0600.html?night=1` (cambiar del 1 al 7). La página alternativa `night-minigames.html` se conserva como contenido experimental, pero **ya no forma parte del final obligatorio de cada noche**.
+**Recuperar el recuerdo es obligatorio para desbloquear la noche siguiente.** Tras sobrevivir a las 06:00, la victoria se conserva en la ranura de guardado y se marca la cinta pendiente. Cuando se restauran los tres fragmentos del minijuego y el jugador pulsa «Archivar recuerdo», se registra la recuperación **por ranura** y continúa el final narrativo anterior. Si el usuario cierra el navegador, al reabrir el juego se reanuda la recuperación, sin repetir la noche. Las partidas anteriores no quedan bloqueadas retroactivamente.
 
-Los archivos `finales-0600.html` y `night-finale-0600.js` se incluyen en los ZIP offline y web, y la comunicación con la campaña funciona en HTTP/HTTPS y en archivos locales.
+El HTML completo se encuentra en `recuerdos-7.html?night=1` (cambiar el número de la noche del 1 al 7). El archivo anterior `finales-0600.html` se conserva como referencia histórica, y `night-minigames.html` continúa disponible como prototipo experimental. La campaña utiliza `recuerdos-7.html`, conectado mediante `night-finale-0600.js`.
+
+El paquete offline y la versión web incluyen los tres HTML, el puente de progresión y los recursos de conserjería. Se mantiene la compatibilidad con teclado, ratón, táctil y juego sin internet.
 
 ## Una campaña que sube de dificultad
 
@@ -18,7 +20,7 @@ El primer turno dura dos minutos y medio. Puedes aprender a desviar a Gumball, v
 
 Nicole y el payaso pueden romper la puerta. Cada encuentro hace una sola tirada del 30 % si llegan a golpear la hoja cerrada. El motor se rearma a los seis segundos. La luz repele al payaso y también a Nicole cuando ha roto la hoja. Los demás actores tienen respuestas propias al timbre y a la linterna.
 
-## Roturas cinematográficas realistas — Beta 3.14.0
+## Roturas cinematográficas realistas — Beta 3.15.0
 
 **Corrección de diciembre:** eliminados el zigzag luminoso de la puerta, las marcas verticales sobre el rostro del Payaso y los recuadros decorativos que no encajaban con la perspectiva. Se conservan las texturas fotográficas, las abolladuras, el polvo y los restos metálicos.
 
@@ -42,7 +44,7 @@ Al activar **Esconderse bajo la mesa** durante el encuentro de Brown, aparece un
 - Durante la animación se detienen el reloj de juego, la batería y la IA enemiga. La pausa y el sonido respetan los ajustes; al acabar se llama a la misma retirada y guardado originales.
 - Si faltan recursos, se vuelve al escondite funcional anterior sin perder la partida. Se conservan las partidas guardadas de versiones previas.
 
-La escena se carga solo cuando hace falta mediante `underdesk-integration.js`. Los recursos V4 se incluyen en el ZIP offline y en el paquete web de la Beta 3.14.0.
+La escena se carga solo cuando hace falta mediante `underdesk-integration.js`. Los recursos V4 se incluyen en el ZIP offline y en el paquete web de la Beta 3.15.0.
 
 ## Ocho encuentros rediseñados
 
@@ -67,17 +69,17 @@ Juego gratuito de terror y supervivencia de Rubén’s Team Games.
 
 ## Descargar la versión actual
 
-**[Descargas de la Beta 3.14.0 para Windows, Linux y web](https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.14.0#descargas)**
+**[Descargas de la Beta 3.15.0 para Windows, Linux y web](https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.15.0#descargas)**
 
 En la página de descargas puedes elegir:
 
-- **ZIP offline · 3.14.0:** incluye el juego completo sin conexión, todos sus gráficos y sonidos, las instrucciones y los lanzadores de Windows y Linux. Extrae el ZIP antes de abrirlo.
-- **ZIP web · 3.14.0:** incluye el juego y sus recursos para alojarlo en un servidor web.
+- **ZIP offline · 3.15.0:** incluye el juego completo sin conexión, todos sus gráficos y sonidos, las instrucciones y los lanzadores de Windows y Linux. Extrae el ZIP antes de abrirlo.
+- **ZIP web · 3.15.0:** incluye el juego y sus recursos para alojarlo en un servidor web.
 
-Los paquetes se preparan desde la versión publicada. Sus nombres incluyen `Beta-3.14.0`.
+Los paquetes se preparan desde la versión publicada. Sus nombres incluyen `Beta-3.15.0`.
 Los archivos `.exe` y `.AppImage` conservados en la raíz corresponden a ediciones anteriores.
 
-**[Jugar en el navegador](https://llamafbr.github.io/elmore-despues-del-timbre/jugar.html?v=beta-3.14.0)** · **[Probar la nueva conserjería](https://llamafbr.github.io/elmore-despues-del-timbre/conserjeria.html?v=beta-3.14.0)**
+**[Jugar en el navegador](https://llamafbr.github.io/elmore-despues-del-timbre/jugar.html?v=beta-3.15.0)** · **[Probar la nueva conserjería](https://llamafbr.github.io/elmore-despues-del-timbre/conserjeria.html?v=beta-3.15.0)**
 
 ## Novedades de la Beta 3.10.3
 
