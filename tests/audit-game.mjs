@@ -113,10 +113,10 @@ try{
          contentLeft:Math.round(contentBox?.left??0),
          liLeft:Math.round(liBox.left)};
      }));
-     assert.equal(layouts.length,5,'Deben mostrarse cinco novedades');
+     assert.equal(layouts.length,6,'Deben mostrarse seis novedades');
      const minWidth=viewport.width>700?300:155;
      for (const item of layouts) {
-       assert.ok(/^0[1-5]$/.test(item.number??''),'Falta numeración de novedades: '+JSON.stringify(item));
+       assert.ok(/^(00|0[1-5])$/.test(item.number??''),'Falta numeración de novedades: '+JSON.stringify(item));
        assert.ok(item.textWidth>=minWidth,'Texto de novedades comprimido a una columna: '+JSON.stringify({viewport,item}));
        assert.ok(item.contentLeft>item.liLeft+30,'El texto ocupa la columna destinada al número: '+JSON.stringify({viewport,item}));
      }
