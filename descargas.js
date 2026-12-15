@@ -92,11 +92,11 @@ async function makeOfflineZip(files) {
   return new Blob([...local,...directory,end], {type:'application/zip'});
 }
 
-const versionQuery = '?v=beta-3.15.1';
-const archivePrefix = 'Elmore-Beta-3.15.1';
+const versionQuery = '?v=beta-3.15.2';
+const archivePrefix = 'Elmore-Beta-3.15.2';
 
 async function loadGameFiles() {
-  const [html, manifestText, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml] = await Promise.all([
+  const [html, manifestText, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript] = await Promise.all([
     responseFor('jugar.html'+versionQuery).then(response => response.text()),
     responseFor('visual-renewal/assets.json'+versionQuery).then(response => response.text()),
     responseFor('door-cinematics.js'+versionQuery).then(response => response.text()),
@@ -104,12 +104,13 @@ async function loadGameFiles() {
     responseFor('night-finale-0600.js'+versionQuery).then(response => response.text()),
     responseFor('night-minigames.html'+versionQuery).then(response => response.text()),
     responseFor('finales-0600.html'+versionQuery).then(response => response.text()),
-    responseFor('recuerdos-7.html'+versionQuery).then(response => response.text())
+    responseFor('recuerdos-7.html'+versionQuery).then(response => response.text()),
+    responseFor('campanada-original.js'+versionQuery).then(response => response.text())
   ]);
-  if (!html.includes('Beta 3.15.1') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
+  if (!html.includes('Beta 3.15.2') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
   if (!html.includes('id="desk-crt-live"')) throw new Error('La versión descargable todavía no contiene el monitor CRT.');
   if (!html.includes('underdesk-integration.js?v=4')) throw new Error('La escena V4 de Brown no está enlazada.');
-  if (!html.includes('night-finale-0600.js?v=5') || !sevenMemoriesHtml.includes('tv-theatre-integration') || !sevenMemoriesHtml.includes('DDT_NIGHT_MEMORY_COMPLETE')) throw new Error('Faltan la televisión vintage y los siete recuerdos obligatorios de la Beta 3.15.1.');
+  if (!html.includes('night-finale-0600.js?v=6') || !sevenMemoriesHtml.includes('tv-theatre-integration') || !sevenMemoriesHtml.includes('DDT_NIGHT_MEMORY_COMPLETE') || !sevenMemoriesHtml.includes('campanada-original.js?v=2') || !bellsScript.includes('data:audio/mp4;base64,')) throw new Error('Faltan la televisión vintage y los siete recuerdos obligatorios de la Beta 3.15.2.');
   const visualAssets = [...Object.values(JSON.parse(manifestText)), 'cinematic-hall.webp'];
   if (!visualAssets.includes('camera-hd-0.webp')) throw new Error('Falta el recurso de cámara del CRT.');
   const paths = [...sharedAssets, ...visualAssets.map(name => 'visual-renewal/'+name)];
@@ -119,11 +120,11 @@ async function loadGameFiles() {
   const deskAssets = await Promise.all(deskFiles.map(async name => [
     name,new Uint8Array(await responseFor(name+versionQuery).then(response => response.arrayBuffer()))
   ]));
-  return {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, deskAssets};
+  return {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets};
 }
 
 async function assembleOffline() {
-  const {html, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, deskAssets} = await loadGameFiles();
+  const {html, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets} = await loadGameFiles();
   const replacements = await Promise.all(assets.map(async ([name, bytes]) => [
     name, await dataURL(bytes,fileTypes[name.split('.').at(-1)])
   ]));
@@ -141,11 +142,12 @@ async function assembleOffline() {
     ['night-minigames.html',new TextEncoder().encode(minigamesHtml)],
     ['finales-0600.html',new TextEncoder().encode(originalFinaleHtml)],
     ['recuerdos-7.html',new TextEncoder().encode(sevenMemoriesHtml)],
+    ['campanada-original.js',new TextEncoder().encode(bellsScript)],
     ...deskAssets, ...helpers]);
 }
 
 async function assembleWeb() {
-  const {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, deskAssets} = await loadGameFiles();
+  const {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets} = await loadGameFiles();
   const encoder = new TextEncoder();
   const gamePage = encoder.encode(html);
   return makeOfflineZip([
@@ -157,6 +159,7 @@ async function assembleWeb() {
     ['night-minigames.html', encoder.encode(minigamesHtml)],
     ['finales-0600.html', encoder.encode(originalFinaleHtml)],
     ['recuerdos-7.html', encoder.encode(sevenMemoriesHtml)],
+    ['campanada-original.js', encoder.encode(bellsScript)],
     ...deskAssets,
     ['visual-renewal/assets.json', encoder.encode(manifestText)],
     ...assets
