@@ -3478,7 +3478,15 @@ function readCheckpoint(id) {
         !Number.isFinite(actor.pace) || actor.pace<=0 ||
         !Number.isFinite(actor.warning) || actor.warning<=0 ||
         (actor.target!=null && (!Number.isInteger(actor.target) || actor.target<0 || actor.target>=rooms.length)) ||
-        (actor.holdUntil!=null && (!Number.isFinite(actor.holdUntil) || actor.holdUntil<0))) ||
+        (actor.holdUntil!=null && (!Number.isFinite(actor.holdUntil) || actor.holdUntil<0)) ||
+        (actor.motion!=null && (
+          typeof actor.motion!=='object' ||
+          !Number.isInteger(actor.motion.from) || actor.motion.from<0 || actor.motion.from>=rooms.length ||
+          !Number.isInteger(actor.motion.to) || actor.motion.to<0 || actor.motion.to>=rooms.length ||
+          !Number.isFinite(actor.motion.start) || actor.motion.start<0 ||
+          !Number.isFinite(actor.motion.duration) || actor.motion.duration<=0 ||
+          !['walk','rush','retreat'].includes(actor.motion.kind)
+        ))) ||
       ![run.bells,run.charges].every(n=>Number.isInteger(n) && n>=0 && n<=6) ||
       (run.power!=null && (!Number.isFinite(run.power) || run.power<0 || run.power>100)) ||
       (run.fault!=null && (!Number.isInteger(run.fault) || run.fault<0 || run.fault>=rooms.length)) ||
@@ -5245,76 +5253,6 @@ function coverPlate(ink, picture, width, height) {
   ink.drawImage(picture,(width-w)/2,(height-h)/2,w,h);
 }
 
-// The small CRT is a live-feeling inset on the existing high-resolution
-// reception plate. Only the glass is repainted: the bezel and desk stay intact.
-function drawPoweredDeskMonitor(ink) {
-  // The actual screen sits low on the HD artwork: around y=350-396,
-  // NOT y=190-265. Lit and lamp-off plates have a slightly different CRT angle.
-  const source=art.feed0;
-  if (!source || !source.naturalWidth) return;
-  const box=deskLight
-    ? {x:264.0,y:349.1,w:64.3,h:42.6}
-    : {x:269.7,y:353.7,w:64.6,h:43.8};
-  const {x,y,w,h}=box;
-  const seconds=typeof game.elapsed==='number'?game.elapsed:0;
-  ink.save();
-  ink.beginPath();
-  ink.moveTo(x+5,y+0.9);
-  ink.quadraticCurveTo(x+w*.53,y-1.6,x+w-5,y+0.7);
-  ink.quadraticCurveTo(x+w+0.1,y+1.9,x+w,y+7);
-  ink.lineTo(x+w,y+h-6);
-  ink.quadraticCurveTo(x+w-1,y+h-1,x+w-7,y+h-.3);
-  ink.quadraticCurveTo(x+w*.50,y+h+1,x+5,y+h-.3);
-  ink.quadraticCurveTo(x,y+h-1,x,y+h-6);
-  ink.lineTo(x,y+7);
-  ink.quadraticCurveTo(x+.1,y+2,x+5,y+.9);
-  ink.closePath();
-  ink.clip();
-
-  ink.fillStyle='#061d20';
-  ink.fillRect(x-1,y-1,w+2,h+2);
-  // Real camera feed from this game, not a generic picture.
-  ink.filter='grayscale(.45) sepia(.30) hue-rotate(127deg) saturate(.90) brightness(.96) contrast(1.37)';
-  ink.drawImage(source,0,0,source.naturalWidth,source.naturalHeight,x-.5,y-.5,w+1,h+1);
-  ink.filter='none';
-  ink.fillStyle='rgba(8,78,79,.16)';
-  ink.fillRect(x,y,w,h);
-  const glass=ink.createRadialGradient(x+w*.52,y+h*.47,1,x+w*.52,y+h*.47,w*.68);
-  glass.addColorStop(0,'rgba(63,195,183,.12)');
-  glass.addColorStop(.64,'rgba(7,46,49,.09)');
-  glass.addColorStop(1,'rgba(1,7,10,.63)');
-  ink.fillStyle=glass;
-  ink.fillRect(x,y,w,h);
-
-  ink.fillStyle='rgba(6,23,26,.17)';
-  for(let scan=y+1;scan<y+h;scan+=2.6)ink.fillRect(x,scan,w,.55);
-  ink.fillStyle='rgba(157,236,215,.15)';
-  ink.fillRect(x+1,y+1+((seconds*14)%(h-3)),w-2,1.1);
-
-  ink.shadowColor='rgba(30,183,165,.85)';
-  ink.shadowBlur=2.2;
-  ink.fillStyle='#c2f5de';
-  ink.textAlign='left';
-  ink.font='bold 5px monospace';
-  ink.fillText('CAM 01',x+3.4,y+7.5);
-  ink.textAlign='right';
-  ink.font='4.4px monospace';
-  ink.fillText((byId('clock')?.textContent||'00:00').slice(0,5),x+w-3.1,y+7.5);
-  ink.restore();
-
-  // Subtle phosphor reflection strictly around the existing glass.
-  ink.save();
-  ink.strokeStyle='rgba(88,223,197,.39)';
-  ink.lineWidth=1.0;
-  ink.beginPath();
-  ink.moveTo(x+5,y+h+.6);
-  ink.quadraticCurveTo(x+w*.54,y+h+2.2,x+w-5,y+h+.1);
-  ink.stroke();
-  ink.fillStyle='#a5d1a2';
-  ink.beginPath();ink.arc(x+w+4.0,y+h+9.4,1.25,0,Math.PI*2);ink.fill();
-  ink.restore();
-}
-
 function drawRenewedPlate(ink, room, width, height) {
   if (room===OFFICE) {
     ink.drawImage(deskLight ? art.reception : art.receptionLampOff,0,0,width,height);
@@ -5991,81 +5929,6 @@ function refreshImmersiveHud() {
   byId('doorProp').setAttribute('aria-pressed',String(Boolean(game.doorClosed)));
   byId('doorProp').setAttribute('aria-label',(game.doorClosed?'Abrir':'Cerrar')+' puerta desde el pulsador');
   renderHudMap();
-}
-
-// Render the new physical controls into the same scene coordinate space as their buttons.
-let hudFixtureLayer;
-let hudFixtureLit;
-function drawHudFixtures(ink,lit){
-  if(!hudMounted) return;
-  if(!hudFixtureLayer || hudFixtureLit!==lit){
-    hudFixtureLit=lit;
-    hudFixtureLayer=document.createElement('canvas');
-    hudFixtureLayer.width=800;
-    hudFixtureLayer.height=435;
-    const paint=hudFixtureLayer.getContext('2d');
-    function metal(x,y,w,h,top,bottom){
-      const surface=paint.createLinearGradient(x,y,x+w/3,y+h);
-      surface.addColorStop(0,top);surface.addColorStop(1,bottom);
-      paint.fillStyle=surface;paint.fillRect(x,y,w,h);
-    }
-    // Sample the original office photograph so the new objects share its wear and grain.
-    function officeTexture(sample,rect,opacity){
-      const source=art.reception;
-      const [x,y,w,h]=sample;
-      paint.save();
-      paint.globalCompositeOperation='soft-light';
-      paint.globalAlpha=opacity;
-      paint.drawImage(source,x*source.width/800,y*source.height/500,
-        w*source.width/800,h*source.height/500,...rect);
-      paint.restore();
-    }
-    const edge=lit?'#766957':'#3e4740';
-    // Angled CRT housing, recessed glass and a footprint on the wood.
-    catchLight(paint,303,368,58,12,'#080705bd');
-    metal(280,354,56,11,'#3f4034','#151715');
-    metal(291,342,36,14,'#5d5948','#202823');
-    paint.save();
-    paint.transform(1,-.068,.10,1,266,299);
-    metal(0,0,74,57,edge,'#252824');
-    officeTexture([111,197,72,31],[0,0,74,57],.88);
-    paint.fillStyle='#d3bd8f42';paint.fillRect(1,1,71,1);
-    paint.fillStyle='#181b17';paint.fillRect(2,55,69,2);
-    metal(4,4,65,45,'#171a16','#3d382f');
-    paint.save();
-    paint.beginPath();paint.roundRect(7,7,59,39,5);paint.clip();
-    metal(7,7,59,39,lit?'#334d42':'#273832','#101713');
-    for(let i=8;i<46;i+=2){paint.fillStyle='#1321195c';paint.fillRect(7,i,59,1);}
-    catchLight(paint,18,16,36,23,lit?'#a0b7a851':'#62796e44');
-    paint.strokeStyle='#c2d1af32';
-    paint.beginPath();paint.moveTo(12,13);paint.quadraticCurveTo(32,8,56,11);paint.stroke();
-    paint.restore();
-    for(let i=0;i<5;i++){paint.fillStyle='#151b16';paint.fillRect(8+i*3,51,2,2);}
-    paint.fillStyle='#b8a67c';paint.fillRect(58,51,2,1);
-    paint.restore();
-    // Bell control and torch sit behind the original papers.
-    catchLight(paint,483,393,25,8,'#080705bf');
-    metal(468,380,37,11,edge,'#1b1b19');
-    metal(475,372,22,10,'#7c3c2c','#371a14');
-    paint.fillStyle='#b06b4d';paint.fillRect(477,372,18,2);
-    catchLight(paint,431,388,36,8,'#080705b9');
-    paint.save();
-    paint.translate(404,378);paint.rotate(-.16);
-    metal(0,0,49,10,edge,'#151c18');
-    officeTexture([53,214,44,21],[0,0,36,10],.78);
-    for(let i=4;i<27;i+=3){
-      paint.fillStyle='#171d19';paint.fillRect(i,1,1,8);
-      paint.fillStyle='#c5aa7d40';paint.fillRect(i+1,2,1,6);
-    }
-    paint.fillStyle='#141812';paint.fillRect(24,-1,6,2);
-    metal(35,-3,18,16,'#a29479','#303832');
-    officeTexture([2,372,72,12],[35,-3,18,16],.8);
-    for(const x of [37,40,47,51])metal(x,-3,1,16,'#b3a78a','#282d26');
-    metal(52,-2,4,14,'#939a83','#344c41');
-    paint.fillStyle='#a5af9670';paint.fillRect(54,0,1,8);
-    paint.restore();
-  }
-  ink.drawImage(hudFixtureLayer,0,0);
 }
 
 setupOfficeInteractions();
