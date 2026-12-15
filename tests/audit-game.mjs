@@ -17,7 +17,7 @@ for(const [i,s] of getScript(site).entries())new vm.Script(s,{filename:'web:inli
 for(const name of ['descargas.js','galeria.js','hero-figure-motion.js','hero-motion.js'])
  new vm.Script(await fs.readFile(path.join(root,name),'utf8'),{filename:name});
 assert.match(game,/id="desk-crt-live"/,'Falta el CRT encendido en el juego');
-assert.match(site,/Beta 3\.10\.2/,'Version del sitio desfasada');
+assert.match(site,/Beta 3.10.3/,'Version del sitio desfasada');
 for(const [name,file] of Object.entries(manifest)){
  assert.ok(existsSync(path.join(root,'visual-renewal',file)),name+' falta del manifiesto');
 }
@@ -115,6 +115,38 @@ try{
     return {phase:game.phase,room:game.room,cast:game.cast.length,monitor:!!document.getElementById('desk-crt-live'),style:getComputedStyle(document.getElementById('desk-crt-live')).display};
   });
   assert.equal(result.phase,'playing');assert.equal(result.room,4);assert.equal(result.cast,5);assert.equal(result.monitor,true);assert.notEqual(result.style,'none');
+ });
+ await run('Expediente cinematografico integrado en una partida real',async()=>{
+   const result=await page.evaluate(()=>{
+     showFront('turn');selectedNight=3;startShift();
+     const before=game.elapsed;
+     const list=['lamp','phone','folder','photo','watch','keys','mug'];
+     const api=window.DDTArchive;
+     if(!api)throw new Error('No esta instalado el expediente');
+     if(!api.open('lamp'))throw new Error('No se pudo abrir la lampara');
+     const dom=api.shadow;
+     const phaseDuring=game.phase;
+     const cover=dom.querySelector('.archive-cover');
+     const dialog=dom.querySelector('#overlay');
+     const buttonNames=[...dom.querySelectorAll('.archive-nav button')].map(b=>b.textContent.trim());
+     dom.querySelector('#connection-action').click();
+     const linked=dom.querySelector('#connection-action').disabled;
+     dom.querySelector('#personal-note').value='Mi hipótesis de prueba';
+     dom.querySelector('#personal-note').dispatchEvent(new Event('input',{bubbles:true}));
+     for(const id of list)api.open(id);
+     const stored=JSON.parse(localStorage.getItem(slotKey('rubens-team-games.elmore.evidence.v1')));
+     api.close();
+     return {before,phaseDuring,phaseAfter:game.phase,visible:!dialog.hidden,cover:!!cover,navigation:buttonNames.length,allSeen:stored.seen.length,linked,note:stored.notes.lamp,storedLink:stored.links.length,apiOpen:api.isOpen()};
+   });
+   assert.equal(result.phaseDuring,'paused','El expediente debe pausar realmente a los animatronicos');
+   assert.equal(result.phaseAfter,'playing','El turno debe reanudarse al cerrar');
+   assert.equal(result.apiOpen,false);
+   assert.equal(result.cover,true);
+   assert.equal(result.navigation,7);
+   assert.equal(result.allSeen,7);
+   assert.equal(result.linked,true);
+   assert.equal(result.note,'Mi hipótesis de prueba');
+   assert.equal(result.storedLink,1);
  });
  await run('Cambios de camara y retorno a conserjeria',async()=>{
   const r=await page.evaluate(()=>{
@@ -259,7 +291,7 @@ try{
   await page.locator('#download-offline').click();
   const item=await promise;
   const name=item.suggestedFilename();
-  assert.ok(name.includes('3.10.2'),name);
+  assert.ok(name.includes('3.10.3'),name);
   const target=path.join(process.cwd(),'qa-offline.zip');
   await item.saveAs(target);
   const bytes=await fs.readFile(target);
