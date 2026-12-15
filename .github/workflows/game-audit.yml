@@ -4,7 +4,7 @@ on:
     branches:
       - main
       - audit/qa-3-10-1
-      - feature/expedientes-cinematograficos-3-10-3
+      - 'feature/**'
   workflow_dispatch:
 permissions:
   contents: read
