@@ -1,4 +1,4 @@
-name: Publicar ZIP de Elmore
+name: Publicar ZIP de Elmore · Beta 3.13.0
 on:
   push:
     branches: [main]
@@ -7,7 +7,7 @@ on:
     inputs:
       version:
         description: Versión beta sin prefijo
-        default: '3.12.0'
+        default: '3.13.0'
         required: true
         type: string
 
@@ -18,7 +18,7 @@ concurrency:
   group: elmore-downloads
 
 env:
-  ELMORE_VERSION: ${{ inputs.version || '3.12.0' }}
+  ELMORE_VERSION: ${{ inputs.version || '3.13.0' }}
 
 jobs:
   package:
