@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="El instituto está vacío. Casi. Juega gratis a Después del timbre: siete noches, trece cámaras, ocho animatrónicos y un misterio que sobrevive a las 06:00. Beta 3.10.3.">
+  <meta name="description" content="El instituto está vacío. Casi. Juega gratis a Después del timbre: siete noches, trece cámaras, ocho animatrónicos y siete expedientes detectivescos. Beta 3.10.3.">
   <title>Después del timbre — El instituto está vacío. Casi. | Juega gratis</title>
   <link rel="canonical" href="https://llamafbr.github.io/elmore-despues-del-timbre/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:title" content="Después del timbre — El instituto está vacío. Casi.">
-  <meta property="og:description" content="Vigila las cámaras. Aprende sus rutinas. Llega a las 06:00. Un juego gratuito de terror y supervivencia de Rubén’s Team Games.">
+  <meta property="og:description" content="Vigila las cámaras, investiga siete objetos de la conserjería y conecta pistas en expedientes animados. Juego de terror gratuito de Rubén’s Team Games.">
   <meta property="og:url" content="https://llamafbr.github.io/elmore-despues-del-timbre/">
   <meta property="og:image" content="https://llamafbr.github.io/elmore-despues-del-timbre/visual-renewal/hero-gumball-bathroom-v1.webp">
   <meta property="og:image:alt" content="Gumball entre sombras en los baños del instituto de Elmore">
@@ -18,10 +18,12 @@
   <link rel="icon" href="elmore-game-logo.webp" type="image/webp">
   <link rel="preload" as="image" href="visual-renewal/hero-gumball-bathroom-v1.webp" fetchpriority="high">
   <link rel="stylesheet" href="estilo.css?v=yearbook-v1">
+  <link rel="stylesheet" href="expedientes-web.css?v=3.10.3">
   <link rel="preload" href="assets/fonts/Girassol-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="tipografia.css?v=1">
   <link rel="stylesheet" href="hero-motion.css?v=3">
   <script src="galeria.js?v=web-4" defer></script>
+  <script src="expedientes-web.js?v=3.10.3" defer></script>
   <script src="descargas.js?v=beta-3.10.3" defer></script>
   <script src="hero-figure-motion.js?v=3" defer></script>
   <script src="hero-motion.js?v=3" defer></script>
@@ -33,7 +35,7 @@
     <div class="wrap masthead-inner">
       <a class="brand" href="#inicio" aria-label="Rubén’s Team Games · Inicio"><img src="rubens-team-games.png" alt="" width="52" height="52"><span>Rubén’s <b>Team Games</b></span></a>
       <button class="nav-toggle" type="button" aria-label="Menú principal" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-lines" aria-hidden="true"></span><span>Menú</span></button>
-      <nav id="site-nav" aria-label="Principal"><a href="#historia">El instituto</a><a href="#galeria">Cámaras</a><a href="#animatronicos">Animatrónicos</a><a href="#noches">Las noches</a><a href="#descargas">Descargas</a></nav>
+      <nav id="site-nav" aria-label="Principal"><a href="#historia">El instituto</a><a href="#galeria">Cámaras</a><a href="#animatronicos">Animatrónicos</a><a href="#noches">Las noches</a><a href="#expedientes">Expedientes</a><a href="#descargas">Descargas</a></nav>
       <a class="header-button" href="jugar.html?v=beta-3.10.3">Jugar gratis</a>
     </div>
   </header>
@@ -51,7 +53,7 @@
       <div class="wrap hero-bottom"><span class="hero-coordinate mono">ELMORE HIGH SCHOOL <span aria-hidden="true">/</span> TURNO DE NOCHE</span><button id="hero-motion-toggle" class="hero-motion-toggle" type="button" aria-pressed="true" title="Pausar el movimiento ambiental" hidden><span class="motion-icon" aria-hidden="true">Ⅱ</span><span class="motion-label">Movimiento ambiental</span></button><a class="scroll-cue" href="#historia">Hay algo que deberías saber <span aria-hidden="true">↓</span></a></div>
     </section>
 
-    <div class="signal-bar"><div class="wrap"><p><span class="record-dot" aria-hidden="true"></span><strong>La Beta 3.10.3 ya está disponible.</strong> Partidas más seguras, audio más rápido y vigilancia HD conservada.</p><a href="#version">Ver la actualización <span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="vertical-align:-2px"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span></a></div></div>
+    <div class="signal-bar"><div class="wrap"><p><span class="record-dot" aria-hidden="true"></span><strong>La Beta 3.10.3 ya está disponible.</strong> Nuevos expedientes animados: siete objetos, pistas, hilos rojos y notas de investigación.</p><a href="#expedientes">Abrir el archivo <span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="vertical-align:-2px"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span></a></div></div>
     <div class="facts wrap" aria-label="Contenido de la campaña"><div><strong>07</strong><span>Noches de campaña</span></div><div><strong>13</strong><span>Cámaras por descubrir</span></div><div><strong>08</strong><span>Animatrónicos</span></div><div><strong>06:00</strong><span>Tu objetivo cada turno</span></div></div>
 
     <section class="intro-section wrap section" id="historia" aria-labelledby="story-title">
@@ -232,11 +234,93 @@
 
     <section class="wrap section" id="archivo-elmore" aria-labelledby="archive-title"><div class="archive-layout">
       <div class="archive-visual"><img class="yearbook" src="visual-renewal/yearbook-cutout-v1.webp" width="1237" height="1272" alt="Anuario del Instituto de Elmore, la primera pieza de tu investigación" loading="lazy"><span class="archive-stamp" aria-hidden="true">ARCHIVO ELMORE<br>NO DESTRUIR</span><div class="evidence-labels" aria-hidden="true"><span>FOTOGRAFÍAS</span><span>CINTAS</span><span>EXPEDIENTES</span></div></div>
-      <div class="archive-copy"><p class="eyebrow"><span class="section-number">06 /</span> Algo no encaja en el registro</p><h2 id="archive-title">No todo el terror<br>se ve en las cámaras.</h2><p>Una fotografía que no coincide con la lista de clase. Una llamada que parece saber demasiado. Una página que alguien arrancó del anuario.</p><p>Recoge fotografías, expedientes y grabaciones en el Archivo Elmore. Las pruebas abren recuerdos jugables y decisiones que cambian lo que descubres al final.</p><div class="archive-facts"><div><strong>06</strong><span>Recuerdos jugables<br>con estética de píxel</span></div><div><strong>06</strong><span>Desenlaces<br>por descubrir</span></div><div><strong>05</strong><span>Ranuras locales<br>para tus partidas</span></div></div><p class="archive-note">La séptima noche requiere superar la sexta y avanzar en el Archivo. Llegar a las seis no lo resuelve todo.</p></div>
+      <div class="archive-copy"><p class="eyebrow"><span class="section-number">06 /</span> Algo no encaja en el registro</p><h2 id="archive-title">No todo el terror<br>se ve en las cámaras.</h2><p>Una fotografía que no coincide con la lista de clase. Una llamada que parece saber demasiado. Una página que alguien arrancó del anuario.</p><p>Recoge fotografías, expedientes y grabaciones en el Archivo Elmore. Las pruebas abren recuerdos jugables y decisiones que cambian lo que descubres al final.</p><div class="archive-facts"><div><strong>06</strong><span>Recuerdos jugables<br>con estética de píxel</span></div><div><strong>06</strong><span>Desenlaces<br>por descubrir</span></div><div><strong>05</strong><span>Ranuras locales<br>para tus partidas</span></div></div><p class="archive-note">La séptima noche requiere superar la sexta y avanzar en el Archivo. Llegar a las seis no lo resuelve todo.</p><a class="text-button" href="#expedientes">Descubrir los expedientes de la mesa ↗</a></div>
     </div></section>
 
+    
+    <!-- Nuevo sistema detectivesco: vista promocional interactiva, independiente de las partidas. -->
+    <section class="investigation-section" id="expedientes" aria-labelledby="case-feature-title">
+      <div class="wrap section">
+        <div class="case-section-heading">
+          <div>
+            <p class="eyebrow"><span class="section-number">07 /</span> Nuevo en la Beta 3.10.3 · Expedientes de la conserjería</p>
+            <p class="case-kicker">La investigación empieza en tu mesa</p>
+            <h2 id="case-feature-title">Siete objetos.<br><em>Una historia</em><br>por reconstruir.</h2>
+          </div>
+          <div>
+            <div class="case-stat-row" aria-label="Contenido del nuevo sistema"><span><b>07</b> Objetos</span><span><b>01</b> Expediente por pieza</span><span><b>∞</b> Hipótesis</span></div>
+            <p class="case-heading-copy">Lo que parecía simple decoración ahora es parte de la investigación. <strong>Inspecciona la mesa, abre una carpeta animada y busca relaciones entre sus objetos.</strong> Cada ficha guarda una descripción, indicios y posibles conexiones con la historia de Elmore.</p>
+          </div>
+        </div>
+
+        <div class="case-stage" aria-label="Demostración interactiva de los expedientes">
+          <div class="case-stage-top"><span class="case-stage-indicator">Vista previa interactiva · Archivo Elmore</span><span>NO ESCAPE / CONSERJERÍA</span></div>
+          <div class="case-file is-open" id="case-file">
+            <div class="case-spread" id="case-spread" aria-label="Interior del expediente interactivo">
+              <aside class="case-index" aria-label="Índice de objetos">
+                <span class="case-index-title">Expediente</span>
+                <p>Objetos registrados / 07</p>
+                <div class="case-nav" role="group" aria-label="Selecciona un objeto">
+                  <button type="button" data-case-object="lamp" aria-pressed="true"><span class="case-nav-symbol" aria-hidden="true">☼</span>Lámpara</button>
+                  <button type="button" data-case-object="phone" aria-pressed="false"><span class="case-nav-symbol" aria-hidden="true">☎</span>Teléfono</button>
+                  <button type="button" data-case-object="folder" aria-pressed="false"><span class="case-nav-symbol" aria-hidden="true">▤</span>Carpeta</button>
+                  <button type="button" data-case-object="photo" aria-pressed="false"><span class="case-nav-symbol" aria-hidden="true">▧</span>Fotografía</button>
+                  <button type="button" data-case-object="watch" aria-pressed="false"><span class="case-nav-symbol" aria-hidden="true">◷</span>Reloj</button>
+                  <button type="button" data-case-object="keys" aria-pressed="false"><span class="case-nav-symbol" aria-hidden="true">⚿</span>Llaves</button>
+                  <button type="button" data-case-object="mug" aria-pressed="false"><span class="case-nav-symbol" aria-hidden="true">◡</span>Taza</button>
+                </div>
+                <span class="case-index-foot">ELMORE HIGH SCHOOL · REGISTRO 07</span>
+              </aside>
+              <div class="case-document">
+                <div class="case-proof-head"><span>Documento recuperado / 03:17</span><button class="case-close" type="button" id="case-close">✕ Cerrar carpeta</button></div>
+                <div class="case-record" id="case-record">
+                  <p class="case-proof-code" id="case-code">OBJ-01 / CONSERJERÍA</p>
+                  <h3 id="case-object-title">Lámpara</h3>
+                  <div class="case-paper-top">
+                    <figure class="case-photo"><div class="case-photo-inner"><img id="case-photo" class="case-lamp-image" src="visual-renewal/reception-desk-v2.webp" alt="Lámpara en el escritorio de la conserjería" width="1586" height="992" loading="lazy"><span class="case-photo-watermark" id="case-symbol" aria-hidden="true">☼</span></div><figcaption class="case-photo-caption" id="case-photo-caption">PRUEBA OBJ-01 / MESA</figcaption></figure>
+                    <div class="case-summary-note"><span>Descripción</span><p id="case-description">Una lámpara de metal gastado ilumina los papeles del turno.</p></div>
+                  </div>
+                  <div class="case-paper-bottom">
+                    <div class="case-clue-sheet"><span class="case-panel-label">Pistas</span><ul id="case-clues"><li>Huellas de uso continuo en el brazo articulado.</li><li>Ilumina el registro del turno y los papeles del escritorio.</li></ul></div>
+                    <div class="case-link-sheet"><span class="case-panel-label">Conexiones</span>
+                      <svg class="case-string" viewBox="0 0 220 50" role="img" aria-label="Hilo rojo uniendo dos indicios"><circle cx="23" cy="12" r="4"/><circle cx="196" cy="12" r="4"/><path d="M23 12 Q104 65 196 12"/></svg>
+                      <div class="case-connection-names"><span>Objeto inspeccionado</span><span id="case-related">Carpeta</span></div>
+                      <p id="case-connection">La luz permite leer el registro del turno.</p>
+                    </div>
+                  </div>
+                  <div class="case-writing"><strong>Anotación</strong><p id="case-note">La lámpara siempre está encendida… ¿quién la deja así?</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="case-cover" aria-hidden="false">
+              <div class="case-cover-inner">
+                <div class="case-cover-seal" aria-hidden="true">✦</div>
+                <span class="case-cover-eyebrow">ELMORE / PRUEBAS RECUPERADAS</span>
+                <h3>Expediente<br>de conserjería</h3>
+                <p>Una lámpara. Una llamada. Siete piezas que nadie se molestó en revisar.</p>
+                <button class="case-open" id="case-open" type="button" aria-controls="case-spread" aria-expanded="true">Abrir el expediente&nbsp; ↗</button>
+              </div>
+              <span class="case-cover-corner" aria-hidden="true">CONFIDENCIAL</span>
+            </div>
+          </div>
+          <div class="case-stage-bottom"><span>Selecciona una prueba para examinarla</span><span>ARCHIVO / 01—07</span></div>
+        </div>
+        <div class="case-site-actions">
+          <p>Esto es una <strong>muestra interactiva de los expedientes.</strong> En el juego se abren al pulsar los objetos de la mesa, con animación, pistas, conexiones de hilo rojo y notas guardadas por ranura. La partida se pausa mientras investigas.</p>
+          <div class="actions"><a class="button primary" href="jugar.html?v=beta-3.10.3">Investigar en el juego</a><a class="text-button" href="#descargas">Descargar Beta 3.10.3</a></div>
+        </div>
+        <div class="case-benefits">
+          <article><span>01 / INSPECCIONAR</span><h3>Objetos con historia</h3><p>La lámpara, el teléfono, la fotografía, las llaves, el reloj, la carpeta y la taza tienen su propia ficha.</p></article>
+          <article><span>02 / RELACIONAR</span><h3>Unir los cabos</h3><p>Conecta indicios con hilos rojos y plantea hipótesis sin que te expliquemos toda la verdad.</p></article>
+          <article><span>03 / ANOTAR</span><h3>Tu investigación</h3><p>Escribe tus teorías. Las fichas examinadas, los vínculos y las notas quedan guardados en tu ranura de juego.</p></article>
+          <article><span>04 / SOBREVIVIR</span><h3>El tiempo se detiene</h3><p>Consulta el expediente con calma: el turno se pausa durante la inspección y se reanuda al cerrarla.</p></article>
+        </div>
+        <p class="case-source">Las conexiones son hipótesis para investigar, no respuestas definitivas. Sin spoilers del final.</p>
+      </div>
+    </section>
+
     <section class="controls-section" id="controles" aria-labelledby="guide-title"><div class="wrap section">
-      <div class="section-head"><div><p class="eyebrow">Antes de tu primer turno</p><h2 id="guide-title">Ten las manos preparadas.</h2></div><p>El anuario del juego explica las herramientas. Puedes reasignar los atajos desde Ajustes, activar subtítulos y reducir los destellos.</p></div>
+      <div class="section-head"><div><p class="eyebrow">Antes de tu primer turno</p><h2 id="guide-title">Ten las manos preparadas.</h2></div><p>El anuario del juego explica las herramientas. Pulsa los objetos de la mesa para inspeccionar sus expedientes; también puedes reasignar atajos, activar subtítulos y reducir destellos.</p></div>
       <details class="manual-panel"><summary>Consultar los controles <span class="mono">TECLADO + RATÓN</span></summary><dl class="key-list">
         <div><dt><kbd>1</kbd>–<kbd>4</kbd></dt><dd>Seleccionar las cuatro cámaras iniciales. El panel da acceso al resto.</dd></div>
         <div><dt><kbd>Espacio</kbd></dt><dd>Alternar entre el monitor y la conserjería.</dd></div>
@@ -247,27 +331,29 @@
         <div><dt><kbd>V</kbd></dt><dd>Repetir la llamada del turno.</dd></div>
         <div><dt><kbd>Q</kbd></dt><dd>Abrir o cerrar la puerta.</dd></div>
         <div><dt><kbd>F</kbd></dt><dd>Abrir o sellar la rejilla cuando esté disponible.</dd></div>
-        <div><dt><kbd>Esc</kbd></dt><dd>Cerrar una inspección o pausar el turno.</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Cerrar el expediente o pausar el turno.</dd></div>
+        <div><dt>Ratón / toque</dt><dd>Pulsar un objeto en la mesa para abrir su expediente y conectar pistas.</dd></div>
       </dl><p>En Ajustes también encontrarás el mezclador de sonido y un límite opcional de 30 FPS.</p></details>
     </div></section>
 
     <section class="version-section" id="version" aria-labelledby="version-title"><div class="wrap section version-layout">
-      <div class="version-heading"><p class="eyebrow">La versión actual</p><h2 id="version-title">Más cerca.<br>Más oscuro.<br><span>Beta 3.10.3.</span></h2><p>La misma noche en Elmore, con guardados más robustos y sonido más ágil.</p></div>
-      <ul class="update-list"><li><span>01</span><div><h3>Trece cámaras en alta resolución</h3><p>Las salas conservan sus encuadres con materiales, mobiliario y reflejos más definidos.</p></div></li><li><span>02</span><div><h3>Luces semiapagadas</h3><p>Lámparas débiles, zonas sin luz y sombras locales hacen que el instituto se sienta realmente de noche.</p></div></li><li><span>03</span><div><h3>Movimientos más suaves</h3><p>Entradas, paradas y pasos ajustados para que los animatrónicos mantengan el cuerpo unido durante sus movimientos.</p></div></li><li><span>04</span><div><h3>La vigilancia conserva su carácter</h3><p>El filtro de cámara, el barrido y las interferencias siguen presentes sobre los nuevos fondos.</p></div></li><li><span>05</span><div><h3>Monitor CRT encendido en conserjería</h3><p>El viejo monitor muestra CAM 01 con luz azul verdosa, barrido analógico y la hora del turno, sin perder el aspecto original del escritorio.</p></div></li><li><span>06</span><div><h3>Estabilidad y recuperación</h3><p>Validación de guardados dañados, estadísticas seguras y activación del audio sin esperar los efectos grabados. Pruebas automáticas de todas las noches y descargas.</p></div></li></ul>
+      <div class="version-heading"><p class="eyebrow">La versión actual</p><h2 id="version-title">Más pistas.<br>Más secretos.<br><span>Beta 3.10.3.</span></h2><p>Investiga tu propia mesa con siete expedientes animados. También llegan las mejoras visuales y de estabilidad.</p></div>
+      <ul class="update-list"><li><span>01</span><div><h3>Nuevo · Expedientes detectivescos</h3><p>Siete objetos de conserjería abren carpetas animadas con fotografías, indicios y conexiones de hilo rojo. Puedes escribir notas y conservarlas en tu ranura.</p></div></li><li><span>02</span><div><h3>Trece cámaras en alta resolución</h3><p>Las salas conservan sus encuadres con materiales, mobiliario y reflejos más definidos.</p></div></li><li><span>03</span><div><h3>Luces semiapagadas</h3><p>Lámparas débiles, zonas sin luz y sombras locales hacen que el instituto se sienta realmente de noche.</p></div></li><li><span>04</span><div><h3>Movimientos más suaves</h3><p>Entradas, paradas y pasos ajustados para que los animatrónicos mantengan el cuerpo unido durante sus movimientos.</p></div></li><li><span>05</span><div><h3>La vigilancia conserva su carácter</h3><p>El filtro de cámara, el barrido y las interferencias siguen presentes sobre los nuevos fondos.</p></div></li><li><span>06</span><div><h3>Monitor CRT encendido en conserjería</h3><p>El viejo monitor muestra CAM 01 con luz azul verdosa, barrido analógico y la hora del turno, sin perder el aspecto original del escritorio.</p></div></li><li><span>07</span><div><h3>Estabilidad y recuperación</h3><p>Validación de guardados dañados, estadísticas seguras y activación del audio sin esperar los efectos grabados. Pruebas automáticas de todas las noches y descargas.</p></div></li></ul>
     </div></section>
 
     <section class="download-section" id="descargas" aria-labelledby="download-title"><div class="wrap section">
-      <div class="download-heading"><p class="eyebrow">Beta 3.10.3 · NO ESCAPE · Gratuita</p><h2 id="download-title">Tu turno empieza aquí.</h2><p>Juega directamente o llévate Elmore contigo para abrirlo sin conexión.</p></div>
+      <div class="download-heading"><p class="eyebrow">Beta 3.10.3 · NO ESCAPE · Gratuita</p><h2 id="download-title">Tu turno empieza aquí.</h2><p><strong>Beta 3.10.3 con los nuevos expedientes interactivos.</strong> Juega directamente o llévate Elmore contigo para abrirlo sin conexión.</p></div>
       <div class="download-grid">
-        <article class="download-card featured"><span class="download-type">ACCESO INMEDIATO</span><h3>Jugar en navegador</h3><p>Entra en la campaña y descubre sus modos extra desde la web. Sin instalación y sin crear una cuenta.</p><a class="button primary" href="jugar.html?v=beta-3.10.3">Entrar al instituto <span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="vertical-align:-2px"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span></a><p class="download-meta">Gratis · Teclado y ratón · Partidas locales</p></article>
-        <article class="download-card"><span class="download-type">WINDOWS / LINUX / HTML</span><h3>Juego sin conexión</h3><p>El juego completo en un ZIP con gráficos, sonido y lanzadores. Extrae los archivos y sigue las instrucciones de LEEME.</p><button type="button" class="button secondary" id="download-offline">Descargar ZIP offline <span aria-hidden="true">↓</span></button><p class="download-meta">Versión 3.10.3 · Se prepara al pulsar</p><p class="status download-status" id="download-status" role="status" aria-live="polite"></p><noscript><p>Activa JavaScript para preparar la descarga.</p></noscript></article>
-        <article class="download-card"><span class="download-type">PARA ALOJAR EN UN SERVIDOR</span><h3>Paquete web</h3><p>La página del juego y todos sus recursos, listos para alojarlos en un servidor web.</p><button type="button" class="button secondary" id="download-web">Descargar ZIP web <span aria-hidden="true">↓</span></button><p class="download-meta">Versión 3.10.3 · HTML y recursos</p><p class="status download-status" id="download-web-status" role="status" aria-live="polite"></p><a class="text-button" href="https://github.com/llamafbr/elmore-despues-del-timbre">Ver el repositorio <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="vertical-align:-2px"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a></article>
+        <article class="download-card featured"><span class="download-type">ACCESO INMEDIATO</span><h3>Jugar en navegador</h3><p>Entra en la campaña, investiga la mesa con los nuevos expedientes y descubre los modos extra. Sin instalación ni registro.</p><a class="button primary" href="jugar.html?v=beta-3.10.3">Entrar al instituto <span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="vertical-align:-2px"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span></a><p class="download-meta">Gratis · Teclado y ratón · Partidas locales</p></article>
+        <article class="download-card"><span class="download-type">WINDOWS / LINUX / HTML</span><h3>Juego sin conexión</h3><p>Beta 3.10.3 completa, incluidos los expedientes detectivescos, con gráficos, sonido y lanzadores. Extrae el ZIP y sigue el LEEME.</p><button type="button" class="button secondary" id="download-offline">Descargar ZIP offline <span aria-hidden="true">↓</span></button><p class="download-meta">Versión 3.10.3 · Se prepara al pulsar</p><p class="status download-status" id="download-status" role="status" aria-live="polite"></p><noscript><p>Activa JavaScript para preparar la descarga.</p></noscript></article>
+        <article class="download-card"><span class="download-type">PARA ALOJAR EN UN SERVIDOR</span><h3>Paquete web</h3><p>La Beta 3.10.3 con el nuevo sistema de expedientes y todos los recursos, lista para alojar en tu servidor.</p><button type="button" class="button secondary" id="download-web">Descargar ZIP web <span aria-hidden="true">↓</span></button><p class="download-meta">Versión 3.10.3 · HTML y recursos</p><p class="status download-status" id="download-web-status" role="status" aria-live="polite"></p><a class="text-button" href="https://github.com/llamafbr/elmore-despues-del-timbre">Ver el repositorio <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="vertical-align:-2px"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a></article>
       </div>
     </div></section>
 
     <section class="wrap section" id="preguntas" aria-labelledby="faq-title"><div class="section-head"><div><p class="eyebrow">Antes de entrar</p><h2 id="faq-title">Unas últimas respuestas.</h2></div><p>Las demás están dentro del instituto.</p></div><div class="faq-list">
       <details><summary>¿Es gratis? ¿Necesito registrarme?</summary><p>Sí, la Beta 3.10.3 es gratuita. Puedes jugar desde esta web sin crear una cuenta o descargar el ZIP para usarlo sin conexión.</p></details>
-      <details><summary>¿Qué incluye la beta actual?</summary><p>Una campaña de siete noches, trece cámaras desbloqueables, ocho animatrónicos, el Archivo Elmore, seis recuerdos jugables, seis desenlaces y cuatro modos extra. El contenido se va abriendo con tu progreso; la séptima noche también requiere avanzar en la investigación.</p></details>
+      <details><summary>¿Qué incluye la beta actual?</summary><p>Una campaña de siete noches, trece cámaras desbloqueables, ocho animatrónicos, siete expedientes de objetos, el Archivo Elmore, seis recuerdos jugables, seis desenlaces y cuatro modos extra. El contenido se va abriendo con tu progreso; la séptima noche también requiere avanzar en la investigación.</p></details>
+      <details><summary>¿Cómo funcionan los nuevos expedientes de la mesa?</summary><p>Durante el turno, vuelve a conserjería y pulsa uno de los siete objetos. La carpeta se abre con una animación y muestra descripciones, pistas, conexiones y tus anotaciones. El tiempo del turno se pausa mientras investigas. Los avances se guardan localmente en la ranura activa y también están incluidos en el ZIP offline de la Beta 3.10.3.</p></details>
       <details><summary>¿Dónde se guardan mis partidas?</summary><p>En el almacenamiento local de tu navegador, con hasta cinco ranuras. Usa el mismo navegador, perfil y dirección del juego para continuar. La web y el paquete offline utilizan ubicaciones distintas y no transfieren las partidas automáticamente. Borrar los datos del navegador o cambiar de dispositivo tampoco las conserva; no hay sincronización en la nube.</p></details>
       <details><summary>¿Cómo juego sin conexión?</summary><p>Pulsa «Descargar ZIP offline», espera a que se prepare y extrae el contenido. El archivo LEEME explica cómo abrirlo y cómo usar los lanzadores de Windows y Linux. El paquete contiene una versión HTML con los recursos del juego.</p></details>
       <details><summary>¿Puedo ajustar los controles y los efectos?</summary><p>Sí. Desde Ajustes puedes reasignar teclas, regular el sonido por separado, activar subtítulos, reducir destellos y limitar el juego a 30 FPS. La web también respeta la preferencia del dispositivo de reducir el movimiento.</p></details>
