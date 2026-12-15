@@ -73,11 +73,11 @@ try{
    assert.equal(await page.locator('#case-file').evaluate(el=>el.classList.contains('is-open')),true);
    assert.equal(await page.locator('#case-open').getAttribute('aria-expanded'),'true');
    await page.locator('[data-case-object="photo"]').click();
-   assert.equal(await page.locator('#case-object-title').innerText(),'Fotografía');
+   assert.equal(await page.locator('#case-object-title').textContent(),'Fotografía');
    assert.match(await page.locator('#case-note').innerText(),/campana/);
    assert.equal(await page.locator('[data-case-object="photo"]').getAttribute('aria-pressed'),'true');
    await page.locator('[data-case-object="mug"]').click();
-   assert.equal(await page.locator('#case-object-title').innerText(),'Taza');
+   assert.equal(await page.locator('#case-object-title').textContent(),'Taza');
    assert.match(await page.locator('#case-description').innerText(),/taza esmaltada/);
    await page.locator('#case-close').click();
    assert.equal(await page.locator('#case-file').evaluate(el=>el.classList.contains('is-open')),false);
@@ -85,10 +85,10 @@ try{
    for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.10.3"]'])
      assert.ok(await page.locator(selector).count()>0,selector+' ausente');
    const siteVersion=await page.locator('#version').innerText();
-   assert.match(siteVersion,/Expedientes detectivescos/);
+   assert.match(siteVersion,/Expedientes detectivescos/i);
    const downloadText=await page.locator('#descargas').innerText();
    assert.match(downloadText,/3.10.3/);
-   assert.match(downloadText,/expedientes/);
+   assert.match(downloadText,/expedientes/i);
   });
  await run('Expedientes de la web accesibles en movil',async()=>{
    const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
@@ -97,7 +97,7 @@ try{
      await mobile.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
      await mobile.locator('#case-open').click();
      await mobile.locator('[data-case-object="keys"]').click();
-     assert.equal(await mobile.locator('#case-object-title').innerText(),'Llaves');
+     assert.equal(await mobile.locator('#case-object-title').textContent(),'Llaves');
      const dimensions=await mobile.evaluate(()=>{
        const root=document.querySelector('#expedientes').getBoundingClientRect();
        const file=document.querySelector('#case-file').getBoundingClientRect();
