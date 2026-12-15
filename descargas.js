@@ -141,7 +141,7 @@ async function assembleOffline() {
 }
 
 async function assembleWeb() {
-  const {html, manifestText, assets, doorScript, deskBridge, deskAssets} = await loadGameFiles();
+  const {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, deskAssets} = await loadGameFiles();
   const encoder = new TextEncoder();
   const gamePage = encoder.encode(html);
   return makeOfflineZip([
