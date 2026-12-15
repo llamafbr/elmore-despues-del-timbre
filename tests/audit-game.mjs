@@ -14,7 +14,7 @@ const manifest=JSON.parse(await fs.readFile(path.join(root,'visual-renewal/asset
 const getScript=(source)=>[...source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)].filter(m=>!m[1].includes('src=')&&!m[1].includes('application/ld+json')).map(m=>m[2]);
 for(const [i,s] of getScript(game).entries())new vm.Script(s,{filename:'jugar:inline:'+i});
 for(const [i,s] of getScript(site).entries())new vm.Script(s,{filename:'web:inline:'+i});
-for(const name of ['descargas.js','galeria.js','hero-figure-motion.js','hero-motion.js'])
+for(const name of ['descargas.js','galeria.js','expedientes-web.js','hero-figure-motion.js','hero-motion.js'])
  new vm.Script(await fs.readFile(path.join(root,name),'utf8'),{filename:name});
 assert.match(game,/id="desk-crt-live"/,'Falta el CRT encendido en el juego');
 assert.match(site,/Beta 3.10.3/,'Version del sitio desfasada');
@@ -63,6 +63,51 @@ try{
   assert.equal(await page.locator('#download-offline').count(),1);
   assert.equal(await page.locator('#download-web').count(),1);
  });
+ await run('Novedades web y carpeta interactiva de siete objetos',async()=>{
+   await loaded('/index.html');
+   assert.equal(await page.locator('a[href="#expedientes"]').count()>=1,true,'Sin acceso al nuevo sector');
+   assert.equal(await page.locator('section#expedientes').count(),1);
+   assert.equal(await page.locator('[data-case-object]').count(),7);
+   assert.equal(await page.locator('#case-file').evaluate(el=>el.classList.contains('is-open')),false);
+   await page.locator('#case-open').click();
+   assert.equal(await page.locator('#case-file').evaluate(el=>el.classList.contains('is-open')),true);
+   assert.equal(await page.locator('#case-open').getAttribute('aria-expanded'),'true');
+   await page.locator('[data-case-object="photo"]').click();
+   assert.equal(await page.locator('#case-object-title').innerText(),'Fotografía');
+   assert.match(await page.locator('#case-note').innerText(),/campana/);
+   assert.equal(await page.locator('[data-case-object="photo"]').getAttribute('aria-pressed'),'true');
+   await page.locator('[data-case-object="mug"]').click();
+   assert.equal(await page.locator('#case-object-title').innerText(),'Taza');
+   assert.match(await page.locator('#case-description').innerText(),/taza esmaltada/);
+   await page.locator('#case-close').click();
+   assert.equal(await page.locator('#case-file').evaluate(el=>el.classList.contains('is-open')),false);
+   assert.equal(await page.locator('#case-open').getAttribute('aria-expanded'),'false');
+   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.10.3"]'])
+     assert.ok(await page.locator(selector).count()>0,selector+' ausente');
+   const siteVersion=await page.locator('#version').innerText();
+   assert.match(siteVersion,/Expedientes detectivescos/);
+   const downloadText=await page.locator('#descargas').innerText();
+   assert.match(downloadText,/3.10.3/);
+   assert.match(downloadText,/expedientes/);
+  });
+ await run('Expedientes de la web accesibles en movil',async()=>{
+   const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+   mobile.on('pageerror',e=>errors.push('site-mobile: '+e.message));
+   try{
+     await mobile.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
+     await mobile.locator('#case-open').click();
+     await mobile.locator('[data-case-object="keys"]').click();
+     assert.equal(await mobile.locator('#case-object-title').innerText(),'Llaves');
+     const dimensions=await mobile.evaluate(()=>{
+       const root=document.querySelector('#expedientes').getBoundingClientRect();
+       const file=document.querySelector('#case-file').getBoundingClientRect();
+       return {viewport:innerWidth,sectionLeft:root.left,sectionRight:root.right,fileWidth:file.width};
+     });
+     assert.ok(dimensions.sectionLeft>=-1 && dimensions.sectionRight<=dimensions.viewport+1,'La seccion del dossier se sale del movil: '+JSON.stringify(dimensions));
+     assert.ok(dimensions.fileWidth>240,'El expediente movil se ha encogido demasiado');
+     await mobile.locator('#case-close').click();
+   }finally{await mobile.close();}
+  });
  await run('Vista previa: CRT y luces',async()=>{
   await loaded('/conserjeria.html');
   assert.equal(await page.locator('.desk-crt-live').count(),1);
@@ -302,6 +347,7 @@ try{
   execFileSync('unzip',['-o',target,'-d',extracted],{stdio:'pipe',timeout:45000});
   const html=await fs.readFile(path.join(extracted,'index.html'),'utf8');
   assert.match(html,/id="desk-crt-live"/);
+  assert.match(html,/installDeskArchive/,'El nuevo sistema de expedientes no esta incluido en el ZIP offline');
   assert.match(html,/url\('data:image\/webp;base64,/,'El CRT no esta incrustado en el ZIP');
   assert.doesNotMatch(html,/url\('visual-renewal\/camera-hd-0.webp'/);
   const offlinePage=await browser.newPage({viewport:{width:1366,height:768}});
