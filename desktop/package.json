@@ -1,0 +1,74 @@
+{
+  "name": "despues-del-timbre",
+  "version": "3.16.0",
+  "private": true,
+  "description": "Juego de terror DESPUÉS DEL TIMBRE — edición nativa sin terminal",
+  "main": "main.cjs",
+  "author": "Rubén’S Team Games",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build:windows": "electron-builder --win portable --x64 --publish never",
+    "build:linux": "electron-builder --linux AppImage --x64 --publish never",
+    "build:mac": "electron-builder --mac dmg --universal --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "es.rubensteamgames.despuesdeltimbre",
+    "productName": "Después del Timbre",
+    "asar": true,
+    "files": [
+      "main.cjs",
+      "game/**/*",
+      "assets/icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "compression": "normal",
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Despues-del-Timbre-${version}-Windows-x64.${ext}"
+    },
+    "linux": {
+      "icon": "assets/icons",
+      "category": "Game",
+      "executableName": "despues-del-timbre",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Despues-del-Timbre-${version}-Linux-x86_64.${ext}"
+    },
+    "mac": {
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.games",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "artifactName": "Despues-del-Timbre-${version}-macOS-universal.${ext}",
+      "identity": null
+    }
+  }
+}
