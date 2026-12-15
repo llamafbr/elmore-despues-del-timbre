@@ -4376,9 +4376,8 @@ function drawEncounterEnvironment(room) {
       ctx.fillStyle='#0a0c0b9c';ctx.fillRect(0,326,800,174);
     }
     if(actor?.id===4){
-      shade(475,195,139,'rgba(169,185,173,'+cueShade+')');
-      ctx.strokeStyle='#c1c6b051';ctx.lineWidth=1.5;
-      for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(444+i*13,191);ctx.lineTo(446+i*13,206+i*4);ctx.stroke();}
+      // Solo un aviso luminoso suave: sin rayas artificiales sobre la cara del payaso.
+      shade(475,195,139,'rgba(169,185,173,'+(cueShade*.32)+')');
     }
     if(actor?.id===5 || game.cast.some(a=>a.id===5 && a.state==='recover' && t<a.traceUntil)){
       ctx.save();ctx.translate(364,448);ctx.rotate(-.16);
@@ -4386,14 +4385,12 @@ function drawEncounterEnvironment(room) {
       ctx.fillStyle='#57473e';ctx.fillRect(-11,-1,22,1);ctx.fillRect(-12,5,29,1);ctx.restore();
     }
     if(doorOutOfService()){
-      shade(578,145,92,'#de422c4d');
-      ctx.strokeStyle='#e49d72b6';ctx.lineWidth=2;
-      ctx.beginPath();ctx.moveTo(571,94);ctx.lineTo(557,127);ctx.lineTo(571,154);ctx.lineTo(555,203);ctx.stroke();
+      // La rotura ya se ve en la textura física: no añadir zigzags luminosos al pasillo.
+      shade(578,145,92,'#de422c20');
     }
     if(actor?.id===6){
-      ctx.strokeStyle='#c8ad6088';ctx.lineWidth=2;
-      ctx.strokeRect(358,78,228,284);
-      shade(580,190,92,'rgba(170,69,32,'+cueShade+')');
+      // Nicole conserva su iluminación ambiental sin un rectángulo dibujado.
+      shade(580,190,92,'rgba(170,69,32,'+(cueShade*.6)+')');
     }
     if(actor?.id===7){
       const shake=reducedMotion?0:Math.sin(t*21)*2;
@@ -8078,6 +8075,6 @@ refresh();
 loadArt();
 requestAnimationFrame(frame);
 </script>
-<script src="door-cinematics.js?v=2"></script>
+<script src="door-cinematics.js?v=3"></script>
 </body>
 </html>

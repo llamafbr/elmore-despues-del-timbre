@@ -10,6 +10,8 @@ Nicole y el payaso pueden romper la puerta. Cada encuentro hace una sola tirada 
 
 ## Roturas cinematográficas realistas — revisión visual
 
+**Corrección de diciembre:** eliminados el zigzag luminoso de la puerta, las marcas verticales sobre el rostro del Payaso y los recuadros decorativos que no encajaban con la perspectiva. Se conservan las texturas fotográficas, las abolladuras, el polvo y los restos metálicos.
+
 La puerta metálica **ya no dibuja tres placas gigantes por encima del monitor**. Ahora las lamas usan la textura fotográfica original, se abollan y se pliegan por gravedad **dentro del marco**. El efecto se compone en la capa real de la puerta, **por detrás del escritorio, los objetos y el CRT**. Nicole deja arañazos en la guía derecha; el Payaso golpea y cede la persiana. Los fragmentos son pequeños, tienen tonos de acero y óxido, y generan polvo localizado, sin partículas blancas flotantes. Se respetan los ajustes de movimiento reducido.
 
 ## Nuevas roturas cinematográficas

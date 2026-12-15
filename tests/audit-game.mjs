@@ -17,7 +17,13 @@ for(const [i,s] of getScript(site).entries())new vm.Script(s,{filename:'web:inli
 for(const name of ['descargas.js','door-cinematics.js','galeria.js','expedientes-web.js','hero-figure-motion.js','hero-motion.js'])
  new vm.Script(await fs.readFile(path.join(root,name),'utf8'),{filename:name});
 assert.match(game,/id="desk-crt-live"/,'Falta el CRT encendido en el juego');
-assert.match(game,/door-cinematics\.js\?v=2/,'La revisión visual de la puerta no está enlazada');
+assert.match(game,/door-cinematics\.js\?v=3/,'La puerta sin trazos debe cargar la revisión 3');
+// Regresión visual: las líneas de la puerta y la cara no son parte del arte real.
+assert.doesNotMatch(game,/moveTo\(571,94\)|moveTo\(444\+i\*13,191\)|strokeRect\(358,78,228,284\)/,
+  'Se han reintroducido rayas artificiales en la escena de conserjería');
+const doorScript=await fs.readFile(path.join(root,'door-cinematics.js'),'utf8');
+assert.doesNotMatch(doorScript,/const sparks=1-ease\(age\/\.24\)|ctx\.moveTo\(x\+w-18,y\+96\)|ctx\.moveTo\(x\+w-12,y\+126\)/,
+  'Las roturas deben usar abolladuras y texturas, no líneas dibujadas a mano');
 assert.match(site,/Beta 3.11.2/,'Version del sitio desfasada');
 for(const [name,file] of Object.entries(manifest)){
  assert.ok(existsSync(path.join(root,'visual-renewal',file)),name+' falta del manifiesto');

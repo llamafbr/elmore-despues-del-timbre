@@ -103,23 +103,19 @@
 
   function drawDent(cx,cy,rx,ry,power){
     if(power<=0)return;
+    // Deformación por volumen, no una línea pintada encima del metal.
     ctx.save();
-    ctx.translate(cx,cy);ctx.scale(1,ry/rx);
+    ctx.translate(cx,cy);
+    ctx.scale(1,ry/rx);
     const dent=ctx.createRadialGradient(-rx*.12,-rx*.20,rx*.04,0,0,rx);
     dent.addColorStop(0,'rgba(9,12,11,'+(.34*power)+')');
     dent.addColorStop(.54,'rgba(26,25,19,'+(.20*power)+')');
-    dent.addColorStop(.86,'rgba(203,171,111,'+(.11*power)+')');
+    dent.addColorStop(.86,'rgba(203,171,111,'+(.09*power)+')');
     dent.addColorStop(1,'rgba(0,0,0,0)');
-    ctx.fillStyle=dent;ctx.beginPath();ctx.arc(0,0,rx,0,Math.PI*2);ctx.fill();
-    ctx.restore();
-    // Dos aristas en el acabado de acero; no una grieta de cristal dibujada encima.
-    ctx.save();ctx.globalAlpha=.31*power;ctx.lineCap='round';
-    ctx.beginPath();ctx.moveTo(cx-rx*.63,cy-ry*.16);
-    ctx.quadraticCurveTo(cx-rx*.10,cy-ry*.74,cx+rx*.48,cy-ry*.34);
-    ctx.strokeStyle='#8c826d';ctx.lineWidth=.58;ctx.stroke();
-    ctx.beginPath();ctx.moveTo(cx-rx*.63,cy+ry*.02);
-    ctx.quadraticCurveTo(cx-rx*.03,cy+ry*.39,cx+rx*.47,cy);
-    ctx.strokeStyle='#09100e';ctx.lineWidth=1.35;ctx.stroke();
+    ctx.fillStyle=dent;
+    ctx.beginPath();
+    ctx.arc(0,0,rx,0,Math.PI*2);
+    ctx.fill();
     ctx.restore();
   }
 
@@ -130,46 +126,19 @@
     drawDent(x+w*.48,y+h*.37,60,29,first*(dual?.74:.72));
     drawDent(x+w*.57,y+h*.60,72,37,second*(dual?.88:.93));
     if(dual){
+      // La guía de Nicole se afloja con una sombra local, sin zigzags falsos.
       const pry=ease((t-3970)/1500);
       if(pry>0){
-        ctx.save();ctx.lineJoin='round';
-        // La guía derecha se desgarra: sombra, metal expuesto y remaches.
-        ctx.beginPath();
-        ctx.moveTo(x+w-18,y+96);
-        ctx.lineTo(x+w-23-8*pry,y+153);
-        ctx.lineTo(x+w-16-16*pry,y+209);
-        ctx.lineTo(x+w-25-13*pry,y+263);
-        ctx.strokeStyle='rgba(5,9,9,'+(.80*pry)+')';
-        ctx.lineWidth=3.0;ctx.stroke();
-        ctx.translate(-1.6,0);
-        ctx.strokeStyle='rgba(208,177,124,'+(.70*pry)+')';
-        ctx.lineWidth=1.15;ctx.stroke();
-        for(let i=0;i<5;i++){
-          const yy=y+92+i*47;
-          ctx.beginPath();ctx.moveTo(x+w-19,yy);
-          ctx.lineTo(x+w-27-4*(i%2),yy+9);
-          ctx.strokeStyle='rgba(5,8,8,'+(.45*pry)+')';
-          ctx.lineWidth=1.7;ctx.stroke();
-        }
-        ctx.restore();
+        const edge=ctx.createLinearGradient(x+w-35,0,x+w-7,0);
+        edge.addColorStop(0,'rgba(5,9,8,0)');
+        edge.addColorStop(.70,'rgba(5,9,8,'+(.26*pry)+')');
+        edge.addColorStop(1,'rgba(69,66,54,'+(.16*pry)+')');
+        ctx.fillStyle=edge;
+        ctx.fillRect(x+w-35,y+90,28,229);
       }
     }else{
       const strain=ease((t-5230)/1180);
       if(strain>0)drawDent(x+w*.46,y+h*.47,89,50,strain*.56);
-    }
-    // Rozaduras cortas de pintura al arañarse la persiana. Pasadas fijas,
-    // sin partículas blancas ni bordes planos que parezcan pegatinas.
-    if(first>0){
-      ctx.save();ctx.globalAlpha=.13*first;
-      for(let i=0;i<17;i++){
-        const sx=x+47+(i*29)%139;
-        const sy=y+78+(i*67)%172;
-        ctx.beginPath();
-        ctx.moveTo(sx,sy);ctx.lineTo(sx+7+(i%3)*3,sy-1+(i%5)*.8);
-        ctx.strokeStyle=i%3?'#ac9b74':'#161d19';
-        ctx.lineWidth=.6+(i%3)*.17;ctx.stroke();
-      }
-      ctx.restore();
     }
   }
 
@@ -233,28 +202,21 @@
   }
 
   function drawDamagedFrame(tex,x,y,w,h,age,dual){
-    // Los carriles siguen fijos en la pared. El de Nicole cede hacia dentro.
+    // Solo se conservan las guías metálicas fotografiadas: sin marcas en Z.
     ctx.save();
     const rail=11;
-    ctx.drawImage(tex,0,0,tex.width*rail/w,tex.height,
-      x,y,rail,h);
+    ctx.drawImage(tex,0,0,tex.width*rail/w,tex.height,x,y,rail,h);
     ctx.drawImage(tex,tex.width*(w-rail)/w,0,tex.width*rail/w,tex.height,
       x+w-rail,y,rail,h);
     ctx.drawImage(tex,0,0,tex.width,tex.height*19/h,x,y,w,19);
-    const split=ease((age-.11)/1.07);
     if(dual){
-      ctx.beginPath();ctx.moveTo(x+w-12,y+126);
-      ctx.lineTo(x+w-17-7*split,y+180);
-      ctx.lineTo(x+w-12-13*split,y+236);
-      ctx.lineTo(x+w-24-9*split,y+309);
-      ctx.strokeStyle='rgba(10,13,12,.87)';
-      ctx.lineWidth=5;ctx.stroke();
-      ctx.strokeStyle='rgba(191,161,111,.55)';
-      ctx.lineWidth=1;ctx.stroke();
-      for(const bolt of [142,219,292]){
-        ctx.fillStyle='#0a0c0b';ctx.beginPath();ctx.arc(x+w-12, y+bolt,2.1,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle='#ad9c78';ctx.fillRect(x+w-12.5,y+bolt-1,.9,.9);
-      }
+      const pry=ease((age-.11)/1.07);
+      const shadow=ctx.createLinearGradient(x+w-27,0,x+w-7,0);
+      shadow.addColorStop(0,'rgba(0,0,0,0)');
+      shadow.addColorStop(.8,'rgba(0,0,0,'+(.23*pry)+')');
+      shadow.addColorStop(1,'rgba(0,0,0,'+(.04*pry)+')');
+      ctx.fillStyle=shadow;
+      ctx.fillRect(x+w-27,y+104,20,h-130);
     }
     ctx.restore();
   }
@@ -283,20 +245,6 @@
       ctx.translate(px,py);ctx.rotate(t*d.spin);
       ctx.fillStyle=['#a69773','#5c6257','#4b4d44','#ac8668','#272f2c'][d.tint];
       ctx.fillRect(-d.size/2,-d.size/3,d.size*2.0,d.size*.85);
-      ctx.restore();
-    }
-    const sparks=1-ease(age/.24);
-    if(sparks>0){
-      ctx.save();ctx.globalAlpha=sparks*(kind==='dual'?.58:.34);
-      for(let i=0;i<8;i++){
-        const offset=(i*43)%76-38;
-        const px=x+w*(kind==='dual'?.83:.51)+offset*age*2.2;
-        const py=y+h*(kind==='dual'?.54:.49)+((i*37)%25-12)*age*2.6;
-        ctx.beginPath();ctx.moveTo(px,py);
-        ctx.lineTo(px+1.5+(i%2)*2.1,py-2.2-(i%3)*1.5);
-        ctx.strokeStyle=i%3?'#bf9160':'#edc786';
-        ctx.lineWidth=.75;ctx.stroke();
-      }
       ctx.restore();
     }
     ctx.restore();
