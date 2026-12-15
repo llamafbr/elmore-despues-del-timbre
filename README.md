@@ -1,5 +1,18 @@
 # DESPUÉS DEL TIMBRE · Beta 3.15.3 · LOS SIETE RECUERDOS DAÑADOS
 
+## Actualización narrativa · El turno que falta
+
+La campaña incorpora un **contrato interactivo** al crear una nueva partida. El vigilante escribe su firma y acepta las condiciones de la sustitución; el documento queda asociado a la ranura de guardado y no se vuelve a exigir en partidas existentes. Después se reproduce la **bienvenida de Rosa** con transcripción íntegra. La narración usa la voz sintetizada del dispositivo si está disponible; si no, se conserva la transcripción sin bloquear la campaña.
+
+La historia explica por qué aceptamos siete guardias, qué ocurrió con **Julián Salcedo**, cuál es la relación del **Proyecto MARGEN con el Vacío** y por qué las figuras del instituto reaccionan a defensas específicas. Se conservan las siete noches, las secuencias de las 06:00, los minijuegos CRT, los seis finales y las cinco ranuras.
+
+El **Expediente Elmore** ahora presenta siete deducciones jugables: se recuperan archivos mediante cámaras, se conectan objetos de la mesa y, con todas las pruebas necesarias, se confirma una hipótesis. Las deducciones se guardan por ranura. Hay nueve ilustraciones inéditas en `evidencias/` (contrato, foto de clase, credencial de Julián, pasillo CCTV, acta MARGEN, reloj, cinta de Rosa, cámara 00 y plano del anexo). Se pueden ampliar desde el tablero, consultar desde el Archivo y exportar las conclusiones y notas a un fichero de texto.
+
+Archivos: `contrato-historia.css` (contrato + llamada), `expediente-investigacion.js` (tablero), `evidencias/*.svg`, `MODO_HISTORIA_CANON.md` (biblia narrativa). `descargas.js` incorpora estos recursos a los ZIP web y offline; el empaquetador de escritorio debe reconstruirse a partir de un ZIP nuevo para incluir la historia actualizada.
+
+**Nota de continuidad:** el Proyecto MARGEN no crea el Vacío y Julián no está confirmado muerto. Las seis campanadas actuales no figuran en la grabación original; las 15:47 marcan el cierre del 16/10/1998. La clave del acta es 161098.
+
+
 ## Finales de noche — TV vintage y siete recuerdos dañados
 
 La Beta 3.15.3 conserva **el reloj cinematográfico 05:59→06:00** y utiliza la grabación original completa de seis campanadas aportada por el usuario. El HUD aprobado contiene la **grabación original completa de seis campanadas** (18,4 segundos). Al sonar, las marcas del reloj se iluminan con su cadencia original de aproximadamente tres segundos. La televisión se enciende al terminar las campanadas. Se conserva un sonido sintetizado de respaldo cuando el navegador no puede reproducir la grabación. Después se enciende una **televisión de madera sobre la mesa de la conserjería apagada**. La escena está construida sobre el fondo original de Elmore y utiliza un CRT curvado con reflejos y botones. La pantalla es real e interactiva: no se trata de una imagen fija.
