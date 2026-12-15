@@ -1,4 +1,4 @@
-name: Publicar ZIP de Elmore · Beta 3.15.0
+name: Publicar ZIP de Elmore · Beta 3.15.1
 on:
   push:
     branches: [main]
@@ -7,7 +7,7 @@ on:
     inputs:
       version:
         description: Versión beta sin prefijo
-        default: '3.15.0'
+        default: '3.15.1'
         required: true
         type: string
 
@@ -18,7 +18,7 @@ concurrency:
   group: elmore-downloads
 
 env:
-  ELMORE_VERSION: ${{ inputs.version || '3.15.0' }}
+  ELMORE_VERSION: ${{ inputs.version || '3.15.1' }}
 
 jobs:
   package:
@@ -31,7 +31,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      # La auditoria verifica los recuerdos obligatorios, el televisor retro y sus paquetes en ambos ZIP.
+      # La auditoria verifica la TV fotografica aprobada, siete recuerdos y sus ZIP offline/web.
       - name: Validar versión
         run: |
           [[ "$ELMORE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
