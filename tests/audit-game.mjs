@@ -801,7 +801,16 @@ try{
     const status=mobile.locator('#encounter-status');
     assert.match(await status.innerText(),/llaves/);
     await button.tap();
-    assert.match(await status.innerText(),/Bajo la mesa/);
+    await mobile.waitForFunction(()=>window.DDTUnderDesk?.inspect()?.started,null,{timeout:15000});
+    const below=await mobile.evaluate(()=>({
+      active:window.DDTUnderDesk.active(),
+      overlay:!document.getElementById('ddt-desk').hidden,
+      covered:game.cast[2].covered,
+      frameVisible:document.getElementById('ddt-desk').querySelector('iframe').getBoundingClientRect().width>0
+    }));
+    assert.deepEqual(below,{active:true,overlay:true,covered:true,frameVisible:true},
+      'La vista del escondite no aparece en móvil');
+    await mobile.evaluate(()=>window.DDTUnderDesk.finish());
     await mobile.waitForFunction(()=>eval('activeEncounter()==null'));
 
   }finally{await mobile.close();}
