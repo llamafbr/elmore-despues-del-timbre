@@ -9,6 +9,13 @@ const sharedAssets = [
   'elmore-sprites.png', 'elmore-rooms.png', 'elmore-office.png', 'elmore-radio.wav'
 ];
 const offlineFiles = ['Actualizar-y-jugar-Windows.cmd', 'Jugar-Linux.sh', 'LEEME.txt'];
+const deskFiles = [
+  'underdesk/scene.html','underdesk/core-v4.js',
+  'underdesk/assets/conserjeria_original.webp','underdesk/assets/bajo_mesa_fondo.webp',
+  'underdesk/assets/mesa_primer_plano.webp','underdesk/assets/brown_animatronico.png',
+  'underdesk/assets/brown_espalda_photoreal_v4.png','underdesk/assets/brown_cabeza.png',
+  'underdesk/assets/llaves.png','underdesk/assets/silla_original.png'
+];
 
 async function responseFor(url) {
   const response = await fetch(url);
@@ -85,28 +92,33 @@ async function makeOfflineZip(files) {
   return new Blob([...local,...directory,end], {type:'application/zip'});
 }
 
-const versionQuery = '?v=beta-3.11.3';
-const archivePrefix = 'Elmore-Beta-3.11.3';
+const versionQuery = '?v=beta-3.12.0';
+const archivePrefix = 'Elmore-Beta-3.12.0';
 
 async function loadGameFiles() {
-  const [html, manifestText, doorScript] = await Promise.all([
+  const [html, manifestText, doorScript, deskBridge] = await Promise.all([
     responseFor('jugar.html'+versionQuery).then(response => response.text()),
     responseFor('visual-renewal/assets.json'+versionQuery).then(response => response.text()),
-    responseFor('door-cinematics.js'+versionQuery).then(response => response.text())
+    responseFor('door-cinematics.js'+versionQuery).then(response => response.text()),
+    responseFor('underdesk-integration.js'+versionQuery).then(response => response.text())
   ]);
-  if (!html.includes('Beta 3.11.3') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
+  if (!html.includes('Beta 3.12.0') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
   if (!html.includes('id="desk-crt-live"')) throw new Error('La versión descargable todavía no contiene el monitor CRT.');
+  if (!html.includes('underdesk-integration.js?v=4')) throw new Error('La escena V4 de Brown no está enlazada.');
   const visualAssets = [...Object.values(JSON.parse(manifestText)), 'cinematic-hall.webp'];
   if (!visualAssets.includes('camera-hd-0.webp')) throw new Error('Falta el recurso de cámara del CRT.');
   const paths = [...sharedAssets, ...visualAssets.map(name => 'visual-renewal/'+name)];
   const assets = await Promise.all(paths.map(async name => [
     name, new Uint8Array(await responseFor(name+versionQuery).then(response => response.arrayBuffer()))
   ]));
-  return {html, manifestText, assets, doorScript};
+  const deskAssets = await Promise.all(deskFiles.map(async name => [
+    name,new Uint8Array(await responseFor(name+versionQuery).then(response => response.arrayBuffer()))
+  ]));
+  return {html, manifestText, assets, doorScript, deskBridge, deskAssets};
 }
 
 async function assembleOffline() {
-  const {html, assets, doorScript} = await loadGameFiles();
+  const {html, assets, doorScript, deskBridge, deskAssets} = await loadGameFiles();
   const replacements = await Promise.all(assets.map(async ([name, bytes]) => [
     name, await dataURL(bytes,fileTypes[name.split('.').at(-1)])
   ]));
@@ -118,17 +130,20 @@ async function assembleOffline() {
   const helpers = await Promise.all(offlineFiles.map(async name => [
     name, new Uint8Array(await responseFor('descargas/'+name+versionQuery).then(response => response.arrayBuffer()))
   ]));
-  return makeOfflineZip([['index.html', new TextEncoder().encode(portable)], ...helpers]);
+  return makeOfflineZip([['index.html', new TextEncoder().encode(portable)],
+    ['underdesk-integration.js',new TextEncoder().encode(deskBridge)], ...deskAssets, ...helpers]);
 }
 
 async function assembleWeb() {
-  const {html, manifestText, assets, doorScript} = await loadGameFiles();
+  const {html, manifestText, assets, doorScript, deskBridge, deskAssets} = await loadGameFiles();
   const encoder = new TextEncoder();
   const gamePage = encoder.encode(html);
   return makeOfflineZip([
     ['index.html', gamePage],
     ['jugar.html', gamePage],
     ['door-cinematics.js', encoder.encode(doorScript)],
+    ['underdesk-integration.js', encoder.encode(deskBridge)],
+    ...deskAssets,
     ['visual-renewal/assets.json', encoder.encode(manifestText)],
     ...assets
   ]);

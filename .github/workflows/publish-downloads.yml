@@ -7,7 +7,7 @@ on:
     inputs:
       version:
         description: Versión beta sin prefijo
-        default: '3.11.3'
+        default: '3.12.0'
         required: true
         type: string
 
@@ -18,7 +18,7 @@ concurrency:
   group: elmore-downloads
 
 env:
-  ELMORE_VERSION: ${{ inputs.version || '3.11.3' }}
+  ELMORE_VERSION: ${{ inputs.version || '3.12.0' }}
 
 jobs:
   package:

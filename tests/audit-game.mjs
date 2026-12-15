@@ -14,7 +14,7 @@ const manifest=JSON.parse(await fs.readFile(path.join(root,'visual-renewal/asset
 const getScript=(source)=>[...source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)].filter(m=>!m[1].includes('src=')&&!m[1].includes('application/ld+json')).map(m=>m[2]);
 for(const [i,s] of getScript(game).entries())new vm.Script(s,{filename:'jugar:inline:'+i});
 for(const [i,s] of getScript(site).entries())new vm.Script(s,{filename:'web:inline:'+i});
-for(const name of ['descargas.js','door-cinematics.js','galeria.js','expedientes-web.js','hero-figure-motion.js','hero-motion.js'])
+for(const name of ['descargas.js','door-cinematics.js','underdesk-integration.js','underdesk/core-v4.js','galeria.js','expedientes-web.js','hero-figure-motion.js','hero-motion.js'])
  new vm.Script(await fs.readFile(path.join(root,name),'utf8'),{filename:name});
 assert.match(game,/id="desk-crt-live"/,'Falta el CRT encendido en el juego');
 assert.match(game,/door-cinematics\.js\?v=3/,'La puerta sin trazos debe cargar la revisión 3');
@@ -24,7 +24,17 @@ assert.doesNotMatch(game,/moveTo\(571,94\)|moveTo\(444\+i\*13,191\)|strokeRect\(
 const doorScript=await fs.readFile(path.join(root,'door-cinematics.js'),'utf8');
 assert.doesNotMatch(doorScript,/const sparks=1-ease\(age\/\.24\)|ctx\.moveTo\(x\+w-18,y\+96\)|ctx\.moveTo\(x\+w-12,y\+126\)/,
   'Las roturas deben usar abolladuras y texturas, no líneas dibujadas a mano');
-assert.match(site,/Beta 3.11.3/,'Version del sitio desfasada');
+assert.match(site,/Beta 3.12.0/,'Version del sitio desfasada');
+assert.match(game,/underdesk-integration\.js\?v=4/,'No se carga el puente del escondite V4');
+for(const name of [
+  'underdesk/scene.html','underdesk/core-v4.js',
+  'underdesk/assets/conserjeria_original.webp','underdesk/assets/bajo_mesa_fondo.webp',
+  'underdesk/assets/mesa_primer_plano.webp','underdesk/assets/brown_animatronico.png',
+  'underdesk/assets/brown_espalda_photoreal_v4.png','underdesk/assets/brown_cabeza.png',
+  'underdesk/assets/llaves.png','underdesk/assets/silla_original.png'
+]) assert.ok(existsSync(path.join(root,name)),name+' falta del escondite V4');
+const underdeskHtml=await fs.readFile(path.join(root,'underdesk/scene.html'),'utf8');
+assert.match(underdeskHtml,/core-v4\.js\?v=4/,'El escondite V4 no carga su motor');
 for(const [name,file] of Object.entries(manifest)){
  assert.ok(existsSync(path.join(root,'visual-renewal',file)),name+' falta del manifiesto');
 }
@@ -69,9 +79,9 @@ try{
   await loaded('/index.html');
   assert.equal(await page.locator('#download-offline').count(),1);
   assert.equal(await page.locator('#download-web').count(),1);
-  const release='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.11.3/';
-  assert.equal(await page.locator('#download-offline-file').getAttribute('href'),release+'Elmore-Beta-3.11.3-Juego-offline.zip');
-  assert.equal(await page.locator('#download-web-file').getAttribute('href'),release+'Elmore-Beta-3.11.3-Web.zip');
+  const release='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.12.0/';
+  assert.equal(await page.locator('#download-offline-file').getAttribute('href'),release+'Elmore-Beta-3.12.0-Juego-offline.zip');
+  assert.equal(await page.locator('#download-web-file').getAttribute('href'),release+'Elmore-Beta-3.12.0-Web.zip');
   const noScript=await browser.newPage({javaScriptEnabled:false});
   try {
    await noScript.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
@@ -99,10 +109,10 @@ try{
          contentLeft:Math.round(contentBox?.left??0),
          liLeft:Math.round(liBox.left)};
      }));
-     assert.equal(layouts.length,4,'Deben mostrarse cuatro novedades');
+     assert.equal(layouts.length,5,'Deben mostrarse cinco novedades');
      const minWidth=viewport.width>700?300:155;
      for (const item of layouts) {
-       assert.ok(/^0[1-4]$/.test(item.number??''),'Falta numeración de novedades: '+JSON.stringify(item));
+       assert.ok(/^0[1-5]$/.test(item.number??''),'Falta numeración de novedades: '+JSON.stringify(item));
        assert.ok(item.textWidth>=minWidth,'Texto de novedades comprimido a una columna: '+JSON.stringify({viewport,item}));
        assert.ok(item.contentLeft>item.liLeft+30,'El texto ocupa la columna destinada al número: '+JSON.stringify({viewport,item}));
      }
@@ -128,12 +138,12 @@ try{
    await page.locator('#case-close').click();
    assert.equal(await page.locator('#case-file').evaluate(el=>el.classList.contains('is-open')),false);
    assert.equal(await page.locator('#case-open').getAttribute('aria-expanded'),'false');
-   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.11.3"]'])
+   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.12.0"]'])
      assert.ok(await page.locator(selector).count()>0,selector+' ausente');
    const siteVersion=await page.locator('#version').innerText();
    assert.match(siteVersion,/Ocho formas de sobrevivir/i);
    const downloadText=await page.locator('#descargas').innerText();
-   assert.match(downloadText,/3.11.3/);
+   assert.match(downloadText,/3.12.0/);
    assert.match(downloadText,/expedientes/i);
   });
  await run('Expedientes de la web accesibles en movil',async()=>{
@@ -206,6 +216,64 @@ try{
     return {phase:game.phase,room:game.room,cast:game.cast.length,monitor:!!document.getElementById('desk-crt-live'),style:getComputedStyle(document.getElementById('desk-crt-live')).display};
   });
   assert.equal(result.phase,'playing');assert.equal(result.room,4);assert.equal(result.cast,5);assert.equal(result.monitor,true);assert.notEqual(result.style,'none');
+ });
+
+ await run('Brown V4: escondite cinematográfico integrado, pausa y cámara libre',async()=>{
+   await loaded('/jugar.html');
+   await page.waitForFunction(()=>{try{return eval('artReady===true')}catch{return false;}},null,{timeout:45000});
+   await page.waitForFunction(()=>window.DDTUnderDesk?.ready(),null,{timeout:45000});
+   assert.equal(await page.locator('#ddt-desk iframe').count(),1,'Falta escena bajo la mesa');
+   for(const [roll,expected] of [
+     [.02,'inspeccion'],[.60,'silencio'],[.83,'mirada'],[.99,'secreto']
+   ]){
+     const initial=await page.evaluate(roll=>{
+       showFront('turn');selectedNight=7;startShift();
+       game.cast.forEach(actor=>{actor.arrival=0;actor.nextMove=game.duration+18;});
+       const brown=game.cast[2];brown.room=0;
+       beginEncounter(brown);refresh();
+       const button=byId('brown-cover');
+       const enabled=!button.disabled&&!button.hidden;
+       const original=Math.random;
+       try{Math.random=()=>roll;button.click();}finally{Math.random=original;}
+       return {enabled,phase:game.phase,covered:brown.covered,room:game.room,
+         mode:window.DDTUnderDesk.variant()};
+     },roll);
+     assert.equal(initial.enabled,true,'Brown no permite el escondite');
+     assert.equal(initial.covered,true,'La defensa de Brown no ha empezado');
+     assert.equal(initial.mode,expected,'Variante incorrecta '+JSON.stringify(initial));
+     await page.waitForFunction(()=>window.DDTUnderDesk?.inspect()?.started,null,{timeout:15000});
+     const before=await page.evaluate(()=>game.elapsed);
+     await page.waitForTimeout(500);
+     const state=await page.evaluate(()=>{
+       const frame=byId('ddt-desk').querySelector('iframe');
+       return {elapsed:game.elapsed,playing:frame.contentWindow.DDTDeskEmbedded?.state()?.playing,
+         ready:frame.contentWindow.DDTDeskEmbedded?.state()?.ready,
+         visible:!byId('ddt-desk').hidden,gamePhase:game.phase};
+     });
+     assert.equal(state.ready,true,'Faltan recursos para Brown V4');
+     assert.equal(state.visible,true,'El escondite no ocupa la escena');
+     assert.equal(state.playing,true,'La animación de Brown no se reproduce');
+     assert.ok(Math.abs(state.elapsed-before)<.01,'El reloj/IA avanza durante la cinemática');
+     if(expected==='inspeccion'){
+       await page.evaluate(()=>byId('ddt-desk').querySelector('button').click());
+       const paused=await page.evaluate(()=>({
+         phase:game.phase,playing:byId('ddt-desk').querySelector('iframe').contentWindow.DDTDeskEmbedded.state().playing
+       }));
+       assert.equal(paused.phase,'paused');
+       assert.equal(paused.playing,false,'La escena sigue avanzando en pausa');
+       await page.evaluate(()=>byId('ddt-desk').querySelector('button').click());
+       assert.equal(await page.evaluate(()=>game.phase),'playing');
+     }
+     await page.evaluate(()=>window.DDTUnderDesk.finish());
+     const done=await page.evaluate(()=>({
+       state:game.cast[2].state,covered:game.cast[2].covered,visible:!byId('ddt-desk').hidden,
+       gamePhase:game.phase,mode:window.DDTUnderDesk.variant()
+     }));
+     assert.equal(done.state,'recover','Brown no se ha retirado');
+     assert.equal(done.covered,false,'El escondite ha dejado al jugador atrapado');
+     assert.equal(done.visible,false,'La cinemática queda superpuesta tras terminar');
+     assert.equal(done.gamePhase,'playing','No vuelve el control al jugador');
+   }
  });
  await run('Expediente cinematografico integrado en una partida real',async()=>{
    const result=await page.evaluate(()=>{
@@ -668,7 +736,7 @@ try{
   await page.locator('#download-offline').click();
   const item=await promise;
   const name=item.suggestedFilename();
-  assert.ok(name.includes('3.11.3'),name);
+  assert.ok(name.includes('3.12.0'),name);
   const target=path.join(process.cwd(),'qa-offline.zip');
   await item.saveAs(target);
   const bytes=await fs.readFile(target);
@@ -680,6 +748,9 @@ try{
   const html=await fs.readFile(path.join(extracted,'index.html'),'utf8');
   assert.match(html,/id="desk-crt-live"/);
   assert.match(html,/installDeskArchive/,'El nuevo sistema de expedientes no esta incluido en el ZIP offline');
+  assert.match(html,/underdesk-integration\.js\?v=4/,'El escondite V4 no está enlazado desde el ZIP offline');
+  assert.ok(existsSync(path.join(extracted,'underdesk','assets','brown_espalda_photoreal_v4.png')),
+    'La textura trasera de Brown V4 falta en el ZIP offline');
   assert.match(html,/url\('data:image\/webp;base64,/,'El CRT no esta incrustado en el ZIP');
   assert.doesNotMatch(html,/url\('visual-renewal\/camera-hd-0.webp'/);
   const offlinePage=await browser.newPage({viewport:{width:1366,height:768}});
@@ -703,7 +774,7 @@ try{
   await download.saveAs(target);
   execFileSync('unzip',['-t',target],{stdio:'pipe',timeout:45000});
   const listing=execFileSync('unzip',['-Z1',target],{encoding:'utf8'});
-  for(const file of ['index.html','jugar.html','visual-renewal/camera-hd-0.webp','visual-renewal/reception-desk-v2.webp'])assert.ok(listing.includes(file),file);
+  for(const file of ['index.html','jugar.html','visual-renewal/camera-hd-0.webp','visual-renewal/reception-desk-v2.webp','underdesk/scene.html','underdesk/core-v4.js','underdesk/assets/brown_espalda_photoreal_v4.png','underdesk-integration.js'])assert.ok(listing.includes(file),file);
  });
  await run('Pantalla pequena y componentes principales',async()=>{
   const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
@@ -730,7 +801,16 @@ try{
     const status=mobile.locator('#encounter-status');
     assert.match(await status.innerText(),/llaves/);
     await button.tap();
-    assert.match(await status.innerText(),/Bajo la mesa/);
+    await mobile.waitForFunction(()=>window.DDTUnderDesk?.inspect()?.started,null,{timeout:15000});
+    const below=await mobile.evaluate(()=>({
+      active:window.DDTUnderDesk.active(),
+      overlay:!document.getElementById('ddt-desk').hidden,
+      covered:game.cast[2].covered,
+      frameVisible:document.getElementById('ddt-desk').querySelector('iframe').getBoundingClientRect().width>0
+    }));
+    assert.deepEqual(below,{active:true,overlay:true,covered:true,frameVisible:true},
+      'La vista del escondite no aparece en móvil');
+    await mobile.evaluate(()=>window.DDTUnderDesk.finish());
     await mobile.waitForFunction(()=>eval('activeEncounter()==null'));
 
   }finally{await mobile.close();}
