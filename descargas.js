@@ -89,9 +89,10 @@ const versionQuery = '?v=beta-3.11.2';
 const archivePrefix = 'Elmore-Beta-3.11.2';
 
 async function loadGameFiles() {
-  const [html, manifestText] = await Promise.all([
+  const [html, manifestText, doorScript] = await Promise.all([
     responseFor('jugar.html'+versionQuery).then(response => response.text()),
-    responseFor('visual-renewal/assets.json'+versionQuery).then(response => response.text())
+    responseFor('visual-renewal/assets.json'+versionQuery).then(response => response.text()),
+    responseFor('door-cinematics.js'+versionQuery).then(response => response.text())
   ]);
   if (!html.includes('Beta 3.11.2') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
   if (!html.includes('id="desk-crt-live"')) throw new Error('La versión descargable todavía no contiene el monitor CRT.');
@@ -101,18 +102,19 @@ async function loadGameFiles() {
   const assets = await Promise.all(paths.map(async name => [
     name, new Uint8Array(await responseFor(name+versionQuery).then(response => response.arrayBuffer()))
   ]));
-  return {html, manifestText, assets};
+  return {html, manifestText, assets, doorScript};
 }
 
 async function assembleOffline() {
-  const {html, assets} = await loadGameFiles();
+  const {html, assets, doorScript} = await loadGameFiles();
   const replacements = await Promise.all(assets.map(async ([name, bytes]) => [
     name, await dataURL(bytes,fileTypes[name.split('.').at(-1)])
   ]));
   // Replace longest URLs first so CSS url('visual-renewal/camera-hd-0.webp')
   // becomes url('data:image/webp;base64,...'), never url('visual-renewal/data:...').
   const portable = replacements.sort((a,b) => b[0].length-a[0].length)
-    .reduce((page,[resource,embedded]) => page.replaceAll(resource,embedded), html);
+    .reduce((page,[resource,embedded]) => page.replaceAll(resource,embedded),
+      html.replace('<script src="door-cinematics.js?v=1"></script>', '<script>'+doorScript+'</script>'));
   const helpers = await Promise.all(offlineFiles.map(async name => [
     name, new Uint8Array(await responseFor('descargas/'+name+versionQuery).then(response => response.arrayBuffer()))
   ]));
@@ -120,12 +122,13 @@ async function assembleOffline() {
 }
 
 async function assembleWeb() {
-  const {html, manifestText, assets} = await loadGameFiles();
+  const {html, manifestText, assets, doorScript} = await loadGameFiles();
   const encoder = new TextEncoder();
   const gamePage = encoder.encode(html);
   return makeOfflineZip([
     ['index.html', gamePage],
     ['jugar.html', gamePage],
+    ['door-cinematics.js', encoder.encode(doorScript)],
     ['visual-renewal/assets.json', encoder.encode(manifestText)],
     ...assets
   ]);
