@@ -81,6 +81,34 @@ try{
   } finally {await noScript.close();}
 
  });
+ await run('Diseño legible de novedades: escritorio y móvil',async()=>{
+   for (const viewport of [{width:1366,height:768},{width:375,height:812}]) {
+     await page.setViewportSize(viewport);
+     await loaded('/index.html');
+     const layouts=await page.locator('#version .update-list li').evaluateAll(items=>items.map(li=>{
+       const marker=li.querySelector(':scope > span');
+       const content=li.querySelector(':scope > div');
+       const paragraph=content?.querySelector('p');
+       const liBox=li.getBoundingClientRect();
+       const textBox=paragraph?.getBoundingClientRect();
+       const contentBox=content?.getBoundingClientRect();
+       return {number:marker?.textContent?.trim(),tag:content?.tagName,
+         textWidth:Math.round(textBox?.width??0),
+         contentWidth:Math.round(contentBox?.width??0),
+         liWidth:Math.round(liBox.width),
+         contentLeft:Math.round(contentBox?.left??0),
+         liLeft:Math.round(liBox.left)};
+     }));
+     assert.equal(layouts.length,4,'Deben mostrarse cuatro novedades');
+     const minWidth=viewport.width>700?300:155;
+     for (const item of layouts) {
+       assert.ok(/^0[1-4]$/.test(item.number??''),'Falta numeración de novedades: '+JSON.stringify(item));
+       assert.ok(item.textWidth>=minWidth,'Texto de novedades comprimido a una columna: '+JSON.stringify({viewport,item}));
+       assert.ok(item.contentLeft>item.liLeft+30,'El texto ocupa la columna destinada al número: '+JSON.stringify({viewport,item}));
+     }
+   }
+   await page.setViewportSize({width:1366,height:768});
+ });
  await run('Novedades web y carpeta interactiva de siete objetos',async()=>{
    await loaded('/index.html');
    assert.equal(await page.locator('a[href="#expedientes"]').count()>=1,true,'Sin acceso al nuevo sector');
