@@ -1,4 +1,4 @@
-# DESPUÉS DEL TIMBRE · Beta 3.11.3
+# DESPUÉS DEL TIMBRE · Beta 3.12.0
 
 ## Una campaña que sube de dificultad
 
@@ -8,7 +8,7 @@ El primer turno dura dos minutos y medio. Puedes aprender a desviar a Gumball, v
 
 Nicole y el payaso pueden romper la puerta. Cada encuentro hace una sola tirada del 30 % si llegan a golpear la hoja cerrada. El motor se rearma a los seis segundos. La luz repele al payaso y también a Nicole cuando ha roto la hoja. Los demás actores tienen respuestas propias al timbre y a la linterna.
 
-## Roturas cinematográficas realistas — Beta 3.11.3
+## Roturas cinematográficas realistas — Beta 3.12.0
 
 **Corrección de diciembre:** eliminados el zigzag luminoso de la puerta, las marcas verticales sobre el rostro del Payaso y los recuadros decorativos que no encajaban con la perspectiva. Se conservan las texturas fotográficas, las abolladuras, el polvo y los restos metálicos.
 
@@ -21,6 +21,18 @@ La puerta metálica **ya no dibuja tres placas gigantes por encima del monitor**
 **Doble Pesadilla (Payaso + Nicole).** Si alguno rompe la puerta cuando el otro ya se encuentra próximo al acceso, se evalúa una probabilidad adicional del **8 %**, solo para decidir si aparece la secuencia especial. La tirada original de rotura del 30 % no cambia.
 
 Durante la animación se detienen el reloj, el desgaste de batería y los ataques en curso. Tras la cinemática siguen vigentes el estado de puerta rota, las defensas y el rearme de seis segundos de juego. El módulo está incluido también en los ZIP offline y web.
+
+## Escondite bajo la mesa V4 — Director Brown
+
+Al activar **Esconderse bajo la mesa** durante el encuentro de Brown, aparece una escena cinematográfica real desde debajo del escritorio, con cámara libre y perspectiva a 42 cm del suelo. La conserjería usa los materiales del prototipo aprobado: metal desgastado, patas con tornillos, sombra, ambiente y una versión posterior texturizada del animatrónico.
+
+- Control de la cabeza: ratón, **WASD**, flechas o arrastrar en pantalla táctil.
+- Cuatro variantes visuales elegidas por encuentro: **La Inspección (55 %)**, **El Silencio (25 %)**, **No mires abajo (15 %)**, **Algo bajo la mesa (5 %)**.
+- Brown mueve de forma independiente piernas, cabeza, hombros, brazos y llaves; gira y camina al retirarse en vez de deslizar una imagen.
+- Durante la animación se detienen el reloj de juego, la batería y la IA enemiga. La pausa y el sonido respetan los ajustes; al acabar se llama a la misma retirada y guardado originales.
+- Si faltan recursos, se vuelve al escondite funcional anterior sin perder la partida. Se conservan las partidas guardadas de versiones previas.
+
+La escena se carga solo cuando hace falta mediante `underdesk-integration.js`. Los recursos V4 se incluyen en el ZIP offline y en el paquete web de la Beta 3.12.0.
 
 ## Ocho encuentros rediseñados
 
@@ -45,17 +57,17 @@ Juego gratuito de terror y supervivencia de Rubén’s Team Games.
 
 ## Descargar la versión actual
 
-**[Descargas de la Beta 3.11.3 para Windows, Linux y web](https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.11.3#descargas)**
+**[Descargas de la Beta 3.12.0 para Windows, Linux y web](https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.12.0#descargas)**
 
 En la página de descargas puedes elegir:
 
-- **ZIP offline · 3.11.3:** incluye el juego completo sin conexión, todos sus gráficos y sonidos, las instrucciones y los lanzadores de Windows y Linux. Extrae el ZIP antes de abrirlo.
-- **ZIP web · 3.11.3:** incluye el juego y sus recursos para alojarlo en un servidor web.
+- **ZIP offline · 3.12.0:** incluye el juego completo sin conexión, todos sus gráficos y sonidos, las instrucciones y los lanzadores de Windows y Linux. Extrae el ZIP antes de abrirlo.
+- **ZIP web · 3.12.0:** incluye el juego y sus recursos para alojarlo en un servidor web.
 
-Los paquetes se preparan desde la versión publicada. Sus nombres incluyen `Beta-3.11.3`.
+Los paquetes se preparan desde la versión publicada. Sus nombres incluyen `Beta-3.12.0`.
 Los archivos `.exe` y `.AppImage` conservados en la raíz corresponden a ediciones anteriores.
 
-**[Jugar en el navegador](https://llamafbr.github.io/elmore-despues-del-timbre/jugar.html?v=beta-3.11.3)** · **[Probar la nueva conserjería](https://llamafbr.github.io/elmore-despues-del-timbre/conserjeria.html?v=beta-3.11.3)**
+**[Jugar en el navegador](https://llamafbr.github.io/elmore-despues-del-timbre/jugar.html?v=beta-3.12.0)** · **[Probar la nueva conserjería](https://llamafbr.github.io/elmore-despues-del-timbre/conserjeria.html?v=beta-3.12.0)**
 
 ## Novedades de la Beta 3.10.3
 
