@@ -78,6 +78,31 @@ try{
   await page.waitForTimeout(900);
   assert.match(await page.locator('#door-toggle').textContent(),/cerrada/);
  });
+ await run('Intro, menu y ajustes mediante clicks reales',async()=>{
+  await loaded('/jugar.html');
+  await page.waitForFunction(()=>{try{return eval('artReady===true')}catch{return false}},{timeout:45000});
+  await page.locator('#intro-skip').click({timeout:15000});
+  const state=await page.evaluate(()=>({mode:frontMode,intro:premiumIntroActive}));
+  assert.equal(state.mode,'menu');assert.equal(state.intro,false);
+  await page.locator('#menu-settings').click();
+  assert.equal(await page.locator('#lore-dialog').count()>0||await page.evaluate(()=>loreDialog.open),true);
+  await page.evaluate(()=>loreDialog.close());
+  await page.locator('#menu-credits').click();
+  assert.equal(await page.evaluate(()=>loreDialog.open),true);
+  await page.evaluate(()=>loreDialog.close());
+  await page.locator('#menu-new').click();
+  assert.equal(await page.evaluate(()=>loreDialog.open),true);
+  await page.evaluate(()=>loreDialog.close());
+ });
+ await run('Audio activable y desactivable con gesto',async()=>{
+  await page.locator('#sonido').click();
+  await page.waitForTimeout(350);
+  const enabled=await page.evaluate(()=>audible);
+  assert.equal(enabled,true,'La activacion de sonido no ha funcionado');
+  await page.locator('#sonido').click();
+  await page.waitForTimeout(100);
+  assert.equal(await page.evaluate(()=>audible),false);
+ });
  await run('Inicio del turno y pantalla CCTV',async()=>{
   await loaded('/jugar.html');
   await page.waitForFunction(()=>{try{return eval('artReady === true')}catch{return false}},{timeout:45000});
@@ -240,6 +265,34 @@ try{
    assert.deepEqual(fileErrors,[]);
   } finally {await offlinePage.close();}
   console.log('Offline zip size:',bytes.length);
+ });
+ await run('ZIP web contiene el motor y los fondos HD',async()=>{
+  await loaded('/index.html');
+  const promise=page.waitForEvent('download',{timeout:120000});
+  await page.locator('#download-web').click();
+  const download=await promise;
+  const target=path.join(process.cwd(),'qa-web.zip');
+  await download.saveAs(target);
+  execFileSync('unzip',['-t',target],{stdio:'pipe',timeout:45000});
+  const listing=execFileSync('unzip',['-Z1',target],{encoding:'utf8'});
+  for(const file of ['index.html','jugar.html','visual-renewal/camera-hd-0.webp','visual-renewal/reception-desk-v2.webp'])assert.ok(listing.includes(file),file);
+ });
+ await run('Pantalla pequena y componentes principales',async()=>{
+  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  mobile.on('pageerror',e=>errors.push('mobile: '+e.message));
+  try{
+    await mobile.goto(base+'/jugar.html',{waitUntil:'domcontentloaded'});
+    await mobile.waitForFunction(()=>{try{return eval('artReady===true')}catch{return false}},{timeout:45000});
+    const result=await mobile.evaluate(()=>{
+      showFront('turn');selectedNight=1;startShift();
+      const stage=document.getElementById('hud-stage').getBoundingClientRect();
+      const crt=document.getElementById('desk-crt-live').getBoundingClientRect();
+      return {viewport:innerWidth,stage:stage.width,crt:crt.width,phase:game.phase,visible:crt.width>0&&crt.height>0};
+    });
+    console.log('Mobile:',JSON.stringify(result));
+    assert.equal(result.phase,'playing');assert.equal(result.visible,true);
+    assert.ok(result.stage<=result.viewport+1,'La escena invade el ancho movil');
+  }finally{await mobile.close();}
  });
  assert.deepEqual(absent.size===1&&absent.has('/favicon.ico')?[]:[...absent].filter(x=>x!=='/favicon.ico'),[], 'Recursos 404');
  assert.deepEqual(errors,[],'Errores de JavaScript en consola: '+errors.join('; '));
