@@ -34,7 +34,7 @@ jobs:
       - name: Validar versión
         run: |
           [[ "$ELMORE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          rg --fixed-strings "const archivePrefix = 'Elmore-Beta-$ELMORE_VERSION';" descargas.js
+          grep -Fq "const archivePrefix = 'Elmore-Beta-$ELMORE_VERSION';" descargas.js
       - name: Construir y comprobar los ZIP en Chromium
         run: |
           npm install --no-save --ignore-scripts playwright-core@1.58.2
