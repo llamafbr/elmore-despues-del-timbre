@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img"><defs>
+<linearGradient id="wood" x1="0" x2="1" y2="1"><stop stop-color="#251510"/><stop offset=".48" stop-color="#3b241b"/><stop offset="1" stop-color="#100c0b"/></linearGradient>
+<linearGradient id="paper" x1="0" x2=".8" y2="1"><stop stop-color="#f0ddba"/><stop offset=".48" stop-color="#dcc59f"/><stop offset="1" stop-color="#bca17c"/></linearGradient>
+<linearGradient id="dark" x1="0" x2="1" y2="1"><stop stop-color="#222b2c"/><stop offset="1" stop-color="#070b0b"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#db7150" stop-opacity=".85"/><stop offset="1" stop-color="#58150c" stop-opacity="0"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="12" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".10"/></feComponentTransfer></filter>
+<filter id="shadow"><feDropShadow dx="7" dy="13" stdDeviation="13" flood-opacity=".5"/></filter>
+<pattern id="crt" height="7" width="7" patternUnits="userSpaceOnUse"><rect width="7" height="3" fill="#060809" opacity=".32"/></pattern>
+</defs><rect width="960" height="640" fill="url(#wood)"/>
+<rect x="88" y="80" width="783" height="460" fill="#30271e" stroke="#84705c" stroke-width="12"/>
+<rect x="159" y="132" width="638" height="356" fill="#181b1a" stroke="#6d5e4d" stroke-width="10"/>
+<rect x="201" y="165" width="557" height="231" fill="#8b7458" stroke="#2b2421" stroke-width="6"/>
+<rect x="226" y="189" width="509" height="178" fill="#d6ba91" stroke="#9c7951" stroke-width="3"/>
+<text x="258" y="235" fill="#4b3929" font-family="Georgia,serif" font-size="28" >RECEPCIÓN · 1998</text>
+<text x="258" y="279" fill="#4b3929" font-family="Georgia,serif" font-size="25" >MENSAJE / TURNO 01</text>
+<circle cx="359" cy="323" r="29" fill="#25231f" stroke="#846a4a" stroke-width="5"/>
+<circle cx="597" cy="323" r="29" fill="#25231f" stroke="#846a4a" stroke-width="5"/>
+<path d="M388 323 Q480 287 568 323" fill="none" stroke="#6b503d" stroke-width="7"/>
+<rect x="234" y="409" width="451" height="40" fill="#281b15" stroke="none" stroke-width="1"/>
+<rect x="275" y="418" width="60" height="24" fill="#665442" stroke="none" stroke-width="1"/><rect x="363" y="418" width="60" height="24" fill="#665442" stroke="none" stroke-width="1"/><rect x="451" y="418" width="60" height="24" fill="#665442" stroke="none" stroke-width="1"/><rect x="539" y="418" width="60" height="24" fill="#665442" stroke="none" stroke-width="1"/><rect x="627" y="418" width="60" height="24" fill="#8b332c" stroke="none" stroke-width="1"/>
+<text x="163" y="578" fill="#dcad88" font-family="Georgia,serif" font-size="24" >ROSA · INSTRUCCIONES DE BIENVENIDA</text>
+<rect width="960" height="640" filter="url(#grain)" opacity=".34" pointer-events="none"/></svg>
