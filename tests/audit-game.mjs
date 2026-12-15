@@ -690,6 +690,8 @@ try{
  });
  await run('Recuerdos obligatorios: reloj, televisión vintage y siete mecánicas jugables',async()=>{
   await loaded('/jugar.html');
+  await page.waitForTimeout(900); // Puede reabrirse una cinta pendiente creada por pruebas anteriores.
+  await page.evaluate(()=>{window.DDTNightFinale?.close();try{localStorage.removeItem(slotKey('ddt-pending-memory-v315'));}catch(_){}});
   const check=await page.evaluate(()=>{
     const result=[];
     for(let n=1;n<=7;n++){
