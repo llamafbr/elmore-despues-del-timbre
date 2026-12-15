@@ -28,7 +28,7 @@
    const settings={mode:session.mode,sound:typeof audible==='boolean'?audible:true,
      lowEffects:Boolean(document.documentElement.dataset.lowEffects==='true'||reducedMotion)};
    session.started=true;
-   try{iframe.contentWindow.DDTDeskEmbedded?.start(settings)||send('start',settings);}
+   try{if(iframe.contentWindow.DDTDeskEmbedded?.start)iframe.contentWindow.DDTDeskEmbedded.start(settings);else send('start',settings);}
    catch{send('start',settings);}
    iframe.focus({preventScroll:true});clearTimeout(limit);limit=null;
  }
