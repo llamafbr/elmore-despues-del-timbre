@@ -51,7 +51,7 @@
 .case-photo-watermark{position:absolute;right:11px;top:11px;color:#dbb98b78;font:700 2rem/1 var(--display);pointer-events:none}
 .case-summary-note{display:flex;flex-direction:column;justify-content:start;padding:15px 17px 18px;background:linear-gradient(160deg,#d9c49b,#bda278);color:#3c2920;transform:rotate(1.2deg);box-shadow:2px 8px 13px #0006;clip-path:polygon(0 0,100% 0,100% 96%,96% 100%,0 100%)}
 .case-summary-note>span,.case-panel-label{display:block;margin-bottom:11px;padding-bottom:8px;border-bottom:1px solid currentColor;font:700 .65rem/1.2 var(--mono);letter-spacing:.04em}
-.case-summary-note p{color:#33251b;font:500 clamp(.87rem,1.15vw,.98rem)/1.65 var(--sans)}
+.case-summary-note p{color:#33251b;font:500 clamp(.87rem,1.15vw,.98rem)/1.65 var(--body)}
 .case-paper-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px;margin-top:20px}
 .case-clue-sheet,.case-link-sheet{min-height:126px;padding:12px 14px;border:1px solid #59412c;background:#211910;color:#bda481}
 .case-panel-label{margin-bottom:10px;padding-bottom:6px;border-color:#68533b;color:#d4ad7e}
