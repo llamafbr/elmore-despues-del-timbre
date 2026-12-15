@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img"><defs>
+<linearGradient id="wood" x1="0" x2="1" y2="1"><stop stop-color="#251510"/><stop offset=".48" stop-color="#3b241b"/><stop offset="1" stop-color="#100c0b"/></linearGradient>
+<linearGradient id="paper" x1="0" x2=".8" y2="1"><stop stop-color="#f0ddba"/><stop offset=".48" stop-color="#dcc59f"/><stop offset="1" stop-color="#bca17c"/></linearGradient>
+<linearGradient id="dark" x1="0" x2="1" y2="1"><stop stop-color="#222b2c"/><stop offset="1" stop-color="#070b0b"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#db7150" stop-opacity=".85"/><stop offset="1" stop-color="#58150c" stop-opacity="0"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="12" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".10"/></feComponentTransfer></filter>
+<filter id="shadow"><feDropShadow dx="7" dy="13" stdDeviation="13" flood-opacity=".5"/></filter>
+<pattern id="crt" height="7" width="7" patternUnits="userSpaceOnUse"><rect width="7" height="3" fill="#060809" opacity=".32"/></pattern>
+</defs><rect width="960" height="640" fill="url(#wood)"/>
+<rect x="67" y="50" width="826" height="539" fill="#17140f" stroke="#6c3e30" stroke-width="8"/>
+<circle cx="482" cy="302" r="241" fill="#725b3c" stroke="#241b18" stroke-width="25"/>
+<circle cx="482" cy="302" r="217" fill="#d5bb8c" stroke="#a58a61" stroke-width="4"/>
+<line x1="482" y1="140" x2="482" y2="114" stroke="#4e3729" stroke-width="9"/><line x1="563" y1="161.70388458692094" x2="576" y2="139.1872240885255" stroke="#4e3729" stroke-width="9"/><line x1="622.2961154130791" y1="221" x2="644.8127759114744" y2="208" stroke="#4e3729" stroke-width="9"/><line x1="644" y1="302" x2="670" y2="302" stroke="#4e3729" stroke-width="9"/><line x1="622.2961154130791" y1="382.99999999999994" x2="644.8127759114745" y2="395.99999999999994" stroke="#4e3729" stroke-width="9"/><line x1="563" y1="442.29611541307906" x2="576" y2="464.8127759114745" stroke="#4e3729" stroke-width="9"/><line x1="482" y1="464" x2="482" y2="490" stroke="#4e3729" stroke-width="9"/><line x1="401" y1="442.29611541307906" x2="388" y2="464.81277591147443" stroke="#4e3729" stroke-width="9"/><line x1="341.703884586921" y1="383.00000000000006" x2="319.18722408852557" y2="396.0000000000001" stroke="#4e3729" stroke-width="9"/><line x1="320" y1="302.00000000000006" x2="294" y2="302.00000000000006" stroke="#4e3729" stroke-width="9"/><line x1="341.70388458692094" y1="221" x2="319.18722408852557" y2="208" stroke="#4e3729" stroke-width="9"/><line x1="400.99999999999994" y1="161.703884586921" x2="387.9999999999999" y2="139.1872240885256" stroke="#4e3729" stroke-width="9"/>
+<line x1="482" y1="302" x2="482" y2="171" stroke="#34261d" stroke-width="12" transform="rotate(113.5 482 302)" stroke-linecap="round"/>
+<line x1="482" y1="302" x2="482" y2="132" stroke="#48301f" stroke-width="7" transform="rotate(282 482 302)" stroke-linecap="round"/>
+<circle cx="482" cy="302" r="14" fill="#7f3128" stroke="none" stroke-width="1"/>
+<rect x="375" y="465" width="214" height="77" fill="#1c130e" stroke="#725f4a" stroke-width="5"/>
+<text x="398" y="516" fill="#d9b795" font-family="Georgia,serif" font-size="49" font-family="monospace">15:47</text>
+<text x="90" y="602" fill="#d6a387" font-family="Georgia,serif" font-size="25" >EL REGISTRO DICE 06:00</text>
+<rect width="960" height="640" filter="url(#grain)" opacity=".34" pointer-events="none"/></svg>
