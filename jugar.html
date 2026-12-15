@@ -939,6 +939,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
 :root[data-low-effects=true] #shift-area .desk-crt-live::before {animation:none}
 @media (prefers-reduced-motion: reduce) {#shift-area .desk-crt-live::before {animation:none!important}}
 </style>
+<link rel="stylesheet" href="contrato-historia.css?v=1">
 </head>
 <body>
 <section id="ddt-intro" class="premium" aria-label="Introducción cinematográfica" role="dialog" aria-modal="true">
@@ -1369,7 +1370,7 @@ const sceneKey='rubens-team-games.elmore.scene.v1';
 
 function readScene(id) {
   const item=getStored(slotKey(sceneKey,id),null);
-  if(!item || !['intro','outro','ending'].includes(item.kind) ||
+  if(!item || !['contract','welcome','intro','outro','ending'].includes(item.kind) ||
      !Number.isInteger(item.night) || item.night<1 || item.night>7 ||
      !Number.isInteger(item.index) || item.index<0) return null;
   if(item.kind==='ending' && !Object.hasOwn(endings,item.id)) return null;
@@ -1384,7 +1385,7 @@ function resumeScene(scene) {
   const {kind,night,id,index}=scene;
   selectedNight=night;
   showFront('turn');
-  if(kind==='intro') {
+  if(kind==='contract' || kind==='welcome' || kind==='intro') {
     beginChapter(index);
     return;
   }
@@ -2228,7 +2229,9 @@ const nightScripts = {
     ],call:['Darwin · canal de retorno','A Gumball le cuesta parar. Cada vez que el timbre lo llama, piensa que todavía me está buscando. Si recuerdas nuestros nombres, pronúncialos de uno en uno.']}
 };
 
+const welcomeTranscript = "Buenas noches, soy Rosa, de recepción. Bienvenido al Instituto de Elmore. Te han asignado siete turnos, de medianoche a las seis. Desde conserjería puedes revisar las cámaras del pasillo, las aulas, el gimnasio y la escalera. La puerta sirve para frenar a quien se acerque; usa la linterna para reconocer movimientos y reinicia el circuito si pierdes señal. El timbre instalado en las cámaras puede desviar un ruido hacia otra sala. Cuando termine cada turno, revisa el parte y conserva las anotaciones. Una cosa más: si encuentras papeles del vigilante anterior, no los tires. Buenas noches.";
 const dossiers = {
+  welcome_audio:{type:'Grabación',title:'Recepción · Bienvenida al puesto',room:'office',speaker:'Rosa · Recepción',body:welcomeTranscript},
   photo:{type:'Fotografía',title:'El negativo de septiembre',room:'classroom',
     body:'17/09/1998. Hay veintiocho firmas en el reverso y veinticinco rostros en el negativo. Tres niños dejaron la forma de sus hombros en la luz. El símbolo de tres cuadros marca esos huecos.'},
   roll:{type:'Expediente',title:'Lista de los ausentes',room:'hall',
@@ -2381,7 +2384,10 @@ function restoreStory() {
     found:entries('found',Object.keys(dossiers)),heard:entries('heard',[1,2,3,4,5,6,7]),
     visits:entries('visits',[1,2,3,4,5,6,7]),ends:entries('ends',Object.keys(endings)),
     openings:Math.min(999,Math.max(0,Number(state?.openings)||0)),
-    decisions:state?.decisions && typeof state.decisions === 'object' && !Array.isArray(state.decisions) ? state.decisions : {}
+    decisions:state?.decisions && typeof state.decisions === 'object' && !Array.isArray(state.decisions) ? state.decisions : {},
+    contract:state?.contract?.signed && typeof state.contract.name==='string' ? {
+      signed:true,name:state.contract.name.slice(0,40),welcomed:Boolean(state.contract.welcomed)
+    } : null
   };
 }
 
@@ -2465,7 +2471,29 @@ function speakLine(text,profile=0) {
   return true;
 }
 
+
+/* Mensaje de voz introductorio: sintetizador de voz de sistema, sin servicio remoto.
+   El texto siempre está disponible como transcripción si falta una voz española. */
+function playWelcomeVoice(text=welcomeTranscript) {
+  stopVoice();
+  if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return false;
+  try {
+    const utterance=new SpeechSynthesisUtterance(text);
+    const voices=speechSynthesis.getVoices();
+    const spanish=voices.find(voice=>voice.lang.toLowerCase().startsWith('es'));
+    if(spanish) utterance.voice=spanish;
+    utterance.lang=spanish?.lang || 'es-ES';
+    utterance.rate=.89;utterance.pitch=.96;utterance.volume=.83;
+    currentVoice=utterance;
+    utterance.onend=()=>{if(currentVoice===utterance)currentVoice=undefined};
+    utterance.onerror=()=>{if(currentVoice===utterance)currentVoice=undefined};
+    speechSynthesis.speak(utterance);
+    return true;
+  }catch{return false;}
+}
+
 function playRadio(track,text,profile=0,offset=0) {
+  if(track==='welcome_audio') return playWelcomeVoice(text);
   stopVoice();
   if(!audible || !audio) return false;
   const clip=radioTracks[track];
@@ -2583,11 +2611,174 @@ function campaignPicker(mode) {
   }
 }
 
+
+/* Primer acto: contrato interactivo -> bienvenida de Rosa -> primer turno.
+   En ranuras antiguas con progreso no se solicita un contrato retroactivo. */
+function needsFirstContract(){
+  return !progress[1] && !checkpoint && !story.visits.includes(1) && !story.contract?.signed;
+}
+function needsFirstWelcome(){
+  return !progress[1] && !checkpoint && !story.visits.includes(1) &&
+    Boolean(story.contract?.signed) && !story.contract.welcomed;
+}
+function showEmploymentContract(){
+  saveScene({kind:'contract',night:1,index:0});
+  openLore('contract','Instituto Elmore · Contratación');
+  const sheet=loreElement('section','','contract-sheet');
+  sheet.setAttribute('aria-label','Contrato de vigilancia temporal del Instituto Elmore');
+  const top=loreElement('div','','contract-topline');
+  const school=loreElement('div','INSTITUTO DE ELMORE','contract-school');
+  school.append(loreElement('small','ADMINISTRACIÓN · CONSERJERÍA Y VIGILANCIA'));
+  const id=loreElement('div','FORMULARIO EV-07 / 1998','contract-id');
+  id.append(loreElement('small','17 OCT 1998 · COPIA DEL EMPLEADO'));
+  top.append(school,id);
+  const title=loreElement('h2','Contrato de vigilancia nocturna');
+  const lead=loreElement('p','Documento interno de sustitución · Acuerdo temporal por siete turnos','contract-lead');
+  const terms=loreElement('div','','contract-terms');
+  for(const [label,value] of [
+    ['PUESTO','Vigilante de seguridad nocturno'],['HORARIO','00:00 – 06:00 · Siete noches'],
+    ['CENTRO','Instituto de Elmore'],['REMUNERACIÓN','Tarifa doble · Prima al cierre'],
+    ['RESPONSABLE','Dirección del centro'],['ANTERIOR EMPLEADO','Baja voluntaria · Firma █████']
+  ]){
+    const row=loreElement('div','','contract-term');
+    row.append(loreElement('small',label),loreElement('strong',value));terms.append(row);
+  }
+  const conditions=loreElement('ol','','contract-conditions');
+  for(const line of [
+    'Supervisar cámaras y accesos desde la conserjería sin abandonar el puesto durante el turno.',
+    'Registrar averías de señal, anomalías y cualquier material hallado en las instalaciones.',
+    'Conservar los registros de cada turno y entregar la documentación final al acabar la séptima noche.',
+    'No acceder al anexo clausurado salvo autorización expresa de Dirección.'
+  ])conditions.append(loreElement('li',line));
+  const fine=loreElement('p','CLÁUSULA 07 — La firma del parte de salida será requerida al finalizar la última guardia. La dirección se reserva la revisión de las grabaciones.','contract-fineprint');
+  const bottom=loreElement('div','','contract-bottom');
+  const signature=loreElement('div','','contract-signature');
+  const nameLabel=loreElement('label','Firma del nuevo vigilante');
+  const input=loreElement('input');
+  const inputId='contract-name-'+slotState.active;
+  input.id=inputId;nameLabel.htmlFor=inputId;
+  input.type='text';input.name='contract-signature';input.placeholder='Escribe tu nombre o alias';
+  input.autocomplete='off';input.spellcheck=false;input.maxLength=40;
+  input.setAttribute('aria-label','Firma del nuevo vigilante');
+  signature.append(nameLabel,input);
+  const director=loreElement('div','Director Brown','contract-director');
+  director.append(loreElement('small','FIRMA Y SELLO DE LA DIRECCIÓN'));
+  bottom.append(signature,director);
+  const accept=loreElement('label','','contract-accept');
+  const checkbox=loreElement('input');
+  checkbox.type='checkbox';
+  accept.append(checkbox,loreElement('span','He leído las condiciones de la sustitución y acepto el turno de vigilancia.'));
+  const stamp=loreElement('div','CONTRATADO · EV-07','contract-stamp');
+  stamp.setAttribute('aria-hidden','true');
+  sheet.append(top,title,lead,terms,conditions,fine,bottom,accept,stamp);
+  const actions=loreElement('div','','contract-actions');
+  const status=loreElement('p','Escribe una firma y acepta las condiciones para iniciar la campaña.','contract-help');
+  status.setAttribute('role','status');
+  const sign=loreButton('Firmar y comenzar',()=>{
+    const full=input.value.trim().replace(/\s+/g,' ');
+    if(full.length<2 || full.length>40 || !checkbox.checked)return;
+    const former=story.contract;
+    story.contract={signed:true,name:full,welcomed:false};
+    if(!setStored(slotKey(storyKey),story)){
+      story.contract=former;
+      status.textContent='No se ha podido guardar el contrato. Comprueba el almacenamiento del navegador.';
+      return;
+    }
+    found('offer','welcome_audio');
+    sheet.classList.add('is-signed');
+    cue('page');
+    status.textContent='Contrato firmado y archivado. Recepción ha dejado un mensaje para ti.';
+    sign.disabled=true;
+    input.disabled=true;checkbox.disabled=true;
+    setTimeout(()=>{
+      if(loreDialog.open && modalMode==='contract')showFirstWelcome();
+    },560);
+  },'primary');
+  sign.disabled=true;
+  const sync=()=>{
+    const name=input.value.trim().replace(/\s+/g,' ');
+    sign.disabled=!(checkbox.checked&&name.length>=2&&name.length<=40);
+  };
+  input.addEventListener('input',sync);checkbox.addEventListener('change',sync);
+  actions.append(sign,loreButton('Volver al menú',()=>{
+    loreDialog.close();showFront('menu');
+  }),status);
+  loreContent.append(sheet,actions);
+  input.focus({preventScroll:true});
+}
+function showFirstWelcome(){
+  saveScene({kind:'welcome',night:1,index:0});
+  found('welcome_audio');
+  stopVoice();
+  openLore('welcome','MENSAJE DE RECEPCIÓN · 00:00');
+  const tape=loreElement('section','','welcome-tape');
+  const header=loreElement('div','','welcome-head');
+  header.append(loreElement('span','ELMORE SCHOOL · CONTESTADOR DE CONSERJERÍA','welcome-tag'),
+    loreElement('span','● REC / 01','welcome-rec'));
+  const headline=loreElement('h2','Primera noche. Bienvenido.');
+  const wave=loreElement('div','','welcome-soundwave');
+  wave.setAttribute('aria-hidden','true');
+  for(let i=0;i<34;i++){
+    const bar=loreElement('i');
+    bar.style.setProperty('--height',(7+(i*17%27))+'px');
+    bar.style.setProperty('--bar',String(i));
+    wave.append(bar);
+  }
+  const transcript=loreElement('p',welcomeTranscript,'welcome-transcript');
+  const tip=loreElement('p','Rosa · Recepción · Grabación 01. Este mensaje quedará en el Archivo Elmore y podrás volver a escucharlo.','welcome-tip');
+  const controls=loreElement('div','','welcome-controls');
+  const status=loreElement('p','','welcome-status');
+  status.setAttribute('role','status');
+  let voiceWatch=0;
+  const speak=async()=>{
+    if(!audible){
+      const on=await setSound(true);
+      if(!on)status.textContent='No se pudo activar el audio. Puedes leer el mensaje transcrito.';
+    }
+    if(!loreDialog.open || modalMode!=='welcome')return;
+    if(playWelcomeVoice()){
+      tape.classList.add('is-speaking');
+      status.textContent='Mensaje de Rosa en reproducción · Voz del sistema';
+      voiceWatch++;
+      const version=voiceWatch;
+      const check=()=>{
+        if(version!==voiceWatch||!tape.isConnected)return;
+        if(!currentVoice){
+          tape.classList.remove('is-speaking');
+          status.textContent='Mensaje finalizado. Ya puedes entrar al primer turno.';
+        }else setTimeout(check,900);
+      };
+      setTimeout(check,900);
+    }else{
+      status.textContent='Este navegador no dispone de voz sintetizada. El mensaje permanece transcrito.';
+    }
+  };
+  const play=loreButton('Escuchar el mensaje',()=>{void speak()},'primary');
+  const next=loreButton('Entrar en conserjería',()=>{
+    stopVoice();
+    story.contract.welcomed=true;
+    persistStory();
+    clearScene();
+    loreDialog.close();
+    beginChapter();
+  });
+  const back=loreButton('Volver al menú',()=>{
+    stopVoice();loreDialog.close();showFront('menu');
+  });
+  controls.append(play,next,back);
+  tape.append(header,headline,wave,transcript,tip,controls,status);
+  loreContent.append(tape);
+  play.focus({preventScroll:true});
+  if(audible)void speak();
+  else status.textContent='Pulsa «Escuchar el mensaje» para activar la voz, o lee la transcripción.';
+}
 function beginChapter(index=0) {
-  if(!artReady) return;
+  if(!artReady)return;
   const number=selectedNight;
-  if(number===1) found('offer');
-  if(story.visits.includes(number) || game.phase==='paused') { startShift(); return; }
+  if(number===1 && needsFirstContract()){showEmploymentContract();return;}
+  if(number===1 && needsFirstWelcome()){showFirstWelcome();return;}
+  if(number===1)found('offer');
+  if(story.visits.includes(number) || game.phase==='paused'){startShift();return;}
   playFilm('Noche 0'+number+' · '+nights[number].title,nights[number].scene,()=>{
     story.visits.push(number);
     persistStory();
