@@ -108,9 +108,10 @@ async function assembleOffline() {
   const replacements = await Promise.all(assets.map(async ([name, bytes]) => [
     name, await dataURL(bytes,fileTypes[name.split('.').at(-1)])
   ]));
-  // Embed references in JavaScript strings, HTML attributes AND CSS url('...').
-  // Replacing raw asset paths avoids leaving the CRT background unbundled offline.
-  const portable = replacements.reduce((page,[resource,embedded]) => page.replaceAll(resource,embedded), html);
+  // Replace longest URLs first so CSS url('visual-renewal/camera-hd-0.webp')
+  // becomes url('data:image/webp;base64,...'), never url('visual-renewal/data:...').
+  const portable = replacements.sort((a,b) => b[0].length-a[0].length)
+    .reduce((page,[resource,embedded]) => page.replaceAll(resource,embedded), html);
   const helpers = await Promise.all(offlineFiles.map(async name => [
     name, new Uint8Array(await responseFor('descargas/'+name+versionQuery).then(response => response.arrayBuffer()))
   ]));
