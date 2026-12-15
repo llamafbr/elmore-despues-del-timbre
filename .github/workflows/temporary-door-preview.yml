@@ -1,0 +1,18 @@
+name: Validar previsualización de rotura
+on:
+  push:
+    branches:
+      - feature/cinematica-puerta-realista
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinematic-preview-source
+          path: door-cinematics.js
+          retention-days: 1
