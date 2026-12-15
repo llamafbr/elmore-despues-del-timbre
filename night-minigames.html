@@ -37,7 +37,39 @@ function clock(){const p=panel();p.append(el('h3','','EL RELOJ DEL DIRECTOR'));l
 function radio(){const p=panel();p.append(el('h3','','FRECUENCIA DESCONOCIDA'));let found=new Set();const freq=el('div','pulse','87.0 MHz');p.append(freq);const input=el('input','tuner');input.type='range';input.min=870;input.max=1080;input.step=1;input.value=870;p.append(input);const msg=status(p,'Señales ocultas en 91.3 · 98.6 · 105.2 MHz (±0.1)');const spectrum=el('canvas');spectrum.width=500;spectrum.height=100;spectrum.style.maxWidth='100%';p.append(spectrum);const ctx=spectrum.getContext('2d');function paint(){const v=+input.value/10;freq.textContent=v.toFixed(1)+' MHz';ctx.fillStyle='#101b21';ctx.fillRect(0,0,500,100);for(let i=0;i<75;i++){let height=8+Math.random()*65+([91.3,98.6,105.2].some(f=>Math.abs(v-f)<.35)?17:0);ctx.fillStyle='#6bd0b5';ctx.fillRect(i*7,90-height,4,height)}for(let f of [91.3,98.6,105.2]){if(found.has(f)){ctx.fillStyle='#e9bf6e';ctx.fillRect((f-87)/21*500-3,0,6,100)}}}input.addEventListener('input',paint);action(p,'DESCIFRAR SEÑAL',()=>{const v=+input.value/10,match=[91.3,98.6,105.2].find(f=>Math.abs(f-v)<=.11);if(match){found.add(match);msg.textContent='SEÑAL '+found.size+'/3 RECUPERADA';if(found.size===3)success('Las tres voces dicen la misma frase, con segundos de diferencia: «No abras la puerta después del timbre».')}else msg.textContent='Solo ruido blanco. Ajusta con precisión.'},'primary');paint();}
 function memory(){const p=panel();p.append(el('h3','','REBOBINADO · CINTA 05'));const statusNode=status(p,'Pulsa REPRODUCIR SECUENCIA');const symbols=el('div','symbols');p.append(symbols);const colors=['▲','■','●','◆'];let round=1,seq=[2,0,3],at=0,busy=false,timers=[];const buttons=colors.map((sym,i)=>{const b=action(symbols,sym,()=>choose(i));return b});function clear(){timers.forEach(clearTimeout);timers=[]}cleanup=clear;function replay(){busy=true;at=0;statusNode.textContent='OBSERVA LA SECUENCIA · RONDA '+round;seq.forEach((v,i)=>{timers.push(setTimeout(()=>buttons[v].classList.add('lit'),i*700+250));timers.push(setTimeout(()=>buttons[v].classList.remove('lit'),i*700+700))});timers.push(setTimeout(()=>{busy=false;statusNode.textContent='TU TURNO: '+seq.length+' SÍMBOLOS'},seq.length*700+300))}function choose(i){if(busy)return;buttons[i].classList.add('lit');timers.push(setTimeout(()=>buttons[i].classList.remove('lit'),200));if(seq[at]!==i){at=0;statusNode.textContent='SECUENCIA INCORRECTA. VUELVE A ESCUCHAR.';return}at++;if(at===seq.length){busy=true;if(round===3){success('La cinta revela una risa familiar entre dos silencios imposibles. No es una grabación de aquella noche.')}else{round++;seq.push([1,3][round-2]);statusNode.textContent='RONDA COMPLETADA · REPRODUCE LA SIGUIENTE'}}else statusNode.textContent='CORRECTO · '+at+'/'+seq.length}button('▶ REPRODUCIR',replay,'primary');}
 function documentPuzzle(){const p=panel();p.append(el('h3','','REGISTRO DE ASISTENCIA'));const paper=el('div','letter');paper.innerHTML='<b>INSTITUTO DE ELMORE · ARCHIVO 1998</b><br>Alumnos bajo observación: <span class="redacted">NOMBRES</span><br><br>1. El primer nombre empieza por <b>A</b>.<br>2. El segundo termina en <b>-win</b>.<br>3. El tercero es el apellido del <b>director</b>.<br><br><i>Firmado: administración / copia 03</i>';p.append(paper);let selected=new Set();const choices=['Anais','Darwin','Brown','Nicole','Gumball','Larry'];const names=el('div','names');p.append(names);for(let n of choices){const b=action(names,n,()=>{if(selected.has(n)){selected.delete(n);b.classList.remove('selected')}else if(selected.size<3){selected.add(n);b.classList.add('selected')}status(p,'Seleccionados: '+selected.size+'/3')},'choice');}action(p,'RESTAURAR DOCUMENTO',()=>{if(selected.size===3&&['Anais','Darwin','Brown'].every(n=>selected.has(n)))success('La lista de ausentes no coincide con la lista de supervivientes. La firma de dirección aparece sobre ambas.');else status(p,'Los nombres no coinciden con las pistas del parte.')},'primary');}
-function route(){const p=panel();p.append(el('h3','','LOS PASILLOS IMPOSIBLES'));p.append(el('p','','Rota cada baldosa hasta crear un camino continuo desde la entrada verde hasta la salida roja.'));const tiles=[1,0,2,0,2,1,1,2,1,1,2,0,0,2,2,1];const board=el('div','grid-puzzle');p.append(board);const chars=['─','│','┌','┐'];function paint(){board.innerHTML='';tiles.forEach((n,i)=>{const b=el('button','cell'+(i===0?' you':i===15?' exit':''),chars[n]);b.title='Rotar tramo';b.addEventListener('click',()=>{tiles[i]=(tiles[i]+1)%4;paint()});board.append(b)})}paint();action(p,'COMPROBAR SALIDA',()=>{const target=[1,1,0,0,2,2,1,1,0,0,2,2,1,1,0,0];if(tiles.every((n,i)=>n===target[i]))success('El plano revela una octava puerta. Nunca estuvo en el edificio… hasta esta noche.');else status(p,'Todavía hay corredores que no conectan. Sigue girando.')},'primary');action(p,'MOSTRAR PISTA',()=>status(p,'Alinea los tramos según la secuencia: │ │ ─ ─ / ┌ ┌ │ │ / ─ ─ ┌ ┌ / │ │ ─ ─'));}
+function route(){
+ const p=panel();p.append(el('h3','','LOS PASILLOS IMPOSIBLES'));p.append(el('p','','Gira los corredores y crea una ruta real desde el acceso verde hasta la puerta roja. Las conexiones deben coincidir.'));
+ const board=el('div','grid-puzzle');p.append(board);
+ // Conexiones NESO: 1 norte, 2 este, 4 sur, 8 oeste.
+ const tiles=[5,3,12,10,6,9,10,3,5,12,3,9,10,5,6,12];
+ const pieces=['straight','corner','corner','straight','corner','corner','straight','corner','straight','corner','corner','corner','straight','straight','corner','corner'];
+ const base=pieces.map(t=>t==='straight'?10:3);
+ const rotation=[1,0,1,1,2,1,0,2,0,1,1,0,1,0,1,2];
+ const rotateMask=m=>((m<<1)&15)|((m>>3)&1);
+ function edges(i){let m=base[i];for(let j=0;j<rotation[i];j++)m=rotateMask(m);return m;}
+ function symbol(m){return ({5:'│',10:'─',3:'└',6:'┌',12:'┐',9:'┘'})[m]||'·';}
+ function reachable(){
+  const q=[0],seen=new Set([0]);if(!(edges(0)&8))return false;
+  while(q.length){const i=q.shift(),m=edges(i),x=i%4,y=Math.floor(i/4);
+   if(i===15 && (m&2))return true;
+   for(const [bit,dx,dy,other] of [[1,0,-1,4],[2,1,0,8],[4,0,1,1],[8,-1,0,2]]){
+    const nx=x+dx,ny=y+dy;if(!(m&bit)||nx<0||nx>3||ny<0||ny>3)continue;
+    const j=ny*4+nx;if(!seen.has(j)&&(edges(j)&other)){q.push(j);seen.add(j);}
+   }
+  }return false;
+ }
+ function paint(){
+ board.replaceChildren();
+ rotation.forEach((v,i)=>{const b=el('button','cell'+(i===0?' you':i===15?' exit':''),symbol(edges(i)));
+  b.setAttribute('aria-label','Girar corredor '+(i+1));b.title='Girar corredor '+(i+1);
+  b.addEventListener('click',()=>{rotation[i]=(rotation[i]+1)%4;paint();status(p,reachable()?'¡Señal de salida detectada! Comprueba el recorrido.':'Los corredores siguen cambiando.')});
+  board.append(b);
+ });
+ }
+ paint();
+ action(p,'COMPROBAR SALIDA',()=>{if(reachable())success('El plano revela una octava puerta. Nunca estuvo en el edificio… hasta esta noche.');else status(p,'No existe una ruta conectada desde la entrada verde hasta la salida roja.')},'primary');
+ action(p,'PISTA',()=>status(p,'La entrada necesita una apertura a la izquierda; la salida, a la derecha. Sigue un camino por la parte superior y desciende por el lateral.'));
+}
 select(Math.max(0,Math.min(6,(Number(new URLSearchParams(location.search).get('night'))||1)-1)));
 if(embedMode){window.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();parent.postMessage({type:'DDT_NIGHT_MINIGAME_CONTINUE',night:index+1},location.origin)}},true);document.body.classList.add('embedded');document.querySelector('.menu').setAttribute('hidden','');document.querySelector('.bottom span:last-child').textContent='ESC / SALTAR DISPONIBLE EN EL JUEGO PRINCIPAL';}
 </script></body></html>
