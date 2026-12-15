@@ -1,0 +1,21 @@
+# DESPUÉS DEL TIMBRE — Edición de escritorio 3.16.0
+
+Esta carpeta contiene el empaquetador de escritorio Electron de la **Beta 3.15.3 del juego**. La compilación no modifica los minijuegos, los guardados, los archivos dañados, el audio ni la versión del navegador. Se descarga el ZIP offline probado de la [publicación v3.15.3](https://github.com/llamafbr/elmore-despues-del-timbre/releases/tag/v3.15.3) y se incluye íntegro en los ejecutables.
+
+| Plataforma | Descarga | Inicio |
+| --- | --- | --- |
+| Windows 64 bits | `.exe` portátil | Doble clic, sin consola |
+| Linux 64 bits | `.AppImage` | Marcar como ejecutable y doble clic |
+| Steam Deck | `.AppImage` de Linux x86_64 | Añadir como juego externo desde el modo escritorio; usar Steam Input para mapear teclado y ratón |
+| macOS Intel y Apple Silicon | `.dmg` universal | Montar, arrastrar aplicación a Aplicaciones y abrir |
+| Navegador | `jugar.html` | Se mantiene en GitHub Pages |
+
+La aplicación conserva la interfaz jugable y los efectos del navegador dentro de una ventana nativa, sin tener que abrir terminales. Los **guardados de la edición de escritorio utilizan el almacenamiento propio de la aplicación**, distinto de las partidas del navegador. No hay migración automática entre perfiles ni sincronización en la nube.
+
+**Firma digital:** los ejecutables se publican sin certificado de firma ni notarización de Apple. Windows SmartScreen y macOS Gatekeeper pueden mostrar advertencias de editor desconocido. Para eliminar estas advertencias en futuras versiones harán falta certificados y, en macOS, notarización.
+
+En Steam Deck el AppImage está orientado a SteamOS x86_64; no es una versión nativa de Steam ni se promete compatibilidad automática con mandos. El trackpad, ratón, teclado y Steam Input permiten mapear sus controles. Esta edición ha sido compilada en Linux CI, no probada físicamente en una Steam Deck.
+
+Para reconstruir, utiliza el workflow `.github/workflows/build-desktop.yml`, que obtiene el ZIP offline de la release publicada y produce los tres artefactos de escritorio. Los scripts de consola internos son solo para la cadena de compilación y **no deben ser ejecutados por los jugadores**.
+
+**Sitio web del juego:** https://llamafbr.github.io/elmore-despues-del-timbre/ .
