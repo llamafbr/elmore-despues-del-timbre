@@ -11,7 +11,7 @@ function start({night=1,storageKey='ddt-recovered-memories-v315',pendingKey='ddt
  root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Recuperación obligatoria del recuerdo de la noche '+n);
  root.style.cssText='position:fixed;inset:0;z-index:2147483640;background:#030605;overflow:hidden';
  const frame=document.createElement('iframe');frame.title='Reloj 06:00, televisión de la conserjería y recuerdo de la noche '+n;
- frame.src='recuerdos-7.html?embed=1&night='+n+'&v=3.15.0';frame.allow='autoplay';
+ frame.src='recuerdos-7.html?embed=1&night='+n+'&v=3.15.1';frame.allow='autoplay';
  frame.style.cssText='display:block;width:100%;height:100%;border:0;background:#030605';
  const status=document.createElement('p');status.setAttribute('role','status');status.textContent='RESTAURACIÓN OBLIGATORIA · COMPLETA EL MINIJUEGO PARA CONTINUAR LA HISTORIA';
  status.style.cssText='position:absolute;left:8px;bottom:2px;right:8px;z-index:5;pointer-events:none;color:#b8a595;background:#0009;font:10px Consolas,monospace;text-align:center;letter-spacing:.12em;padding:3px 4px;margin:0';
