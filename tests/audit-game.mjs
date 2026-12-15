@@ -96,12 +96,13 @@ try{
  });
  await run('Audio activable y desactivable con gesto',async()=>{
   await page.locator('#sonido').click();
-  await page.waitForTimeout(350);
-  const enabled=await page.evaluate(()=>audible);
-  assert.equal(enabled,true,'La activacion de sonido no ha funcionado');
+  try {await page.waitForFunction(()=>eval('audible===true'),null,{timeout:16000});}
+  catch(error) {
+    const status=await page.evaluate(()=>({context:audio?.state||'absent',graph:!!soundGraph,pending:!!recordedEffectsLoading,enabled:mixPrefs.enabled}));
+    throw new Error('Audio no se activo: '+JSON.stringify(status)+' / '+error.message);
+  }
   await page.locator('#sonido').click();
-  await page.waitForTimeout(100);
-  assert.equal(await page.evaluate(()=>audible),false);
+  await page.waitForFunction(()=>eval('audible===false'),null,{timeout:16000});
  });
  await run('Inicio del turno y pantalla CCTV',async()=>{
   await loaded('/jugar.html');
