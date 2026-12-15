@@ -133,6 +133,7 @@ async function assembleWeb() {
 
 function bindDownload(button, status, label, assemble) {
   if (!button) return;
+  button.hidden = false;
   button.addEventListener('click', async () => {
     button.disabled = true;
     status.textContent = 'Preparando el ZIP…';

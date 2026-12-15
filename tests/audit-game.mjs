@@ -62,6 +62,17 @@ try{
   await loaded('/index.html');
   assert.equal(await page.locator('#download-offline').count(),1);
   assert.equal(await page.locator('#download-web').count(),1);
+  const release='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.11.2/';
+  assert.equal(await page.locator('#download-offline-file').getAttribute('href'),release+'Elmore-Beta-3.11.2-Juego-offline.zip');
+  assert.equal(await page.locator('#download-web-file').getAttribute('href'),release+'Elmore-Beta-3.11.2-Web.zip');
+  const noScript=await browser.newPage({javaScriptEnabled:false});
+  try {
+   await noScript.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
+   assert.ok(await noScript.locator('#download-offline-file').isVisible());
+   assert.ok(await noScript.locator('#download-web-file').isVisible());
+   assert.ok(await noScript.locator('#download-offline').isHidden());
+  } finally {await noScript.close();}
+
  });
  await run('Novedades web y carpeta interactiva de siete objetos',async()=>{
    await loaded('/index.html');
