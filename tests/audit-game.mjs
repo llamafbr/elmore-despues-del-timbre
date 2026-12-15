@@ -24,7 +24,7 @@ assert.doesNotMatch(game,/moveTo\(571,94\)|moveTo\(444\+i\*13,191\)|strokeRect\(
 const doorScript=await fs.readFile(path.join(root,'door-cinematics.js'),'utf8');
 assert.doesNotMatch(doorScript,/const sparks=1-ease\(age\/\.24\)|ctx\.moveTo\(x\+w-18,y\+96\)|ctx\.moveTo\(x\+w-12,y\+126\)/,
   'Las roturas deben usar abolladuras y texturas, no líneas dibujadas a mano');
-assert.match(site,/Beta 3.15.2/,'Version del sitio desfasada');
+assert.match(site,/Beta 3.15.3/,'Version del sitio desfasada');
 assert.match(game,/underdesk-integration\.js\?v=4/,'No se carga el puente del escondite V4');
 assert.match(game,/night-finale-0600\.js\?v=6/,'El reloj y los recuerdos de las 06:00 no están enlazados');
 assert.match(game,/pendingFinalMemory\(\)!==night-1/,'La historia no exige restaurar el recuerdo');
@@ -32,16 +32,18 @@ const television=await fs.readFile(path.join(root,'recuerdos-7.html'),'utf8');
 for(const script of getScript(television))new vm.Script(script,{filename:'recuerdos-7:inline'});
 assert.match(television,/tv-theatre-integration/,'No aparece la TV antigua en la conserjería');
 assert.match(television,/approved-photo-mode/,'Falta la imagen aprobada de la conserjería');
-assert.match(television,/DDTTVView/,'Falta el botón para ampliar el juego');
+assert.match(television,/CRTApprovedPreview/,'Falta el HUD CRT aprobado y sus controles');
+assert.match(television,/id="tv-mode-toggle"/,'Falta el botón físico de ampliar del televisor');
+assert.match(television,/id="crt-preview-controls"/,'Faltan los mandos del televisor');
+assert.match(television,/if\(previewParams\.get\('embed'\)==='1'\)/,'El prototipo no respeta la selección de noche de la campaña');
+assert.match(television,/<link rel="icon"[^>]+data:image\/png;base64,/,'Falta el icono oficial dentro del HTML autónomo');
 assert.match(television,/DDT_NIGHT_MEMORY_COMPLETE/,'El recuerdo no comunica su restauración a la campaña');
 assert.match(television,/function gong\(/,'Falta la campana sintetizada de respaldo');
-assert.match(television,/campanada-original\.js\?v=2/,'No se carga la grabación aportada');
-assert.match(television,/1900\+i\*3000/,'Los seis golpes del reloj no están sincronizados a 3 segundos');
-const realBellScript=await fs.readFile(path.join(root,'campanada-original.js'),'utf8');
-const bellBase64=realBellScript.match(/base64,([A-Za-z0-9+/=]+)'/)?.[1];
-assert.ok(bellBase64,'Falta la grabación de campana auténtica');
+assert.match(television,/2300\+i\*3000/,'Los seis golpes visuales no están sincronizados a 3 segundos');
+const bellBase64=television.match(/DDTClockOriginalRecording='data:audio\/mp4;base64,([A-Za-z0-9+/=]+)'/)?.[1];
+assert.ok(bellBase64,'Falta la grabación completa de seis campanadas');
 const bellBytes=Buffer.from(bellBase64,'base64');
-assert.ok(bellBytes.length>5000&&bellBytes.length<6000,'Grabación incompleta o alterada');
+assert.ok(bellBytes.length>400000&&bellBytes.length<500000,'La grabación completa está incompleta o alterada');
 assert.equal(bellBytes.toString('ascii',4,8),'ftyp','El archivo debe ser un audio M4A válido');
 const original=await fs.readFile(path.join(root,'finales-0600.html'),'utf8');
 for(const script of getScript(original))new vm.Script(script,{filename:'finales-0600:inline'});
@@ -104,9 +106,9 @@ try{
   await loaded('/index.html');
   assert.equal(await page.locator('#download-offline').count(),1);
   assert.equal(await page.locator('#download-web').count(),1);
-  const release='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.15.2/';
-  assert.equal(await page.locator('#download-offline-file').getAttribute('href'),release+'Elmore-Beta-3.15.2-Juego-offline.zip');
-  assert.equal(await page.locator('#download-web-file').getAttribute('href'),release+'Elmore-Beta-3.15.2-Web.zip');
+  const release='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.15.3/';
+  assert.equal(await page.locator('#download-offline-file').getAttribute('href'),release+'Elmore-Beta-3.15.3-Juego-offline.zip');
+  assert.equal(await page.locator('#download-web-file').getAttribute('href'),release+'Elmore-Beta-3.15.3-Web.zip');
   const noScript=await browser.newPage({javaScriptEnabled:false});
   try {
    await noScript.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
@@ -163,12 +165,12 @@ try{
    await page.locator('#case-close').click();
    assert.equal(await page.locator('#case-file').evaluate(el=>el.classList.contains('is-open')),false);
    assert.equal(await page.locator('#case-open').getAttribute('aria-expanded'),'false');
-   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.15.2"]'])
+   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.15.3"]'])
      assert.ok(await page.locator(selector).count()>0,selector+' ausente');
    const siteVersion=await page.locator('#version').innerText();
    assert.match(siteVersion,/Ocho formas de sobrevivir/i);
    const downloadText=await page.locator('#descargas').innerText();
-   assert.match(downloadText,/3.15.2/);
+   assert.match(downloadText,/3.15.3/);
    assert.match(downloadText,/expedientes/i);
   });
  await run('Expedientes de la web accesibles en movil',async()=>{
@@ -725,10 +727,13 @@ try{
         canvas:!!document.querySelector('#maze'),title:document.querySelector('#arcade-title')?.textContent};
     });
     assert.equal(result.night,n);assert.equal(result.phase,n===1?'arcade':'special');
+    assert.equal(await review.locator('#tv-mode-toggle').count(),1,'Falta el mando físico para ampliar');
+    assert.equal(await review.locator('#crt-choose-night').isHidden(),false,'La selección de noche debe existir solo en la demo');
+
     if(n===1){const sound=await review.evaluate(async()=>{
-      const src=window.DDTClockBellAudio;const raw=atob(src.split(',')[1]);const data=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)data[i]=raw.charCodeAt(i);
+      const src=window.DDTClockOriginalRecording;const raw=atob(src.split(',')[1]);const data=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)data[i]=raw.charCodeAt(i);
       const ac=new AudioContext();try{const decoded=await ac.decodeAudioData(data.buffer);return{duration:decoded.duration,channels:decoded.numberOfChannels}}finally{await ac.close()}
-    });assert.ok(sound.duration>3.1&&sound.duration<3.4,'La campanada grabada no se puede descodificar');}
+    });assert.ok(sound.duration>18&&sound.duration<19,'La grabación original de seis campanadas no se puede descodificar');}
 
     assert.equal(result.tv,true);assert.equal(result.canvas,true);assert.ok(result.title);
   }}finally{await review.close();}
@@ -739,6 +744,11 @@ try{
   await inner.locator('#clock-skip').waitFor({state:'visible'});
   await inner.locator('#clock-skip').click();
   assert.equal(await inner.locator('#skip-arcade').isHidden(),true,'No debe poder saltarse el recuerdo obligatorio');
+  assert.equal(await inner.locator('#crt-choose-night').isHidden(),true,'La campaña no debe permitir elegir otra cinta');
+  const before=await inner.locator('#arcade').evaluate(el=>el.classList.contains('preview-zoomed'));
+  await inner.locator('#tv-mode-toggle').click();
+  const after=await inner.locator('#arcade').evaluate(el=>el.classList.contains('preview-zoomed'));
+  assert.notEqual(before,after,'El mando físico no cambia el modo ampliado');
   await inner.locator('body').evaluate(el=>el.ownerDocument.defaultView.Finale0600Preview.finish()); // simula victoria real
   await inner.locator('#result-next').click();
   await page.waitForFunction(()=>window.__memoryDone===1);
@@ -810,7 +820,7 @@ try{
   await page.locator('#download-offline').click();
   const item=await promise;
   const name=item.suggestedFilename();
-  assert.ok(name.includes('3.15.2'),name);
+  assert.ok(name.includes('3.15.3'),name);
   const target=path.join(process.cwd(),'qa-offline.zip');
   await item.saveAs(target);
   const bytes=await fs.readFile(target);
@@ -823,7 +833,7 @@ try{
   assert.match(html,/id="desk-crt-live"/);
   assert.match(html,/installDeskArchive/,'El nuevo sistema de expedientes no esta incluido en el ZIP offline');
   assert.match(html,/underdesk-integration\.js\?v=4/,'El escondite V4 no está enlazado desde el ZIP offline');
-  assert.match(html,/night-finale-0600\.js\?v=6/,'No se carga el reloj 06:00 offline');
+  assert.match(html,/night-finale-0600\.js\?v=7/,'No se carga el reloj 06:00 offline');
   assert.ok(existsSync(path.join(extracted,'campanada-original.js')),'No se incluye el audio grabado en el ZIP offline');
   assert.ok(existsSync(path.join(extracted,'recuerdos-7.html')),'Falta la TV jugable en el ZIP offline');
   assert.match(await fs.readFile(path.join(extracted,'recuerdos-7.html'),'utf8'),/tv-theatre-integration/,'La TV vintage no existe en el ZIP');
