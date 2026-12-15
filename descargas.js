@@ -114,7 +114,7 @@ async function assembleOffline() {
   // becomes url('data:image/webp;base64,...'), never url('visual-renewal/data:...').
   const portable = replacements.sort((a,b) => b[0].length-a[0].length)
     .reduce((page,[resource,embedded]) => page.replaceAll(resource,embedded),
-      html.replace('<script src="door-cinematics.js?v=1"></script>', '<script>'+doorScript+'</script>'));
+      html.replace('<script src="door-cinematics.js?v=2"></script>', '<script>'+doorScript+'</script>'));
   const helpers = await Promise.all(offlineFiles.map(async name => [
     name, new Uint8Array(await responseFor('descargas/'+name+versionQuery).then(response => response.arrayBuffer()))
   ]));
