@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img"><defs>
+<linearGradient id="wood" x1="0" x2="1" y2="1"><stop stop-color="#251510"/><stop offset=".48" stop-color="#3b241b"/><stop offset="1" stop-color="#100c0b"/></linearGradient>
+<linearGradient id="paper" x1="0" x2=".8" y2="1"><stop stop-color="#f0ddba"/><stop offset=".48" stop-color="#dcc59f"/><stop offset="1" stop-color="#bca17c"/></linearGradient>
+<linearGradient id="dark" x1="0" x2="1" y2="1"><stop stop-color="#222b2c"/><stop offset="1" stop-color="#070b0b"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#db7150" stop-opacity=".85"/><stop offset="1" stop-color="#58150c" stop-opacity="0"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="12" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".10"/></feComponentTransfer></filter>
+<filter id="shadow"><feDropShadow dx="7" dy="13" stdDeviation="13" flood-opacity=".5"/></filter>
+<pattern id="crt" height="7" width="7" patternUnits="userSpaceOnUse"><rect width="7" height="3" fill="#060809" opacity=".32"/></pattern>
+</defs><rect width="960" height="640" fill="url(#wood)"/>
+<g transform="rotate(-3 510 312)" filter="url(#shadow)">
+<rect x="190" y="36" width="595" height="575" fill="url(#paper)" stroke="#b2946b" stroke-width="3"/>
+<rect x="222" y="66" width="535" height="520" fill="none" stroke="#796046" stroke-width="2"/>
+<text x="248" y="112" fill="#4b3929" font-family="Georgia,serif" font-size="31" >INSTITUTO DE ELMORE</text> <text x="248" y="140" fill="#4b3929" font-family="Georgia,serif" font-size="15" >ADMINISTRACIÓN · CONSERJERÍA</text>
+<text x="695" y="112" fill="#4b3929" font-family="Georgia,serif" font-size="17" >EV–07</text>
+<line x1="250" y1="158" x2="732" y2="158" stroke="#876746" stroke-width="3"/>
+<text x="250" y="204" fill="#4b3929" font-family="Georgia,serif" font-size="31" >CONTRATO DE SUSTITUCIÓN</text>
+<text x="250" y="238" fill="#4b3929" font-family="Georgia,serif" font-size="16" >PERSONAL DE VIGILANCIA / TURNO NOCTURNO</text>
+<text x="250" y="285" fill="#4b3929" font-family="Georgia,serif" font-size="18" >Centro: Instituto de Elmore</text>
+<text x="250" y="314" fill="#4b3929" font-family="Georgia,serif" font-size="18" >Periodo: siete noches · 00:00 — 06:00</text>
+<text x="250" y="343" fill="#4b3929" font-family="Georgia,serif" font-size="18" >Remuneración: tarifa doble</text>
+<text x="250" y="372" fill="#4b3929" font-family="Georgia,serif" font-size="18" >Anterior empleado: BAJA VOLUNTARIA</text>
+<rect x="535" y="350" width="189" height="27" fill="#2b251e" stroke="none" stroke-width="1"/>
+<text x="250" y="415" fill="#9f3128" font-family="Georgia,serif" font-size="17" >CLÁUSULA 07</text>
+<text x="250" y="441" fill="#4b3929" font-family="Georgia,serif" font-size="16" >Al cierre, entregar y firmar el parte de salida.</text>
+<line x1="252" y1="507" x2="508" y2="507" stroke="#75533c" stroke-width="2"/> <text x="255" y="527" fill="#4b3929" font-family="Georgia,serif" font-size="13" >FIRMA DEL TRABAJADOR</text>
+<line x1="545" y1="507" x2="714" y2="507" stroke="#75533c" stroke-width="2"/>
+<text x="556" y="529" fill="#4b3929" font-family="Georgia,serif" font-size="13" >DIRECCIÓN</text>
+</g>
+<circle cx="817" cy="493" r="91" fill="none" stroke="#a34b38" stroke-width="6"/>
+<text x="778" y="489" fill="#ae5c49" font-family="Georgia,serif" font-size="22" >COPIA</text>
+<text x="765" y="516" fill="#ae5c49" font-family="Georgia,serif" font-size="17" >RESTRINGIDA</text>
+<rect width="960" height="640" filter="url(#grain)" opacity=".34" pointer-events="none"/></svg>
