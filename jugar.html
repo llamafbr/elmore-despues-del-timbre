@@ -1303,6 +1303,7 @@ function activateSlot(id) {
   slotState=next;
   story=restoreStory();
   progress=loadProgress();
+  migrateOldStoryEvidence();
   checkpoint=readCheckpoint();
   checkpointWrittenAt=-1;
   selectedNight=checkpoint?.night || resumeNightNumber() || 1;
@@ -2484,12 +2485,15 @@ endings.truth.scenes.push(['Después de los créditos · Recepción',
   'Rosa recoge el último parte y encuentra una cuarta firma junto a los tres nombres: JULIÁN SALCEDO · PRESENTE. Anais ha escrito en el margen: «Esta vez no falta nadie».','office']);
 
 let story = restoreStory();
-/* Las partidas anteriores conservan sus evidencias y reciben los documentos narrativos
-   correspondientes a las noches que ya completaron. */
-for(const [night,key] of [[1,'offer'],[2,'guard_badge'],[4,'project_void'],[6,'guard_last']]) {
-  if(progress[night] && !story.found.includes(key)) story.found.push(key);
+/* Migración no destructiva, ejecutada solamente después de cargar las noches
+   de la ranura (progress se declara más abajo). */
+function migrateOldStoryEvidence(){
+  let changed=false;
+  for(const [night,key] of [[1,'offer'],[2,'guard_badge'],[4,'project_void'],[6,'guard_last']]){
+    if(progress[night] && !story.found.includes(key)){story.found.push(key);changed=true;}
+  }
+  if(changed)persistStory();
 }
-persistStory();
 const loreDialog = byId('lore-dialog');
 const loreContent = byId('lore-content');
 let modalMode = '';
@@ -3512,6 +3516,7 @@ function drawSchoolStory(room,time) {
 const nights=nightScripts;
 const saveKey = 'rubens-team-games.elmore.campaign.v1';
 let progress = loadProgress();
+migrateOldStoryEvidence();
 let selectedNight = [1,2,3,4,5,6,7].find(night=>accessNight(night)&&!progress[night]) || 1;
 
 function loadProgress(id) {
