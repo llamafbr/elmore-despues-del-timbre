@@ -170,6 +170,32 @@ try{
    });
    assert.equal(r,true,'Movimiento inconsistente recuperado con duracion 0');
  });
+ await run('Animaciones coherentes y corruptas tras restaurar',async()=>{
+   const r=await page.evaluate(()=>{
+     const key='rubens-team-games.elmore.turn.v1';
+     const original=localStorage.getItem(key);
+     if(!original)throw new Error('Falta el guardado base para evaluar movimientos');
+     const saved=JSON.parse(original);
+     const actor=saved.game.cast[0],elapsed=saved.game.elapsed;
+     const other=actor.room===0?1:0,wrongTo=(actor.room+2)%rooms.length;
+     const base={from:other,to:actor.room,start:elapsed,duration:1.44,kind:'walk'};
+     function accepted(motion){
+       const trial=JSON.parse(original);
+       trial.game.cast[0].motion=motion;
+       localStorage.setItem(key,JSON.stringify(trial));
+       return readCheckpoint()!==null;
+     }
+     try {
+       return {
+         valid:accepted(base),
+         misplaced:accepted({...base,to:wrongTo}),
+         future:accepted({...base,start:elapsed+10}),
+         stationary:accepted({...base,from:actor.room})
+       };
+     } finally {localStorage.setItem(key,original);}
+   });
+   assert.deepEqual(r,{valid:true,misplaced:false,future:false,stationary:false},'Se ha aceptado un movimiento imposible');
+ });
  await run('Estadisticas corruptas se recuperan',async()=>{
   const r=await page.evaluate(()=>{
    const key='rubens-team-games.elmore.stats.v1';
