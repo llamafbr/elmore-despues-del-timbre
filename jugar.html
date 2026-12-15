@@ -1582,7 +1582,7 @@ function finish(won, attacker) {
   refresh();
   if(won) (byId('next-night').hidden ? byId('start') : byId('next-night')).focus();
   updateAmbient();
-  if(won) tone(440,.48,.09,'sine');
+  if(won && window.DDTNightFinale?.start({night:game.night,onComplete:()=>endChapter(true)})) return;
   endChapter(won);
 }
 
@@ -8077,5 +8077,6 @@ requestAnimationFrame(frame);
 </script>
 <script src="door-cinematics.js?v=3"></script>
 <script src="underdesk-integration.js?v=4"></script>
+<script src="night-finale-0600.js?v=1"></script>
 </body>
 </html>
