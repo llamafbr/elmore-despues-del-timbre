@@ -215,6 +215,6 @@
   restoreCompleteTurn=function(...args){scene=null;return realRestore(...args);};
   window.DDTDoorCinematics={active:()=>scene?.kind||null,
     // Solo para las pruebas de integración.
-    flush:()=>{if(scene)tick(scene.start+duration[scene.kind]+20);}
+    flush:()=>{if(scene){scene.start=performance.now()-duration[scene.kind]-20;tick(performance.now());}}
   };
 })();
