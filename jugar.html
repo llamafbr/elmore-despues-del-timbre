@@ -1230,7 +1230,29 @@ function slotKey(key, id=slotState.active) {
 }
 const statsKey='rubens-team-games.elmore.stats.v1';
 function readStats() {
-  return {...{turns:0,losses:{},seconds:0,completed:0,bestWave:0,runs:{}},...getStored(slotKey(statsKey),{})};
+  // A truncated or manually damaged localStorage record must never stop the
+  // next night from starting. Only valid numeric counters and maps are reused.
+  const stored=getStored(slotKey(statsKey),null);
+  const data=stored && typeof stored==='object' && !Array.isArray(stored)?stored:{};
+  const counter=value=>Number.isFinite(value) && value>=0?value:0;
+  const losses={};
+  if(data.losses && typeof data.losses==='object' && !Array.isArray(data.losses)) {
+    for(const [name,value] of Object.entries(data.losses).slice(0,32)) {
+      if(name!=='__proto__' && name!=='constructor' && Number.isSafeInteger(value) && value>=0)
+        losses[name]=value;
+    }
+  }
+  const runs={};
+  if(data.runs && typeof data.runs==='object' && !Array.isArray(data.runs)) {
+    for(const [id,value] of Object.entries(data.runs).slice(-32)) {
+      if(id!=='__proto__' && id!=='constructor' && id.length<=96 &&
+         Number.isFinite(value) && value>=0) runs[id]=value;
+    }
+  }
+  return {
+    turns:counter(data.turns),losses,seconds:counter(data.seconds),
+    completed:counter(data.completed),bestWave:counter(data.bestWave),runs
+  };
 }
 
 function saveStats(stats) { setStored(slotKey(statsKey),stats); }
@@ -3449,9 +3471,20 @@ function readCheckpoint(id) {
       !Number.isFinite(run.elapsed) || run.elapsed<0 || !Number.isFinite(run.duration) || run.duration<=run.elapsed ||
       !Number.isInteger(run.room) || run.room<0 || run.room>=rooms.length || run.room===DOOR ||
       !Array.isArray(run.cast) || ![5,8].includes(run.cast.length) ||
-      run.cast.some((actor,i)=>actor?.id!==i || !Number.isInteger(actor.room) || actor.room<0 || actor.room>=rooms.length ||
-        !Number.isFinite(actor.nextMove) || !Number.isFinite(actor.arrival)) ||
-      ![run.bells,run.charges].every(n=>Number.isInteger(n) && n>=0 && n<=6)) return null;
+      run.cast.some((actor,i)=>actor?.id!==i ||
+        !Number.isInteger(actor.room) || actor.room<0 || actor.room>=rooms.length ||
+        !Number.isInteger(actor.origin) || actor.origin<0 || actor.origin>=rooms.length ||
+        !Number.isFinite(actor.nextMove) || !Number.isFinite(actor.arrival) ||
+        !Number.isFinite(actor.pace) || actor.pace<=0 ||
+        !Number.isFinite(actor.warning) || actor.warning<=0 ||
+        (actor.target!=null && (!Number.isInteger(actor.target) || actor.target<0 || actor.target>=rooms.length)) ||
+        (actor.holdUntil!=null && (!Number.isFinite(actor.holdUntil) || actor.holdUntil<0))) ||
+      ![run.bells,run.charges].every(n=>Number.isInteger(n) && n>=0 && n<=6) ||
+      (run.power!=null && (!Number.isFinite(run.power) || run.power<0 || run.power>100)) ||
+      (run.fault!=null && (!Number.isInteger(run.fault) || run.fault<0 || run.fault>=rooms.length)) ||
+      (run.repairEnds!=null && !Number.isFinite(run.repairEnds)) ||
+      (run.extra!=null && (typeof run.extra!=='object' ||
+        !['custom','challenge','nightmare','infinite'].includes(run.extra.mode)))) return null;
     return run;
   } catch { return null; }
 }
