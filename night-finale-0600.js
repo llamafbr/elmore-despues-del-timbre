@@ -1,60 +1,56 @@
-/* DESPUÉS DEL TIMBRE — puente de integración del prototipo 06:00 aprobado.
-   La cinta original finales-0600.html controla reloj, campanadas,
-   mapa retro, pistas y desenlace. La campaña conserva sus guardados. */
+/* DESPUÉS DEL TIMBRE — Beta 3.15 · Recuperación obligatoria y TV de la conserjería.
+ * Conserva el fin narrativo y los guardados originales. Nunca permite saltar una cinta.
+ */
 (()=>{'use strict';
 let active=null;
-function start({night=1,onComplete}={}){
+function start({night=1,storageKey='ddt-recovered-memories-v315',pendingKey='ddt-pending-memory-v315',onComplete}={}){
  if(active)return false;
  const n=Math.max(1,Math.min(7,Number(night)||1));
- const overlay=document.createElement('div');
- overlay.id='ddt-finale-0600';overlay.setAttribute('role','dialog');
- overlay.setAttribute('aria-modal','true');
- overlay.setAttribute('aria-label','Fin cinematográfico de la noche '+n);
- overlay.style.cssText='position:fixed;inset:0;z-index:2147483640;background:#030605;overflow:hidden';
- const frame=document.createElement('iframe');
- frame.title='Final de noche '+n+': reloj 06:00 y cinta del Archivo Elmore';
- frame.src='finales-0600.html?embed=1&autostart=1&night='+n+'&v=3.14.0';
- frame.allow='autoplay';frame.style.cssText='display:block;width:100%;height:100%;border:0;background:#030605';
- const skip=document.createElement('button');skip.type='button';
- skip.textContent='SALTAR FINAL · CONTINUAR HISTORIA';
- skip.setAttribute('aria-label','Saltar secuencia de fin de noche y continuar la historia');
- skip.style.cssText='position:absolute;bottom:10px;right:12px;z-index:2;min-height:36px;padding:8px 12px;color:#e8dfd3;background:#0a0c0bcf;border:1px solid #6f5c50;font:11px Consolas,monospace;letter-spacing:.07em;cursor:pointer;opacity:.82';
- skip.onfocus=()=>skip.style.opacity='1';
- skip.onblur=()=>skip.style.opacity='.82';
- const error=document.createElement('div');error.setAttribute('role','status');
- error.style.cssText='position:absolute;bottom:50px;left:12px;right:12px;pointer-events:none;color:#eedad0;font:12px Consolas,monospace;text-align:center';
- const prev=document.activeElement,oldOverflow=document.body.style.overflow;
- let disposed=false,recovered=false,stage='loading';
- const parent=()=>document.fullscreenElement||document.body;
- function fullscreen(){if(overlay.parentElement!==parent())parent().appendChild(overlay)}
- function finish(){
-  if(disposed)return;disposed=true;
+ const prev=document.activeElement,wasOverflow=document.body.style.overflow;
+ const root=document.createElement('div');root.id='ddt-finale-0600';
+ root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Recuperación obligatoria del recuerdo de la noche '+n);
+ root.style.cssText='position:fixed;inset:0;z-index:2147483640;background:#030605;overflow:hidden';
+ const frame=document.createElement('iframe');frame.title='Reloj 06:00, televisión de la conserjería y recuerdo de la noche '+n;
+ frame.src='recuerdos-7.html?embed=1&night='+n+'&v=3.15.0';frame.allow='autoplay';
+ frame.style.cssText='display:block;width:100%;height:100%;border:0;background:#030605';
+ const status=document.createElement('p');status.setAttribute('role','status');status.textContent='RESTAURACIÓN OBLIGATORIA · COMPLETA EL MINIJUEGO PARA CONTINUAR LA HISTORIA';
+ status.style.cssText='position:absolute;left:8px;bottom:2px;right:8px;z-index:5;pointer-events:none;color:#b8a595;background:#0009;font:10px Consolas,monospace;text-align:center;letter-spacing:.12em;padding:3px 4px;margin:0';
+ root.append(frame,status);
+ let result=false,closed=false;
+ const placement=()=>document.fullscreenElement||document.body;
+ const syncFullscreen=()=>{if(root.parentElement!==placement())placement().append(root)};
+ function saveMemory(){
+  try{const a=JSON.parse(localStorage.getItem(storageKey)||'[]'),list=Array.isArray(a)?a:[];if(!list.includes(n)){list.push(n);localStorage.setItem(storageKey,JSON.stringify(list.sort((x,y)=>x-y)));}}catch(_){}
+ }
+ function unlock(){
+  saveMemory();
+  try{if(Number(localStorage.getItem(pendingKey))===n)localStorage.removeItem(pendingKey)}catch(_){}
+ }
+ function finish(force=false){
+  if(closed||(!force&&!result))return false;
+  if(result)unlock();closed=true;
   window.removeEventListener('message',onMessage);
-  document.removeEventListener('fullscreenchange',fullscreen);
-  window.removeEventListener('keydown',onKey,true);
-  frame.src='about:blank';overlay.remove();document.body.style.overflow=oldOverflow;
+  document.removeEventListener('fullscreenchange',syncFullscreen);
+  frame.remove();root.remove();document.body.style.overflow=wasOverflow;
   active=null;
   try{if(prev?.isConnected)prev.focus({preventScroll:true})}catch(_){}
-  if(typeof onComplete==='function')onComplete();
+  if(result&&typeof onComplete==='function')onComplete({night:n,restored:true});
+  return true;
  }
- function onKey(e){if(e.key==='Escape'&&document.activeElement!==frame){e.preventDefault();e.stopImmediatePropagation();finish()}}
  function onMessage(event){
-  if(disposed||event.source!==frame.contentWindow||!event.data||event.data.night!==n)return;
+  if(closed||event.source!==frame.contentWindow||!event.data||event.data.night!==n)return;
   if(location.protocol!=='file:'&&event.origin!==location.origin)return;
-  if(event.data.type==='DDT_FINALE_0600_RESULT'){
-   stage='result';recovered=event.data.success===true;
-   if(recovered){try{let done=JSON.parse(localStorage.getItem('ddt.cintas.06.v1')||'[]');if(!Array.isArray(done))done=[];if(!done.includes(n)){done.push(n);localStorage.setItem('ddt.cintas.06.v1',JSON.stringify(done.sort((a,b)=>a-b)))}}catch(_){}}
+  if(event.data.type==='DDT_NIGHT_MEMORY_RESULT'){
+   if(event.data.success===true){result=true;saveMemory();status.textContent='ARCHIVO RESTAURADO · CONFIRMA PARA VOLVER A LA HISTORIA';}
+   else status.textContent='ARCHIVO INCOMPLETO · REINTENTA LA CINTA';
   }
-  if(event.data.type==='DDT_FINALE_0600_CONTINUE')finish();
+  if(event.data.type==='DDT_NIGHT_MEMORY_COMPLETE'&&event.data.success===true&&result)finish();
  }
- skip.addEventListener('click',finish);
- frame.addEventListener('load',()=>{if(!disposed)stage='clock'});
- frame.addEventListener('error',()=>{if(!disposed)error.textContent='No se pudo abrir la cinta. Puedes continuar la historia.'});
- overlay.append(frame,skip,error);document.body.style.overflow='hidden';fullscreen();
- window.addEventListener('message',onMessage);window.addEventListener('keydown',onKey,true);
- document.addEventListener('fullscreenchange',fullscreen);
- active={night:n,finish,inspect:()=>({night:n,stage,recovered})};
+ frame.addEventListener('error',()=>{status.textContent='LA CINTA NO SE HA PODIDO CARGAR. COMPRUEBA LA CONEXIÓN O REINICIA EL JUEGO.'});
+ document.body.style.overflow='hidden';syncFullscreen();
+ window.addEventListener('message',onMessage);document.addEventListener('fullscreenchange',syncFullscreen);
+ active={night:n,inspect:()=>({night:n,restored:result,phase:result?'recovered':'required'}),finish};
  return true;
 }
-window.DDTNightFinale={start,isActive:()=>Boolean(active),close:()=>active?.finish(),inspect:()=>active?.inspect()||null};
+window.DDTNightFinale={start,isActive:()=>Boolean(active),inspect:()=>active?.inspect()||null,close:()=>active?.finish(true)||false};
 })();
