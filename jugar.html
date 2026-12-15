@@ -2191,34 +2191,41 @@ yearbook.addEventListener('keydown',event => {
 });
 
 const nightScripts = {
-  1:{title:'El último timbre',intro:'Primer turno. Cuatro cámaras, un interfono y un anuario con las normas subrayadas.',duration:125,faults:[],scene:[
-    ['Conserjería · 23:56','El conserje anterior ha dejado el anuario abierto. En la primera hoja hay un horario de salida escrito a lápiz.','office'],
-    ['Mensaje de bienvenida','«No te preocupes por los de la feria. Déjalos donde los encuentres al acabar el turno».','hall']
-  ],call:['Rosa · Recepción','Buenas noches. El gimnasio cierra antes que el patio. Si ves a Gumball, prueba el timbre. La dirección dice que es un maniquí.']},
-  2:{title:'Los ausentes',intro:'Tres pupitres llevan dos semanas vacíos. El parte de asistencia sigue marcándolos en verde.',duration:142,arrivals:[2,17,26,42,69],faults:[[31,1],[72,3],[108,0]],scene:[
-    ['Aula · antes del turno','La profesora cuenta los pupitres de memoria. El sustituto cuenta tres menos. Ambos firman el mismo parte.','classroom'],
-    ['Anotación a lápiz','«Lo peor fue que nadie pidió que los buscáramos».','hall']
-  ],call:['Rosa · Recepción','El circuito está inestable. Si se cae una cámara, vuelve a conserjería y pulsa R. Hay tres fichas sin archivar. No leas los nombres por megafonía. Ya respondieron una vez.']},
-  3:{title:'No eran ellos',intro:'Los movimientos se repiten con retraso. Las voces llegan un segundo antes que la imagen.',duration:138,arrivals:[3,17,32,49,76],faults:[[58,2],[97,1]],scene:[
-    ['Gimnasio · registro 0047','Darwin se despide en la grabación. Antes de que su boca se mueva, otro Darwin responde detrás de la cámara.','gym'],
-    ['Prueba de sonido','La misma voz te pide que te quedes. La segunda te pide que corras.','stairs']
-  ],call:['Técnico M. Vidal · Cinta M-02','Prueba de retorno. El sujeto repite la consigna. Eso no es lo raro. Lo raro es que la dijo antes que yo. Si el aula te devuelve una voz conocida, espera a ver quién habla.']},
-  4:{title:'Expediente Elmore',intro:'La dirección selló el anexo. Alguien ha deslizado el código del archivador entre las hojas del anuario.',duration:144,arrivals:[3,21,30,45,73],faults:[[49,3],[93,0]],scene:[
-    ['Archivo de dirección','Han cambiado el nombre del proyecto por el número de la sala. El número corresponde al armario de limpieza.','office'],
-    ['Formulario de cierre','Una firma sobre papel carbón. Debajo hay otra firma idéntica, fechada al día siguiente.','classroom']
-  ],call:['Director Brown · 16/10','Se autoriza el cierre del anexo. Todo material con eco anticipado se queda dentro. El registro de asistencia se reimprime esta tarde. Los familiares recibirán el parte habitual.']},
-  5:{title:'La verdad enterrada',intro:'Nicole sigue cubriendo una puerta que la planta del edificio ya no dibuja.',duration:150,arrivals:[4,20,28,44,74],faults:[[45,0],[86,2],[118,3]],scene:[
-    ['Umbral del anexo','Nicole apoya la palma a la altura de un niño. Del otro lado, alguien imita el calor de su mano.','hall'],
-    ['Escalera · sin número de cámara','Richard sigue contando. Llega a cuatro, espera y vuelve a empezar.','stairs']
-  ],call:['Nicole · llamada doméstica','Richard, si los encuentras, diles que sigan contando. Anais sabe dónde están las fotos. No abras si la voz que oyes ya sabe cómo vas a responder.']},
-  6:{title:'Nunca sonó el timbre',intro:'El registro oficial insiste en que todos salieron. La cinta de salida tiene el canal del timbre vacío.',duration:151,arrivals:[3,18,29,44,70],faults:[[50,1],[95,3],[122,2]],scene:[
-    ['Parte de asistencia · 17/10/1998','La hoja dice «06:00 · Salida normal». En la cinta, el reloj lleva dieciséis horas clavado en 15:47.','office'],
-    ['Ausentes','Sobre la mesa quedan tres casillas vacías. Hay espacio para que firmes debajo.','classroom']
-  ],call:['Rosa · voz sin fecha','Dijeron que el último timbre sonó a las cuatro. El reloj no pasó de las tres cuarenta y siete. En la copia que te han dado falta un minuto entero. ¿Y si lo que falta somos nosotros?']},
-  7:{title:'Después del Timbre',intro:'La cámara que no tiene número te devuelve una imagen de tu asiento visto desde el otro lado.',duration:158,arrivals:[3,18,27,42,68],faults:[[38,3],[71,0],[109,2]],scene:[
-    ['Cámara sin número','Al otro lado del cristal hay una silla idéntica. La persona que se sienta en ella lleva un anuario cerrado.','void'],
-    ['La voz de Darwin','«Si conservas la lista, léela despacio. Gumball se acordará de que puede elegir».','hall']
-  ],call:['Darwin · canal de retorno','A Gumball le cuesta parar. Cada vez que el timbre lo llama, piensa que todavía me está buscando. Si recuerdas nuestros nombres, pronúncialos de uno en uno.']}
+  1:{title:'El último timbre',intro:"Primer turno de sustitución. Has aceptado siete noches con una paga inusualmente alta. Tu contrato exige firmar el parte de las 06:00, pero alguien te ha avisado de que no lo hagas.",duration:125,faults:[],scene:[
+      ["Conserjería · 17/10/1998 · 23:56","El instituto te contrató con urgencia. Siete noches, una prima por el último turno y una única condición: firmar el registro de las seis. El vigilante anterior figura como baja voluntaria; no hay firma.","office"],
+      ["Sobre sin remitente","Una fotografía de clase muestra tres huecos. En el reverso alguien ha escrito: «Pregunta por Julián. No firmes el parte de las seis». Entre las hojas del anuario sobresale una lista a lápiz.","classroom"],
+      ["Última instrucción","La recepción dice que todo está controlado. Sin embargo, la silla aún está caliente y, en el monitor apagado, un hombre parece sentado al otro lado del cristal.","hall"]
+    ],call:['Rosa · Recepción','Buenas noches. El gimnasio cierra antes que el patio. Si ves a Gumball, prueba el timbre. La dirección dice que es un maniquí.']},
+  2:{title:'Los ausentes',intro:"Tres pupitres llevan dos semanas vacíos, pero la asistencia los marca presentes. La taquilla del vigilante al que sustituyes conserva su placa y un registro incompleto.",duration:142,arrivals:[2,17,26,42,69],faults:[[31,1],[72,3],[108,0]],scene:[
+      ["Aula 2-B · el error","La profesora cuenta tres pupitres menos que el sustituto. Los dos firman el mismo parte: Mara Vela, Teo Aranda y Alba Seguí siguen presentes, aunque nadie recuerda haberlos visto salir.","classroom"],
+      ["Taquilla 116 · la placa","Encuentras la identificación de JULIÁN SALCEDO, vigilante nocturno. No hay orden de baja ni justificante de entrega de llaves. Una raya de lápiz une su nombre a los tres ausentes.","hall"],
+      ["Carta de Rosa","«La dirección dijo que renunció. Lo vi entrar al anexo con una cinta. Nunca lo vi salir». La firma de Rosa aparece tachada antes de que termine de leerla.","office"]
+    ],call:['Rosa · Recepción','El circuito está inestable. Si se cae una cámara, vuelve a conserjería y pulsa R. Hay tres fichas sin archivar. No leas los nombres por megafonía. Ya respondieron una vez.']},
+  3:{title:'No eran ellos',intro:"Las voces llegan antes que las imágenes. Algo responde por los personajes, repitiendo el último miedo o deseo que tuvieron antes de desaparecer.",duration:138,arrivals:[3,17,32,49,76],faults:[[58,2],[97,1]],scene:[
+      ["Gimnasio · registro M-02","Darwin dice adiós en una grabación. Su voz vuelve a sonar ocho décimas de segundo antes de que mueva los labios. La cinta reproduce una decisión que todavía no ha sucedido.","gym"],
+      ["Nota del vigilante","Julián dejó escrito: «No son ellos intentando atacarme. El pasillo repite lo último que quisieron hacer. Darwin necesita que lo miren. Gumball sigue buscando a su hermano».","office"],
+      ["Cámara sin número · fotograma 0047","La misma silla aparece en dos ángulos. Alguien desde dentro del monitor susurra tu número de empleado. Cuando giras la cabeza, el sonido se repite antes que tú.","void"]
+    ],call:['Técnico M. Vidal · Cinta M-02','Prueba de retorno. El sujeto repite la consigna. Eso no es lo raro. Lo raro es que la dijo antes que yo. Si el aula te devuelve una voz conocida, espera a ver quién habla.']},
+  4:{title:'Expediente Elmore',intro:"Proyecto MARGEN. Brown reimprimió registros y fotos para que el mundo olvidara una sala y tres alumnos. El Vacío empezó a entrar por las correcciones.",duration:144,arrivals:[3,21,30,45,73],faults:[[49,3],[93,0]],scene:[
+      ["Dirección · carpeta MARGEN","Una investigación privada de Brown y Vidal estudió un lugar al que Elmore arroja lo que considera un error: el Vacío. El proyecto no creó la dimensión; aprendió a aprovechar sus ausencias.","office"],
+      ["Prueba del 17/09/1998","La grabación se adelantó 0,8 segundos. Brown descubrió que tachar un nombre en el parte, una foto y una cinta podía alterar también lo que los demás recordaban.","classroom"],
+      ["Cierre del 16/10/1998 · 15:47","Brown selló el anexo y ordenó reimprimir la asistencia. Su firma aparece un día antes de la supuesta evacuación. El reloj original quedó clavado mientras una habitación desaparecía del plano.","hall"]
+    ],call:['Director Brown · 16/10','Se autoriza el cierre del anexo. Todo material con eco anticipado se queda dentro. El registro de asistencia se reimprime esta tarde. Los familiares recibirán el parte habitual.']},
+  5:{title:'La verdad enterrada',intro:"El Vacío no los convirtió en monstruos: dejó ecos de sus últimas intenciones. Nicole protege la puerta, Richard no consigue terminar de contar y Anais intenta salvar las pruebas.",duration:150,arrivals:[4,20,28,44,74],faults:[[45,0],[86,2],[118,3]],scene:[
+      ["Umbral del anexo","Nicole protege la escalera y confunde a cualquier vigilante con alguien que viene a llevarse a sus hijos. Su voz se quiebra al oír la cuenta de Richard.","hall"],
+      ["Escalera · el quinto nombre","Richard llega a cuatro y vuelve al principio. La quinta respuesta no desapareció de su mente: desapareció de la lista. Su eco se detiene si alguien completa la cuenta.","stairs"],
+      ["Instrucciones de Julián","«No luches como si fueran enemigos. A Gumball guíalo con el timbre; a Darwin, míralo a los ojos; a Anais, apágale la luz. Lo poco que queda de ellos todavía sabe escuchar».","office"]
+    ],call:['Nicole · llamada doméstica','Richard, si los encuentras, diles que sigan contando. Anais sabe dónde están las fotos. No abras si la voz que oyes ya sabe cómo vas a responder.']},
+  6:{title:'Nunca sonó el timbre',intro:"Las seis campanadas son falsas: el reloj original sigue detenido a las 15:47. La cámara 00 conserva al anterior vigilante, borrado al negarse a firmar el parte.",duration:151,arrivals:[3,18,29,44,70],faults:[[50,1],[95,3],[122,2]],scene:[
+      ["Reloj de la escalera · 15:47","La cinta del 16 de octubre no contiene ningún timbre de salida. Las seis campanadas se añadieron después: el sistema repite una madrugada que nunca llegó a suceder.","stairs"],
+      ["Cámara 00 · el último turno de Julián","En el fotograma anterior al corte, Julián se niega a borrar a los tres alumnos. Brown exige otra copia. En el siguiente fotograma, la silla está vacía, pero su sombra sigue sentada.","void"],
+      ["El parte que quieren que firmes","Brown contrató a un sustituto ajeno al instituto para certificar la falsa evacuación. Rosa envió el sobre para evitarlo. La elección de las seis determinará quién vuelve a figurar en el mundo.","office"]
+    ],call:['Rosa · voz sin fecha','Dijeron que el último timbre sonó a las cuatro. El reloj no pasó de las tres cuarenta y siete. En la copia que te han dado falta un minuto entero. ¿Y si lo que falta somos nosotros?']},
+  7:{title:'Después del Timbre',intro:"Tu séptima noche está conectada con la cámara 00. Julián espera detrás del cristal. La verdad completa puede recuperar a los desaparecidos o convertirte en su relevo.",duration:158,arrivals:[3,18,27,42,68],faults:[[38,3],[71,0],[109,2]],scene:[
+      ["Cámara 00 · la silla del otro lado","La figura del otro lado deja de imitar tus movimientos. La placa dice JULIÁN SALCEDO. Te muestra, con una mano temblorosa, dónde se dobló el plano del instituto.","void"],
+      ["La última transmisión","Anais conservó una lista con tres nombres. Julián guardó la prueba de Brown. Darwin recuerda una puerta que responde a las voces. Falta escoger si publicarás la verdad o repetirás el expediente.","classroom"],
+      ["El turno que falta","La señal de las 06:00 se prepara una vez más. Por primera vez no tienes que obedecerla. Salir del instituto significa devolver una identidad a quienes fueron borrados.","hall"]
+    ],call:['Darwin · canal de retorno','A Gumball le cuesta parar. Cada vez que el timbre lo llama, piensa que todavía me está buscando. Si recuerdas nuestros nombres, pronúncialos de uno en uno.']}
 };
 
 const dossiers = {
@@ -2229,27 +2236,27 @@ const dossiers = {
   tape:{type:'Grabación',title:'Cinta M-02 · fotograma 0047',room:'gym',speaker:'Vidal y Rosa',
     body:'Vidal: el primer retorno se adelanta 0,8 segundos. Rosa: 0047 en el contador. Es la lista de clase. Vidal: no borres la cinta. Brown: cortad ese canal. La cinta conserva la orden y su eco en sentido inverso.'},
   date:{type:'Documento',title:'Fecha bajo el carbón',room:'classroom',
-    body:'Anais frotó la página que estaba debajo del acta de cierre. Quedó grabado 16/10/98 y, al lado, «DDMMYY». El código protege la copia original, no la sala.'},
+    body:'Anais frotó la página bajo el acta de cierre. Quedó grabado 16/10/98 y, al lado, «DDMMYY». La prueba fue el 17 de septiembre, pero el cierre ocurrió el 16 de octubre. El código protege la copia original, no la sala.'},
   signed:{type:'Expediente',title:'Expediente Elmore · Acta de cierre',room:'office',
     body:'16/10/1998 · 15:47. Brown selló el anexo antes del último timbre y ordenó reimprimir la asistencia. Sus indicaciones posteriores convierten una omisión administrativa en la regla que atrapa a los estudiantes. La copia sustraída llevaba su firma y un sello adelantado al 17/10.'},
   family:{type:'Fotografía',title:'Los Watterson ante la puerta',room:'hall',
     body:'Nicole se colocó delante de la escalera. Richard contó para que sus hijos pudieran seguir su voz. Anais guardó un negativo. Darwin volvió a buscar a Gumball. La megafonía grabó sus intenciones como órdenes de funcionamiento.'},
   clock:{type:'Documento',title:'15:47 · Canal del timbre vacío',room:'stairs',
-    body:'El reloj se quedó clavado a las 15:47. El último timbre nunca llegó a sonar. La señal oficial de las 06:00 es un reinicio de la cinta, no una prueba de que alguien saliera.'},
+    body:'El reloj original quedó clavado a las 15:47 del 16/10/1998. La cinta no registra ninguna evacuación ni timbre. Las seis campanadas de los turnos actuales son el reinicio artificial de aquella grabación: no demuestran que los alumnos salieran.'},
   margin:{type:'Grabación',title:'Interfono sin línea',room:'void',speaker:'Anais y Darwin',
     body:'Anais: la cámara sin número conserva lo que quitamos del plano. Darwin: no vuelvas a borrar a nadie para que encaje. Anais: el Vacío devuelve una salida si le das los nombres y la prueba de que estuvieron aquí.'},
   gumball:{type:'Personaje',title:'Gumball · La orden de buscar',room:'hall',
-    body:'Volvió por Darwin al oír la orden de evacuar. El circuito conserva ese impulso y pulsa sobre él cada vez que suena el señuelo. Gumball sabe que te está persiguiendo. Los segundos de duda al llegar son suyos.'},
+    body:'Regresó buscando a Darwin. El Vacío conserva ese último impulso como un bucle: persigue el sonido de quien cree que lo llama. El timbre cambia su ruta, porque el eco todavía asocia una campana con una respuesta. Los segundos de duda al llegar son el recuerdo del verdadero Gumball.'},
   darwin:{type:'Personaje',title:'Darwin · El segundo antes de hablar',room:'gym',
-    body:'Se quedó con una copia de la cinta laboral. Usa las pausas de la grabación para intercalar frases propias. La mirada de la cámara lo fija en el presente lo suficiente como para recordar quién era.'},
+    body:'Darwin intentó impedir que borraran a sus amigos y quedó ligado a la grabación. Su eco se mueve cuando nadie lo observa, como si un mundo sin testigos pudiera descartarlo otra vez. Mantenerlo enfocado lo ancla al presente y frena su acercamiento.'},
   anais:{type:'Personaje',title:'Anais · Las hojas que faltan',room:'classroom',
-    body:'Comparó la foto con el registro y descubrió que el hueco digital tenía borde físico. Escondió los negativos, números y mensajes tachados. Su forma en las cámaras entra solo para dejarte una pista y pierde nitidez cuando la copian.',family:0},
+    body:'Anais comprendió que el Vacío borraba a quienes la dirección declaraba inexistentes. Escondió negativos y claves en el anuario. Su eco protege esos documentos: apaga la lámpara cuando se acerca para que no crea que estás entregando las pruebas a Brown.',family:0},
   nicole:{type:'Personaje',title:'Nicole · Nadie pasa',room:'hall',
-    body:'Su último gesto fue proteger a los niños en la escalera. El proyecto conserva la orden sin la explicación y trata a cualquier adulto que se acerque como intruso. Su agresividad se rompe unos segundos si oye la cuenta de Richard.',family:1},
+    body:'Nicole se interpuso entre la escalera y quienes venían a borrar el anexo. El Vacío conserva su orden de proteger la puerta, pero no sabe distinguir al vigilante de un perseguidor. Cerrar el acceso o detener su avance le devuelve por un instante aquel gesto.',family:1},
   richard:{type:'Personaje',title:'Richard · Contar hasta cinco',room:'stairs',
-    body:'Inventó una cuenta para que sus hijos pudieran seguirlo a oscuras. El mecanismo repite el cuatro y censura el cinco porque el quinto nombre dejó de figurar. Detrás de su sonrisa tranquila lleva horas intentando terminar.',family:2},
+    body:'Richard contó cinco pasos para llevar a la familia a través de la oscuridad. El Vacío borró el quinto de la grabación y su eco quedó atrapado en el cuatro. Responder «cinco» completa el recuerdo y hace que retroceda.',family:2},
   brown:{type:'Personaje',title:'Director Brown · El parte infalible',room:'office',
-    body:'Autorizó el Proyecto Margen tras el primer negativo. Quiso contener el anexo y evitar responder por los resultados. El circuito conserva su orden de cierre como protocolo: todo testigo que cruza la puerta debe ser retirado de la lista.'},
+    body:'Brown autorizó el Proyecto MARGEN, que utilizó una grieta hacia el Vacío para hacer desaparecer errores de los registros. No creó esa dimensión ni la controla. Ordenó eliminar los nombres de tres alumnos y sustituir el acta original por otra que aseguraba una evacuación normal.'},
   m1:{type:'Memoria',title:'Rebobinado · Los nombres originales',room:'classroom',
     body:'Has reconstruido los tres nombres que el informe sustituyó por huecos. El vacío del negativo y el vacío del archivador corresponden a las mismas personas.'},
   m2:{type:'Memoria',title:'Turno de cierre · La orden de Brown',room:'office',
@@ -2269,22 +2276,22 @@ const eventsByNight = {
 };
 
 const bookLore = [
-  ['1 · Detrás del horario','La portada no tenía este papel debajo.','Una fotografía con tres recortes. En el reverso, Gumball escribió: «Si vuelvo, dime que Darwin ya salió».','photo'],
-  ['2 · Asistencia','«Traslado voluntario».','En la hoja arrancada quedan las iniciales M. V., T. A. y A. S. Sigue el ruido de la cinta en el gimnasio.','roll'],
-  ['3 · Papel cuadriculado','«Si ves 7400, el espejo es parte de la pista».','Anais dibuja tres cuadrados vacíos. El contador al revés apunta al fotograma 0047.','tape'],
-  ['4 · Sellado','«Reimprimir la lista».','Hay marcas de lápiz en la página enfrentada al acta. La fecha del cierre sirve de llave. Busca el expediente censurado en el Archivo.','date'],
-  ['5 · Páginas arrancadas','«Esperad detrás de mí».','La mano de Nicole tapa parte de la foto. Richard cuenta hasta cinco en la cara opuesta, pero el cinco ha desaparecido.','family'],
-  ['6 · Hoja suelta','«Timbre efectuado».','La cinta de salida no contiene ningún timbre. El registro se contradice con el reloj de la escalera.','clock'],
-  ['7 · Margen interior','«Faltan tres nombres».','El anuario se abre por una página que antes carecía de borde. Anais ha dibujado un auricular al lado de cada nombre.','margin']
+  ["1 · Oferta sin remitente","Sustitución temporal, sueldo doble.","La firma del anterior vigilante ha sido borrada. Detrás del horario hay una fotografía con tres huecos y una nota: «Pregunta por Julián. No firmes a las seis».","photo"],
+  ["2 · La firma vacía","Baja voluntaria.","La placa JULIÁN SALCEDO sigue en la taquilla. Rosa afirma que nunca lo vio abandonar el instituto. Mara, Teo y Alba continúan tachados del parte.","roll"],
+  ["3 · Un segundo antes","Prueba M-02 · retorno.","La voz se adelanta 0,8 segundos al fotograma 0047. Julián escribió: «Los ecos repiten lo que quisieron hacer. No son ellos».","tape"],
+  ["4 · Proyecto MARGEN","Reimprimir la lista.","El Vacío guarda lo que Elmore declara un error. Brown aprovechó el fenómeno para borrar tres alumnos. El sello del acta es del 16/10/1998; clave DDMMYY: 161098.","date"],
+  ["5 · Los que protegían","La cuenta se queda en cuatro.","Nicole defendía una puerta, Darwin buscaba a los ausentes y Anais escondía la prueba. Richard todavía espera que alguien responda «cinco».","family"],
+  ["6 · El último registro","Timbre efectuado.","Ningún timbre sonó a las 15:47. Las seis campanadas son la falsa señal repetida por el circuito. Julián se negó a firmar y su sombra pasó a la cámara 00.","clock"],
+  ["7 · Cámara 00","El vigilante del otro lado.","No era tu reflejo. Era Julián. Para devolverlo hay que rescatar los nombres, conservar el acta y cerrar la grieta sin intercambiar otro vigilante.","margin"]
 ];
 
 const endings = {
-  normal:{title:'Final normal · Parte archivado',scenes:[['06:00 · El sello','Firmas debajo del parte. La tinta ya estaba seca antes de que tocaras el papel.','office'],['Vuelta a clase','Por la mañana, los tres pupitres tienen mochilas. Nadie sabe de quién son.','classroom']]},
-  bad:{title:'Final malo · Turno sin relevo',scenes:[['La lista rota','Rompes el parte. El monitor borra los nombres que recordabas y te vuelve a preguntar por el tuyo.','office'],['Sin relevo','En recepción, alguien dice «puesto vacante». Del otro lado de la puerta, Richard vuelve a contar.','stairs']]},
-  good:{title:'Final bueno · Presentes',scenes:[['Lectura de asistencia','Dices Mara Vela, Teo Aranda y Alba Seguí. Se encienden tres lámparas en el aula.','classroom'],['Salida parcial','Se oye a Darwin llamar a Gumball desde la calle. Desde un altavoz que ya no funciona, alguien sigue esperando.','hall']]},
-  secret:{title:'Final secreto · La voz de retorno',scenes:[['Canal de retorno','Sigues la voz grabada de Darwin. Un segundo antes de hablar, él abre los brazos y te aparta de la puerta.','gym'],['Turno de Anais','En una copia que guardaste sin querer, Anais deja un segundo margen para buscar al resto.','classroom']]},
-  truth:{title:'Final verdadero · Después del timbre',scenes:[['Emisión · 15:47','Transmitiste el negativo, el acta y las tres memorias. La lista se lee completa por primera vez. Las sillas se mueven antes que sus sombras.','classroom'],['Cinco','Richard acaba de contar. Nicole retira la mano de la puerta. Gumball mira a Darwin y decide quedarse a esperarle. La luz de la escalera cambia de color.','stairs'],['Después del timbre','Sales sin esperar la señal de las seis. El silencio deja de sonar a cinta vacía.','hall']]},
-  void:{title:'Final del Vacío · Sin número',scenes:[['Sala omitida','Abres el margen. En la foto aparecen todos los que faltaban. El hueco nuevo tiene la forma exacta de tu asiento.','void'],['El relevo','Cuando vuelven a imprimir la lista, alguien deja a lápiz tus instrucciones de vigilancia. La letra se parece a la tuya.','office']]}
+  normal:{title:"Final normal · Parte archivado",scenes:[["06:00 · El sello","Firmas el parte de Brown. La impresora añade tu nombre a la lista de testigos, pero no el de Julián Salcedo. En la cámara 00 alguien vuelve a levantar la vista.","office"],["Aula 2-B · mañana","Las mochilas de Mara, Teo y Alba siguen junto a tres pupitres vacíos. Nadie puede recordar a quién pertenecían. El sistema anuncia otro turno.","classroom"]]},
+  bad:{title:"Final malo · Turno sin relevo",scenes:[["El documento roto","Destruyes el acta antes de guardar una copia. Las cámaras pierden los nombres de los alumnos; el sistema deja de reconocerte también a ti.","office"],["Sin relevo","Una plaza aparece vacía en el contrato de la semana siguiente. En recepción Rosa pregunta por el nuevo vigilante. Tu propia sombra espera en la cámara 00.","void"]]},
+  good:{title:"Final bueno · Presentes",scenes:[["Lectura de asistencia","Repones Mara Vela, Teo Aranda y Alba Seguí en el libro. Tres lámparas se encienden; las siluetas del aula dejan de perseguir el ruido.","classroom"],["Salida parcial","Se oye a Darwin llamar a Gumball fuera del pasillo. Pero la cámara 00 sigue transmitiendo: Julián todavía sostiene la copia original detrás del cristal.","hall"]]},
+  secret:{title:"Final secreto · La voz de retorno",scenes:[["Canal de retorno","Darwin logra retrasar su propia voz un segundo para indicarte dónde está la cámara 00. Al otro lado, Julián golpea el cristal tres veces.","gym"],["Anotación de Anais","Una nota aparece en la copia del plano: «Ya sabes dónde está. Ahora hay que demostrar por qué lo borraron». La grieta permanece abierta.","classroom"]]},
+  truth:{title:"Final verdadero · Después del timbre",scenes:[["Transmisión · 15:47","Difundes el negativo original, el acta de Brown y las memorias recuperadas. La lista completa devuelve a Mara, Teo y Alba un lugar que la realidad debe reconocer.","classroom"],["La cámara 00","Julián Salcedo vuelve a la conserjería, todavía sosteniendo la cinta M-02. El reflejo de la silla deja de imitar al vigilante que eres tú.","office"],["Cinco","Richard termina su cuenta. Nicole retira la mano de la escalera y Gumball reconoce la voz de Darwin. Los ecos se detienen por primera vez.","stairs"],["Después del timbre","La televisión emite silencio. No esperas una falsa señal de las seis: sales por una puerta que ya no necesita borrar a nadie para cerrarse.","hall"]]},
+  void:{title:"Final del Vacío · Sin número",scenes:[["Sala omitida","Abres la grieta sin restaurar el registro. Encuentras a Julián atrapado entre fotogramas, pero el Vacío exige que haya un vigilante en su lugar.","void"],["El relevo","Julián aparece en la lista de empleados. En la siguiente fotografía de la conserjería falta una persona, y tu silla está al otro lado del cristal.","office"]]}
 };
 
 const memories = [
@@ -2318,15 +2325,41 @@ Object.assign(dossiers,{
   rehearsal:{type:'Cronología',title:'La prueba de septiembre',room:'classroom',body:'17/09/1998 · Un retorno de audio se adelanta 0,8 segundos. Brown firma la reimpresión del registro el 16/10, a las 15:47.'},
   reading:{type:'Documento',title:'Registro de devoluciones',room:'classroom',body:'La misma tarjeta aparece sellada a las 15:47 los días 17 de septiembre y 16 de octubre. Anais marcó los dos márgenes para indicar que la marca pertenece al circuito.'}
 });
+Object.assign(dossiers,{
+  offer:{type:'Documento',title:'Contrato de sustitución · Siete noches',room:'office',
+    body:'17/10/1998. Contrato urgente: siete turnos, paga doble y firma del parte de las 06:00 en el último turno. La casilla de la baja voluntaria del anterior vigilante está borrada. Un sobre de Rosa dice: «Pregunta por Julián. No firmes el parte de las seis». Brown necesita un testigo nuevo para validar la falsa evacuación; Rosa quiere que alguien de fuera conserve las pruebas.'},
+  guard_badge:{type:'Fotografía',title:'Placa de servicio · Julián Salcedo',room:'hall',
+    body:'JULIÁN SALCEDO, vigilancia nocturna. La taquilla contiene sus llaves y la copia del listado de tres alumnos. No hay firma de salida. Rosa lo vio entrar al anexo con la cinta M-02; nadie lo vio regresar.'},
+  guard_log:{type:'Grabación',title:'Nota de Julián · No son ellos',room:'office',speaker:'Julián · registro de guardia',
+    body:'Los que veo en las cámaras no deciden atacarme. La brecha conserva un último propósito. Gumball busca, Darwin necesita que lo miren, Nicole protege, Richard quiere terminar una cuenta. Si aprendes qué recuerdan podrás sobrevivir sin hacerles daño.'},
+  project_void:{type:'Expediente',title:'Proyecto MARGEN · La brecha al Vacío',room:'void',
+    body:'La prueba del 17/09/1998 mostró voces adelantadas 0,8 segundos. El 16/10/1998 Brown ordenó eliminar tres nombres de fotos, cintas y registros a la vez. No creó el Vacío: intentó aprovechar el destino de las anomalías. Desde entonces los últimos recuerdos de las personas quedaron atrapados como ecos visibles en las cámaras.'},
+  guard_last:{type:'Grabación',title:'Cámara 00 · El último turno de Julián',room:'void',speaker:'Julián · registro de cámara 00',
+    body:'16/10/1998 · 15:47. Julián se negó a certificar que Mara, Teo y Alba habían salido. Brown exigió otro parte. La silla aparece vacía en el fotograma siguiente, pero la sombra y una voz siguen dentro del monitor. Julián no dimitió: el Vacío lo apartó del mundo.'},
+  exit_protocol:{type:'Documento',title:'Protocolo de salida · No dejar otro hueco',room:'void',
+    body:'Para cerrar la grieta sin reemplazar a Julián, reúne la fotografía original, la lista con los tres nombres, el acta sin censura y los recuerdos recuperados. Transmite las pruebas en vez de aceptar el parte falso. Entrar sin ellas permite salir a uno, pero convierte al siguiente vigilante en un nuevo ausente.'}
+});
+
 eventsByNight[2].push({room:6,at:15,end:101,key:'reading',signal:'Libro devuelto a las 15:47'});
 eventsByNight[5].push({room:12,at:12,end:104,key:'bulletin',extra:'rehearsal',signal:'Boletín para familias'});
 eventsByNight[7].push({room:14,at:10,end:127,key:'blueprint',signal:'Salida que falta en el plano'});
+eventsByNight[2].push({room:3,at:29,end:119,key:'guard_badge',signal:'Placa del vigilante anterior'});
+eventsByNight[3].push({room:4,at:23,end:116,key:'guard_log',signal:'Anotación del anterior guardia'});
+eventsByNight[4].push({room:3,at:28,end:119,key:'project_void',signal:'Expediente Proyecto MARGEN'});
+eventsByNight[6].push({room:4,at:18,end:118,key:'guard_last',signal:'Cinta de la cámara 00'});
+eventsByNight[7].push({room:4,at:28,end:122,key:'exit_protocol',signal:'Protocolo para cerrar la brecha'});
 
 
 endings.truth.scenes.push(['Después de los créditos · Recepción',
-  'La impresora de Rosa expulsa una hoja en blanco. Del otro lado aparece una nota de Anais: «He devuelto los nombres. Mañana comprobaremos las fotos».','office']);
+  'Rosa recoge el último parte y encuentra una cuarta firma junto a los tres nombres: JULIÁN SALCEDO · PRESENTE. Anais ha escrito en el margen: «Esta vez no falta nadie».','office']);
 
 let story = restoreStory();
+/* Las partidas anteriores conservan sus evidencias y reciben los documentos narrativos
+   correspondientes a las noches que ya completaron. */
+for(const [night,key] of [[1,'offer'],[2,'guard_badge'],[4,'project_void'],[6,'guard_last']]) {
+  if(progress[night] && !story.found.includes(key)) story.found.push(key);
+}
+persistStory();
 const loreDialog = byId('lore-dialog');
 const loreContent = byId('lore-content');
 let modalMode = '';
@@ -2553,6 +2586,7 @@ function campaignPicker(mode) {
 function beginChapter(index=0) {
   if(!artReady) return;
   const number=selectedNight;
+  if(number===1) found('offer');
   if(story.visits.includes(number) || game.phase==='paused') { startShift(); return; }
   playFilm('Noche 0'+number+' · '+nights[number].title,nights[number].scene,()=>{
     story.visits.push(number);
@@ -2606,7 +2640,11 @@ function endChapter(won) {
   const chapter=game.night;
   const sheet=bookLore[chapter-1];
   const room=chapter===7?'void':chapter%2?'office':'classroom';
-  const note=chapter<6?'Hay una hoja nueva en el anuario. '+sheet[1]:'La terminal ha recuperado una copia del parte. Esta vez puedes responder.';
+  const note=chapter<6?'El anuario conserva otra prueba. '+sheet[2]:'La terminal recuperó la última versión del parte. '+sheet[2];
+  if(chapter===2)found('guard_badge');
+  if(chapter===4)found('project_void');
+  if(chapter===6)found('guard_last');
+  if(chapter===7)found('exit_protocol');
   playFilm('06:00 · Noche 0'+chapter,[['Fin de turno',note,room]],()=>{
     if(chapter>=6) showChoices(chapter);
   },{scene:{kind:'outro',night:chapter}});
@@ -2628,6 +2666,9 @@ function showChoices(chapter) {
   if(!progress[chapter] || chapter<6) return;
   openLore('choices','Terminal de cierre');
   loreContent.append(loreElement('h2',chapter===6?'El parte de las 06:00':'Canal de salida'));
+  loreContent.append(loreElement('p',chapter===6
+    ? 'Brown necesita tu firma para convertir la desaparición en una evacuación oficial. Julián se negó y quedó encerrado en la cámara 00. ¿Qué conservarás tú?'
+    : 'Las voces son ecos atrapados por el Vacío. Julián espera tras el cristal: entrar sin pruebas puede convertirte en su relevo.','lore-explanation'));
   if(chapter===6 && !accessNight(7)) loreContent.append(loreElement('p','Para abrir la noche 07, encuentra el reloj detenido y reconstruye al menos un recuerdo. Puedes recuperar pruebas al repetir noches.','lore-explanation'));
   const choices=loreElement('div','','lore-choice-list');
   for(const [id,title,help,available] of possibleEndings(chapter)) {
@@ -2665,7 +2706,7 @@ function archivePage(filter='Todo') {
   openLore('archive','ARCHIVO ELMORE');
   loreContent.append(loreElement('h2','Archivo Elmore'),loreElement('p','Registro de pruebas · '+story.found.length+' de '+Object.keys(dossiers).length,'lore-explanation'));
   const tabs=loreElement('div','','lore-tabs');
-  const kinds=['Todo','Documentos','Fotos','Grabaciones','Personajes','Recuerdos','Finales'];
+  const kinds=['Todo','Historia','Documentos','Fotos','Grabaciones','Personajes','Recuerdos','Finales'];
   for(const kind of kinds) {
     const option=loreButton(kind,()=>archivePage(kind));
     option.setAttribute('aria-pressed',String(kind===filter));
@@ -2676,6 +2717,22 @@ function archivePage(filter='Todo') {
   const detail=loreElement('section','','lore-detail');
   detail.hidden=true;
   const groups={Documentos:['Documento','Expediente','Noticia','Cronología'],Fotos:['Fotografía'],Grabaciones:['Grabación'],Personajes:['Personaje'],Recuerdos:['Memoria']};
+  if(filter==='Historia') {
+    loreContent.append(loreElement('p','EL TURNO QUE FALTA · Las escenas y pistas se desbloquean al avanzar. Puedes volver a ver capítulos sin reiniciar tus partidas.','lore-explanation'));
+    for(let chapter=1;chapter<=7;chapter++){
+      const visited=story.visits.includes(chapter)||Boolean(progress[chapter]);
+      if(!visited)continue;
+      const button=loreButton('Noche 0'+chapter+' · '+nights[chapter].title,()=>playFilm('Noche 0'+chapter+' · '+nights[chapter].title,nights[chapter].scene,()=>archivePage('Historia'),{skip:'Volver a la historia'}));
+      list.append(button);
+      list.append(loreElement('p',chapter===1?'Contrato de sustitución · Siete noches · El vigilante anterior no ha firmado su baja.':
+        chapter===2?'Tres alumnos ausentes · Una placa: Julián Salcedo.':
+        chapter===3?'Las figuras repiten su último propósito, no una maldad consciente.':
+        chapter===4?'El Proyecto MARGEN aprovechó la grieta al Vacío.':
+        chapter===5?'Sus defensas funcionan porque recuerdan quiénes eran.':
+        chapter===6?'Julián quedó atrapado en la cámara 00. Las campanadas son falsas.':
+        'La salida exige restaurar los nombres antes de cerrar la brecha.','lore-explanation'));
+    }
+  }
   if(filter==='Todo' || filter==='Documentos') {
     list.append(loreButton(has('signed')?'Expediente Elmore · Acta íntegra':'Expediente Elmore · Censurado',()=>openDossier(detail,'signed')));
   }
@@ -2744,7 +2801,7 @@ function openDossier(detail,key) {
     form.addEventListener('submit',event=>{
       event.preventDefault();
       if(!has('date')) { status.textContent='Hace falta la impresión en papel carbón que dejó Anais en el aula de la noche 04.'; return; }
-      if(field.value.trim()!=='160998') { status.textContent='Esa fecha no coincide con la impresión. Usa el orden día, mes y año.'; return; }
+      if(field.value.trim()!=='161098') { status.textContent='Esa fecha no coincide con la impresión. Usa el orden día, mes y año.'; return; }
       found('signed','brown');
       openDossier(detail,key);
     });
