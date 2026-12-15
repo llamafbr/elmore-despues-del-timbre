@@ -92,22 +92,23 @@ async function makeOfflineZip(files) {
   return new Blob([...local,...directory,end], {type:'application/zip'});
 }
 
-const versionQuery = '?v=beta-3.13.0';
-const archivePrefix = 'Elmore-Beta-3.13.0';
+const versionQuery = '?v=beta-3.14.0';
+const archivePrefix = 'Elmore-Beta-3.14.0';
 
 async function loadGameFiles() {
-  const [html, manifestText, doorScript, deskBridge, finaleScript, minigamesHtml] = await Promise.all([
+  const [html, manifestText, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml] = await Promise.all([
     responseFor('jugar.html'+versionQuery).then(response => response.text()),
     responseFor('visual-renewal/assets.json'+versionQuery).then(response => response.text()),
     responseFor('door-cinematics.js'+versionQuery).then(response => response.text()),
     responseFor('underdesk-integration.js'+versionQuery).then(response => response.text()),
     responseFor('night-finale-0600.js'+versionQuery).then(response => response.text()),
-    responseFor('night-minigames.html'+versionQuery).then(response => response.text())
+    responseFor('night-minigames.html'+versionQuery).then(response => response.text()),
+    responseFor('finales-0600.html'+versionQuery).then(response => response.text())
   ]);
-  if (!html.includes('Beta 3.13.0') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
+  if (!html.includes('Beta 3.14.0') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
   if (!html.includes('id="desk-crt-live"')) throw new Error('La versión descargable todavía no contiene el monitor CRT.');
   if (!html.includes('underdesk-integration.js?v=4')) throw new Error('La escena V4 de Brown no está enlazada.');
-  if (!html.includes('night-finale-0600.js?v=3') || !minigamesHtml.includes('function route()')) throw new Error('Faltan las siete cintas retro de la Beta 3.13.0.');
+  if (!html.includes('night-finale-0600.js?v=4') || !originalFinaleHtml.includes('window.Finale0600Preview') || !originalFinaleHtml.includes('DDT_FINALE_0600_CONTINUE')) throw new Error('Falta el final de noche original aprobado en la Beta 3.14.0.');
   const visualAssets = [...Object.values(JSON.parse(manifestText)), 'cinematic-hall.webp'];
   if (!visualAssets.includes('camera-hd-0.webp')) throw new Error('Falta el recurso de cámara del CRT.');
   const paths = [...sharedAssets, ...visualAssets.map(name => 'visual-renewal/'+name)];
@@ -117,11 +118,11 @@ async function loadGameFiles() {
   const deskAssets = await Promise.all(deskFiles.map(async name => [
     name,new Uint8Array(await responseFor(name+versionQuery).then(response => response.arrayBuffer()))
   ]));
-  return {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, deskAssets};
+  return {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, deskAssets};
 }
 
 async function assembleOffline() {
-  const {html, assets, doorScript, deskBridge, finaleScript, minigamesHtml, deskAssets} = await loadGameFiles();
+  const {html, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, deskAssets} = await loadGameFiles();
   const replacements = await Promise.all(assets.map(async ([name, bytes]) => [
     name, await dataURL(bytes,fileTypes[name.split('.').at(-1)])
   ]));
@@ -137,11 +138,12 @@ async function assembleOffline() {
     ['underdesk-integration.js',new TextEncoder().encode(deskBridge)],
     ['night-finale-0600.js',new TextEncoder().encode(finaleScript)],
     ['night-minigames.html',new TextEncoder().encode(minigamesHtml)],
+    ['finales-0600.html',new TextEncoder().encode(originalFinaleHtml)],
     ...deskAssets, ...helpers]);
 }
 
 async function assembleWeb() {
-  const {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, deskAssets} = await loadGameFiles();
+  const {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, deskAssets} = await loadGameFiles();
   const encoder = new TextEncoder();
   const gamePage = encoder.encode(html);
   return makeOfflineZip([
@@ -151,6 +153,7 @@ async function assembleWeb() {
     ['underdesk-integration.js', encoder.encode(deskBridge)],
     ['night-finale-0600.js', encoder.encode(finaleScript)],
     ['night-minigames.html', encoder.encode(minigamesHtml)],
+    ['finales-0600.html', encoder.encode(originalFinaleHtml)],
     ...deskAssets,
     ['visual-renewal/assets.json', encoder.encode(manifestText)],
     ...assets
