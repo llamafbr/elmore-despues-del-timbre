@@ -1358,7 +1358,7 @@ function confirmSlotRemoval(item) {
       const updated={active,items};
       if(!setStored(slotsKey,updated)) return;
       slotState=updated;
-      for(const key of [storyKey,saveKey,turnKey,statsKey,recordsKey,sceneKey]) {
+      for(const key of [storyKey,saveKey,turnKey,statsKey,recordsKey,sceneKey,'rubens-team-games.elmore.evidence.v1']) {
         try { localStorage.removeItem(slotKey(key,item.id)); } catch {}
       }
       activateSlot(active);
@@ -2353,6 +2353,133 @@ eventsByNight[6].push({room:4,at:18,end:118,key:'guard_last',signal:'Cinta de la
 eventsByNight[7].push({room:4,at:28,end:122,key:'exit_protocol',signal:'Protocolo para cerrar la brecha'});
 
 
+const investigationCases = [
+  {
+    "id": "contratacion",
+    "night": 1,
+    "title": "¿Por qué te contrataron?",
+    "question": "¿Qué relación existe entre el contrato, Rosa y la sustitución?",
+    "requires": [
+      "offer",
+      "welcome_audio"
+    ],
+    "link": [
+      "mug",
+      "phone"
+    ],
+    "dossier": "case_contratacion",
+    "media": "evidencias/01-contrato.svg",
+    "conclusion": "Brown exigía un testigo nuevo para firmar el parte de las seis. Rosa quiso que alguien de fuera llegara antes de que borraran las pruebas."
+  },
+  {
+    "id": "julian",
+    "night": 2,
+    "title": "La baja sin firma",
+    "question": "¿Julián Salcedo abandonó su puesto voluntariamente?",
+    "requires": [
+      "guard_badge",
+      "roll"
+    ],
+    "link": [
+      "keys",
+      "folder"
+    ],
+    "dossier": "case_julian",
+    "media": "evidencias/03-credencial.svg",
+    "conclusion": "Julián dejó la placa, las llaves y una lista anterior a las correcciones. No hay firma de salida. Su supuesta baja fue fabricada."
+  },
+  {
+    "id": "ecos",
+    "night": 3,
+    "title": "Las voces adelantadas",
+    "question": "¿Por qué las figuras del instituto actúan así?",
+    "requires": [
+      "tape",
+      "guard_log"
+    ],
+    "link": [
+      "phone",
+      "watch"
+    ],
+    "dossier": "case_ecos",
+    "media": "evidencias/04-pasillo.svg",
+    "conclusion": "La cinta M-02 se adelanta 0,8 segundos. Los ecos del Vacío repiten intenciones: buscar, proteger o terminar una cuenta. Su conducta tiene sentido si recuerdas quiénes eran."
+  },
+  {
+    "id": "margen",
+    "night": 4,
+    "title": "El experimento MARGEN",
+    "question": "¿Qué abrió la grieta al Vacío y quién lo ocultó?",
+    "requires": [
+      "project_void",
+      "date"
+    ],
+    "link": [
+      "lamp",
+      "folder"
+    ],
+    "dossier": "case_margen",
+    "media": "evidencias/05-informe.svg",
+    "conclusion": "Brown manipuló fotografías, grabaciones y asistencia para borrar a tres alumnos. No creó el Vacío: aprovechó el fenómeno. La clausura fue el 16/10/1998."
+  },
+  {
+    "id": "familia",
+    "night": 5,
+    "title": "Los que protegían",
+    "question": "¿Qué significa el comportamiento de la familia?",
+    "requires": [
+      "family",
+      "nicole"
+    ],
+    "link": [
+      "folder",
+      "photo"
+    ],
+    "dossier": "case_familia",
+    "media": "evidencias/02-fotografia.svg",
+    "conclusion": "Nicole protegió la escalera, Richard contó cinco pasos y Anais escondió las pruebas. No atacan por crueldad: sus recuerdos quedaron atrapados."
+  },
+  {
+    "id": "campanadas",
+    "night": 6,
+    "title": "La hora que no existió",
+    "question": "¿Por qué las campanadas no coinciden con la cinta?",
+    "requires": [
+      "clock",
+      "guard_last"
+    ],
+    "link": [
+      "photo",
+      "watch"
+    ],
+    "dossier": "case_campanadas",
+    "media": "evidencias/06-reloj.svg",
+    "conclusion": "El reloj quedó detenido a las 15:47; la grabación no registra salida. Las 06:00 fueron una señal añadida. Julián fue borrado después de negarse a firmar."
+  },
+  {
+    "id": "salida",
+    "night": 7,
+    "title": "La cámara 00",
+    "question": "¿Cómo salir del Vacío sin convertirte en el relevo de Julián?",
+    "requires": [
+      "margin",
+      "exit_protocol",
+      "roll"
+    ],
+    "link": [
+      "keys",
+      "folder"
+    ],
+    "dossier": "case_salida",
+    "media": "evidencias/09-plano.svg",
+    "conclusion": "Hay una segunda ruta al exterior. Para usarla sin reemplazar a Julián hacen falta los tres nombres, el negativo, el acta sin censura y los recuerdos recuperados."
+  }
+];
+Object.assign(dossiers,Object.fromEntries(investigationCases.map(item=>[item.dossier,{type:'Deducción',title:item.title,room:'office',body:item.conclusion,media:item.media}])));
+for(const [key,file] of Object.entries({"offer":"01-contrato.svg","photo":"02-fotografia.svg","guard_badge":"03-credencial.svg","tape":"04-pasillo.svg","guard_log":"07-cinta.svg","project_void":"05-informe.svg","date":"05-informe.svg","signed":"05-informe.svg","roll":"02-fotografia.svg","clock":"06-reloj.svg","guard_last":"08-camara-00.svg","margin":"09-plano.svg","blueprint":"09-plano.svg","exit_protocol":"09-plano.svg","welcome_audio":"07-cinta.svg"})) {
+  if(dossiers[key]) dossiers[key].media='evidencias/'+file;
+}
+
 endings.truth.scenes.push(['Después de los créditos · Recepción',
   'Rosa recoge el último parte y encuentra una cuarta firma junto a los tres nombres: JULIÁN SALCEDO · PRESENTE. Anais ha escrito en el margen: «Esta vez no falta nadie».','office']);
 
@@ -2897,7 +3024,7 @@ function archivePage(filter='Todo') {
   openLore('archive','ARCHIVO ELMORE');
   loreContent.append(loreElement('h2','Archivo Elmore'),loreElement('p','Registro de pruebas · '+story.found.length+' de '+Object.keys(dossiers).length,'lore-explanation'));
   const tabs=loreElement('div','','lore-tabs');
-  const kinds=['Todo','Historia','Documentos','Fotos','Grabaciones','Personajes','Recuerdos','Finales'];
+  const kinds=['Todo','Historia','Casos','Documentos','Fotos','Grabaciones','Personajes','Recuerdos','Finales'];
   for(const kind of kinds) {
     const option=loreButton(kind,()=>archivePage(kind));
     option.setAttribute('aria-pressed',String(kind===filter));
@@ -2907,7 +3034,10 @@ function archivePage(filter='Todo') {
   const list=loreElement('div','','lore-list');
   const detail=loreElement('section','','lore-detail');
   detail.hidden=true;
-  const groups={Documentos:['Documento','Expediente','Noticia','Cronología'],Fotos:['Fotografía'],Grabaciones:['Grabación'],Personajes:['Personaje'],Recuerdos:['Memoria']};
+  const groups={Documentos:['Documento','Expediente','Noticia','Cronología','Deducción'],Fotos:['Fotografía'],Grabaciones:['Grabación'],Personajes:['Personaje'],Recuerdos:['Memoria']};
+  if(filter==='Casos'){
+    loreContent.append(loreElement('p','Tablero del vigilante · Las deducciones se desbloquean relacionando los siete objetos de la mesa y las pruebas de las cámaras. Las noches futuras siguen clasificadas.','lore-explanation'));
+  }
   if(filter==='Historia') {
     loreContent.append(loreElement('p','EL TURNO QUE FALTA · Las escenas y pistas se desbloquean al avanzar. Puedes volver a ver capítulos sin reiniciar tus partidas.','lore-explanation'));
     for(let chapter=1;chapter<=7;chapter++){
@@ -2944,6 +3074,22 @@ function archivePage(filter='Todo') {
       button.disabled=!unlocked;
       list.append(button);
       if(!unlocked) list.append(loreElement('p','Requiere '+entry.requires.map(key=>dossiers[key].title).join(' y ')+'.','lore-explanation'));
+    }
+  }
+  if(filter==='Casos') {
+    for(const [index,item] of investigationCases.entries()){
+      const available=Boolean(progress[item.night]||story.visits.includes(item.night)||
+        (item.night===1&&story.contract?.signed));
+      if(!available){
+        list.append(loreElement('p','CASO '+String(index+1).padStart(2,'0')+
+        ' · Clasificado hasta la noche 0'+item.night,'lore-explanation'));
+      }else if(has(item.dossier)){
+        list.append(loreButton('CASO '+String(index+1).padStart(2,'0')+' · '+item.title+
+          ' · RESUELTO',()=>openDossier(detail,item.dossier)));
+      }else{
+        list.append(loreElement('p','CASO '+String(index+1).padStart(2,'0')+
+          ' · '+item.title+' · Relaciona pistas en la conserjería.','lore-explanation'));
+      }
     }
   }
   if(filter==='Finales') {
@@ -3007,7 +3153,18 @@ function openDossier(detail,key) {
   }
   const title=loreElement('h3',item.title);
   title.tabIndex=-1;
-  detail.replaceChildren(title,plate(item.room,item.family??null,item.type==='Fotografía'?'photo':'archive'),loreElement('p',item.body));
+  const body=key==='offer' && story.contract?.signed ?
+    item.body+' Contrato firmado en esta partida por: '+story.contract.name+'.' : item.body;
+  const illustration=item.media ? loreElement('figure','','investigation-evidence') : null;
+  if(illustration){
+    const img=loreElement('img');
+    img.src=item.media;img.alt='Imagen de archivo asociada a '+item.title;
+    img.loading='lazy';img.decoding='async';
+    const caption=loreElement('figcaption',item.title+' · Prueba recuperada');
+    illustration.append(img,caption);
+  }
+  detail.replaceChildren(title,plate(item.room,item.family??null,item.type==='Fotografía'?'photo':'archive'),
+    ...(illustration?[illustration]:[]),loreElement('p',body));
   title.focus();
 }
 
@@ -8201,7 +8358,9 @@ function drawScare(now) {
     }
   }
   function persist(){
-    setStored(slotForArchive||slotKey(archiveBaseKey),{seen:[...seen],links:[...links],notes});
+    const key=slotForArchive||slotKey(archiveBaseKey);
+    const existing=getStored(key,{});
+    setStored(key,{seen:[...seen],links:[...links],notes,deductions:Array.isArray(existing.deductions)?existing.deductions:[]});
   }
   function object(id){return objects.find(o=>o.id===id)||objects[0]}
   function linkKey(a,b){return [a,b].sort().join('::')}
@@ -8338,6 +8497,7 @@ requestAnimationFrame(frame);
 <script src="door-cinematics.js?v=3"></script>
 <script src="underdesk-integration.js?v=4"></script>
 <script src="night-finale-0600.js?v=7"></script>
+<script src="expediente-investigacion.js?v=1"></script>
 <script>
 /* Recuperación segura al reabrir el juego: la victoria queda guardada y la cinta pendiente no se pierde. */
 window.addEventListener('load',()=>{
