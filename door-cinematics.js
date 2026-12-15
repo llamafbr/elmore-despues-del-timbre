@@ -113,13 +113,13 @@
     ctx.fillStyle=dent;ctx.beginPath();ctx.arc(0,0,rx,0,Math.PI*2);ctx.fill();
     ctx.restore();
     // Dos aristas en el acabado de acero; no una grieta de cristal dibujada encima.
-    ctx.save();ctx.globalAlpha=.78*power;ctx.lineCap='round';
+    ctx.save();ctx.globalAlpha=.31*power;ctx.lineCap='round';
     ctx.beginPath();ctx.moveTo(cx-rx*.63,cy-ry*.16);
     ctx.quadraticCurveTo(cx-rx*.10,cy-ry*.74,cx+rx*.48,cy-ry*.34);
-    ctx.strokeStyle='#cbb68b';ctx.lineWidth=.85;ctx.stroke();
+    ctx.strokeStyle='#8c826d';ctx.lineWidth=.58;ctx.stroke();
     ctx.beginPath();ctx.moveTo(cx-rx*.63,cy+ry*.02);
     ctx.quadraticCurveTo(cx-rx*.03,cy+ry*.39,cx+rx*.47,cy);
-    ctx.strokeStyle='#060b0a';ctx.lineWidth=2.2;ctx.stroke();
+    ctx.strokeStyle='#09100e';ctx.lineWidth=1.35;ctx.stroke();
     ctx.restore();
   }
 
@@ -160,7 +160,7 @@
     // Rozaduras cortas de pintura al arañarse la persiana. Pasadas fijas,
     // sin partículas blancas ni bordes planos que parezcan pegatinas.
     if(first>0){
-      ctx.save();ctx.globalAlpha=.32*first;
+      ctx.save();ctx.globalAlpha=.13*first;
       for(let i=0;i<17;i++){
         const sx=x+47+(i*29)%139;
         const sy=y+78+(i*67)%172;
@@ -221,8 +221,8 @@
       const yy=y+sy+(targetY-sy)*f;
       const dw=w-4-(i%3)*2.3*f;
       const dh=part*(1-.18*f);
-      const shift=Math.sin(i*2.35)*f*(dual?12:7);
-      const angle=Math.sin(i*1.76)*(dual?.12:.082)*f;
+      const shift=Math.sin(i*2.35)*f*(dual?17:11);
+      const angle=Math.sin(i*1.76)*(dual?.18:.125)*f;
       ctx.save();
       const depth=Math.max(0,1-f);
       if(depth<.62)ctx.shadowColor='rgba(0,0,0,.55)';
@@ -331,9 +331,9 @@
       const iw=photo.naturalWidth||photo.width,ih=photo.naturalHeight||photo.height;
       ctx.drawImage(photo,x*iw/800,y*ih/500,w*iw/800,h*ih/500,x,y,w,h);
       const darkness=ctx.createLinearGradient(x,y,x,y+h);
-      darkness.addColorStop(0,'rgba(3,7,6,.36)');
-      darkness.addColorStop(.58,'rgba(2,7,6,.24)');
-      darkness.addColorStop(1,'rgba(2,5,4,.48)');
+      darkness.addColorStop(0,'rgba(3,7,6,.50)');
+      darkness.addColorStop(.58,'rgba(2,7,6,.40)');
+      darkness.addColorStop(1,'rgba(2,5,4,.57)');
       ctx.fillStyle=darkness;ctx.fillRect(x,y,w,h);
       const reveal=ease((age-.20)/1.06);
       if(reveal>0){
