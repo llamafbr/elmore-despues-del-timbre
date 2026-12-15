@@ -42,7 +42,28 @@ body.hero-gumball #descargas .download-resource-card h4{margin:0;color:#e7d5c2;f
 .download-resource-card>p:not(.status){color:#bba896;font-size:.88rem;line-height:1.6}
 .download-resource-card__link{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;margin-top:auto;padding:8px 0;border-bottom:1px solid #b05d48;color:#f0d7bf;font-size:.94rem;text-decoration:none}
 .download-resource-card__link:hover{color:#fff3e5;border-color:#e98a6e}
-.download-resource-card .text-button{align-self:flex-start;font-size:.79rem}
+/* Alternativa de creación local: un control de archivo discreto, no un CTA comercial. */
+body.hero-gumball #descargas .download-resource-card__prepare{
+  display:inline-flex;align-items:center;justify-content:flex-start;align-self:flex-start;
+  gap:10px;max-width:100%;min-height:44px;margin-top:3px;padding:8px 1px;
+  border:0;border-bottom:1px solid #594034;border-radius:0;background:transparent;
+  color:#c6a792;font:400 .9rem/1.35 var(--body);letter-spacing:.018em;
+  text-align:left;text-decoration:none;text-transform:none;cursor:pointer;
+  transition:color .18s ease,border-color .18s ease;
+}
+body.hero-gumball #descargas .download-resource-card__prepare:hover{
+  color:#ffe2cc;border-bottom-color:#cf755a;
+}
+body.hero-gumball #descargas .download-resource-card__prepare:focus-visible{
+  outline:2px solid #ffe2cc;outline-offset:4px;
+}
+body.hero-gumball #descargas .download-resource-card__prepare:disabled{
+  opacity:.65;cursor:progress;
+}
+.download-resource-card__prepare svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+body.hero-gumball #descargas .download-resource-card__prepare[hidden]{display:none!important}
+@media(max-width:400px){body.hero-gumball #descargas .download-resource-card__prepare{font-size:.84rem}}
+@media(prefers-reduced-motion:reduce){body.hero-gumball #descargas .download-resource-card__prepare{transition:none!important}}
 .download-resource-card .status{width:100%;margin:0}
 @media(max-width:760px){
   #descargas .download-heading{text-align:left}
