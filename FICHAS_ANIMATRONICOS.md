@@ -1,4 +1,4 @@
-# Fichas de vigilancia · Beta 3.11.2
+# Fichas de vigilancia · Beta 3.11.3
 
 El aviso de vigilancia identifica la amenaza activa y la respuesta disponible. Los ocho motivos se sintetizan dentro del juego y usan el mezclador de efectos. Los tiempos se miden en segundos de juego y se detienen mientras se consulta un expediente.
 
