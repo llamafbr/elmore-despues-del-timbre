@@ -67,19 +67,18 @@ Al inspeccionar cualquiera de los siete objetos de la mesa aparece la carpeta de
 
 Juego gratuito de terror y supervivencia de Rubén’s Team Games.
 
-## Descargar la versión actual
+## Descargas nativas — Edición de escritorio 3.16.0
 
-**[Descargas de la Beta 3.15.3 para Windows, Linux y web](https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.15.3#descargas)**
+**Juega directamente, sin CMD ni terminales.** Los ejecutables incluyen el contenido completo del juego offline de la Beta 3.15.3 y conservan la televisión CRT, las campanadas y los siete recuerdos.
 
-En la página de descargas puedes elegir:
+- **[Windows 64 bits — EXE portátil](https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.16.0/Despues-del-Timbre-3.16.0-Windows-x64.exe):** doble clic, sin instalación ni scripts.
+- **[Linux y Steam Deck — AppImage x86_64](https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.16.0/Despues-del-Timbre-3.16.0-Linux-x86_64.AppImage):** marca el archivo como ejecutable desde Propiedades y ábrelo desde el escritorio. Para Steam Deck, puedes añadirlo a Steam y configurar Steam Input. No se ha probado físicamente en Steam Deck.
+- **[macOS Intel y Apple Silicon — DMG universal](https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.16.0/Despues-del-Timbre-3.16.0-macOS-universal.dmg):** monta el .dmg y arrastra la aplicación a Aplicaciones. La edición aún no está firmada ni notarizada, por lo que macOS puede avisar.
+- **[Jugar directamente en el navegador (Beta 3.15.3)](https://llamafbr.github.io/elmore-despues-del-timbre/jugar.html?v=beta-3.15.3):** se mantiene sin instalar nada.
 
-- **ZIP offline · 3.15.3:** incluye el juego completo sin conexión, todos sus gráficos y sonidos, las instrucciones y los lanzadores de Windows y Linux. Extrae el ZIP antes de abrirlo.
-- **ZIP web · 3.15.3:** incluye el juego y sus recursos para alojarlo en un servidor web.
+La aplicación nativa guarda las partidas en su propio perfil local; los guardados del navegador no se transfieren automáticamente. Los formatos se generan con GitHub Actions y Electron; su configuración está en `desktop/`.
 
-Los paquetes se preparan desde la versión publicada. Sus nombres incluyen `Beta-3.15.3`.
-Los archivos `.exe` y `.AppImage` conservados en la raíz corresponden a ediciones anteriores.
-
-**[Jugar en el navegador](https://llamafbr.github.io/elmore-despues-del-timbre/jugar.html?v=beta-3.15.3)** · **[Probar la nueva conserjería](https://llamafbr.github.io/elmore-despues-del-timbre/conserjeria.html?v=beta-3.15.3)**
+El **[ZIP clásico offline](https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.15.3/Elmore-Beta-3.15.3-Juego-offline.zip)** y el **[ZIP web para alojamiento](https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.15.3/Elmore-Beta-3.15.3-Web.zip)** se conservan como alternativas de compatibilidad. Ya no necesitas los lanzadores de línea de comandos para jugar en escritorio.
 
 ## Novedades de la Beta 3.10.3
 
