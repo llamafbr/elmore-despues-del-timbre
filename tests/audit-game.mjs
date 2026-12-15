@@ -24,9 +24,15 @@ assert.doesNotMatch(game,/moveTo\(571,94\)|moveTo\(444\+i\*13,191\)|strokeRect\(
 const doorScript=await fs.readFile(path.join(root,'door-cinematics.js'),'utf8');
 assert.doesNotMatch(doorScript,/const sparks=1-ease\(age\/\.24\)|ctx\.moveTo\(x\+w-18,y\+96\)|ctx\.moveTo\(x\+w-12,y\+126\)/,
   'Las roturas deben usar abolladuras y texturas, no líneas dibujadas a mano');
-assert.match(site,/Beta 3.14.0/,'Version del sitio desfasada');
+assert.match(site,/Beta 3.15.0/,'Version del sitio desfasada');
 assert.match(game,/underdesk-integration\.js\?v=4/,'No se carga el puente del escondite V4');
-assert.match(game,/night-finale-0600\.js\?v=4/,'El reloj de las 06:00 no está enlazado');
+assert.match(game,/night-finale-0600\.js\?v=5/,'El reloj y los recuerdos de las 06:00 no están enlazados');
+assert.match(game,/pendingFinalMemory\(\)!==night-1/,'La historia no exige restaurar el recuerdo');
+const television=await fs.readFile(path.join(root,'recuerdos-7.html'),'utf8');
+for(const script of getScript(television))new vm.Script(script,{filename:'recuerdos-7:inline'});
+assert.match(television,/tv-theatre-integration/,'No aparece la TV antigua en la conserjería');
+assert.match(television,/DDT_NIGHT_MEMORY_COMPLETE/,'El recuerdo no comunica su restauración a la campaña');
+assert.match(television,/function gong\(/,'Han desaparecido las seis campanadas del prototipo aprobado');
 const original=await fs.readFile(path.join(root,'finales-0600.html'),'utf8');
 for(const script of getScript(original))new vm.Script(script,{filename:'finales-0600:inline'});
 assert.match(original,/DDT_FINALE_0600_CONTINUE/,'El prototipo aprobado no retorna a la campaña');
@@ -88,9 +94,9 @@ try{
   await loaded('/index.html');
   assert.equal(await page.locator('#download-offline').count(),1);
   assert.equal(await page.locator('#download-web').count(),1);
-  const release='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.14.0/';
-  assert.equal(await page.locator('#download-offline-file').getAttribute('href'),release+'Elmore-Beta-3.14.0-Juego-offline.zip');
-  assert.equal(await page.locator('#download-web-file').getAttribute('href'),release+'Elmore-Beta-3.14.0-Web.zip');
+  const release='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.15.0/';
+  assert.equal(await page.locator('#download-offline-file').getAttribute('href'),release+'Elmore-Beta-3.15.0-Juego-offline.zip');
+  assert.equal(await page.locator('#download-web-file').getAttribute('href'),release+'Elmore-Beta-3.15.0-Web.zip');
   const noScript=await browser.newPage({javaScriptEnabled:false});
   try {
    await noScript.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
@@ -147,12 +153,12 @@ try{
    await page.locator('#case-close').click();
    assert.equal(await page.locator('#case-file').evaluate(el=>el.classList.contains('is-open')),false);
    assert.equal(await page.locator('#case-open').getAttribute('aria-expanded'),'false');
-   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.14.0"]'])
+   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.15.0"]'])
      assert.ok(await page.locator(selector).count()>0,selector+' ausente');
    const siteVersion=await page.locator('#version').innerText();
    assert.match(siteVersion,/Ocho formas de sobrevivir/i);
    const downloadText=await page.locator('#descargas').innerText();
-   assert.match(downloadText,/3.14.0/);
+   assert.match(downloadText,/3.15.0/);
    assert.match(downloadText,/expedientes/i);
   });
  await run('Expedientes de la web accesibles en movil',async()=>{
@@ -682,43 +688,45 @@ try{
   });
   assert.deepEqual(result,{migration:true,restored:true,repaired:true});
  });
- await run('Finales originales 05:59–06:00 de las siete noches y retorno a campaña',async()=>{
+ await run('Recuerdos obligatorios: reloj, televisión vintage y siete mecánicas jugables',async()=>{
   await loaded('/jugar.html');
   const check=await page.evaluate(()=>{
     const result=[];
     for(let n=1;n<=7;n++){
-      const starts=window.DDTNightFinale.start({night:n,onComplete:()=>{}});
-      if(!starts)throw new Error('No comienza el cierre de noche '+n);
+      const started=window.DDTNightFinale.start({night:n,onComplete:()=>{}});
+      if(!started)throw new Error('No comienza el cierre de noche '+n);
       const iframe=document.querySelector('#ddt-finale-0600 iframe');
-      result.push({night:n,url:iframe?.getAttribute('src'),active:window.DDTNightFinale.isActive()});
-      window.DDTNightFinale.close();
+      result.push({night:n,src:iframe?.getAttribute('src'),active:window.DDTNightFinale.isActive(),hasSkip:!!document.querySelector('#ddt-finale-0600 button')});
+      window.DDTNightFinale.close(); // cierre interno, sin registrar recuperación
     }
     return result;
   });
   assert.equal(check.length,7);
-  for(const entry of check){assert.equal(entry.active,true);assert.match(entry.url,new RegExp('finales-0600.html.*night='+entry.night+'(?:&|$)'));}
+  for(const item of check){assert.equal(item.active,true);assert.equal(item.hasSkip,false);assert.match(item.src,new RegExp('recuerdos-7.html.*night='+item.night+'(?:&|$)'));}
   assert.equal(await page.locator('#ddt-finale-0600').count(),0);
-  const child=await browser.newPage();
-  const scenes=[];
+  const review=await browser.newPage();
   try{for(let n=1;n<=7;n++){
-    await child.goto(base+'/finales-0600.html?night='+n,{waitUntil:'domcontentloaded'});
-    const seen=await child.evaluate(()=>{
-      const p=window.Finale0600Preview;
-      p.arcade();return {night:p.state().night,phase:p.state().phase,map:p.map().map(row=>row.join('')).join(''),evidence:p.evidence().length};
+    await review.goto(base+'/recuerdos-7.html?night='+n,{waitUntil:'domcontentloaded'});
+    const result=await review.evaluate(()=>{
+      const p=window.Finale0600Preview;p.arcade();
+      return {night:p.state().night,phase:p.state().phase,tv:!!document.querySelector('.tv-cabinet'),
+        canvas:!!document.querySelector('#maze'),title:document.querySelector('#arcade-title')?.textContent};
     });
-    assert.equal(seen.night,n);assert.equal(seen.phase,'arcade');assert.equal(seen.evidence,3);
-    scenes.push(seen.map);
-  }}finally{await child.close();}
-  assert.equal(new Set(scenes).size,7,'Las noches deben usar siete mapas diferentes');
-  await page.evaluate(()=>{window.__finaleReturned=0;window.DDTNightFinale.start({night:2,onComplete:()=>window.__finaleReturned++})});
+    assert.equal(result.night,n);assert.equal(result.phase,n===1?'arcade':'special');
+    assert.equal(result.tv,true);assert.equal(result.canvas,true);assert.ok(result.title);
+  }}finally{await review.close();}
+  await page.evaluate(()=>{window.__memoryDone=0;
+    window.DDTNightFinale.start({night:2,storageKey:'ddt-ci-memories',pendingKey:'ddt-ci-pending',onComplete:()=>window.__memoryDone++});
+  });
   const inner=page.frameLocator('#ddt-finale-0600 iframe');
   await inner.locator('#clock-skip').waitFor({state:'visible'});
   await inner.locator('#clock-skip').click();
-  await inner.locator('#skip-arcade').waitFor({state:'visible'});
-  await inner.locator('#skip-arcade').click();
+  assert.equal(await inner.locator('#skip-arcade').isHidden(),true,'No debe poder saltarse el recuerdo obligatorio');
+  await inner.locator('body').evaluate(el=>el.ownerDocument.defaultView.Finale0600Preview.finish()); // simula victoria real
   await inner.locator('#result-next').click();
-  await page.waitForFunction(()=>window.__finaleReturned===1);
+  await page.waitForFunction(()=>window.__memoryDone===1);
   assert.equal(await page.locator('#ddt-finale-0600').count(),0);
+  assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('ddt-ci-memories')||'[]').includes(2)));
  });
  await run('Victorias de las siete noches y finales',async()=>{
   const results=await page.evaluate(()=>{
@@ -785,7 +793,7 @@ try{
   await page.locator('#download-offline').click();
   const item=await promise;
   const name=item.suggestedFilename();
-  assert.ok(name.includes('3.14.0'),name);
+  assert.ok(name.includes('3.15.0'),name);
   const target=path.join(process.cwd(),'qa-offline.zip');
   await item.saveAs(target);
   const bytes=await fs.readFile(target);
@@ -798,7 +806,9 @@ try{
   assert.match(html,/id="desk-crt-live"/);
   assert.match(html,/installDeskArchive/,'El nuevo sistema de expedientes no esta incluido en el ZIP offline');
   assert.match(html,/underdesk-integration\.js\?v=4/,'El escondite V4 no está enlazado desde el ZIP offline');
-  assert.match(html,/night-finale-0600\.js\?v=4/,'No se carga el reloj 06:00 offline');
+  assert.match(html,/night-finale-0600\.js\?v=5/,'No se carga el reloj 06:00 offline');
+  assert.ok(existsSync(path.join(extracted,'recuerdos-7.html')),'Falta la TV jugable en el ZIP offline');
+  assert.match(await fs.readFile(path.join(extracted,'recuerdos-7.html'),'utf8'),/tv-theatre-integration/,'La TV vintage no existe en el ZIP');
   assert.ok(existsSync(path.join(extracted,'finales-0600.html')),'Falta el prototipo original aprobado en el ZIP offline');
   assert.match(await fs.readFile(path.join(extracted,'finales-0600.html'),'utf8'),/window\.Finale0600Preview/,'El prototipo del ZIP está incompleto');
   assert.ok(existsSync(path.join(extracted,'night-minigames.html')),'Faltan los siete minijuegos en el ZIP offline');
@@ -828,7 +838,7 @@ try{
   await download.saveAs(target);
   execFileSync('unzip',['-t',target],{stdio:'pipe',timeout:45000});
   const listing=execFileSync('unzip',['-Z1',target],{encoding:'utf8'});
-  for(const file of ['index.html','jugar.html','visual-renewal/camera-hd-0.webp','visual-renewal/reception-desk-v2.webp','underdesk/scene.html','underdesk/core-v4.js','underdesk/assets/brown_espalda_photoreal_v4.png','underdesk-integration.js','night-minigames.html','night-finale-0600.js','finales-0600.html'])assert.ok(listing.includes(file),file);
+  for(const file of ['index.html','jugar.html','visual-renewal/camera-hd-0.webp','visual-renewal/reception-desk-v2.webp','underdesk/scene.html','underdesk/core-v4.js','underdesk/assets/brown_espalda_photoreal_v4.png','underdesk-integration.js','night-minigames.html','night-finale-0600.js','finales-0600.html','recuerdos-7.html'])assert.ok(listing.includes(file),file);
  });
  await run('Pantalla pequena y componentes principales',async()=>{
   const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
