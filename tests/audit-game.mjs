@@ -14,7 +14,7 @@ const manifest=JSON.parse(await fs.readFile(path.join(root,'visual-renewal/asset
 const getScript=(source)=>[...source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)].filter(m=>!m[1].includes('src=')&&!m[1].includes('application/ld+json')).map(m=>m[2]);
 for(const [i,s] of getScript(game).entries())new vm.Script(s,{filename:'jugar:inline:'+i});
 for(const [i,s] of getScript(site).entries())new vm.Script(s,{filename:'web:inline:'+i});
-for(const name of ['descargas.js','door-cinematics.js','underdesk-integration.js','night-finale-0600.js','campanada-original.js','underdesk/core-v4.js','galeria.js','expedientes-web.js','hero-figure-motion.js','hero-motion.js'])
+for(const name of ['descargas.js','expediente-investigacion.js','door-cinematics.js','underdesk-integration.js','night-finale-0600.js','campanada-original.js','underdesk/core-v4.js','galeria.js','expedientes-web.js','hero-figure-motion.js','hero-motion.js'])
  new vm.Script(await fs.readFile(path.join(root,name),'utf8'),{filename:name});
 assert.match(game,/id="desk-crt-live"/,'Falta el CRT encendido en el juego');
 assert.match(game,/door-cinematics\.js\?v=3/,'La puerta sin trazos debe cargar la revisión 3');
@@ -27,6 +27,10 @@ assert.doesNotMatch(doorScript,/const sparks=1-ease\(age\/\.24\)|ctx\.moveTo\(x\
 assert.match(site,/Beta 3.15.3/,'Version del sitio desfasada');
 assert.match(game,/underdesk-integration\.js\?v=4/,'No se carga el puente del escondite V4');
 assert.match(game,/night-finale-0600\.js\?v=7/,'El reloj y los recuerdos de las 06:00 no están enlazados');
+assert.match(game,/contrato-historia\.css\?v=1/,'Falta el contrato interactivo');
+assert.match(game,/expediente-investigacion\.js\?v=1/,'No se carga el tablero de deducciones');
+assert.match(game,/function showFirstWelcome\(/,'Falta la llamada inicial de Rosa');
+assert.match(game,/const investigationCases = \[/,'No existen los siete casos del expediente');
 assert.match(game,/pendingFinalMemory\(\)!==night-1/,'La historia no exige restaurar el recuerdo');
 const television=await fs.readFile(path.join(root,'recuerdos-7.html'),'utf8');
 for(const script of getScript(television))new vm.Script(script,{filename:'recuerdos-7:inline'});
@@ -69,7 +73,7 @@ const ids=new Set([...game.matchAll(/\bid=["']([^"']+)["']/g)].map(m=>m[1]));
 const refs=[...new Set(getScript(game).flatMap(s=>[...s.matchAll(/\bbyId\(\s*['"]([^'"]+)['"]\s*\)/g)].map(m=>m[1])))];
 const missing=refs.filter(id=>!ids.has(id)&&!['doorProp'].includes(id));
 assert.deepEqual(missing,[],'IDs de interfaz inexistentes');
-const mimetypes={'.html':'text/html;charset=utf-8','.js':'application/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.wav':'audio/wav','.ttf':'font/ttf','.txt':'text/plain'};
+const mimetypes={'.html':'text/html;charset=utf-8','.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.wav':'audio/wav','.ttf':'font/ttf','.txt':'text/plain'};
 const absent=new Set();
 const server=createServer(async (req,res)=>{
  let pathname;
@@ -222,6 +226,56 @@ try{
   assert.equal(await page.evaluate(()=>loreDialog.open),true);
   await page.evaluate(()=>loreDialog.close());
  });
+
+ await run('Nueva historia: firma de contrato, audio de Rosa y tablero de pruebas',async()=>{
+   const context=await browser.newContext({viewport:{width:1280,height:800}});
+   const novel=await context.newPage();
+   const problems=[];
+   novel.on('pageerror',err=>problems.push(err.stack||err.message));
+   try{
+     await novel.goto(base+'/jugar.html',{waitUntil:'domcontentloaded',timeout:45000});
+     await novel.waitForFunction(()=>{try{return eval('artReady===true')}catch{return false}},{timeout:45000});
+     await novel.evaluate(()=>{showFront('turn');selectedNight=1;beginChapter();});
+     assert.equal(await novel.locator('#lore-dialog').getAttribute('data-screen'),'contract','No abre el contrato');
+     await novel.locator('.contract-signature input').fill('Vigilante de pruebas');
+     await novel.locator('.contract-accept input[type=checkbox]').check();
+     await novel.getByRole('button',{name:'Firmar y comenzar'}).click();
+     await novel.waitForFunction(()=>document.querySelector('#lore-dialog')?.dataset.screen==='welcome',null,{timeout:15000});
+     const signed=await novel.evaluate(()=>({name:story.contract?.name,
+       welcomeArchived:story.found.includes('welcome_audio')}));
+     assert.deepEqual(signed,{name:'Vigilante de pruebas',welcomeArchived:true});
+     assert.match(await novel.locator('.welcome-transcript').innerText(),/siete turnos/i);
+     await novel.getByRole('button',{name:'Entrar en conserjería'}).click();
+     assert.equal(await novel.locator('#lore-dialog').getAttribute('data-screen'),'film','Falta la introduccion cinematografica');
+     await novel.getByRole('button',{name:'Saltar y empezar'}).click();
+     const phase=await novel.evaluate(()=>({phase:game.phase,visited:story.visits.includes(1),
+       signed:!!story.contract?.signed,welcomed:story.contract?.welcomed}));
+     assert.deepEqual(phase,{phase:'playing',visited:true,signed:true,welcomed:true});
+     assert.equal(await novel.evaluate(()=>window.DDTArchive.open('mug')),true);
+     await novel.locator('#ddt-archive-root #connection-action').click();
+     const ready=await novel.evaluate(()=>window.DDTInvestigation.inspect().cases[0]);
+     assert.equal(ready.ready,true,'La primera deduccion no combina el contrato con la llamada');
+     assert.equal(await novel.evaluate(()=>window.DDTInvestigation.open()),true);
+     const confirm=novel.locator('#ddt-archive-root .case-file').first().getByRole('button',{name:'Confirmar deducción'});
+     await confirm.click();
+     assert.equal(await novel.evaluate(()=>story.found.includes('case_contratacion')),true,'No se registro la deduccion');
+     const all=await novel.evaluate(()=>window.DDTInvestigation.inspect().cases);
+     assert.equal(all.length,7);
+     assert.equal(all[0].solved,true);
+     assert.equal(all[6].available,false,'El expediente revela el desenlace antes de la noche 7');
+     await novel.evaluate(()=>window.DDTArchive.close());
+     await novel.reload({waitUntil:'domcontentloaded'});
+     await novel.waitForFunction(()=>{try{return eval('artReady===true')}catch{return false}},{timeout:45000});
+     const restored=await novel.evaluate(()=>({
+       contract:story.contract?.signed,welcomed:story.contract?.welcomed,
+       solved:story.found.includes('case_contratacion'),
+       caseSaved:JSON.parse(localStorage.getItem(slotKey('rubens-team-games.elmore.evidence.v1'))||'{}').deductions?.includes('contratacion')
+     }));
+     assert.deepEqual(restored,{contract:true,welcomed:true,solved:true,caseSaved:true},'El contrato o el expediente no sobreviven a la recarga');
+     assert.deepEqual(problems,[],'Errores de JS en la nueva historia');
+   }finally{await context.close()}
+ });
+
  await run('Audio activable y desactivable con gesto',async()=>{
   const initiallyWanted=await page.evaluate(()=>soundWanted);
   for(const shouldEnable of [!initiallyWanted,initiallyWanted,true,false]){
@@ -841,6 +895,8 @@ try{
   assert.match(await fs.readFile(path.join(extracted,'finales-0600.html'),'utf8'),/window\.Finale0600Preview/,'El prototipo del ZIP está incompleto');
   assert.ok(existsSync(path.join(extracted,'night-minigames.html')),'Faltan los siete minijuegos en el ZIP offline');
   assert.ok(existsSync(path.join(extracted,'night-finale-0600.js')),'Falta el reloj 06:00 en el ZIP offline');
+  for(const name of ['contrato-historia.css','expediente-investigacion.js','evidencias/01-contrato.svg','evidencias/02-fotografia.svg','evidencias/09-plano.svg'])
+    assert.ok(existsSync(path.join(extracted,name)),'Falta prueba del nuevo modo historia: '+name);
   assert.ok(existsSync(path.join(extracted,'underdesk','assets','brown_espalda_photoreal_v4.png')),
     'La textura trasera de Brown V4 falta en el ZIP offline');
   assert.match(html,/url\('data:image\/webp;base64,/,'El CRT no esta incrustado en el ZIP');
@@ -866,7 +922,7 @@ try{
   await download.saveAs(target);
   execFileSync('unzip',['-t',target],{stdio:'pipe',timeout:45000});
   const listing=execFileSync('unzip',['-Z1',target],{encoding:'utf8'});
-  for(const file of ['index.html','jugar.html','visual-renewal/camera-hd-0.webp','visual-renewal/reception-desk-v2.webp','underdesk/scene.html','underdesk/core-v4.js','underdesk/assets/brown_espalda_photoreal_v4.png','underdesk-integration.js','night-minigames.html','night-finale-0600.js','finales-0600.html','recuerdos-7.html','campanada-original.js'])assert.ok(listing.includes(file),file);
+  for(const file of ['index.html','jugar.html','visual-renewal/camera-hd-0.webp','visual-renewal/reception-desk-v2.webp','underdesk/scene.html','underdesk/core-v4.js','underdesk/assets/brown_espalda_photoreal_v4.png','underdesk-integration.js','night-minigames.html','night-finale-0600.js','finales-0600.html','recuerdos-7.html','campanada-original.js','contrato-historia.css','expediente-investigacion.js','evidencias/01-contrato.svg','evidencias/08-camara-00.svg'])assert.ok(listing.includes(file),file);
  });
  await run('Pantalla pequena y componentes principales',async()=>{
   const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
