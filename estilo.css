@@ -275,6 +275,9 @@ kbd{display:inline-block;min-width:26px;padding:3px 6px;border:1px solid #685743
 .update-list{margin:0;padding:0;list-style:none;border-top:1px solid #5b3b2d}
 .update-list li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:17px;padding:22px 0;border-bottom:1px solid #352b23}
 .update-list li>span{padding-top:3px;color:#c36c4b;font:500 .69rem/1.5 var(--mono)}
+/* En cada novedad, la columna angosta es exclusivamente para el número. */
+.update-list li>div{grid-column:2;min-width:0}
+.update-list{min-width:0}
 .update-list h3{color:#e4d4bd;font-size:1.03rem;line-height:1.4}
 .update-list p{max-width:57ch;margin-top:8px;color:#ab9883;font-size:.88rem;line-height:1.7}
 
