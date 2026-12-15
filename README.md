@@ -1,5 +1,13 @@
 # DESPUÉS DEL TIMBRE · Beta 3.10.3
 
+## Nuevo en la web: sección interactiva de expedientes
+
+La página oficial incorpora una sección **«Siete objetos. Una historia por reconstruir»** con apertura animada de una carpeta detectivesca, previsualización de las siete fichas de objetos, pistas y conexiones con hilo rojo. Desde el menú principal se puede saltar directamente a la sección y lanzar el juego.
+
+**[Explorar la nueva sección](https://llamafbr.github.io/elmore-despues-del-timbre/?v=beta-3.10.3#expedientes)**
+
+El simulador de la página es una muestra divulgativa. Los guardados y las anotaciones se realizan **dentro del juego**, al inspeccionar los objetos de la mesa.
+
 ## Nuevo: expedientes interactivos en la conserjería
 
 Al inspeccionar cualquiera de los siete objetos de la mesa aparece la carpeta detectivesca cinematográfica del prototipo aprobado, con animación de apertura, fotografías, descripciones, pistas, conexiones de hilo rojo y notas personalizadas. Los progresos se conservan por ranura. La partida se pausa mientras consultas un expediente y se reanuda al cerrarlo. Las funciones originales (teléfono, lámpara y reversos) siguen disponibles. Compatible con las descargas web y offline.
@@ -22,6 +30,9 @@ Los archivos `.exe` y `.AppImage` conservados en la raíz corresponden a edicion
 **[Jugar en el navegador](https://llamafbr.github.io/elmore-despues-del-timbre/jugar.html?v=beta-3.10.3)** · **[Probar la nueva conserjería](https://llamafbr.github.io/elmore-despues-del-timbre/conserjeria.html?v=beta-3.10.3)**
 
 ## Novedades de la Beta 3.10.3
+
+- **Expedientes cinematográficos nuevos:** siete objetos del escritorio, carpeta animada, descripciones, pistas, conexiones de hilo rojo y notas de jugador que se guardan por ranura. La partida se pausa mientras consultas la carpeta.
+- **La web presenta los expedientes:** nueva sección interactiva y actualización de las novedades y de las tarjetas de descarga; tanto el ZIP offline como el ZIP web incluyen el nuevo sistema.
 
 - Los trece fondos de las cámaras se han restaurado en alta resolución (aproximadamente 1600 × 1000), conservando las salas y el encuadre.
 - Iluminación parcial: luminarias apagadas, luces débiles y sombras locales para un instituto más inquietante.
