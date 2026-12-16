@@ -59,7 +59,7 @@ for (const room of [0,1,2,3,6,7,8,9,10,11,12,13,14]) {
   const bytes=await fs.readFile(file);
   assert.ok(bytes.length>20000,'Fotograma HD incompleto: '+file);
 }
-assert.match(game,/underdesk-integration\.js\?v=4/,'No se carga el puente del escondite V4');
+assert.match(game,/underdesk-integration\.js\?v=5[.]1/,'No se carga el puente del escondite V5.1');
 assert.match(game,/night-finale-0600\.js\?v=7/,'El reloj y los recuerdos de las 06:00 no están enlazados');
 assert.match(game,/contrato-historia\.css\?v=1/,'Falta el contrato interactivo');
 assert.match(game,/expediente-investigacion\.js\?v=1/,'No se carga el tablero de deducciones');
@@ -116,7 +116,14 @@ for(const name of [
   'underdesk/assets/llaves.png','underdesk/assets/silla_original.png'
 ]) assert.ok(existsSync(path.join(root,name)),name+' falta del escondite V4');
 const underdeskHtml=await fs.readFile(path.join(root,'underdesk/scene.html'),'utf8');
-assert.match(underdeskHtml,/core-v4\.js\?v=4/,'El escondite V4 no carga su motor');
+for(const pathName of ['underdesk/brown-v5-rig.js','underdesk/assets/brown_v5_frente.webp','underdesk/assets/brown_v5_espalda.webp','underdesk/assets/brown_v5_cabeza.webp']){
+  assert.ok(existsSync(path.join(root,pathName)),'Falta archivo Brown V5.1: '+pathName);
+}
+const underdeskCore=await fs.readFile(path.join(root,'underdesk/core-v4.js'),'utf8');
+assert.match(underdeskCore,/DDTBrownRigV5/,'El motor no integra el nuevo rig articulado de Brown');
+
+assert.match(underdeskHtml,/core-v4\.js\?v=5[.]1/,'El escondite V5.1 no carga su motor');
+assert.match(underdeskHtml,/brown-v5-rig\.js\?v=5[.]1/,'La escena no incorpora el rig de Brown V5.1');
 for(const [name,file] of Object.entries(manifest)){
  assert.ok(existsSync(path.join(root,'visual-renewal',file)),name+' falta del manifiesto');
 }
