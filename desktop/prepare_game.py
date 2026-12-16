@@ -13,6 +13,7 @@ DESKTOP = ROOT / "desktop"
 REQUIRED = (
     "index.html",
     "recuerdos-7.html",
+    "terror-psicologico-0600.js",
     "night-finale-0600.js",
     "underdesk-integration.js",
     "underdesk/scene.html",
