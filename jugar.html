@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101311">
-<title>Después del timbre · El turno que falta · Beta 3.22.0</title>
+<title>Después del timbre · El turno que falta · Beta 3.22.1</title>
 <link rel="icon" type="image/png" sizes="512x512" href="elmore-icon.png?v=321">
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico?v=321">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=321">
@@ -3416,6 +3416,15 @@ function openRecording(detail,speaker,line,profile=0,track='') {
   const playback=loreElement('p','','lore-explanation');
   playback.setAttribute('role','status');
   detail.replaceChildren(loreElement('h3',speaker),loreElement('p',line),play,playback);
+  // Solo es el primer fragmento del registro M-02: no simular que toda la cinta esta doblada.
+  if(track==='tape' && window.DDTVoiceStudio?.hasRecordedAsset?.('tape-preview')) {
+    const preview=loreButton('Escuchar fragmento de Vidal · 0,8 segundos',()=>{
+      radioCrackle(1);
+      const ok=window.DDTVoiceStudio.play('tape-preview','El primer retorno se adelanta cero coma ocho segundos.',{role:'vidal'});
+      playback.textContent=ok?'Reproduciendo únicamente el primer fragmento de Vidal. La cinta completa sigue pendiente.':'No se puede reproducir el fragmento.';
+    });
+    detail.append(preview,loreElement('p','La cinta M-02 todavía no tiene sus otras tres intervenciones dobladas.','lore-explanation'));
+  }
   play.focus();
 }
 
@@ -8805,7 +8814,7 @@ requestAnimationFrame(frame);
 <script src="door-cinematics.js?v=3"></script>
 <script src="underdesk-integration.js?v=4"></script>
 <script src="night-finale-0600.js?v=7"></script>
-<script src="voz-cinematografica.js?v=3"></script>
+<script src="voz-cinematografica.js?v=4"></script>
 <script src="expediente-investigacion.js?v=1"></script>
 <script src="rosa-rastreo.js?v=2"></script>
 <script>
