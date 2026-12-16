@@ -33,4 +33,4 @@ Guardar audios WAV o MP3 profesionales con estos nombres (44100 Hz o 48000 Hz, v
 - Mantener subtítulos sincronizables y opción de desactivar voces.
 - Nivelar sonoridad y evitar picos, consonantes tapadas o compresión destructiva.
 
-El código `voz-cinematografica.js` usa las pistas si existen. Mientras no existan, utiliza una voz española del sistema cuando está disponible y deja la transcripción siempre accesible. Esto **no equivale a haber grabado doblaje humano**.
+El código `voz-cinematografica.js` incorpora las pistas solo después de comprobar derechos y habilitarlas con `DDTVoiceStudio.approveLicensedRecording('nombre-del-track')`. Si no hay grabaciones aprobadas, selecciona una voz española del sistema cuando está disponible y mantiene la transcripción accesible. Esto evita errores 404 y que una pista sin autorización se distribuya por accidente. Esto **no equivale a haber grabado doblaje humano**.
