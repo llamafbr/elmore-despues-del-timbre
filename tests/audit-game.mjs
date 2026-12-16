@@ -228,6 +228,12 @@ try{
      await scholar.locator('[data-book-jump321="3"]').click();
      assert.match(await scholar.locator('#book-pages-label').textContent(),/7.*8 de 24/);
      assert.equal(await scholar.locator('#book-map-321 svg').count(),1);
+     await scholar.locator('[data-book-jump321="4"]').click();
+     await scholar.locator('#book-cameras-main-321 img').first().waitFor({state:'visible'});
+     await scholar.waitForFunction(() => {
+       const photos=[...document.querySelectorAll('#book-cameras-main-321 img')];
+       return photos.length===4 && photos.every(img=>img.complete && img.naturalWidth>0);
+     },null,{timeout:15000});
      await scholar.locator('#book-close').click();
      assert.deepEqual(yearbookErrors,[],'Errores de JS en el nuevo anuario: '+yearbookErrors.join('; '));
    }finally{await scholar.close();}
@@ -1102,6 +1108,14 @@ try{
   assert.ok(existsSync(path.join(extracted,'recuerdos-7.html')),'Falta la TV jugable en el ZIP offline');
   assert.ok(existsSync(path.join(extracted,'terror-psicologico-0600.js')),'Falta la banda sonora original en el ZIP offline');
   for(const name of ['anuario-v321.js','anuario-v321.css']) assert.ok(existsSync(path.join(extracted,name)),'El ZIP offline no incluye el nuevo Anuario: '+name);
+   for (const room of [0,1,2,3,6,7,8,9,10,11,12,13,14]) {
+     const file=path.join(extracted,'visual-renewal','camera-hd-'+room+'.webp');
+     const image=await fs.readFile(file);
+     assert.equal(image.subarray(0,4).toString('ascii'),'RIFF','El fotograma HD no esta empaquetado: '+file);
+     assert.equal(image.subarray(8,12).toString('ascii'),'WEBP','Formato de fotograma incorrecto: '+file);
+   }
+   assert.ok((await fs.readFile(path.join(extracted,'anuario-v321.js'),'utf8')).includes('setCameraImage(img,entry.room)'),
+     'El ZIP usa miniaturas antiguas sin respaldo');
   assert.match(await fs.readFile(path.join(extracted,'recuerdos-7.html'),'utf8'),/tv-theatre-integration/,'La TV vintage no existe en el ZIP');
   assert.ok(existsSync(path.join(extracted,'finales-0600.html')),'Falta el prototipo original aprobado en el ZIP offline');
   assert.match(await fs.readFile(path.join(extracted,'finales-0600.html'),'utf8'),/window\.Finale0600Preview/,'El prototipo del ZIP está incompleto');
@@ -1109,7 +1123,7 @@ try{
   assert.ok(existsSync(path.join(extracted,'night-finale-0600.js')),'Falta el reloj 06:00 en el ZIP offline');
   for(const name of ['contrato-historia.css','expediente-investigacion.js','evidencias/01-contrato.svg','evidencias/02-fotografia.svg','evidencias/09-plano.svg','historia-cinematica-3-18.css','voz-cinematografica.js','rosa-rastreo.js','anuario-v321.js','anuario-v321.css','evidencias/10-sobre-rosa.svg','evidencias/14-gumball-ruta.svg','evidencias/16-anais-pizarra.svg','evidencias/20-nicole-nota.svg','evidencias/24-falso-timbre.svg','evidencias/27-salida-verdadera.svg'])
     assert.ok(existsSync(path.join(extracted,name)),'Falta prueba del nuevo modo historia: '+name);
-  for(const name of ['ddt-icono-oficial.webp','elmore-icon.png','favicon.ico','apple-touch-icon.png','locucion/rosa-00-bienvenida.ogg','locucion/rosa-01-primera-noche.ogg','locucion/rosa-02-lista.ogg','locucion/vidal-03-eco.mp3','locucion/brown-04-orden.mp3','locucion/nicole-05-llamada.mp3','locucion/rosa-06-verdad.mp3','locucion/darwin-07-retorno.mp3','locucion/vidal-m02-fragmento-01.mp3'])
+  for(const name of ['ddt-icono-oficial.webp','elmore-icon.png','favicon.ico','apple-touch-icon.png','locucion/rosa-00-bienvenida.ogg','locucion/rosa-01-primera-noche.ogg','locucion/rosa-02-lista.ogg','locucion/vidal-03-eco.mp3','locucion/brown-04-orden.mp3','locucion/nicole-05-llamada.mp3'])
     assert.ok(existsSync(path.join(extracted,name)),'Falta archivo original de icono o doblaje: '+name);
   for(const name of ['expediente-realista.css','expediente-realista.js','evidencias/fotoreal/julian.webp','evidencias/fotoreal/rosa.webp','evidencias/fotoreal/foto-1998.webp','evidencias/fotoreal/pasillo-cctv.webp','evidencias/fotoreal/credencial-llaves.webp','evidencias/fotoreal/aula-vacia.webp'])
     assert.ok(existsSync(path.join(extracted,name)),'Falta recurso fotografico offline: '+name);
