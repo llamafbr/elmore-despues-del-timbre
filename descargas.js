@@ -139,14 +139,15 @@ async function loadGameFiles() {
   if (!html.includes('Beta 3.18.0') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
   if (!html.includes('id="desk-crt-live"')) throw new Error('La versión descargable todavía no contiene el monitor CRT.');
   if (!html.includes('underdesk-integration.js?v=4')) throw new Error('La escena V4 de Brown no está enlazada.');
-  if (!html.includes('night-finale-0600.js?v=7') || !sevenMemoriesHtml.includes('tv-theatre-integration') || !sevenMemoriesHtml.includes('DDT_NIGHT_MEMORY_COMPLETE') || !sevenMemoriesHtml.includes('DDTClockOriginalRecording') || !bellsScript.includes('data:audio/mp4;base64,')) throw new Error('Faltan la televisión vintage y los siete recuerdos obligatorios de la Beta 3.18.0.');
-  const [contractCss,investigationScript,evidenceAssets,filmCss,voiceStudio] = await Promise.all([
+  if (!html.includes('night-finale-0600.js?v=7') || !sevenMemoriesHtml.includes('tv-theatre-integration') || !sevenMemoriesHtml.includes('DDT_NIGHT_MEMORY_COMPLETE') || !sevenMemoriesHtml.includes('DDTClockOriginalRecording') || !sevenMemoriesHtml.includes('terror-psicologico-0600.js?v=1') || !bellsScript.includes('data:audio/mp4;base64,')) throw new Error('Faltan la televisión vintage y los siete recuerdos obligatorios de la Beta 3.18.0.');
+  const [contractCss,investigationScript,evidenceAssets,filmCss,voiceStudio,scoreScript] = await Promise.all([
     responseFor('contrato-historia.css'+versionQuery).then(response=>response.text()),
     responseFor('expediente-investigacion.js'+versionQuery).then(response=>response.text()),
     Promise.all(evidenceFiles.map(async name=>[name,
       new Uint8Array(await responseFor(name+versionQuery).then(response=>response.arrayBuffer()))])),
     responseFor('historia-cinematica-3-18.css'+versionQuery).then(response=>response.text()),
-    responseFor('voz-cinematografica.js'+versionQuery).then(response=>response.text())
+    responseFor('voz-cinematografica.js'+versionQuery).then(response=>response.text()),
+    responseFor('terror-psicologico-0600.js'+versionQuery).then(response=>response.text())
   ]);
   if(!html.includes('contrato-historia.css?v=1') || !html.includes('expediente-investigacion.js?v=1') ||
     !html.includes('historia-cinematica-3-18.css?v=1') || !html.includes('voz-cinematografica.js?v=1'))
@@ -160,11 +161,11 @@ async function loadGameFiles() {
   const deskAssets = await Promise.all(deskFiles.map(async name => [
     name,new Uint8Array(await responseFor(name+versionQuery).then(response => response.arrayBuffer()))
   ]));
-  return {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio};
+  return {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, scoreScript};
 }
 
 async function assembleOffline() {
-  const {html, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio} = await loadGameFiles();
+  const {html, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, scoreScript} = await loadGameFiles();
   const replacements = await Promise.all(assets.map(async ([name, bytes]) => [
     name, await dataURL(bytes,fileTypes[name.split('.').at(-1)])
   ]));
@@ -187,11 +188,12 @@ async function assembleOffline() {
     ['expediente-investigacion.js',new TextEncoder().encode(investigationScript)],
     ['historia-cinematica-3-18.css',new TextEncoder().encode(filmCss)],
     ['voz-cinematografica.js',new TextEncoder().encode(voiceStudio)],
+    ['terror-psicologico-0600.js',new TextEncoder().encode(scoreScript)],
     ...evidenceAssets, ...deskAssets, ...helpers]);
 }
 
 async function assembleWeb() {
-  const {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio} = await loadGameFiles();
+  const {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, scoreScript} = await loadGameFiles();
   const encoder = new TextEncoder();
   const gamePage = encoder.encode(html);
   return makeOfflineZip([
@@ -208,6 +210,7 @@ async function assembleWeb() {
     ['expediente-investigacion.js', encoder.encode(investigationScript)],
     ['historia-cinematica-3-18.css', encoder.encode(filmCss)],
     ['voz-cinematografica.js', encoder.encode(voiceStudio)],
+    ['terror-psicologico-0600.js', encoder.encode(scoreScript)],
     ...evidenceAssets, ...deskAssets,
     ['visual-renewal/assets.json', encoder.encode(manifestText)],
     ...assets
