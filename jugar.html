@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101311">
 <title>Después del timbre · El turno que falta · Beta 3.19.0</title>
-<link rel="icon" type="image/png" sizes="192x192" href="elmore-icon.png">
-<link rel="apple-touch-icon" sizes="192x192" href="elmore-icon.png">
+<link rel="icon" type="image/webp" href="ddt-icono-oficial.webp?v=1">
+<link rel="apple-touch-icon" href="ddt-icono-oficial.webp?v=1">
 <style>
 :root{color-scheme:dark;--ink:#eeece0;--quiet:#aab1a9;--line:#343f37;--signal:#c7e38b;--warn:#ffab87;--panel:#171d18}
 *{box-sizing:border-box}
@@ -3205,6 +3205,27 @@ function filmFrame() {
     if(!finalFrame) { film.index++; filmFrame(); }
     else finishFilm();
   },'primary');
+  // Los documentos aparecen en la propia escena sin revelar noches futuras.
+  // Se inspeccionan sin salir de la historia ni alterar los guardados.
+  const scenePaper=window.DDTDocumentary?.build({
+    title:label,body:caption,type:'Documento',media:photo||''
+  },'',{eager:true});
+  if(scenePaper){
+    const reader=loreElement('section','','ddt-story-reader');
+    reader.hidden=true;
+    reader.setAttribute('aria-label','Inspección de '+label);
+    const closeReader=loreButton('Cerrar inspección',()=>{
+      reader.hidden=true;
+      inspectButton.focus({preventScroll:true});
+    });
+    const inspectButton=loreButton('Examinar documento / información',()=>{
+      reader.hidden=false;
+      reader.querySelector('button')?.focus({preventScroll:true});
+    },'ddt-story-inspect');
+    reader.append(closeReader,scenePaper);
+    controls.append(inspectButton);
+    section.append(reader);
+  }
   controls.append(next);
   if(film.options.skip) controls.append(loreButton(film.options.skip,finishFilm));
   section.append(headline,view,...(illustration?[illustration]:[]),loreElement('p',caption),controls);
@@ -8774,7 +8795,7 @@ requestAnimationFrame(frame);
 <script src="door-cinematics.js?v=3"></script>
 <script src="underdesk-integration.js?v=4"></script>
 <script src="night-finale-0600.js?v=7"></script>
-<script src="voz-cinematografica.js?v=1"></script>
+<script src="voz-cinematografica.js?v=2"></script>
 <script src="expediente-investigacion.js?v=1"></script>
 <script>
 /* Recuperación segura al reabrir el juego: la victoria queda guardada y la cinta pendiente no se pierde. */
