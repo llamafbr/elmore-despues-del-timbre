@@ -155,3 +155,5 @@ jobs:
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
             --title "Despues del Timbre 3.20.0 - Archivo restaurado" \
             --notes "NUEVO 3.20: cinco fotografías de archivo restauradas HD, documentos inspeccionables durante la historia, 3 locuciones originales de Rosa producidas con HeyGen en español (bienvenida y noches 1 y 2). Se conservan los siete minijuegos con música original de terror psicológico, las campanadas de las 06:00, las 27 pruebas, todas las noches, finales y guardados. Windows EXE, Linux/Steam Deck AppImage, macOS DMG, ZIP offline y ZIP web. Instaladores sin firmar ni notarizar."
+
+# Recompilacion: conservar como archivos reales el icono y las tres locuciones HeyGen en el ZIP offline.
