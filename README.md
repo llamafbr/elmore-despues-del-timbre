@@ -1,8 +1,14 @@
-# DESPUÉS DEL TIMBRE · Beta 3.18.0 · EL TURNO QUE FALTA
+# DESPUÉS DEL TIMBRE · Beta 3.19.0 · EL TURNO QUE FALTA
+
+## NUEVO EN 3.19.0 — BANDA SONORA DE LAS SIETE CINTAS
+
+Los siete minijuegos de las 06:00 incorporan **música ambiental original de terror psicológico** con un tema por noche. Son capas originales de zumbidos, notas disonantes, latidos y ruido sintético de cinta, con tensión progresiva al recuperar fragmentos. La música aparece **después** de las seis campanadas originales, se atenúa con la pausa y termina al restaurar la memoria. Durante el juego rítmico de Richard baja para dejar escuchar la secuencia. El botón SONIDO controla música y efectos. Se incluyen en navegador y todos los paquetes, incluso offline, mediante `terror-psicologico-0600.js`.
+
+Consulta `MUSICA_MINIJUEGOS_0600.md` para el diseño de cada noche y las limitaciones de autoplay. La composición utiliza Web Audio y no incluye canciones de terceros.
 
 ## Actualización narrativa · El turno que falta
 
-**Edición 3.18.0:** las 18 pistas adicionales se desbloquean de forma progresiva; sus resultados aparecen en el tablero sin revelar noches futuras. El sistema `voz-cinematografica.js` permite sustituir las voces del sistema por grabaciones originales y autorizadas cuando se incorporen. **Todavía no se han grabado ni habilitado esas pistas humanas**, y no se imitan voces oficiales de la serie. Para preparar una edición comercial, consulta `PLAN-DE-PUBLICACION-COMERCIAL.md` y `LORE-CANON-Y-FICCION.md`.
+**Edición 3.19.0:** las 18 pistas adicionales se desbloquean de forma progresiva; sus resultados aparecen en el tablero sin revelar noches futuras. El sistema `voz-cinematografica.js` permite sustituir las voces del sistema por grabaciones originales y autorizadas cuando se incorporen. **Todavía no se han grabado ni habilitado esas pistas humanas**, y no se imitan voces oficiales de la serie. Para preparar una edición comercial, consulta `PLAN-DE-PUBLICACION-COMERCIAL.md` y `LORE-CANON-Y-FICCION.md`.
 
 La campaña incorpora un **contrato interactivo** al crear una nueva partida. El vigilante escribe su firma y acepta las condiciones de la sustitución; el documento queda asociado a la ranura de guardado y no se vuelve a exigir en partidas existentes. Después se reproduce la **bienvenida de Rosa** con transcripción íntegra. La narración usa la voz sintetizada del dispositivo si está disponible; si no, se conserva la transcripción sin bloquear la campaña.
 
