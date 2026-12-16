@@ -28,6 +28,12 @@
   };
   let token=0,player=null,utterance=null,active=false;
   const availability=new Map();
+  /* Publicar un MP3 no lo habilita automáticamente: antes se revisa el consentimiento
+     del intérprete, el formato y la licencia para videojuego y publicidad. */
+  const approvedRecordings=new Set([]);
+  function approveLicensedRecording(track){
+    if(tracks[track])approvedRecordings.add(track);
+  }
   function clean(){
     if(player){try{player.pause();player.currentTime=0;}catch{} player=null;}
     if('speechSynthesis' in window){try{speechSynthesis.cancel();}catch{}}
@@ -74,7 +80,7 @@
       if(typeof legacy==='function'){const result=legacy();active=Boolean(result);return;}
       say(text,role,session);
     }
-    if(!file || availability.get(file)===false){fallback();return active;}
+    if(!file || !approvedRecordings.has(track) || availability.get(file)===false){fallback();return active;}
     try{
       const audio=new Audio(base+file);
       audio.preload='auto';audio.volume=.84;
@@ -96,5 +102,6 @@
   // Prefiere voces naturales del dispositivo si están instaladas; nunca descarga audio sin permiso.
   if('speechSynthesis' in window)speechSynthesis.addEventListener?.('voiceschanged',()=>candidate('rosa'));
   window.DDTVoiceStudio={play,stop,isPlaying:speaking,pickVoice:candidate,
-    tracks:Object.freeze({...tracks}),hasRecordedAsset:track=>availability.get(tracks[track])===true};
+    tracks:Object.freeze({...tracks}),approveLicensedRecording,
+    hasRecordedAsset:track=>approvedRecordings.has(track)&&availability.get(tracks[track])===true};
 })();
