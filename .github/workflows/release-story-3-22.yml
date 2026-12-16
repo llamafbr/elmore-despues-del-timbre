@@ -192,4 +192,4 @@ jobs:
             --title "Despues del Timbre 3.22.0 - Archivo restaurado" \
             --notes "NUEVO 3.22.0: anuario ampliado de 6 a 24 páginas con plano esquemático de las 15 zonas, 13 cámaras con fotografías HD, rutas y defensas de los ocho animatrónicos, recursos y controles revisados, investigación de expedientes, siete recuerdos CRT y cronología progresiva de Proyecto MARGEN. Las hojas de Rosa y Julián se desbloquean por progreso para evitar spoilers. Se conservan el logo oficial, las siete noches, guardados, 27 pruebas, las tres voces de Rosa, y se añaden tres nuevas locuciones (Vidal, Brown y Nicole), siete rastros de Rosa y dos cortes de llamada con gritos de animatrónicos. Se mantiene la música psicológica. Ediciones Windows EXE, Linux/Steam Deck AppImage, macOS DMG, ZIP offline y ZIP web. Aplicaciones sin firmar ni notarizar."
 
-# Recompilacion 2: comprobar la voz cinematografica v3 y todos los recursos de Beta 3.22.
+# Recompilacion 3: comprobar el motor de voz v3 y modulo de seguimiento de Rosa.
