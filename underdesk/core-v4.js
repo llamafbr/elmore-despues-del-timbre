@@ -21,7 +21,7 @@ for(const [key,file] of Object.entries(ASSET_PATHS)){
 }
 const W=1920,H=1080;
 // Cámara agachada a 0,42 m del suelo. Brown conserva 1,95 m de altura física.
-const POV={eyeHeight:.42,actorHeight:1.95,focal:1130,lowHorizon:720};
+const POV={eyeHeight:.42,actorHeight:1.95,focal:1380,lowHorizon:727,nearZ:3.33,farZ:12.4};
 canvas.width=Math.min(1600,Math.max(900,Math.round(innerWidth*Math.min(devicePixelRatio||1,1.3))));canvas.height=Math.round(canvas.width*9/16);
 let mode=window.START_MODE||'inspeccion';if(!MODES[mode])mode='inspeccion';
 let playEpoch=0,playing=false,previewing=false,finished=false,startAt=0,lastAt=0,nowSec=0,pausedAt=null,targetX=0,targetY=0,lookX=0,lookY=0,handheld=false,lastTouchX=0,lastTouchY=0,volume=true,acu=null,master=null;
@@ -81,8 +81,8 @@ function motionBrown(t){
  // Caminata de entrada / giro / salida coordinados por la MISMA fase.
  const arrival=smooth5((t-2.32)/4.2);
  const turn=smooth5((t-depart)/1.78);
- const hipTurn=smooth5((t-depart-.29)/1.57);
- const headTurn=smooth5((t-depart+.13)/1.49);
+ const hipTurn=smooth5((t-depart-.24)/1.79);
+ const headTurn=smooth5((t-depart+.16)/1.53);
  const walkOutStart=depart+1.04;
  const retreat=smooth5((t-walkOutStart)/2.98);
  const forwardWalk=smooth5((t-2.44)/.46)*(1-smooth5((t-5.82)/.62));
@@ -90,7 +90,7 @@ function motionBrown(t){
  const walking=Math.max(forwardWalk,backwardWalk);
  // El ciclo de paso se detiene suavemente mientras Brown inspecciona.
  // La fase al salir continúa desde el punto de apoyo anterior: no hay salto.
- const cyclesPerSecond=1.43;
+ const cyclesPerSecond=1.32;
  const entryPhase=Math.max(0,Math.min(t,5.90)-2.44)*Math.PI*2*cyclesPerSecond;
  const exitPhase=Math.max(0,t-walkOutStart)*Math.PI*2*cyclesPerSecond;
  const phase=entryPhase+exitPhase;
@@ -98,14 +98,15 @@ function motionBrown(t){
  const lookBack=smooth5((t-depart-1.78)/.38)*(1-smooth5((t-depart-2.38)/.43));
  const scan=reduced?0:Math.sin(t*1.17)*.027+Math.sin(t*.61)*.020;
  const breath=reduced?0:Math.sin(t*2.15)*.011;
+ const inspect=smooth5((t-5.12)/.74)*(1-smooth5((t-depart-.3)/.65));
  // Balancín de la cadera, cambio de apoyo y arco de las botas.
- const bob=reduced?0:(1-Math.cos(phase*2))*.95*walking;
+ const bob=reduced?0:(Math.sin(phase)**2)*1.85*walking;
  const chestRock=reduced?0:Math.sin(phase)*walking*.024;
  const weight=reduced?0:Math.sin(phase)*walking*4.8;
  return {depart,arrival,near:1-retreat,retreat,turn,torsoYaw:turn*Math.PI,
    hipYaw:hipTurn*Math.PI,headYaw:headTurn*Math.PI,
    lookBack,walking,phase,stride,scan,breath,forwardWalk,backwardWalk,
-   bob,chestRock,weight,walkOutStart,cyclesPerSecond};
+   bob,chestRock,weight,inspect,walkOutStart,cyclesPerSecond};
 }
 // Permite pasos alternos, rotación del tórax, agitación del cuello y llaves
 // mediante recortes físicos de ambas imágenes, sin cambiar el material.
@@ -305,7 +306,8 @@ function loop(stamp,epoch){if(!playing||epoch!==playEpoch)return;nowSec=(stamp-s
  if(keyState.has('ArrowRight')||keyState.has('KeyD'))targetX=clamp(targetX+.86*dt,-1,1);
  if(keyState.has('ArrowUp')||keyState.has('KeyW'))targetY=clamp(targetY-.7*dt,-1,1);
  if(keyState.has('ArrowDown')||keyState.has('KeyS'))targetY=clamp(targetY+.7*dt,-1,1);
- const smoothing=reduced?.42:.085;
+ // Amortiguacion independiente de 30, 60 o 120 FPS para la vista bajo la mesa.
+ const smoothing=reduced?1:1-Math.exp(-Math.max(0,dt)*11.5);
  lookX+= (targetX-lookX)*smoothing;lookY+=(targetY-lookY)*smoothing;
  $('yaw-value').textContent=(lookX*28).toFixed(0)+'°';$('pitch-value').textContent=(lookY*16).toFixed(0)+'°';
  updateSubtitle(nowSec);
@@ -335,7 +337,7 @@ function brownProjection(t){
  // La retirada aleja el personaje por profundidad REAL, no por transparencia.
  const approach=smooth5((t-2.42)/3.9);
  const retreat=m.retreat;
- const z=lerp(lerp(9.45,2.05,approach),12.8,retreat);
+ const z=lerp(lerp(POV.farZ,POV.nearZ,approach),POV.farZ,retreat);
  const xArrive=mode==='silencio'?.62:mode==='secreto'?.75:.35;
  const toward=lerp(-.24,xArrive,m.arrival);
  const xWorld=lerp(toward,-.14,retreat);
@@ -344,13 +346,14 @@ function brownProjection(t){
  const floorY=horizon+(POV.focal*POV.eyeHeight)/z;
  const cx=W*.5+POV.focal*(xWorld-lookX*.54)/z;
  const sway=reduced?0:Math.sin(m.phase)*m.walking*(2.5+3*approach);
- return {proximity:approach*(1-retreat),z,x:cx+sway,feet:floorY,height,
-   top:floorY-height,yaw:m.torsoYaw};
+ const feet=floorY-m.bob*.58;
+ return {proximity:approach*(1-retreat),z,x:cx+sway,feet,floor:floorY,height,
+   top:feet-height,yaw:m.torsoYaw};
 }
 function drawBrown(t){
  const p=brownProjection(t),m=motionBrown(t);
  if(t<2.41||!brownRig)return;
- const {z,x,feet,height,top}=p;
+ const {z,x,feet,floor,height,top}=p;
  const yaw=m.torsoYaw;
  // La silueta pasa gradualmente del frente al perfil y de perfil a espalda.
  // El cruce de texturas ocurre cerca de 90 grados, cuando el cuerpo es estrecho.
@@ -384,10 +387,10 @@ function drawBrown(t){
  if(z<10.4){
    ctx.save();ctx.globalAlpha=clamp(.11+(10.4-z)*.016,.09,.26);
    const radius=clamp(126/z+28,28,95);
-   const shadow=ctx.createRadialGradient(x,feet-6,1,x,feet-6,radius);
+   const shadow=ctx.createRadialGradient(x,floor-6,1,x,floor-6,radius);
    shadow.addColorStop(0,'rgba(0,0,0,.88)');shadow.addColorStop(1,'rgba(0,0,0,0)');
    ctx.fillStyle=shadow;ctx.beginPath();
-   ctx.ellipse(x,feet-6,radius,Math.max(7,radius*.18),0,0,Math.PI*2);ctx.fill();
+   ctx.ellipse(x,floor-6,radius,Math.max(7,radius*.18),0,0,Math.PI*2);ctx.fill();
    ctx.restore();
  }
 }
