@@ -53,7 +53,6 @@ for(const name of ['nicole-early-access.webp','richard-early-access.webp','brown
 }
 assert.match(site,/id="disenos-renovados"/,'Falta la nueva galería de personajes');
 for (const name of [
-  'Despues-del-Timbre-3.22.4-Windows-x64.exe',
   'Despues-del-Timbre-3.22.4-Linux-x86_64.AppImage',
   'Despues-del-Timbre-3.22.4-macOS-AppleSilicon.zip',
   'Despues-del-Timbre-3.22.4-macOS-Intel.zip',
@@ -63,7 +62,8 @@ for (const name of [
 assert.equal((site.match(/class="dossier-portrait dossier-portrait--staged"/g)||[]).length,8,'Los ocho animatronicos deben compartir el fondo cinematografico');
 const uniformPortraitCss=await fs.readFile(path.join(root,'cast-renewal.css'),'utf8');
 assert.match(uniformPortraitCss,/#animatronicos \.dossier \.dossier-portrait--staged/,'Falta fondo uniforme para los ocho retratos');
-assert.doesNotMatch(site,/\/releases\/download\/v(?!3\.22\.4\/)/,'La página debe enlazar a la edición actual');
+assert.ok(site.includes('/releases/download/v3.22.5/Despues-del-Timbre-3.22.5-Windows-x64.exe'),'Falta el ejecutable actualizado de Windows');
+assert.doesNotMatch(site,/\/releases\/download\/v(?!3\.22\.[45]\/)|Despues-del-Timbre-3\.22\.4-Windows-x64\.exe/,'La página debe enlazar a la última edición de cada plataforma');
 const yearbookSource = await fs.readFile(path.join(root,'anuario-v321.js'),'utf8');
 assert.match(yearbookSource,/setCameraImage\(img,entry.room\)/,'Falta correccion de imagenes del anuario');
 for(const [id,portrait] of [[2,'brown-early-access.webp'],[6,'nicole-early-access.webp'],[7,'richard-early-access.webp']]) {
