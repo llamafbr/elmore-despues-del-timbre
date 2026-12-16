@@ -6,7 +6,7 @@ import path from 'node:path';
 const archive=process.argv[2];
 if(!archive) throw new Error('Usage: node tests/verify-offline-brown.mjs <offline-zip>');
 const html=execFileSync('unzip',['-p',archive,'index.html'],{maxBuffer:140_000_000}).toString('utf8');
-const scripts=[...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi)]
+const scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)]
   .filter(m=>!m[1].includes('src=')&&!m[1].includes('application/ld+json'));
 assert.ok(scripts.length>3,'No inline game scripts extracted');
 for(const [i,s] of scripts.entries())new vm.Script(s[2],{filename:'offline:inline:'+i});
