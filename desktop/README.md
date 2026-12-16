@@ -1,6 +1,6 @@
-# DESPUÉS DEL TIMBRE — Edición de escritorio 3.16.0
+# DESPUÉS DEL TIMBRE — Edición de escritorio 3.17.0
 
-Esta carpeta contiene el empaquetador de escritorio Electron de la **Beta 3.15.3 del juego**. La compilación no modifica los minijuegos, los guardados, los archivos dañados, el audio ni la versión del navegador. Se descarga el ZIP offline probado de la [publicación v3.15.3](https://github.com/llamafbr/elmore-despues-del-timbre/releases/tag/v3.15.3) y se incluye íntegro en los ejecutables.
+Esta carpeta contiene el empaquetador Electron de la **Beta 3.17.0 · El turno que falta**. El workflow `.github/workflows/release-story-3-17.yml` audita el código actual, genera un ZIP offline íntegro y lo empaqueta en Windows, Linux/Steam Deck y macOS. Incluye el contrato, la bienvenida de Rosa, las siete deducciones, nueve imágenes y todas las mecánicas de las versiones anteriores.
 
 | Plataforma | Descarga | Inicio |
 | --- | --- | --- |
@@ -16,6 +16,6 @@ La aplicación conserva la interfaz jugable y los efectos del navegador dentro d
 
 En Steam Deck el AppImage está orientado a SteamOS x86_64; no es una versión nativa de Steam ni se promete compatibilidad automática con mandos. El trackpad, ratón, teclado y Steam Input permiten mapear sus controles. Esta edición ha sido compilada en Linux CI, no probada físicamente en una Steam Deck.
 
-Para reconstruir, utiliza el workflow `.github/workflows/build-desktop.yml`, que obtiene el ZIP offline de la release publicada y produce los tres artefactos de escritorio. Los scripts de consola internos son solo para la cadena de compilación y **no deben ser ejecutados por los jugadores**.
+Para reconstruir la edición 3.17.0, utiliza `.github/workflows/release-story-3-17.yml`, que verifica el código fuente antes de compilar las tres plataformas y publicar también los ZIP offline y web. Los scripts de consola internos son solo para la cadena de compilación y **no deben ser ejecutados por los jugadores**.
 
 **Sitio web del juego:** https://llamafbr.github.io/elmore-despues-del-timbre/ .
