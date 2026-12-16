@@ -352,7 +352,7 @@ try{
        };
      });
      assert.equal(preview.paper,true);
-     assert.match(preview.photo,/evidencias\\/fotoreal\\/credencial-llaves\\.webp/);
+     assert.match(preview.photo,/evidencias\/fotoreal\/credencial-llaves\.webp/);
      assert.ok(preview.buttons.includes('Ver reverso'));
      await picturePage.locator('.ddt-documentary .ddt-doc-photograph img').evaluate(async img=>img.decode());
      await picturePage.getByRole('button',{name:'Ampliar documento'}).click();
