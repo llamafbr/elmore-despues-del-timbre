@@ -62,6 +62,12 @@ const gallery=[
 {night:6,title:'Cámara 00',image:'08-camara-00.svg',note:'La última imagen del vigilante anterior.'},
 {night:7,title:'Plano de la sala inexistente',image:'09-plano.svg',note:'Un pasillo termina en una habitación que nunca figuró en el plano.'}
 ];
+/* Los nuevos anexos se muestran solo si la persona los ha recuperado en partida;
+   evita revelar futuros giros por entrar antes al tablero. */
+gallery.push(...(window.DDTExtraStoryClues||[]).map(item=>({
+ night:item.night,key:item.key,title:item.title,
+ image:item.media.split('/').pop(),note:item.body
+})));
 function see(image,title,desc,backTo){
  inspect.replaceChildren();
  const view=ui('div',null,'case-inspector-view');
@@ -142,6 +148,12 @@ function render(){
    card.append(ui('p',(info.solved?'CONCLUSIÓN CONFIRMADA':info.ready?'LISTO PARA CONTRASTAR':
     'EVIDENCIAS '+info.sources.length+'/'+item.requires.length+
     ' · OBJETOS '+(info.linked?'CONECTADOS':'SIN CONECTAR')),'case-state'));
+   const sideClues=(window.DDTExtraStoryClues||[]).filter(clue=>clue.night===item.night);
+   const uncovered=sideClues.filter(clue=>story.found.includes(clue.key));
+   if(sideClues.length) {
+     card.append(ui('p','ANEXOS INVESTIGADOS · '+uncovered.length+' / '+sideClues.length,'case-state'));
+     if(uncovered.length)card.append(ui('p',uncovered.map(clue=>clue.title).join(' · ')));
+   }
    if(info.solved)card.append(ui('p',item.conclusion,'case-conclusion'));
    else{
      const missing=item.requires.filter(key=>!story.found.includes(key));
@@ -168,6 +180,7 @@ function render(){
    ui('p','Inspecciona fotografías, cintas y planos de noches que ya has alcanzado. Las conclusiones están en el tablero.'));
  const imageGrid=ui('div',null,'case-gallery-grid');
  for(const item of gallery){
+  if(item.key && !story.found.includes(item.key))continue;
   if(!(progress[item.night]||story.visits.includes(item.night)||
       (item.night===1&&story.contract?.signed)))continue;
   const btn=action('',()=>see(item.image,item.title,item.note,btn));btn.className='case-photo';
