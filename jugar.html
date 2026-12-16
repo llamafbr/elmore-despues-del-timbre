@@ -940,6 +940,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
 @media (prefers-reduced-motion: reduce) {#shift-area .desk-crt-live::before {animation:none!important}}
 </style>
 <link rel="stylesheet" href="contrato-historia.css?v=1">
+<link rel="stylesheet" href="historia-cinematica-3-18.css?v=1">
 </head>
 <body>
 <section id="ddt-intro" class="premium" aria-label="Introducción cinematográfica" role="dialog" aria-modal="true">
@@ -2230,7 +2231,7 @@ const nightScripts = {
     ],call:['Darwin · canal de retorno','A Gumball le cuesta parar. Cada vez que el timbre lo llama, piensa que todavía me está buscando. Si recuerdas nuestros nombres, pronúncialos de uno en uno.']}
 };
 
-const welcomeTranscript = "Buenas noches, soy Rosa, de recepción. Bienvenido al Instituto de Elmore. Te han asignado siete turnos, de medianoche a las seis. Desde conserjería puedes revisar las cámaras del pasillo, las aulas, el gimnasio y la escalera. La puerta sirve para frenar a quien se acerque; usa la linterna para reconocer movimientos y reinicia el circuito si pierdes señal. El timbre instalado en las cámaras puede desviar un ruido hacia otra sala. Cuando termine cada turno, revisa el parte y conserva las anotaciones. Una cosa más: si encuentras papeles del vigilante anterior, no los tires. Buenas noches.";
+const welcomeTranscript = "¿Hola? Ah, sí... ¿tú eres el nuevo vigilante? Soy Rosa, de recepción. Mira, no quiero asustarte: el trabajo es sencillo, de doce a seis. Desde conserjería verás las cámaras del pasillo, el aula, el gimnasio y la escalera. Si algo se acerca, tienes la puerta y la linterna. Si la imagen se corta, reinicia el circuito; no salgas a buscar el fallo. Y, por favor, conserva todo lo que encuentres. El vigilante anterior dejó... Perdona, se me va a cortar. Tu primera noche empieza ahora.";
 const dossiers = {
   welcome_audio:{type:'Grabación',title:'Recepción · Bienvenida al puesto',room:'office',speaker:'Rosa · Recepción',body:welcomeTranscript},
   photo:{type:'Fotografía',title:'El negativo de septiembre',room:'classroom',
@@ -2277,6 +2278,243 @@ const eventsByNight = {
   5:[{room:0,at:14,end:53,key:'family',extra:'nicole',signal:'Nicole protege el umbral',prop:'family',family:1},{room:3,at:78,end:118,key:'richard',signal:'El quinto golpe no llega',prop:'vanish',family:2}],
   6:[{room:3,at:14,end:51,key:'clock',signal:'Reloj detenido',prop:'clock'},{room:1,at:75,end:112,key:'photo',extra:'anais',signal:'Tres rostros desaparecen',prop:'mirror',family:0}],
   7:[{room:3,at:14,end:54,key:'margin',signal:'Habitación sin número',prop:'void'},{room:0,at:81,end:126,key:'family',extra:'nicole',signal:'Un gesto antes del reflejo',prop:'family',family:1}]
+};
+
+/* Investigacion 3.18: pruebas extra independientes del motor, recuperables en cada ranura. */
+const extraStoryClues = [
+  {
+    "key": "sobre_rosa",
+    "night": 1,
+    "media": "evidencias/10-sobre-rosa.svg",
+    "type": "Documento",
+    "title": "La advertencia de Rosa",
+    "body": "Rosa no podía acudir al edificio: dejó un sobre en recepción para alguien que todavía no figurara en el registro alterado. La nota incluye tres nombres que Brown quiere eliminar. La frase «no firmes» no es una superstición: una firma nueva legitimaría la evacuación falsa.",
+    "room": 4,
+    "at": 38,
+    "end": 78,
+    "signal": "Sobre sin remitente"
+  },
+  {
+    "key": "taquilla_116",
+    "night": 2,
+    "media": "evidencias/11-taquilla-116.svg",
+    "type": "Fotografía",
+    "title": "Taquilla 116 · Llaves de Julián",
+    "body": "Julián Salcedo conservaba las llaves, el libro de asistencia y una fotografía con tres espacios vacíos. Su hoja de baja no tiene firma, sello de salida ni testigo. Esto contradice la versión de Dirección.",
+    "room": 0,
+    "at": 49,
+    "end": 81,
+    "signal": "La taquilla del vigilante"
+  },
+  {
+    "key": "turnos_larry",
+    "night": 2,
+    "media": "evidencias/12-turnos-larry.svg",
+    "type": "Documento",
+    "title": "Larry y los turnos imposibles",
+    "body": "La hoja de horarios de Larry registra tareas en la cafetería, mantenimiento y secretaría. Ese día aparece como testigo en dos espacios a la vez. No es un error de guion: la realidad reconstruyó un horario después de borrar una sala.",
+    "room": 3,
+    "at": 38,
+    "end": 73,
+    "signal": "Horario contradictorio de Larry"
+  },
+  {
+    "key": "agenda_mara",
+    "night": 2,
+    "media": "evidencias/13-agenda-mara.svg",
+    "type": "Documento",
+    "title": "Agenda de Mara · Última clase",
+    "body": "Mara había anotado el 17 de septiembre que la fotografía no coincidía con el aula. El 16 de octubre escribió que nadie le respondía cuando levantaba la mano. Esta agenda no es una confesión: muestra que el borrado fue gradual.",
+    "room": 1,
+    "at": 56,
+    "end": 95,
+    "signal": "Agenda olvidada de Mara"
+  },
+  {
+    "key": "ruta_gumball",
+    "night": 3,
+    "media": "evidencias/14-gumball-ruta.svg",
+    "type": "Documento",
+    "title": "El recorrido de Gumball",
+    "body": "Los avisos de timbre cambian su ruta porque el último recuerdo de Gumball fue salir a buscar a Darwin. No ataca por placer: confunde cualquier señal con la voz del hermano al que perdió. Su duda al llegar es una parte del Gumball que recordamos.",
+    "room": 0,
+    "at": 54,
+    "end": 93,
+    "signal": "Flechas hacia el timbre"
+  },
+  {
+    "key": "onda_darwin",
+    "night": 3,
+    "media": "evidencias/15-darwin-onda.svg",
+    "type": "Grabación",
+    "title": "Darwin · Audio adelantado 0,8 s",
+    "body": "La cinta M-02 contiene una voz que suena antes de que Darwin mueva los labios. La vigilancia lo mantiene anclado al presente unos segundos: cuando nadie lo ve, el Vacío trata su posición como prescindible.",
+    "room": 2,
+    "at": 94,
+    "end": 129,
+    "signal": "Retorno de voz adelantado"
+  },
+  {
+    "key": "prueba_anais",
+    "night": 3,
+    "media": "evidencias/16-anais-pizarra.svg",
+    "type": "Documento",
+    "title": "Anais y el cálculo de las ausencias",
+    "body": "Anais comparó los veintiocho nombres de asistencia con veinticinco rostros en la fotografía. Escribió «foto + acta + cinta» como una prueba que debía conservarse en tres soportes distintos. La lámpara puede destruir su escondite.",
+    "room": 1,
+    "at": 53,
+    "end": 91,
+    "signal": "Ecuación escrita por Anais"
+  },
+  {
+    "key": "margen_etapas",
+    "night": 4,
+    "media": "evidencias/17-margen-etapas.svg",
+    "type": "Expediente",
+    "title": "Las cuatro fases de MARGEN",
+    "body": "Brown y Vidal aprendieron a superponer un registro falso sobre una ausencia: alterar el negativo, reimprimir la asistencia y cortar el audio. El Vacío completaba lo que faltaba. El proyecto aprovechó la grieta; no inventó la dimensión.",
+    "room": 2,
+    "at": 43,
+    "end": 82,
+    "signal": "Procedimiento de borrado"
+  },
+  {
+    "key": "brown_orden",
+    "night": 4,
+    "media": "evidencias/18-brown-orden.svg",
+    "type": "Documento",
+    "title": "Orden de cierre de Brown",
+    "body": "A las 15:47 del 16/10/1998 Brown ordenó sellar el anexo, cambiar la lista y no llamar a las familias. La orden contiene varias tachaduras añadidas después. El sello de una evacuación del día siguiente es falso.",
+    "room": 4,
+    "at": 54,
+    "end": 96,
+    "signal": "Orden del director"
+  },
+  {
+    "key": "larry_recibo",
+    "night": 4,
+    "media": "evidencias/19-larry-factura.svg",
+    "type": "Documento",
+    "title": "El segundo recibo de Larry",
+    "body": "Larry aparece en dos entradas a las 15:47: en la cafetería y en Dirección. El recibo de carbón siguió existiendo porque nadie lo añadió al protocolo de borrado. Prueba que algunas cosas se duplicaron cuando el mundo intentó corregir la ausencia.",
+    "room": 3,
+    "at": 87,
+    "end": 132,
+    "signal": "Recibo de entrada duplicado"
+  },
+  {
+    "key": "nicole_nota",
+    "night": 5,
+    "media": "evidencias/20-nicole-nota.svg",
+    "type": "Documento",
+    "title": "Nicole · No dejéis pasar a nadie",
+    "body": "Nicole puso una condición antes de abrir la escalera: identificar a quien quisiera acercarse a los niños. Su eco repite esa defensa sin distinguir entre un perseguidor y el nuevo vigilante. Cerrar la puerta le recuerda que ya está protegiendo a alguien.",
+    "room": 4,
+    "at": 30,
+    "end": 70,
+    "signal": "Lista de protección de Nicole"
+  },
+  {
+    "key": "richard_cuenta",
+    "night": 5,
+    "media": "evidencias/21-richard-contador.svg",
+    "type": "Fotografía",
+    "title": "Richard y el quinto paso",
+    "body": "Richard contaba en voz alta para que la familia se orientara sin luz. La última sílaba desapareció del registro, y su eco quedó atrapado en el cuatro. Al oír «cinco» recuerda el final de la instrucción y se aparta.",
+    "room": 3,
+    "at": 44,
+    "end": 74,
+    "signal": "Cuenta sin quinto número"
+  },
+  {
+    "key": "familia_sombra",
+    "night": 5,
+    "media": "evidencias/22-familia-pizarra.svg",
+    "type": "Fotografía",
+    "title": "Los Watterson ante la puerta",
+    "body": "Una fotografía rota recoge cinco intenciones distintas: Nicole protegía, Richard contaba, Anais preservaba pruebas, Gumball buscaba y Darwin esperaba. Todas quedaron cortadas por el Vacío. La imagen no los convierte en villanos, sino en testigos.",
+    "room": 1,
+    "at": 53,
+    "end": 95,
+    "signal": "Retrato familiar alterado"
+  },
+  {
+    "key": "nota_julian",
+    "night": 6,
+    "media": "evidencias/23-julian-ultima-nota.svg",
+    "type": "Documento",
+    "title": "Última anotación de Julián",
+    "body": "Julián se negó a firmar la evacuación que Brown le impuso. Antes de desaparecer ocultó la cinta M-02 y dejó tres palabras: «Buscad CAM 00». La cámara sin número conserva su sombra y una voz que reconoce la verdad.",
+    "room": 4,
+    "at": 34,
+    "end": 81,
+    "signal": "Diario del anterior vigilante"
+  },
+  {
+    "key": "seis_sin_sonar",
+    "night": 6,
+    "media": "evidencias/24-falso-timbre.svg",
+    "type": "Grabación",
+    "title": "Seis campanadas que no existen",
+    "body": "La grabación original termina a las 15:47 sin timbre. En la copia del sistema se insertaron seis campanadas a las 06:00, una señal artificial que simula un turno completado. Cada cinta CRT recuperada recupera una parte de la memoria borrada.",
+    "room": 3,
+    "at": 56,
+    "end": 93,
+    "signal": "Dos pistas del timbre"
+  },
+  {
+    "key": "julian_camara00",
+    "night": 7,
+    "media": "evidencias/25-camara00-trazado.svg",
+    "type": "Grabación",
+    "title": "Cámara 00 · La última imagen",
+    "body": "Julián deja de existir en el fotograma que sigue a su negativa. La sombra permanece. Anais anotó que una identidad solo puede regresar cuando varios soportes independientes vuelven a recordarla a la vez.",
+    "room": 14,
+    "at": 44,
+    "end": 105,
+    "signal": "Silueta en el canal 00"
+  },
+  {
+    "key": "nombres_restaurados",
+    "night": 7,
+    "media": "evidencias/26-lista-restaurada.svg",
+    "type": "Documento",
+    "title": "Mara, Teo y Alba · Presentes",
+    "body": "La copia íntegra de asistencia devuelve a Mara Vela, Teo Aranda y Alba Seguí el mismo lugar que conservaron en la fotografía, la grabación y los recuerdos. No es suficiente recuperar un nombre: hay que reunir las pruebas originales.",
+    "room": 1,
+    "at": 76,
+    "end": 122,
+    "signal": "Asistencia original"
+  },
+  {
+    "key": "salida_margen",
+    "night": 7,
+    "media": "evidencias/27-salida-verdadera.svg",
+    "type": "Expediente",
+    "title": "Salir sin sustituir a nadie",
+    "body": "La grieta ofrece dos salidas: intercambiar a un nuevo vigilante por Julián, o reconstruir los nombres, conservar el acta y cerrar la brecha sin un nuevo hueco. La segunda opción requiere pruebas; no se consigue simplemente sobreviviendo.",
+    "room": 4,
+    "at": 64,
+    "end": 126,
+    "signal": "Ruta segura hacia la salida"
+  }
+];
+const storyRoomType={0:'hall',1:'classroom',2:'gym',3:'stairs',4:'office',14:'void'};
+for(const entry of extraStoryClues){
+  dossiers[entry.key]={type:entry.type,title:entry.title,body:entry.body,
+    media:entry.media,room:storyRoomType[entry.room]||'hall'};
+  eventsByNight[entry.night].push({room:entry.room,at:entry.at,end:entry.end,key:entry.key,
+    signal:entry.signal,prop:'archive'});
+}
+window.DDTExtraStoryClues=extraStoryClues;
+const filmCluePictures={
+  1:['evidencias/01-contrato.svg','evidencias/02-fotografia.svg','evidencias/10-sobre-rosa.svg'],
+  2:['evidencias/13-agenda-mara.svg','evidencias/11-taquilla-116.svg','evidencias/12-turnos-larry.svg'],
+  3:['evidencias/15-darwin-onda.svg','evidencias/14-gumball-ruta.svg','evidencias/16-anais-pizarra.svg'],
+  4:['evidencias/17-margen-etapas.svg','evidencias/18-brown-orden.svg','evidencias/19-larry-factura.svg'],
+  5:['evidencias/20-nicole-nota.svg','evidencias/21-richard-contador.svg','evidencias/22-familia-pizarra.svg'],
+  6:['evidencias/24-falso-timbre.svg','evidencias/23-julian-ultima-nota.svg','evidencias/08-camara-00.svg'],
+  7:['evidencias/25-camara00-trazado.svg','evidencias/26-lista-restaurada.svg','evidencias/27-salida-verdadera.svg']
 };
 
 const bookLore = [
@@ -2575,6 +2813,7 @@ function openLore(mode,title) {
 }
 
 function stopVoice() {
+  window.DDTVoiceStudio?.stop();
   if(soundGraph)duckSound(false);
   voiceRequest++;
   if(voiceClip) {
@@ -2586,7 +2825,10 @@ function stopVoice() {
 }
 
 function speakLine(text,profile=0) {
-  if(!audible || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return false;
+  if(!audible)return false;
+  if(window.DDTVoiceStudio) return window.DDTVoiceStudio.play(null,text,{
+    role:['rosa','vidal','brown','nicole','darwin','anais'][profile%6]});
+  if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window))return false;
   const voices = speechSynthesis.getVoices().filter(voice=>voice.localService && voice.lang.toLowerCase().startsWith('es'));
   if(!voices.length) return false;
   const voice = voices[profile%voices.length];
@@ -2607,19 +2849,18 @@ function speakLine(text,profile=0) {
    El texto siempre está disponible como transcripción si falta una voz española. */
 function playWelcomeVoice(text=welcomeTranscript) {
   stopVoice();
-  if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return false;
+  if(window.DDTVoiceStudio) return window.DDTVoiceStudio.play('welcome_audio',text,{role:'rosa'});
+  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))return false;
   try {
     const utterance=new SpeechSynthesisUtterance(text);
-    const voices=speechSynthesis.getVoices();
-    const spanish=voices.find(voice=>voice.lang.toLowerCase().startsWith('es'));
-    if(spanish) utterance.voice=spanish;
-    utterance.lang=spanish?.lang || 'es-ES';
-    utterance.rate=.89;utterance.pitch=.96;utterance.volume=.83;
+    const voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('es'));
+    if(!voice)return false;
+    utterance.voice=voice;utterance.lang=voice.lang;
+    utterance.rate=.96;utterance.pitch=1;utterance.volume=.8;
     currentVoice=utterance;
     utterance.onend=()=>{if(currentVoice===utterance)currentVoice=undefined};
     utterance.onerror=()=>{if(currentVoice===utterance)currentVoice=undefined};
-    speechSynthesis.speak(utterance);
-    return true;
+    speechSynthesis.speak(utterance);return true;
   }catch{return false;}
 }
 
@@ -2874,7 +3115,7 @@ function showFirstWelcome(){
       const version=voiceWatch;
       const check=()=>{
         if(version!==voiceWatch||!tape.isConnected)return;
-        if(!currentVoice){
+        if(!currentVoice && !window.DDTVoiceStudio?.isPlaying()) {
           tape.classList.remove('is-speaking');
           status.textContent='Mensaje finalizado. Ya puedes entrar al primer turno.';
         }else setTimeout(check,900);
@@ -2933,6 +3174,19 @@ function filmFrame() {
   const view=loreElement('div','','lore-film-frame');
   view.append(image);
   animateFilm(view,room,label);
+  let illustration;
+  const chapter=film.options.scene?.kind==='intro' ? film.options.scene.night :
+    Number(film.title.match(/^Noche 0([1-7])/)?.[1]||0);
+  const photo=filmCluePictures[chapter]?.[film.index];
+  if(photo){
+    illustration=loreElement('figure','','lore-film-evidence');
+    const img=loreElement('img');
+    img.src=photo;img.loading='lazy';img.decoding='async';
+    img.alt='Prueba original de archivo asociada a: '+label;
+    img.addEventListener('error',()=>illustration?.remove(),{once:true});
+    const note=loreElement('figcaption','PRUEBA DE ARCHIVO · '+label);
+    illustration.append(img,note);
+  }
   const controls=loreElement('div','','lore-actions');
   const finalFrame=film.index===film.scenes.length-1;
   const next=loreButton(finalFrame?'Continuar':'Siguiente',()=>{
@@ -2941,7 +3195,7 @@ function filmFrame() {
   },'primary');
   controls.append(next);
   if(film.options.skip) controls.append(loreButton(film.options.skip,finishFilm));
-  section.append(headline,view,loreElement('p',caption),controls);
+  section.append(headline,view,...(illustration?[illustration]:[]),loreElement('p',caption),controls);
   loreContent.append(section);
   radioCrackle(film.index);
   next.focus();
@@ -8502,6 +8756,7 @@ requestAnimationFrame(frame);
 <script src="door-cinematics.js?v=3"></script>
 <script src="underdesk-integration.js?v=4"></script>
 <script src="night-finale-0600.js?v=7"></script>
+<script src="voz-cinematografica.js?v=1"></script>
 <script src="expediente-investigacion.js?v=1"></script>
 <script>
 /* Recuperación segura al reabrir el juego: la victoria queda guardada y la cinta pendiente no se pierde. */
