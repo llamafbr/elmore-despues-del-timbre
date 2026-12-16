@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101311">
-<title>Después del timbre · El turno que falta · Beta 3.21.0</title>
+<title>Después del timbre · El turno que falta · Beta 3.22.0</title>
 <link rel="icon" type="image/png" sizes="512x512" href="elmore-icon.png?v=321">
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico?v=321">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=321">
@@ -2874,8 +2874,10 @@ function playRadio(track,text,profile=0,offset=0) {
   if(track==='welcome_audio') return playWelcomeVoice(text);
   stopVoice();
   if(!audible || !audio) return false;
-  if(window.DDTVoiceStudio?.hasRecordedAsset?.(track) || ['call-1','call-2'].includes(track)) {
-    if(window.DDTVoiceStudio?.play(track,text,{role:'rosa'}))return true;
+  // Try the licensed/approved local recordings first; do not require a previous playback.
+  const recordedRole={'call-1':'rosa','call-2':'rosa','call-3':'vidal','call-4':'brown','call-5':'nicole','call-6':'rosa','call-7':'darwin'};
+  if(window.DDTVoiceStudio?.hasRecordedAsset?.(track)) {
+    if(window.DDTVoiceStudio.play(track,text,{role:recordedRole[track]||'rosa'}))return true;
   }
   const clip=radioTracks[track];
   if(!clip) return speakLine(text,profile);
@@ -8803,9 +8805,9 @@ requestAnimationFrame(frame);
 <script src="door-cinematics.js?v=3"></script>
 <script src="underdesk-integration.js?v=4"></script>
 <script src="night-finale-0600.js?v=7"></script>
-<script src="voz-cinematografica.js?v=2"></script>
+<script src="voz-cinematografica.js?v=3"></script>
 <script src="expediente-investigacion.js?v=1"></script>
-<script src="rosa-rastreo.js?v=1"></script>
+<script src="rosa-rastreo.js?v=2"></script>
 <script>
 /* Recuperación segura al reabrir el juego: la victoria queda guardada y la cinta pendiente no se pierde. */
 window.addEventListener('load',()=>{
