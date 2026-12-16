@@ -201,6 +201,8 @@ async function assembleOffline() {
     ['terror-psicologico-0600.js',new TextEncoder().encode(scoreScript)],
     ['expediente-realista.css',new TextEncoder().encode(documentaryCss)],
     ['expediente-realista.js',new TextEncoder().encode(documentaryScript)],
+    // Los binarios de voz y el icono deben existir como archivos reales para Electron y offline.
+    ...assets.filter(([name])=>name==='ddt-icono-oficial.webp'||name.startsWith('locucion/')),
     ...evidenceAssets, ...deskAssets, ...helpers]);
 }
 
