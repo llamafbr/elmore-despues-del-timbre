@@ -130,7 +130,7 @@ async function makeOfflineZip(files) {
   return new Blob([...local,...directory,end], {type:'application/zip'});
 }
 
-const versionQuery = '?v=beta-3.22.1-rosa';
+const versionQuery = '?v=beta-3.22.1-voces';
 const archivePrefix = 'Elmore-Beta-3.22.1';
 
 async function loadGameFiles() {
