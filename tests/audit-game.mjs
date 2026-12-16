@@ -56,8 +56,8 @@ assert.match(site,/id="disenos-renovados"/,'Falta la nueva galería de personaje
 for (const name of [
   'Despues-del-Timbre-3.22.3-Windows-x64.exe',
   'Despues-del-Timbre-3.22.3-Linux-x86_64.AppImage',
-  'Elmore-Early-Access-3.22.3-Juego-offline.zip',
-  'Elmore-Early-Access-3.22.3-Web.zip'
+  'Elmore-Early-Access-3.22.4-Juego-offline.zip',
+  'Elmore-Early-Access-3.22.4-Web.zip'
 ]) assert.ok(site.includes('/releases/download/v3.22.3/'+name),'Enlace desactualizado o roto: '+name);
 assert.ok(site.includes('/releases/download/v3.22.2/Despues-del-Timbre-3.22.2-macOS-universal.dmg'),'Conservar descarga funcional para macOS');
 const yearbookSource = await fs.readFile(path.join(root,'anuario-v321.js'),'utf8');
@@ -177,8 +177,8 @@ try{
   assert.equal(await page.locator('#download-offline').count(),1);
   assert.equal(await page.locator('#download-web').count(),1);
   const release='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.3/';
-  assert.equal(await page.locator('#download-offline-file').getAttribute('href'),release+'Elmore-Early-Access-3.22.3-Juego-offline.zip');
-  assert.equal(await page.locator('#download-web-file').getAttribute('href'),release+'Elmore-Early-Access-3.22.3-Web.zip');
+  assert.equal(await page.locator('#download-offline-file').getAttribute('href'),release+'Elmore-Early-Access-3.22.4-Juego-offline.zip');
+  assert.equal(await page.locator('#download-web-file').getAttribute('href'),release+'Elmore-Early-Access-3.22.4-Web.zip');
   const noScript=await browser.newPage({javaScriptEnabled:false});
   try {
    await noScript.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
@@ -1108,8 +1108,8 @@ try{
  await run('ZIP offline con el CRT incluido',async()=>{
   await loaded('/index.html');
   const target=path.join(process.cwd(),'qa-offline.zip');
-  execFileSync('gh',['release','download','v3.22.3','--repo','llamafbr/elmore-despues-del-timbre',
-    '--pattern','Elmore-Early-Access-3.22.3-Juego-offline.zip','--output',target],
+  execFileSync('gh',['release','download','v3.22.4','--repo','llamafbr/elmore-despues-del-timbre',
+    '--pattern','Elmore-Early-Access-3.22.4-Juego-offline.zip','--output',target],
     {stdio:'pipe',timeout:120000});
   const bytes=await fs.readFile(target);
   assert.ok(bytes.length>100000,'El ZIP offline esta vacio');
@@ -1152,9 +1152,26 @@ try{
   const offlinePage=await browser.newPage({viewport:{width:1366,height:768}});
   const fileErrors=[];
   offlinePage.on('pageerror',err=>fileErrors.push(err.message));
+  offlinePage.on('requestfailed',req=>fileErrors.push('Failed request '+req.url()+' : '+(req.failure()?.errorText||'?')));
   try{
    await offlinePage.goto('file://'+path.join(extracted,'index.html'),{waitUntil:'domcontentloaded',timeout:45000});
-   await offlinePage.waitForFunction(()=>{try{return eval('artReady===true')}catch{return false}},{timeout:45000});
+   try{
+     await offlinePage.waitForFunction(()=>{try{return eval('artReady===true')}catch{return false}},null,{timeout:16000});
+   }catch(error){
+     const diagnostic=await offlinePage.evaluate(()=>{
+       const evalSafely=(src)=>{try{return eval(src)}catch(e){return String(e)}};
+       return {
+         title:document.title,base:document.baseURI,state:document.readyState,
+         start:document.getElementById('start')?.textContent,
+         notice:document.getElementById('notice')?.textContent,
+         artReady:evalSafely('artReady'),
+         artKeys:evalSafely('Object.keys(art)'),
+         missingImages:evalSafely('Object.entries(artSources).filter(([name])=>!art[name])'),
+         imageSourceCount:evalSafely('Object.keys(artSources).length')
+       };
+     });
+     throw new Error('Offline load diagnostics: '+JSON.stringify({diagnostic,fileErrors,cause:error.message}));
+   }
    const ok=await offlinePage.evaluate(()=>{showFront('turn');selectedNight=1;startShift();return game.phase==='playing'&&!!document.getElementById('desk-crt-live');});
    assert.equal(ok,true);
    assert.deepEqual(fileErrors,[]);
@@ -1164,8 +1181,8 @@ try{
  await run('ZIP web contiene el motor y los fondos HD',async()=>{
   await loaded('/index.html');
   const target=path.join(process.cwd(),'qa-web.zip');
-  execFileSync('gh',['release','download','v3.22.3','--repo','llamafbr/elmore-despues-del-timbre',
-    '--pattern','Elmore-Early-Access-3.22.3-Web.zip','--output',target],
+  execFileSync('gh',['release','download','v3.22.4','--repo','llamafbr/elmore-despues-del-timbre',
+    '--pattern','Elmore-Early-Access-3.22.4-Web.zip','--output',target],
     {stdio:'pipe',timeout:120000});
   execFileSync('unzip',['-t',target],{stdio:'pipe',timeout:45000});
   const listing=execFileSync('unzip',['-Z1',target],{encoding:'utf8'});
