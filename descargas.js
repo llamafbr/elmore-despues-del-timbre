@@ -252,31 +252,18 @@ async function assembleWeb() {
   ]);
 }
 
-function bindDownload(button, status, label, assemble) {
-  if (!button) return;
-  button.hidden = false;
-  button.addEventListener('click', async () => {
-    button.disabled = true;
-    status.textContent = 'Preparando el ZIP…';
-    try {
-      const zip = await assemble();
-      const url = URL.createObjectURL(zip);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = archivePrefix+'-'+label+'.zip';
-      document.body.append(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url),60_000);
-      status.textContent = 'Descarga preparada. Extrae el ZIP antes de abrirlo.';
-    } catch (error) {
-      console.error('Error al generar '+label+':',error);
-      status.textContent = 'No se pudo preparar el ZIP: '+(error instanceof Error ? error.message : 'comprueba los recursos de la descarga.');
-    } finally {
-      button.disabled = false;
-    }
+// La web de navegador es 3.22.1, pero todavia no se ha publicado una release binaria
+// de esa version. Los botones de ZIP apuntan exclusivamente a la ultima
+// release comprobada en GitHub: 3.22.0. No generar ZIPs incompletos que
+// dependan de MP3 pendientes de publicar en el repositorio.
+const lastVerifiedRelease='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.0/';
+function bindVerifiedZip(button,status,filename){
+  if(!button)return;
+  button.hidden=false;
+  button.addEventListener('click',()=>{
+    status.textContent='Descargando ZIP oficial verificado de la Beta 3.22.0.';
+    window.location.assign(lastVerifiedRelease+filename);
   });
 }
-
-bindDownload(downloadButton, downloadStatus, 'Juego-offline', assembleOffline);
-bindDownload(document.getElementById('download-web'), document.getElementById('download-web-status'), 'Web', assembleWeb);
+bindVerifiedZip(downloadButton,downloadStatus,'Elmore-Beta-3.22.0-Juego-offline.zip');
+bindVerifiedZip(document.getElementById('download-web'),document.getElementById('download-web-status'),'Elmore-Beta-3.22.0-Web.zip');
