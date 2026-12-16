@@ -14,7 +14,7 @@ const manifest=JSON.parse(await fs.readFile(path.join(root,'visual-renewal/asset
 const getScript=(source)=>[...source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)].filter(m=>!m[1].includes('src=')&&!m[1].includes('application/ld+json')).map(m=>m[2]);
 for(const [i,s] of getScript(game).entries())new vm.Script(s,{filename:'jugar:inline:'+i});
 for(const [i,s] of getScript(site).entries())new vm.Script(s,{filename:'web:inline:'+i});
-for(const name of ['descargas.js','expediente-investigacion.js','voz-cinematografica.js','terror-psicologico-0600.js','door-cinematics.js','underdesk-integration.js','night-finale-0600.js','campanada-original.js','underdesk/core-v4.js','galeria.js','expedientes-web.js','hero-figure-motion.js','hero-motion.js'])
+for(const name of ['descargas.js','expediente-investigacion.js','expediente-realista.js','voz-cinematografica.js','terror-psicologico-0600.js','door-cinematics.js','underdesk-integration.js','night-finale-0600.js','campanada-original.js','underdesk/core-v4.js','galeria.js','expedientes-web.js','hero-figure-motion.js','hero-motion.js'])
  new vm.Script(await fs.readFile(path.join(root,name),'utf8'),{filename:name});
 assert.match(game,/id="desk-crt-live"/,'Falta el CRT encendido en el juego');
 assert.match(game,/door-cinematics\.js\?v=3/,'La puerta sin trazos debe cargar la revisión 3');
@@ -34,6 +34,15 @@ assert.match(game,/const investigationCases = \[/,'No existen los siete casos de
 assert.match(game,/const extraStoryClues = \[/,'No se han integrado las 18 pruebas adicionales');
 assert.match(game,/voz-cinematografica\.js\?v=1/,'No se carga la compatibilidad con locuciones originales');
 assert.match(game,/historia-cinematica-3-18\.css\?v=1/,'No se cargan las escenas ilustradas');
+assert.match(game,/expediente-realista\.css\?v=1/,'Falta estilo de contrato y documentos realistas');
+assert.match(game,/expediente-realista\.js\?v=1/,'Falta el motor interactivo de documentos');
+for(const name of ["julian.webp","rosa.webp","foto-1998.webp","pasillo-cctv.webp","credencial-llaves.webp","aula-vacia.webp"]) {
+  const file=await fs.readFile(path.join(root,'evidencias','fotoreal',name));
+  assert.ok(file.byteLength>150,'Fotografia incompleta: '+name);
+  assert.equal(file.subarray(0,4).toString('ascii'),'RIFF','Cabecera WEBP incorrecta: '+name);
+  assert.equal(file.subarray(8,12).toString('ascii'),'WEBP','Formato WEBP incorrecto: '+name);
+}
+
 assert.match(game,/const filmCluePictures=/,'Falta la imagen de cada escena narrativa');
 assert.match(game,/pendingFinalMemory\(\)!==night-1/,'La historia no exige restaurar el recuerdo');
 const television=await fs.readFile(path.join(root,'recuerdos-7.html'),'utf8');
@@ -311,12 +320,52 @@ try{
      const photo=scenePage.locator('.lore-film-evidence img');
      assert.equal(await photo.count(),1,'Falta fotografía en la escena');
      await photo.evaluate(async img=>{await img.decode()});
-     assert.match(await photo.getAttribute('src'),/15-darwin-onda\.svg/);
+     assert.match(await photo.getAttribute('src'),/evidencias\/fotoreal\/pasillo-cctv\.webp/);
      // No filtrar anexos futuros a una partida nueva.
      const leaks=await scenePage.evaluate(()=>story.found.some(k=>k==='julian_camara00'||k==='salida_margen'));
      assert.equal(leaks,false);
      assert.deepEqual(bugs,[]);
    }finally{await scenePage.close();}
+ });
+
+
+ await run('Expediente documental: fotografias ficticias, lupa, reverso y alto contraste',async()=>{
+   const picturePage=await browser.newPage({viewport:{width:1366,height:840}});
+   const problems=[];
+   picturePage.on('pageerror',err=>problems.push(err.message));
+   try{
+     await picturePage.goto(base+'/jugar.html',{waitUntil:'domcontentloaded',timeout:45000});
+     await picturePage.waitForFunction(()=>{try{return eval('artReady===true')}catch{return false}},{timeout:45000});
+     const summary=await picturePage.evaluate(()=>window.DDTDocumentary?.summary());
+     assert.deepEqual(summary,{photos:6,evidence:27,records:29});
+     const preview=await picturePage.evaluate(()=>{
+       const element=window.DDTDocumentary.build({
+         title:'Credencial de Julián Salcedo',type:'Documento',
+         media:'evidencias/03-credencial.svg',
+         body:'Sin firma de salida. Última comunicación: 16/10/1998.'
+       },'guard_badge',{eager:true});
+       document.body.append(element);return{
+         title:element.querySelector('.ddt-doc-body strong')?.textContent,
+         paper:element.querySelector('.ddt-doc-paper')?.textContent.includes('16 / 10 / 1998'),
+         photo:element.querySelector('.ddt-doc-photograph img')?.getAttribute('src'),
+         buttons:[...element.querySelectorAll('button')].map(b=>b.textContent)
+       };
+     });
+     assert.equal(preview.paper,true);
+     assert.match(preview.photo,/evidencias\\/fotoreal\\/credencial-llaves\\.webp/);
+     assert.ok(preview.buttons.includes('Ver reverso'));
+     await picturePage.locator('.ddt-documentary .ddt-doc-photograph img').evaluate(async img=>img.decode());
+     await picturePage.getByRole('button',{name:'Ampliar documento'}).click();
+     assert.match(await picturePage.locator('.ddt-doc-status').textContent(),/120 %/);
+     await picturePage.getByRole('button',{name:'Ver reverso'}).click();
+     assert.equal(await picturePage.locator('.ddt-doc-reverse').isVisible(),true);
+     assert.match(await picturePage.locator('.ddt-doc-reverse').innerText(),/Observaciones del investigador/);
+     await picturePage.getByRole('button',{name:'Alto contraste'}).click();
+     assert.equal(await picturePage.locator('.ddt-documentary').evaluate(n=>n.classList.contains('ddt-doc-contrast')),true);
+     await picturePage.getByRole('button',{name:'Restablecer'}).click();
+     assert.equal(await picturePage.locator('.ddt-doc-reverse').isVisible(),false);
+     assert.deepEqual(problems,[]);
+   }finally{await picturePage.close();}
  });
 
  await run('Audio activable y desactivable con gesto',async()=>{
@@ -991,6 +1040,8 @@ try{
   assert.ok(existsSync(path.join(extracted,'night-finale-0600.js')),'Falta el reloj 06:00 en el ZIP offline');
   for(const name of ['contrato-historia.css','expediente-investigacion.js','evidencias/01-contrato.svg','evidencias/02-fotografia.svg','evidencias/09-plano.svg','historia-cinematica-3-18.css','voz-cinematografica.js','evidencias/10-sobre-rosa.svg','evidencias/14-gumball-ruta.svg','evidencias/16-anais-pizarra.svg','evidencias/20-nicole-nota.svg','evidencias/24-falso-timbre.svg','evidencias/27-salida-verdadera.svg'])
     assert.ok(existsSync(path.join(extracted,name)),'Falta prueba del nuevo modo historia: '+name);
+  for(const name of ['expediente-realista.css','expediente-realista.js','evidencias/fotoreal/julian.webp','evidencias/fotoreal/rosa.webp','evidencias/fotoreal/foto-1998.webp','evidencias/fotoreal/pasillo-cctv.webp','evidencias/fotoreal/credencial-llaves.webp','evidencias/fotoreal/aula-vacia.webp'])
+    assert.ok(existsSync(path.join(extracted,name)),'Falta recurso fotografico offline: '+name);
   assert.ok(existsSync(path.join(extracted,'underdesk','assets','brown_espalda_photoreal_v4.png')),
     'La textura trasera de Brown V4 falta en el ZIP offline');
   assert.match(html,/url\('data:image\/webp;base64,/,'El CRT no esta incrustado en el ZIP');
@@ -1016,7 +1067,7 @@ try{
   await download.saveAs(target);
   execFileSync('unzip',['-t',target],{stdio:'pipe',timeout:45000});
   const listing=execFileSync('unzip',['-Z1',target],{encoding:'utf8'});
-  for(const file of ['index.html','jugar.html','visual-renewal/camera-hd-0.webp','visual-renewal/reception-desk-v2.webp','underdesk/scene.html','underdesk/core-v4.js','underdesk/assets/brown_espalda_photoreal_v4.png','underdesk-integration.js','night-minigames.html','night-finale-0600.js','finales-0600.html','recuerdos-7.html','campanada-original.js','terror-psicologico-0600.js','contrato-historia.css','expediente-investigacion.js','evidencias/01-contrato.svg','evidencias/08-camara-00.svg','historia-cinematica-3-18.css','voz-cinematografica.js','evidencias/10-sobre-rosa.svg','evidencias/14-gumball-ruta.svg','evidencias/16-anais-pizarra.svg','evidencias/20-nicole-nota.svg','evidencias/24-falso-timbre.svg','evidencias/27-salida-verdadera.svg'])assert.ok(listing.includes(file),file);
+  for(const file of ['index.html','jugar.html','visual-renewal/camera-hd-0.webp','visual-renewal/reception-desk-v2.webp','underdesk/scene.html','underdesk/core-v4.js','underdesk/assets/brown_espalda_photoreal_v4.png','underdesk-integration.js','night-minigames.html','night-finale-0600.js','finales-0600.html','recuerdos-7.html','campanada-original.js','terror-psicologico-0600.js','expediente-realista.css','expediente-realista.js','contrato-historia.css','expediente-investigacion.js','evidencias/01-contrato.svg','evidencias/08-camara-00.svg','historia-cinematica-3-18.css','voz-cinematografica.js','evidencias/10-sobre-rosa.svg','evidencias/14-gumball-ruta.svg','evidencias/16-anais-pizarra.svg','evidencias/20-nicole-nota.svg','evidencias/24-falso-timbre.svg','evidencias/27-salida-verdadera.svg'])assert.ok(listing.includes(file),file);
  });
  await run('Pantalla pequena y componentes principales',async()=>{
   const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
