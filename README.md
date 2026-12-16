@@ -1,12 +1,14 @@
-# DESPUÉS DEL TIMBRE · Beta 3.17.0 · EL TURNO QUE FALTA
+# DESPUÉS DEL TIMBRE · Beta 3.18.0 · EL TURNO QUE FALTA
 
 ## Actualización narrativa · El turno que falta
+
+**Edición 3.18.0:** las 18 pistas adicionales se desbloquean de forma progresiva; sus resultados aparecen en el tablero sin revelar noches futuras. El sistema `voz-cinematografica.js` permite sustituir las voces del sistema por grabaciones originales y autorizadas cuando se incorporen. **Todavía no se han grabado ni habilitado esas pistas humanas**, y no se imitan voces oficiales de la serie. Para preparar una edición comercial, consulta `PLAN-DE-PUBLICACION-COMERCIAL.md` y `LORE-CANON-Y-FICCION.md`.
 
 La campaña incorpora un **contrato interactivo** al crear una nueva partida. El vigilante escribe su firma y acepta las condiciones de la sustitución; el documento queda asociado a la ranura de guardado y no se vuelve a exigir en partidas existentes. Después se reproduce la **bienvenida de Rosa** con transcripción íntegra. La narración usa la voz sintetizada del dispositivo si está disponible; si no, se conserva la transcripción sin bloquear la campaña.
 
 La historia explica por qué aceptamos siete guardias, qué ocurrió con **Julián Salcedo**, cuál es la relación del **Proyecto MARGEN con el Vacío** y por qué las figuras del instituto reaccionan a defensas específicas. Se conservan las siete noches, las secuencias de las 06:00, los minijuegos CRT, los seis finales y las cinco ranuras.
 
-El **Expediente Elmore** ahora presenta siete deducciones jugables: se recuperan archivos mediante cámaras, se conectan objetos de la mesa y, con todas las pruebas necesarias, se confirma una hipótesis. Las deducciones se guardan por ranura. Hay nueve ilustraciones inéditas en `evidencias/` (contrato, foto de clase, credencial de Julián, pasillo CCTV, acta MARGEN, reloj, cinta de Rosa, cámara 00 y plano del anexo). Se pueden ampliar desde el tablero, consultar desde el Archivo y exportar las conclusiones y notas a un fichero de texto.
+El **Expediente Elmore** ahora presenta siete deducciones jugables: se recuperan archivos mediante cámaras, se conectan objetos de la mesa y, con todas las pruebas necesarias, se confirma una hipótesis. Las deducciones se guardan por ranura. Hay **27 ilustraciones originales en `evidencias/`**: nueve iniciales y 18 anexos nuevos sobre Rosa, Larry, Gumball, Darwin, Anais, Nicole, Richard, Julián, la cámara 00 y el Vacío. Además, las siete noches ofrecen 21 escenas documentales ilustradas. Se pueden ampliar desde el tablero, consultar desde el Archivo y exportar las conclusiones y notas a un fichero de texto.
 
 Archivos: `contrato-historia.css` (contrato + llamada), `expediente-investigacion.js` (tablero), `evidencias/*.svg`, `MODO_HISTORIA_CANON.md` (biblia narrativa). `descargas.js` incorpora estos recursos a los ZIP web y offline; el empaquetador de escritorio debe reconstruirse a partir de un ZIP nuevo para incluir la historia actualizada.
 
