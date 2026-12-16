@@ -24,7 +24,7 @@ assert.doesNotMatch(game,/moveTo\(571,94\)|moveTo\(444\+i\*13,191\)|strokeRect\(
 const doorScript=await fs.readFile(path.join(root,'door-cinematics.js'),'utf8');
 assert.doesNotMatch(doorScript,/const sparks=1-ease\(age\/\.24\)|ctx\.moveTo\(x\+w-18,y\+96\)|ctx\.moveTo\(x\+w-12,y\+126\)/,
   'Las roturas deben usar abolladuras y texturas, no líneas dibujadas a mano');
-assert.match(site,/Beta 3.22.0/,'Version del sitio desfasada');
+assert.match(site,/Beta 3.22.1/,'Version del sitio desfasada');
 assert.match(site,/id="anuario-expandido"/,'Falta la seccion del nuevo Anuario en la web');
 assert.match(game,/anuario-v321\.js\?v=321/,'Faltan las paginas nuevas del Anuario');
 assert.match(game,/anuario-v321\.css\?v=321/,'Falta el diseño nuevo del Anuario');
@@ -49,7 +49,7 @@ assert.match(game,/expediente-investigacion\.js\?v=1/,'No se carga el tablero de
 assert.match(game,/function showFirstWelcome\(/,'Falta la llamada inicial de Rosa');
 assert.match(game,/const investigationCases = \[/,'No existen los siete casos del expediente');
 assert.match(game,/const extraStoryClues = \[/,'No se han integrado las 18 pruebas adicionales');
-assert.match(game,/voz-cinematografica\.js\?v=3/,'No se carga la compatibilidad con locuciones originales');
+assert.match(game,/voz-cinematografica\.js\?v=4/,'No se carga la compatibilidad con locuciones originales');
 assert.ok(game.includes('rosa-rastreo.js?v=2'),'Falta el seguimiento de Rosa');
 assert.match(game,/historia-cinematica-3-18\.css\?v=1/,'No se cargan las escenas ilustradas');
 assert.match(game,/expediente-realista\.css\?v=2/,'Falta estilo de contrato y documentos realistas');
@@ -144,9 +144,9 @@ try{
   await loaded('/index.html');
   assert.equal(await page.locator('#download-offline').count(),1);
   assert.equal(await page.locator('#download-web').count(),1);
-  const release='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.0/';
-  assert.equal(await page.locator('#download-offline-file').getAttribute('href'),release+'Elmore-Beta-3.22.0-Juego-offline.zip');
-  assert.equal(await page.locator('#download-web-file').getAttribute('href'),release+'Elmore-Beta-3.22.0-Web.zip');
+  const release='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.1/';
+  assert.equal(await page.locator('#download-offline-file').getAttribute('href'),release+'Elmore-Beta-3.22.1-Juego-offline.zip');
+  assert.equal(await page.locator('#download-web-file').getAttribute('href'),release+'Elmore-Beta-3.22.1-Web.zip');
   const noScript=await browser.newPage({javaScriptEnabled:false});
   try {
    await noScript.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
@@ -237,12 +237,12 @@ try{
    await page.locator('#case-close').click();
    assert.equal(await page.locator('#case-file').evaluate(el=>el.classList.contains('is-open')),false);
    assert.equal(await page.locator('#case-open').getAttribute('aria-expanded'),'false');
-   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.22.0-rosa"]'])
+   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.22.1-rosa"]'])
      assert.ok(await page.locator(selector).count()>0,selector+' ausente');
    const siteVersion=await page.locator('#version').innerText();
    assert.match(siteVersion,/Ocho formas de sobrevivir/i);
    const downloadText=await page.locator('#descargas').innerText();
-   assert.match(downloadText,/3.22.0/);
+   assert.match(downloadText,/3.22.1/);
    assert.match(downloadText,/expedientes/i);
   });
  await run('Expedientes de la web accesibles en movil',async()=>{
@@ -1070,7 +1070,7 @@ try{
   await page.locator('#download-offline').click();
   const item=await promise;
   const name=item.suggestedFilename();
-  assert.ok(name.includes('3.22.0'),name);
+  assert.ok(name.includes('3.22.1'),name);
   const target=path.join(process.cwd(),'qa-offline.zip');
   await item.saveAs(target);
   const bytes=await fs.readFile(target);
@@ -1095,7 +1095,7 @@ try{
   assert.ok(existsSync(path.join(extracted,'night-finale-0600.js')),'Falta el reloj 06:00 en el ZIP offline');
   for(const name of ['contrato-historia.css','expediente-investigacion.js','evidencias/01-contrato.svg','evidencias/02-fotografia.svg','evidencias/09-plano.svg','historia-cinematica-3-18.css','voz-cinematografica.js','rosa-rastreo.js','anuario-v321.js','anuario-v321.css','evidencias/10-sobre-rosa.svg','evidencias/14-gumball-ruta.svg','evidencias/16-anais-pizarra.svg','evidencias/20-nicole-nota.svg','evidencias/24-falso-timbre.svg','evidencias/27-salida-verdadera.svg'])
     assert.ok(existsSync(path.join(extracted,name)),'Falta prueba del nuevo modo historia: '+name);
-  for(const name of ['ddt-icono-oficial.webp','elmore-icon.png','favicon.ico','apple-touch-icon.png','locucion/rosa-00-bienvenida.ogg','locucion/rosa-01-primera-noche.ogg','locucion/rosa-02-lista.ogg','locucion/vidal-03-eco.mp3','locucion/brown-04-orden.mp3','locucion/nicole-05-llamada.mp3'])
+  for(const name of ['ddt-icono-oficial.webp','elmore-icon.png','favicon.ico','apple-touch-icon.png','locucion/rosa-00-bienvenida.ogg','locucion/rosa-01-primera-noche.ogg','locucion/rosa-02-lista.ogg','locucion/vidal-03-eco.mp3','locucion/brown-04-orden.mp3','locucion/nicole-05-llamada.mp3','locucion/rosa-06-verdad.mp3','locucion/darwin-07-retorno.mp3','locucion/vidal-m02-fragmento-01.mp3'])
     assert.ok(existsSync(path.join(extracted,name)),'Falta archivo original de icono o doblaje: '+name);
   for(const name of ['expediente-realista.css','expediente-realista.js','evidencias/fotoreal/julian.webp','evidencias/fotoreal/rosa.webp','evidencias/fotoreal/foto-1998.webp','evidencias/fotoreal/pasillo-cctv.webp','evidencias/fotoreal/credencial-llaves.webp','evidencias/fotoreal/aula-vacia.webp'])
     assert.ok(existsSync(path.join(extracted,name)),'Falta recurso fotografico offline: '+name);
