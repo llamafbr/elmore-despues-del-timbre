@@ -41,7 +41,21 @@ assert.ok(iconIco.length>20000,'Falta el icono .ico real');
 assert.equal(iconIco.readUInt16LE(2),1,'No es un ICO de Windows');
 
 assert.match(site,/id="novedades-320"/,'No se ha publicado la galeria de fotos HD');
-assert.match(site,/Tres nuevas locuciones de HeyGen/i,'Faltan novedades de doblaje natural');
+assert.match(site,/voces de Rosa/i,'La web debe conservar las voces de Rosa');
+for (const name of [
+  'Despues-del-Timbre-3.22.2-Windows-x64.exe',
+  'Despues-del-Timbre-3.22.2-Linux-x86_64.AppImage',
+  'Despues-del-Timbre-3.22.2-macOS-universal.dmg',
+  'Elmore-Beta-3.22.2-Juego-offline.zip',
+  'Elmore-Beta-3.22.2-Web.zip'
+]) assert.ok(site.includes('/releases/download/v3.22.2/'+name),'Enlace desactualizado o roto: '+name);
+const yearbookSource = await fs.readFile(path.join(root,'anuario-v321.js'),'utf8');
+assert.match(yearbookSource,/setCameraImage\(img,entry.room\)/,'Falta correccion de imagenes del anuario');
+for (const room of [0,1,2,3,6,7,8,9,10,11,12,13,14]) {
+  const file=path.join(root,'visual-renewal','camera-hd-'+room+'.webp');
+  const bytes=await fs.readFile(file);
+  assert.ok(bytes.length>20000,'Fotograma HD incompleto: '+file);
+}
 assert.match(game,/underdesk-integration\.js\?v=4/,'No se carga el puente del escondite V4');
 assert.match(game,/night-finale-0600\.js\?v=7/,'El reloj y los recuerdos de las 06:00 no están enlazados');
 assert.match(game,/contrato-historia\.css\?v=1/,'Falta el contrato interactivo');
