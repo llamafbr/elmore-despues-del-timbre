@@ -1,0 +1,151 @@
+name: Publish Early Access 3.22.4 Brown V5.1 offline fix
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-brown-v51-hotfix.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch stable official source archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p .base
+          gh release download v3.22.2 --repo "$GITHUB_REPOSITORY" --pattern 'Elmore-Beta-3.22.2-Juego-offline.zip' --dir .base
+          gh release download v3.22.2 --repo "$GITHUB_REPOSITORY" --pattern 'Elmore-Beta-3.22.2-Web.zip' --dir .base
+      - name: Apply safe Brown V5.1 update and verify inline JS
+        run: |
+          set -euo pipefail
+          python desktop/patch_brown_v51_release.py .base/Elmore-Beta-3.22.2-Juego-offline.zip .base/Elmore-Beta-3.22.2-Web.zip
+          node tests/verify-offline-brown.mjs release/Elmore-Early-Access-3.22.4-Juego-offline.zip
+          node tests/verify-offline-brown.mjs release/Elmore-Early-Access-3.22.4-Web.zip
+          unzip -t release/Elmore-Early-Access-3.22.4-Juego-offline.zip >/dev/null
+          unzip -t release/Elmore-Early-Access-3.22.4-Web.zip >/dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fixed-game-zips
+          path: release/*.zip
+          if-no-files-found: error
+  native:
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {platform: windows, os: windows-latest, script: 'build:windows', file: 'Despues-del-Timbre-3.22.4-Windows-x64.exe'}
+          - {platform: linux, os: ubuntu-latest, script: 'build:linux', file: 'Despues-del-Timbre-3.22.4-Linux-x86_64.AppImage'}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: fixed-game-zips
+          path: .cache-offline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify native source package
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check pillow
+          python desktop/prepare_game.py .cache-offline/Elmore-Early-Access-3.22.4-Juego-offline.zip
+          test -s desktop/game/underdesk/assets/brown_v5_frente.webp
+          grep -q 'brown-v5-rig.js?v=5.1' desktop/game/underdesk/scene.html
+      - name: Package native app
+        working-directory: desktop
+        shell: bash
+        run: |
+          npm install --no-audit --no-fund
+          npm run ${{ matrix.script }}
+      - name: Validate artifact
+        shell: bash
+        run: |
+          test -s 'desktop/dist/${{ matrix.file }}'
+          test "$(wc -c < 'desktop/dist/${{ matrix.file }}')" -gt 30000000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fixed-${{ matrix.platform }}
+          path: desktop/dist/${{ matrix.file }}
+          if-no-files-found: error
+  macos-zips:
+    needs: package
+    runs-on: ubuntu-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: fixed-game-zips
+          path: .cache-offline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Stage same fixed game for macOS
+        run: |
+          python -m pip install --disable-pip-version-check pillow
+          python desktop/prepare_game.py .cache-offline/Elmore-Early-Access-3.22.4-Juego-offline.zip
+      - name: Build native Apple Silicon and Intel macOS application ZIPs
+        working-directory: desktop
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund
+          npx electron-builder --mac zip --x64 --publish never -c.mac.artifactName='Despues-del-Timbre-${version}-macOS-Intel.${ext}'
+          npx electron-builder --mac zip --arm64 --publish never -c.mac.artifactName='Despues-del-Timbre-${version}-macOS-AppleSilicon.${ext}'
+      - name: Verify macOS .app bundles
+        run: |
+          set -euo pipefail
+          for file in desktop/dist/Despues-del-Timbre-3.22.4-macOS-{Intel,AppleSilicon}.zip; do
+            test -s "$file"
+            unzip -t "$file" >/dev/null
+            unzip -Z1 "$file" | grep -q 'Contents/Resources/app.asar$'
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fixed-macos
+          path: desktop/dist/Despues-del-Timbre-3.22.4-macOS-*.zip
+          if-no-files-found: error
+  release:
+    needs: [package,native,macos-zips]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fixed-*
+          merge-multiple: true
+          path: release
+      - name: Publish only once every format is present
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for name in \
+             'Elmore-Early-Access-3.22.4-Juego-offline.zip' \
+             'Elmore-Early-Access-3.22.4-Web.zip' \
+             'Despues-del-Timbre-3.22.4-Windows-x64.exe' \
+             'Despues-del-Timbre-3.22.4-Linux-x86_64.AppImage' \
+             'Despues-del-Timbre-3.22.4-macOS-Intel.zip' \
+             'Despues-del-Timbre-3.22.4-macOS-AppleSilicon.zip'; do
+            test -s "release/$name"
+          done
+          if gh release view v3.22.4 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Release v3.22.4 already exists'; exit 1
+          fi
+          gh release create v3.22.4 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title 'DESPUES DEL TIMBRE - Early Access 3.22.4 | Brown V5.1 offline fix' \
+            --notes 'Corrige un fallo de sintaxis en la edicion offline 3.22.3 que afectaba el inicio de la partida. Se ha vuelto a empaquetar el juego desde 3.22.2 con la animacion Brown V5.1 validada (frente, espalda, movimiento, perspectiva, todas las escenas), Anuario HD, voces y guardados. Windows EXE, Linux/Steam Deck AppImage, macOS Intel y Apple Silicon (aplicaciones ZIP sin firmar ni notarizar) y ZIP offline/web. El instalador universal DMG sigue disponible en v3.22.2 como alternativa anterior.'
