@@ -181,11 +181,11 @@ async function loadGameFiles() {
   const deskAssets = await Promise.all(deskFiles.map(async name => [
     name,new Uint8Array(await responseFor(name+versionQuery).then(response => response.arrayBuffer()))
   ]));
-  return {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, scoreScript, documentaryCss, documentaryScript, yearbookScript, yearbookCss};
+  return {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, rosaTrace, scoreScript, documentaryCss, documentaryScript, yearbookScript, yearbookCss};
 }
 
 async function assembleOffline() {
-  const {html, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, scoreScript, documentaryCss, documentaryScript,yearbookScript,yearbookCss} = await loadGameFiles();
+  const {html, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, rosaTrace, scoreScript, documentaryCss, documentaryScript,yearbookScript,yearbookCss} = await loadGameFiles();
   const iconFiles = new Set(['ddt-icono-oficial.webp','elmore-icon.png','favicon.ico','apple-touch-icon.png']);
   // Keep the correct icon files as relative URLs, not data URIs with ?v cache parameters.
   const replacements = await Promise.all(assets.filter(([name])=>!iconFiles.has(name)).map(async ([name, bytes]) => [
@@ -222,7 +222,7 @@ async function assembleOffline() {
 }
 
 async function assembleWeb() {
-  const {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, scoreScript, documentaryCss, documentaryScript,yearbookScript,yearbookCss} = await loadGameFiles();
+  const {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, rosaTrace, scoreScript, documentaryCss, documentaryScript,yearbookScript,yearbookCss} = await loadGameFiles();
   const encoder = new TextEncoder();
   const gamePage = encoder.encode(html);
   return makeOfflineZip([
