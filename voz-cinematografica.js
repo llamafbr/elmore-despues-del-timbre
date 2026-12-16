@@ -5,9 +5,9 @@
   'use strict';
   const base='locucion/';
   const tracks={
-    welcome_audio:'rosa-00-bienvenida.mp3',
-    'call-1':'rosa-01-primera-noche.mp3',
-    'call-2':'rosa-02-lista.mp3',
+    welcome_audio:'rosa-00-bienvenida.ogg',
+    'call-1':'rosa-01-primera-noche.ogg',
+    'call-2':'rosa-02-lista.ogg',
     'call-3':'vidal-03-eco.mp3',
     'call-4':'brown-04-orden.mp3',
     'call-5':'nicole-05-llamada.mp3',
@@ -30,7 +30,7 @@
   const availability=new Map();
   /* Publicar un MP3 no lo habilita automáticamente: antes se revisa el consentimiento
      del intérprete, el formato y la licencia para videojuego y publicidad. */
-  const approvedRecordings=new Set([]);
+  const approvedRecordings=new Set(['welcome_audio','call-1','call-2']);
   function approveLicensedRecording(track){
     if(tracks[track])approvedRecordings.add(track);
   }
