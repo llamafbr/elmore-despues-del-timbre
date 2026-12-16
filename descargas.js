@@ -131,7 +131,7 @@ async function makeOfflineZip(files) {
 }
 
 const versionQuery = '?v=beta-3.22.1-voces';
-const archivePrefix = 'Elmore-Beta-3.22.1';
+const archivePrefix = 'Elmore-Beta-3.22.2';
 
 async function loadGameFiles() {
   const [html, manifestText, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript] = await Promise.all([
@@ -170,7 +170,7 @@ async function loadGameFiles() {
     responseFor('anuario-v321.js'+versionQuery).then(response=>response.text()),
     responseFor('anuario-v321.css'+versionQuery).then(response=>response.text())
   ]);
-  if(!html.includes('anuario-v321.js?v=321')||!html.includes('anuario-v321.css?v=321')||
+  if(!html.includes('anuario-v321.js?v=322-imagefix')||!html.includes('anuario-v321.css?v=321')||
     !yearbookScript.includes('installElmoreYearbook321')||!yearbookCss.includes('.book-actor-facts-321'))
     throw new Error('El nuevo Anuario de vigilancia no está completo.');
   const visualAssets = [...Object.values(JSON.parse(manifestText)), 'cinematic-hall.webp'];
@@ -252,18 +252,17 @@ async function assembleWeb() {
   ]);
 }
 
-// La web de navegador es 3.22.1, pero todavia no se ha publicado una release binaria
-// de esa version. Los botones de ZIP apuntan exclusivamente a la ultima
-// release comprobada en GitHub: 3.22.0. No generar ZIPs incompletos que
-// dependan de MP3 pendientes de publicar en el repositorio.
-const lastVerifiedRelease='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.0/';
+// La web de navegador es 3.22.1. Los paquetes estables 3.22.2 ya estan
+// publicados, con el anuario reparado. No generar ZIPs incompletos
+// que dependan de locuciones aun no publicadas en el repositorio.
+const lastVerifiedRelease='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.2/';
 function bindVerifiedZip(button,status,filename){
   if(!button)return;
   button.hidden=false;
   button.addEventListener('click',()=>{
-    status.textContent='Descargando ZIP oficial verificado de la Beta 3.22.0.';
+    status.textContent='Descargando ZIP oficial verificado de la Beta 3.22.2.';
     window.location.assign(lastVerifiedRelease+filename);
   });
 }
-bindVerifiedZip(downloadButton,downloadStatus,'Elmore-Beta-3.22.0-Juego-offline.zip');
-bindVerifiedZip(document.getElementById('download-web'),document.getElementById('download-web-status'),'Elmore-Beta-3.22.0-Web.zip');
+bindVerifiedZip(downloadButton,downloadStatus,'Elmore-Beta-3.22.2-Juego-offline.zip');
+bindVerifiedZip(document.getElementById('download-web'),document.getElementById('download-web-status'),'Elmore-Beta-3.22.2-Web.zip');
