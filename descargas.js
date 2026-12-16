@@ -146,7 +146,7 @@ async function loadGameFiles() {
     responseFor('recuerdos-7.html'+versionQuery).then(response => response.text()),
     responseFor('campanada-original.js'+versionQuery).then(response => response.text())
   ]);
-  if (!html.includes('Early Access 3.22.1') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
+  if (!html.includes('Early Access 3.22.4') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
   if (!html.includes('id="desk-crt-live"')) throw new Error('La versión descargable todavía no contiene el monitor CRT.');
   if (!html.includes('underdesk-integration.js?v=5.1')) throw new Error('La escena V5.1 de Brown no está enlazada.');
   if (!html.includes('night-finale-0600.js?v=7') || !sevenMemoriesHtml.includes('tv-theatre-integration') || !sevenMemoriesHtml.includes('DDT_NIGHT_MEMORY_COMPLETE') || !sevenMemoriesHtml.includes('DDTClockOriginalRecording') || !sevenMemoriesHtml.includes('terror-psicologico-0600.js?v=1') || !bellsScript.includes('data:audio/mp4;base64,')) throw new Error('Faltan la televisión vintage y los siete recuerdos obligatorios de la Beta 3.20.0.');
@@ -171,7 +171,7 @@ async function loadGameFiles() {
     responseFor('anuario-v321.js'+versionQuery).then(response=>response.text()),
     responseFor('anuario-v321.css'+versionQuery).then(response=>response.text())
   ]);
-  if(!html.includes('anuario-v321.js?v=322-imagefix')||!html.includes('anuario-v321.css?v=321')||
+  if(!html.includes('anuario-v321.js?v=early-access-3.22.4')||!html.includes('anuario-v321.css?v=early-access-3.22.4')||
     !yearbookScript.includes('installElmoreYearbook321')||!yearbookCss.includes('.book-actor-facts-321'))
     throw new Error('El nuevo Anuario de vigilancia no está completo.');
   const visualAssets = [...Object.values(JSON.parse(manifestText)), 'cinematic-hall.webp'];
@@ -253,17 +253,18 @@ async function assembleWeb() {
   ]);
 }
 
-// La web de navegador es 3.22.1. Los paquetes estables 3.22.2 ya estan
-// publicados, con el anuario reparado. No generar ZIPs incompletos
-// que dependan de locuciones aun no publicadas en el repositorio.
-const lastVerifiedRelease='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.4/';
-function bindVerifiedZip(button,status,filename){
-  if(!button)return;
-  button.hidden=false;
-  button.addEventListener('click',()=>{
-    status.textContent='Descargando ZIP oficial verificado del Early Access 3.22.4.';
-    window.location.assign(lastVerifiedRelease+filename);
+function bindVerifiedZip(button, status, link) {
+  if (!button || !status || !link) return;
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    status.textContent = 'Descargando el ZIP oficial de Early Access 3.22.4.';
+    window.location.assign(link.href);
   });
 }
-bindVerifiedZip(downloadButton,downloadStatus,'Elmore-Beta-3.22.2-Juego-offline.zip');
-bindVerifiedZip(document.getElementById('download-web'),document.getElementById('download-web-status'),'Elmore-Beta-3.22.2-Web.zip');
+
+bindVerifiedZip(downloadButton, downloadStatus, document.getElementById('download-offline-file'));
+bindVerifiedZip(
+  document.getElementById('download-web'),
+  document.getElementById('download-web-status'),
+  document.getElementById('download-web-file'),
+);

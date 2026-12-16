@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101311">
-<title>Después del timbre · El turno que falta · Early Access 3.22.1</title>
+<title>Después del timbre · El turno que falta · Early Access 3.22.4</title>
 <link rel="icon" type="image/png" sizes="512x512" href="elmore-icon.png?v=321">
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico?v=321">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=321">
-<link rel="stylesheet" href="anuario-v321.css?v=321">
+<link rel="stylesheet" href="anuario-v321.css?v=early-access-3.22.4">
 <style>
 :root{color-scheme:dark;--ink:#eeece0;--quiet:#aab1a9;--line:#343f37;--signal:#c7e38b;--warn:#ffab87;--panel:#171d18}
 *{box-sizing:border-box}
@@ -1220,7 +1220,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
 </dialog>
 
 <script src="expediente-realista.js?v=2"></script>
-<script src="anuario-v321.js?v=322-imagefix"></script>
+<script src="anuario-v321.js?v=early-access-3.22.4"></script>
 <script>
 const studioBrand="rubens-team-games.png";
 const gameBrand="elmore-game-logo.webp";
@@ -1228,6 +1228,7 @@ const radioTracks={"call-1":{"start":0,"duration":12},"call-2":{"start":17.098,"
 const radioSource="elmore-radio.wav";
 const yearbookCover = "elmore-yearbook.jpg";
 const artSources = {"sprites":"elmore-sprites.png","rooms":"elmore-rooms.png","office":"elmore-office.png"};
+Object.assign(artSources,{brownV5:"underdesk/assets/brown_v5_frente.webp"});
 const slotsKey = 'rubens-team-games.elmore.slots.v1';
 const legacySlot = 'principal';
 
@@ -1418,7 +1419,6 @@ function refreshShortcuts() {
 }
 
 Object.assign(artSources,{"reception":"visual-renewal/reception-desk-v2.webp","receptionNight":"visual-renewal/reception-desk-v2-night.webp","receptionLampOff":"visual-renewal/reception-desk-v2-lamp-off.webp","feed0":"visual-renewal/camera-hd-0.webp","feed1":"visual-renewal/camera-hd-1.webp","feed2":"visual-renewal/camera-hd-2.webp","feed3":"visual-renewal/camera-hd-3.webp","feed6":"visual-renewal/camera-hd-6.webp","entrance":"visual-renewal/entrance.webp","feed7":"visual-renewal/camera-hd-7.webp","feed8":"visual-renewal/camera-hd-8.webp","feed9":"visual-renewal/camera-hd-9.webp","feed10":"visual-renewal/camera-hd-10.webp","feed11":"visual-renewal/camera-hd-11.webp","feed12":"visual-renewal/camera-hd-12.webp","feed13":"visual-renewal/camera-hd-13.webp","feed14":"visual-renewal/camera-hd-14.webp","actor5":"visual-renewal/actor5.webp","actor6":"visual-renewal/actor6.webp","actor7":"visual-renewal/actor7.webp","propphone":"visual-renewal/propphone.webp","propfolder":"visual-renewal/propfolder.webp","propphoto":"visual-renewal/propphoto.webp","propwatch":"visual-renewal/propwatch.webp","propkeys":"visual-renewal/propkeys.webp","propmug":"visual-renewal/propmug.webp"});
-Object.assign(artSources,{brownV5:"underdesk/assets/brown_v5_frente.webp"});
 Object.assign(artSources,{
   receptionDoorLit:"visual-renewal/reception-door-v3.webp",
   receptionDoorUnlit:"visual-renewal/reception-door-v3-lamp-off.webp"
