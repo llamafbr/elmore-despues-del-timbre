@@ -131,8 +131,8 @@ async function makeOfflineZip(files) {
   return new Blob([...local,...directory,end], {type:'application/zip'});
 }
 
-const versionQuery = '?v=early-access-3.22.3-brown-v51';
-const archivePrefix = 'Elmore-Early-Access-3.22.3';
+const versionQuery = '?v=early-access-3.22.4-brown-v51';
+const archivePrefix = 'Elmore-Early-Access-3.22.4';
 
 async function loadGameFiles() {
   const [html, manifestText, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript] = await Promise.all([
@@ -256,12 +256,12 @@ async function assembleWeb() {
 // La web de navegador es 3.22.1. Los paquetes estables 3.22.2 ya estan
 // publicados, con el anuario reparado. No generar ZIPs incompletos
 // que dependan de locuciones aun no publicadas en el repositorio.
-const lastVerifiedRelease='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.3/';
+const lastVerifiedRelease='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.4/';
 function bindVerifiedZip(button,status,filename){
   if(!button)return;
   button.hidden=false;
   button.addEventListener('click',()=>{
-    status.textContent='Descargando ZIP oficial verificado del Early Access 3.22.3.';
+    status.textContent='Descargando ZIP oficial verificado del Early Access 3.22.4.';
     window.location.assign(lastVerifiedRelease+filename);
   });
 }
