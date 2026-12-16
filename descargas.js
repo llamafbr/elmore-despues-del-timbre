@@ -8,7 +8,8 @@ const sharedAssets = [
   'rubens-team-games.png', 'elmore-game-logo.webp', 'elmore-yearbook.jpg',
   'elmore-sprites.png', 'elmore-rooms.png', 'elmore-office.png', 'elmore-radio.wav', 'ddt-icono-oficial.webp', 'elmore-icon.png', 'favicon.ico', 'apple-touch-icon.png'
 ];
-const narrationFiles = ['locucion/rosa-00-bienvenida.ogg','locucion/rosa-01-primera-noche.ogg','locucion/rosa-02-lista.ogg'];
+const narrationFiles = ['locucion/rosa-00-bienvenida.ogg','locucion/rosa-01-primera-noche.ogg','locucion/rosa-02-lista.ogg',
+  'locucion/vidal-03-eco.mp3','locucion/brown-04-orden.mp3','locucion/nicole-05-llamada.mp3'];
 const offlineFiles = ['Actualizar-y-jugar-Windows.cmd', 'Jugar-Linux.sh', 'LEEME.txt'];
 const evidenceFiles = [
   "evidencias/01-contrato.svg",
@@ -128,8 +129,8 @@ async function makeOfflineZip(files) {
   return new Blob([...local,...directory,end], {type:'application/zip'});
 }
 
-const versionQuery = '?v=beta-3.21.0-anuario';
-const archivePrefix = 'Elmore-Beta-3.21.0';
+const versionQuery = '?v=beta-3.22.0-anuario';
+const archivePrefix = 'Elmore-Beta-3.22.0';
 
 async function loadGameFiles() {
   const [html, manifestText, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript] = await Promise.all([
@@ -143,23 +144,25 @@ async function loadGameFiles() {
     responseFor('recuerdos-7.html'+versionQuery).then(response => response.text()),
     responseFor('campanada-original.js'+versionQuery).then(response => response.text())
   ]);
-  if (!html.includes('Beta 3.21.0') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
+  if (!html.includes('Beta 3.22.0') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
   if (!html.includes('id="desk-crt-live"')) throw new Error('La versión descargable todavía no contiene el monitor CRT.');
   if (!html.includes('underdesk-integration.js?v=4')) throw new Error('La escena V4 de Brown no está enlazada.');
   if (!html.includes('night-finale-0600.js?v=7') || !sevenMemoriesHtml.includes('tv-theatre-integration') || !sevenMemoriesHtml.includes('DDT_NIGHT_MEMORY_COMPLETE') || !sevenMemoriesHtml.includes('DDTClockOriginalRecording') || !sevenMemoriesHtml.includes('terror-psicologico-0600.js?v=1') || !bellsScript.includes('data:audio/mp4;base64,')) throw new Error('Faltan la televisión vintage y los siete recuerdos obligatorios de la Beta 3.20.0.');
-  const [contractCss,investigationScript,evidenceAssets,filmCss,voiceStudio,scoreScript,documentaryCss,documentaryScript] = await Promise.all([
+  const [contractCss,investigationScript,evidenceAssets,filmCss,voiceStudio,rosaTrace,scoreScript,documentaryCss,documentaryScript] = await Promise.all([
     responseFor('contrato-historia.css'+versionQuery).then(response=>response.text()),
     responseFor('expediente-investigacion.js'+versionQuery).then(response=>response.text()),
     Promise.all(evidenceFiles.map(async name=>[name,
       new Uint8Array(await responseFor(name+versionQuery).then(response=>response.arrayBuffer()))])),
     responseFor('historia-cinematica-3-18.css'+versionQuery).then(response=>response.text()),
     responseFor('voz-cinematografica.js'+versionQuery).then(response=>response.text()),
+    responseFor('rosa-rastreo.js'+versionQuery).then(response=>response.text()),
     responseFor('terror-psicologico-0600.js'+versionQuery).then(response=>response.text()),
     responseFor('expediente-realista.css'+versionQuery).then(response=>response.text()),
     responseFor('expediente-realista.js'+versionQuery).then(response=>response.text())
   ]);
+  if(!html.includes('rosa-rastreo.js?v=2')) throw new Error('Falta el seguimiento narrativo de Rosa.');
   if(!html.includes('contrato-historia.css?v=1') || !html.includes('expediente-investigacion.js?v=1') ||
-    !html.includes('historia-cinematica-3-18.css?v=1') || !html.includes('voz-cinematografica.js?v=2') ||
+    !html.includes('historia-cinematica-3-18.css?v=1') || !html.includes('voz-cinematografica.js?v=3') ||
     !html.includes('expediente-realista.css?v=2') || !html.includes('expediente-realista.js?v=2'))
     throw new Error('El nuevo modo historia no enlaza los archivos de contrato y expediente.');
   const [yearbookScript,yearbookCss] = await Promise.all([
@@ -209,6 +212,7 @@ async function assembleOffline() {
     ['expediente-investigacion.js',new TextEncoder().encode(investigationScript)],
     ['historia-cinematica-3-18.css',new TextEncoder().encode(filmCss)],
     ['voz-cinematografica.js',new TextEncoder().encode(voiceStudio)],
+    ['rosa-rastreo.js',new TextEncoder().encode(rosaTrace)],
     ['terror-psicologico-0600.js',new TextEncoder().encode(scoreScript)],
     ['expediente-realista.css',new TextEncoder().encode(documentaryCss)],
     ['expediente-realista.js',new TextEncoder().encode(documentaryScript)],
@@ -237,6 +241,7 @@ async function assembleWeb() {
     ['expediente-investigacion.js', encoder.encode(investigationScript)],
     ['historia-cinematica-3-18.css', encoder.encode(filmCss)],
     ['voz-cinematografica.js', encoder.encode(voiceStudio)],
+    ['rosa-rastreo.js', encoder.encode(rosaTrace)],
     ['terror-psicologico-0600.js', encoder.encode(scoreScript)],
     ['expediente-realista.css', encoder.encode(documentaryCss)],
     ['expediente-realista.js', encoder.encode(documentaryScript)],
