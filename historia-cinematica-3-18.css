@@ -1,0 +1,13 @@
+/* Escenas documentales. No sustituir el acabado cinematográfico aprobado. */
+.lore-film-evidence{display:block;width:min(760px,100%);margin:14px auto 16px;padding:8px;
+  background:linear-gradient(148deg,#291b15,#0e0b0a);border:1px solid #6c4a3a;
+  box-shadow:0 12px 36px #0007}
+.lore-film-evidence img{display:block;width:100%;height:auto;max-height:min(350px,48vh);object-fit:contain;background:#160e0a}
+.lore-film-evidence figcaption{padding:9px 5px 3px;color:#ceb5a2;font-size:.81rem;line-height:1.5;letter-spacing:.025em}
+.lore-film-evidence figcaption strong{color:#f3dcc3}
+.lore-film-evidence[hidden]{display:none}
+.lore-film .lore-film-evidence{animation:story-reveal .6s ease both}
+@keyframes story-reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.lore-film-evidence img:focus-visible{outline:2px solid #cf8067;outline-offset:3px}
+@media(max-width:600px){.lore-film-evidence{padding:5px;margin:12px auto}.lore-film-evidence img{max-height:29vh}}
+@media(prefers-reduced-motion:reduce){.lore-film .lore-film-evidence{animation:none}}
