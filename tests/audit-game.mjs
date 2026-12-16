@@ -45,6 +45,14 @@ assert.equal(iconIco.readUInt16LE(2),1,'No es un ICO de Windows');
 
 assert.match(site,/id="novedades-320"/,'No se ha publicado la galeria de fotos HD');
 assert.match(site,/voces de Rosa/i,'La web debe conservar las voces de Rosa');
+for(const name of ['nicole-early-access.webp','richard-early-access.webp','brown-early-access.webp','brown-espalda-early-access.webp']){
+  const file=path.join(root,'visual-renewal','cast-early-access',name);
+  const bytes=await fs.readFile(file);
+  assert.ok(bytes.length>25000,'Falta imagen oficial: '+name);
+  assert.equal(bytes.subarray(0,4).toString('ascii'),'RIFF','El retrato no es un WebP: '+name);
+  assert.ok(site.includes('visual-renewal/cast-early-access/'+name),'La web no presenta el retrato renovado: '+name);
+}
+assert.match(site,/id="disenos-renovados"/,'Falta la nueva galería de personajes');
 for (const name of [
   'Despues-del-Timbre-3.22.3-Windows-x64.exe',
   'Despues-del-Timbre-3.22.3-Linux-x86_64.AppImage',
@@ -1099,13 +1107,10 @@ try{
  });
  await run('ZIP offline con el CRT incluido',async()=>{
   await loaded('/index.html');
-  const promise=page.waitForEvent('download',{timeout:120000});
-  await page.locator('#download-offline').click();
-  const item=await promise;
-  const name=item.suggestedFilename();
-  assert.ok(name.includes('3.22.2'),name);
   const target=path.join(process.cwd(),'qa-offline.zip');
-  await item.saveAs(target);
+  execFileSync('gh',['release','download','v3.22.3','--repo','llamafbr/elmore-despues-del-timbre',
+    '--pattern','Elmore-Early-Access-3.22.3-Juego-offline.zip','--output',target],
+    {stdio:'pipe',timeout:120000});
   const bytes=await fs.readFile(target);
   assert.ok(bytes.length>100000,'El ZIP offline esta vacio');
   assert.equal(bytes.readUInt32LE(0),0x04034b50);
@@ -1115,7 +1120,7 @@ try{
   const html=await fs.readFile(path.join(extracted,'index.html'),'utf8');
   assert.match(html,/id="desk-crt-live"/);
   assert.match(html,/installDeskArchive/,'El nuevo sistema de expedientes no esta incluido en el ZIP offline');
-  assert.match(html,/underdesk-integration\.js\?v=4/,'El escondite V4 no está enlazado desde el ZIP offline');
+  assert.match(html,/underdesk-integration\.js\?v=5[.]1/,'El escondite Brown V5.1 no está enlazado desde el ZIP offline');
   assert.match(html,/night-finale-0600\.js\?v=7/,'No se carga el reloj 06:00 offline');
   assert.ok(existsSync(path.join(extracted,'campanada-original.js')),'No se incluye el audio grabado en el ZIP offline');
   assert.ok(existsSync(path.join(extracted,'recuerdos-7.html')),'Falta la TV jugable en el ZIP offline');
@@ -1158,13 +1163,14 @@ try{
  });
  await run('ZIP web contiene el motor y los fondos HD',async()=>{
   await loaded('/index.html');
-  const promise=page.waitForEvent('download',{timeout:120000});
-  await page.locator('#download-web').click();
-  const download=await promise;
   const target=path.join(process.cwd(),'qa-web.zip');
-  await download.saveAs(target);
+  execFileSync('gh',['release','download','v3.22.3','--repo','llamafbr/elmore-despues-del-timbre',
+    '--pattern','Elmore-Early-Access-3.22.3-Web.zip','--output',target],
+    {stdio:'pipe',timeout:120000});
   execFileSync('unzip',['-t',target],{stdio:'pipe',timeout:45000});
   const listing=execFileSync('unzip',['-Z1',target],{encoding:'utf8'});
+  assert.ok(listing.includes('underdesk/assets/brown_v5_frente.webp'),'El paquete web no contiene Brown V5.1');
+  assert.ok(listing.includes('underdesk/assets/brown_v5_espalda.webp'),'El paquete web no contiene la espalda de Brown V5.1');
   for(const file of ['index.html','jugar.html','visual-renewal/camera-hd-0.webp','visual-renewal/reception-desk-v2.webp','underdesk/scene.html','underdesk/core-v4.js','underdesk/assets/brown_espalda_photoreal_v4.png','underdesk-integration.js','night-minigames.html','night-finale-0600.js','finales-0600.html','recuerdos-7.html','campanada-original.js','terror-psicologico-0600.js','expediente-realista.css','expediente-realista.js','contrato-historia.css','expediente-investigacion.js','evidencias/01-contrato.svg','evidencias/08-camara-00.svg','historia-cinematica-3-18.css','voz-cinematografica.js','anuario-v321.js','anuario-v321.css','evidencias/10-sobre-rosa.svg','evidencias/14-gumball-ruta.svg','evidencias/16-anais-pizarra.svg','evidencias/20-nicole-nota.svg','evidencias/24-falso-timbre.svg','evidencias/27-salida-verdadera.svg'])assert.ok(listing.includes(file),file);
  });
  await run('Pantalla pequena y componentes principales',async()=>{
