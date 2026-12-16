@@ -1043,6 +1043,8 @@ try{
   assert.ok(existsSync(path.join(extracted,'night-finale-0600.js')),'Falta el reloj 06:00 en el ZIP offline');
   for(const name of ['contrato-historia.css','expediente-investigacion.js','evidencias/01-contrato.svg','evidencias/02-fotografia.svg','evidencias/09-plano.svg','historia-cinematica-3-18.css','voz-cinematografica.js','evidencias/10-sobre-rosa.svg','evidencias/14-gumball-ruta.svg','evidencias/16-anais-pizarra.svg','evidencias/20-nicole-nota.svg','evidencias/24-falso-timbre.svg','evidencias/27-salida-verdadera.svg'])
     assert.ok(existsSync(path.join(extracted,name)),'Falta prueba del nuevo modo historia: '+name);
+  for(const name of ['ddt-icono-oficial.webp','locucion/rosa-00-bienvenida.ogg','locucion/rosa-01-primera-noche.ogg','locucion/rosa-02-lista.ogg'])
+    assert.ok(existsSync(path.join(extracted,name)),'Falta archivo original de icono o doblaje: '+name);
   for(const name of ['expediente-realista.css','expediente-realista.js','evidencias/fotoreal/julian.webp','evidencias/fotoreal/rosa.webp','evidencias/fotoreal/foto-1998.webp','evidencias/fotoreal/pasillo-cctv.webp','evidencias/fotoreal/credencial-llaves.webp','evidencias/fotoreal/aula-vacia.webp'])
     assert.ok(existsSync(path.join(extracted,name)),'Falta recurso fotografico offline: '+name);
   assert.ok(existsSync(path.join(extracted,'underdesk','assets','brown_espalda_photoreal_v4.png')),
