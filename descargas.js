@@ -48,7 +48,8 @@ const evidenceFiles = [
   "evidencias/fotoreal/aula-vacia.webp"
 ];
 const deskFiles = [
-  'underdesk/scene.html','underdesk/core-v4.js',
+  'underdesk/scene.html','underdesk/core-v4.js','underdesk/brown-v5-rig.js',
+  'underdesk/assets/brown_v5_frente.webp','underdesk/assets/brown_v5_espalda.webp','underdesk/assets/brown_v5_cabeza.webp',
   'underdesk/assets/conserjeria_original.webp','underdesk/assets/bajo_mesa_fondo.webp',
   'underdesk/assets/mesa_primer_plano.webp','underdesk/assets/brown_animatronico.png',
   'underdesk/assets/brown_espalda_photoreal_v4.png','underdesk/assets/brown_cabeza.png',
@@ -130,8 +131,8 @@ async function makeOfflineZip(files) {
   return new Blob([...local,...directory,end], {type:'application/zip'});
 }
 
-const versionQuery = '?v=beta-3.22.1-voces';
-const archivePrefix = 'Elmore-Beta-3.22.2';
+const versionQuery = '?v=early-access-3.22.3-brown-v51';
+const archivePrefix = 'Elmore-Early-Access-3.22.3';
 
 async function loadGameFiles() {
   const [html, manifestText, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript] = await Promise.all([
@@ -147,7 +148,7 @@ async function loadGameFiles() {
   ]);
   if (!html.includes('Early Access 3.22.1') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
   if (!html.includes('id="desk-crt-live"')) throw new Error('La versión descargable todavía no contiene el monitor CRT.');
-  if (!html.includes('underdesk-integration.js?v=4')) throw new Error('La escena V4 de Brown no está enlazada.');
+  if (!html.includes('underdesk-integration.js?v=5.1')) throw new Error('La escena V5.1 de Brown no está enlazada.');
   if (!html.includes('night-finale-0600.js?v=7') || !sevenMemoriesHtml.includes('tv-theatre-integration') || !sevenMemoriesHtml.includes('DDT_NIGHT_MEMORY_COMPLETE') || !sevenMemoriesHtml.includes('DDTClockOriginalRecording') || !sevenMemoriesHtml.includes('terror-psicologico-0600.js?v=1') || !bellsScript.includes('data:audio/mp4;base64,')) throw new Error('Faltan la televisión vintage y los siete recuerdos obligatorios de la Beta 3.20.0.');
   const [contractCss,investigationScript,evidenceAssets,filmCss,voiceStudio,rosaTrace,scoreScript,documentaryCss,documentaryScript] = await Promise.all([
     responseFor('contrato-historia.css'+versionQuery).then(response=>response.text()),
@@ -255,12 +256,12 @@ async function assembleWeb() {
 // La web de navegador es 3.22.1. Los paquetes estables 3.22.2 ya estan
 // publicados, con el anuario reparado. No generar ZIPs incompletos
 // que dependan de locuciones aun no publicadas en el repositorio.
-const lastVerifiedRelease='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.2/';
+const lastVerifiedRelease='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.3/';
 function bindVerifiedZip(button,status,filename){
   if(!button)return;
   button.hidden=false;
   button.addEventListener('click',()=>{
-    status.textContent='Descargando ZIP oficial verificado del Early Access 3.22.2.';
+    status.textContent='Descargando ZIP oficial verificado del Early Access 3.22.3.';
     window.location.assign(lastVerifiedRelease+filename);
   });
 }
