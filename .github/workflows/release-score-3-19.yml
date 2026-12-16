@@ -2,7 +2,7 @@ name: Publicar siete temas de terror psicologico 3.19.0
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/release-story-3-19.yml']
+    paths: ['.github/workflows/release-score-3-19.yml']
   workflow_dispatch:
 
 permissions:
