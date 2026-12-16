@@ -1,5 +1,5 @@
 name: Publicar Early Access 3.22.3 con Director Brown V5.1
-# Compila los tres sistemas con el mismo paquete offline y la animacion V5.1
+# Revision 2: acepta las declaraciones del HTML estable original
 on:
   push:
     branches: [main]
