@@ -37,3 +37,70 @@
 @media(max-width:950px){.cast-renewal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cast-renewal-card--brown{grid-column:span 2}.cast-renewal-card--brown .cast-renewal-frame{height:440px}}
 @media(max-width:610px){.cast-renewal-heading{display:block}.cast-renewal-heading>p{margin-top:17px}.cast-renewal-grid{grid-template-columns:1fr}.cast-renewal-card--brown{grid-column:auto}.cast-renewal-frame,.cast-renewal-card--brown .cast-renewal-frame{height:min(118vw,490px)}.cast-renewal-content h4{font-size:2.5rem}}
 @media(prefers-reduced-motion:reduce){.cast-renewal-frame img{transition:none!important}}
+
+/* EXPEDIENTES / ESCENARIO ÚNICO PARA LOS OCHO ANIMATRÓNICOS
+   El mismo fondo cinematográfico se aplica a los diseños clásicos y los renovados.
+   Las pequeñas variaciones de iluminación no cambian la escenografía. */
+#animatronicos .dossier .dossier-portrait--staged{
+  --stage-glow:rgba(125,68,57,.29);
+  --stage-glow-upper:rgba(230,189,136,.07);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid #55413b;
+  background:
+    radial-gradient(ellipse 66% 52% at 50% 58%,var(--stage-glow) 0%,transparent 84%),
+    radial-gradient(ellipse 85% 40% at 50% 10%,var(--stage-glow-upper) 0%,transparent 100%),
+    linear-gradient(90deg,rgba(0,0,0,.32),transparent 30%,transparent 70%,rgba(0,0,0,.32)),
+    repeating-linear-gradient(90deg,transparent 0 42px,rgba(204,180,158,.028) 43px 44px),
+    linear-gradient(180deg,#1b1919 0%,#101013 60%,#08090d 100%);
+  box-shadow:inset 0 -12px 32px rgba(0,0,0,.47),inset 0 8px 26px rgba(0,0,0,.33);
+  background-size:cover;
+}
+#animatronicos .dossier .dossier-portrait--staged::before{
+  content:"";
+  position:absolute;
+  z-index:1;
+  pointer-events:none;
+  inset:11px;
+  border:1px solid rgba(198,166,141,.13);
+  border-top-color:rgba(198,166,141,.31);
+  border-bottom-color:rgba(198,166,141,.21);
+  background:
+    repeating-linear-gradient(0deg,transparent 0 5px,rgba(0,0,0,.05) 6px 7px),
+    linear-gradient(180deg,rgba(199,166,132,.025),transparent 26%,transparent 75%,rgba(0,0,0,.19));
+  background-size:auto;
+}
+#animatronicos .dossier .dossier-portrait--staged::after{
+  content:"";
+  position:absolute;
+  z-index:3;
+  right:13px;
+  bottom:13px;
+  width:16px;
+  height:16px;
+  border-right:1px solid #ae846d;
+  border-bottom:1px solid #ae846d;
+  pointer-events:none;
+}
+#animatronicos .dossier .dossier-portrait--staged .cast-art{
+  position:relative;
+  z-index:2;
+  background:transparent;
+}
+#animatronicos .dossier .dossier-portrait--staged .cast-art:not(.cast-art--renewed)::before{
+  filter:drop-shadow(0 13px 15px rgba(0,0,0,.58));
+}
+#animatronicos .dossier .dossier-portrait--staged .cast-art img{
+  object-position:center bottom;
+  filter:drop-shadow(0 13px 17px rgba(0,0,0,.58));
+}
+/* Todos comparten la misma sala, pero el foco refleja su color característico. */
+#animatronicos #dossier-gumball .dossier-portrait--staged{--stage-glow:rgba(45,99,133,.34)}
+#animatronicos #dossier-darwin .dossier-portrait--staged{--stage-glow:rgba(142,92,35,.30)}
+#animatronicos #dossier-brown .dossier-portrait--staged{--stage-glow:rgba(116,76,45,.29)}
+#animatronicos #dossier-larry .dossier-portrait--staged{--stage-glow:rgba(95,102,88,.30)}
+#animatronicos #dossier-clown .dossier-portrait--staged{--stage-glow:rgba(131,51,59,.29)}
+#animatronicos #dossier-anais .dossier-portrait--staged{--stage-glow:rgba(116,68,91,.31)}
+#animatronicos #dossier-nicole .dossier-portrait--staged{--stage-glow:rgba(35,97,128,.32)}
+#animatronicos #dossier-richard .dossier-portrait--staged{--stage-glow:rgba(138,53,81,.32)}
