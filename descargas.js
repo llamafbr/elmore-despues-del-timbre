@@ -18,7 +18,25 @@ const evidenceFiles = [
   "evidencias/06-reloj.svg",
   "evidencias/07-cinta.svg",
   "evidencias/08-camara-00.svg",
-  "evidencias/09-plano.svg"
+  "evidencias/09-plano.svg",
+  "evidencias/10-sobre-rosa.svg",
+  "evidencias/11-taquilla-116.svg",
+  "evidencias/12-turnos-larry.svg",
+  "evidencias/13-agenda-mara.svg",
+  "evidencias/14-gumball-ruta.svg",
+  "evidencias/15-darwin-onda.svg",
+  "evidencias/16-anais-pizarra.svg",
+  "evidencias/17-margen-etapas.svg",
+  "evidencias/18-brown-orden.svg",
+  "evidencias/19-larry-factura.svg",
+  "evidencias/20-nicole-nota.svg",
+  "evidencias/21-richard-contador.svg",
+  "evidencias/22-familia-pizarra.svg",
+  "evidencias/23-julian-ultima-nota.svg",
+  "evidencias/24-falso-timbre.svg",
+  "evidencias/25-camara00-trazado.svg",
+  "evidencias/26-lista-restaurada.svg",
+  "evidencias/27-salida-verdadera.svg"
 ];
 const deskFiles = [
   'underdesk/scene.html','underdesk/core-v4.js',
@@ -122,13 +140,16 @@ async function loadGameFiles() {
   if (!html.includes('id="desk-crt-live"')) throw new Error('La versión descargable todavía no contiene el monitor CRT.');
   if (!html.includes('underdesk-integration.js?v=4')) throw new Error('La escena V4 de Brown no está enlazada.');
   if (!html.includes('night-finale-0600.js?v=7') || !sevenMemoriesHtml.includes('tv-theatre-integration') || !sevenMemoriesHtml.includes('DDT_NIGHT_MEMORY_COMPLETE') || !sevenMemoriesHtml.includes('DDTClockOriginalRecording') || !bellsScript.includes('data:audio/mp4;base64,')) throw new Error('Faltan la televisión vintage y los siete recuerdos obligatorios de la Beta 3.17.0.');
-  const [contractCss,investigationScript,evidenceAssets] = await Promise.all([
+  const [contractCss,investigationScript,evidenceAssets,filmCss,voiceStudio] = await Promise.all([
     responseFor('contrato-historia.css'+versionQuery).then(response=>response.text()),
     responseFor('expediente-investigacion.js'+versionQuery).then(response=>response.text()),
     Promise.all(evidenceFiles.map(async name=>[name,
-      new Uint8Array(await responseFor(name+versionQuery).then(response=>response.arrayBuffer()))]))
+      new Uint8Array(await responseFor(name+versionQuery).then(response=>response.arrayBuffer()))])),
+    responseFor('historia-cinematica-3-18.css'+versionQuery).then(response=>response.text()),
+    responseFor('voz-cinematografica.js'+versionQuery).then(response=>response.text())
   ]);
-  if(!html.includes('contrato-historia.css?v=1') || !html.includes('expediente-investigacion.js?v=1'))
+  if(!html.includes('contrato-historia.css?v=1') || !html.includes('expediente-investigacion.js?v=1') ||
+    !html.includes('historia-cinematica-3-18.css?v=1') || !html.includes('voz-cinematografica.js?v=1'))
     throw new Error('El nuevo modo historia no enlaza los archivos de contrato y expediente.');
   const visualAssets = [...Object.values(JSON.parse(manifestText)), 'cinematic-hall.webp'];
   if (!visualAssets.includes('camera-hd-0.webp')) throw new Error('Falta el recurso de cámara del CRT.');
@@ -139,11 +160,11 @@ async function loadGameFiles() {
   const deskAssets = await Promise.all(deskFiles.map(async name => [
     name,new Uint8Array(await responseFor(name+versionQuery).then(response => response.arrayBuffer()))
   ]));
-  return {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets};
+  return {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio};
 }
 
 async function assembleOffline() {
-  const {html, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets} = await loadGameFiles();
+  const {html, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio} = await loadGameFiles();
   const replacements = await Promise.all(assets.map(async ([name, bytes]) => [
     name, await dataURL(bytes,fileTypes[name.split('.').at(-1)])
   ]));
@@ -164,11 +185,13 @@ async function assembleOffline() {
     ['campanada-original.js',new TextEncoder().encode(bellsScript)],
     ['contrato-historia.css',new TextEncoder().encode(contractCss)],
     ['expediente-investigacion.js',new TextEncoder().encode(investigationScript)],
+    ['historia-cinematica-3-18.css',new TextEncoder().encode(filmCss)],
+    ['voz-cinematografica.js',new TextEncoder().encode(voiceStudio)],
     ...evidenceAssets, ...deskAssets, ...helpers]);
 }
 
 async function assembleWeb() {
-  const {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets} = await loadGameFiles();
+  const {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio} = await loadGameFiles();
   const encoder = new TextEncoder();
   const gamePage = encoder.encode(html);
   return makeOfflineZip([
@@ -183,6 +206,8 @@ async function assembleWeb() {
     ['campanada-original.js', encoder.encode(bellsScript)],
     ['contrato-historia.css', encoder.encode(contractCss)],
     ['expediente-investigacion.js', encoder.encode(investigationScript)],
+    ['historia-cinematica-3-18.css', encoder.encode(filmCss)],
+    ['voz-cinematografica.js', encoder.encode(voiceStudio)],
     ...evidenceAssets, ...deskAssets,
     ['visual-renewal/assets.json', encoder.encode(manifestText)],
     ...assets
