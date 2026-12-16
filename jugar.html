@@ -3211,11 +3211,12 @@ function filmFrame() {
   },'primary');
   // Los documentos aparecen en la propia escena sin revelar noches futuras.
   // Se inspeccionan sin salir de la historia ni alterar los guardados.
+  let reader;
   const scenePaper=window.DDTDocumentary?.build({
     title:label,body:caption,type:'Documento',media:photo||''
   },'',{eager:true});
   if(scenePaper){
-    const reader=loreElement('section','','ddt-story-reader');
+    reader=loreElement('section','','ddt-story-reader');
     reader.hidden=true;
     reader.setAttribute('aria-label','Inspección de '+label);
     const closeReader=loreButton('Cerrar inspección',()=>{
