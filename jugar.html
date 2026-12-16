@@ -941,6 +941,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
 </style>
 <link rel="stylesheet" href="contrato-historia.css?v=1">
 <link rel="stylesheet" href="historia-cinematica-3-18.css?v=1">
+<link rel="stylesheet" href="expediente-realista.css?v=1">
 </head>
 <body>
 <section id="ddt-intro" class="premium" aria-label="Introducción cinematográfica" role="dialog" aria-modal="true">
@@ -1215,6 +1216,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
   <div id="lore-content"></div>
 </dialog>
 
+<script src="expediente-realista.js?v=1"></script>
 <script>
 const studioBrand="rubens-team-games.png";
 const gameBrand="elmore-game-logo.webp";
@@ -3141,7 +3143,13 @@ function showFirstWelcome(){
     stopVoice();loreDialog.close();showFront('menu');
   });
   controls.append(play,next,back);
-  tape.append(header,headline,wave,transcript,tip,controls,status);
+  const portrait=loreElement('figure','','welcome-record-photo');
+  const portraitImage=loreElement('img');
+  portraitImage.src='evidencias/fotoreal/rosa.webp';
+  portraitImage.alt='Retrato de archivo de Rosa, recepcionista ficticia del Instituto de Elmore';
+  portraitImage.loading='lazy';
+  portrait.append(portraitImage,loreElement('figcaption','ROSA · RECEPCIÓN · 1998'));
+  tape.append(header,portrait,headline,wave,transcript,tip,controls,status);
   loreContent.append(tape);
   play.focus({preventScroll:true});
   if(audible)void speak();
@@ -3184,7 +3192,8 @@ function filmFrame() {
   if(photo){
     illustration=loreElement('figure','','lore-film-evidence');
     const img=loreElement('img');
-    img.src=photo;img.loading='lazy';img.decoding='async';
+    img.src=window.DDTDocumentary?.photoFor(photo)||photo;
+    img.loading='lazy';img.decoding='async';illustration.classList.add('ddt-real-scene');
     img.alt='Prueba original de archivo asociada a: '+label;
     img.addEventListener('error',()=>illustration?.remove(),{once:true});
     const note=loreElement('figcaption','PRUEBA DE ARCHIVO · '+label);
@@ -3410,22 +3419,28 @@ function openDossier(detail,key) {
   }
   if(item.type==='Grabación') {
     openRecording(detail,item.title,item.body,key==='tape'?1:2,key);
+    const recordingDocument=window.DDTDocumentary?.build(item,key);
+    if(recordingDocument)detail.append(recordingDocument);
     return;
   }
   const title=loreElement('h3',item.title);
   title.tabIndex=-1;
   const body=key==='offer' && story.contract?.signed ?
     item.body+' Contrato firmado en esta partida por: '+story.contract.name+'.' : item.body;
-  const illustration=item.media ? loreElement('figure','','investigation-evidence') : null;
-  if(illustration){
-    const img=loreElement('img');
-    img.src=item.media;img.alt='Imagen de archivo asociada a '+item.title;
-    img.loading='lazy';img.decoding='async';
-    const caption=loreElement('figcaption',item.title+' · Prueba recuperada');
-    illustration.append(img,caption);
+  const documentary=window.DDTDocumentary?.build({...item,body},key,{eager:true});
+  if(documentary){
+    detail.replaceChildren(title,documentary);
+  }else{
+    const illustration=item.media ? loreElement('figure','','investigation-evidence') : null;
+    if(illustration){
+      const img=loreElement('img');
+      img.src=item.media;img.alt='Imagen de archivo asociada a '+item.title;
+      img.loading='lazy';img.decoding='async';
+      illustration.append(img,loreElement('figcaption',item.title+' · Prueba recuperada'));
+    }
+    detail.replaceChildren(title,plate(item.room,item.family??null,item.type==='Fotografía'?'photo':'archive'),
+      ...(illustration?[illustration]:[]),loreElement('p',body));
   }
-  detail.replaceChildren(title,plate(item.room,item.family??null,item.type==='Fotografía'?'photo':'archive'),
-    ...(illustration?[illustration]:[]),loreElement('p',body));
   title.focus();
 }
 
