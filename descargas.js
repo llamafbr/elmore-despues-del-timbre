@@ -36,7 +36,13 @@ const evidenceFiles = [
   "evidencias/24-falso-timbre.svg",
   "evidencias/25-camara00-trazado.svg",
   "evidencias/26-lista-restaurada.svg",
-  "evidencias/27-salida-verdadera.svg"
+  "evidencias/27-salida-verdadera.svg",
+  "evidencias/fotoreal/julian.webp",
+  "evidencias/fotoreal/rosa.webp",
+  "evidencias/fotoreal/foto-1998.webp",
+  "evidencias/fotoreal/pasillo-cctv.webp",
+  "evidencias/fotoreal/credencial-llaves.webp",
+  "evidencias/fotoreal/aula-vacia.webp"
 ];
 const deskFiles = [
   'underdesk/scene.html','underdesk/core-v4.js',
@@ -140,17 +146,20 @@ async function loadGameFiles() {
   if (!html.includes('id="desk-crt-live"')) throw new Error('La versión descargable todavía no contiene el monitor CRT.');
   if (!html.includes('underdesk-integration.js?v=4')) throw new Error('La escena V4 de Brown no está enlazada.');
   if (!html.includes('night-finale-0600.js?v=7') || !sevenMemoriesHtml.includes('tv-theatre-integration') || !sevenMemoriesHtml.includes('DDT_NIGHT_MEMORY_COMPLETE') || !sevenMemoriesHtml.includes('DDTClockOriginalRecording') || !sevenMemoriesHtml.includes('terror-psicologico-0600.js?v=1') || !bellsScript.includes('data:audio/mp4;base64,')) throw new Error('Faltan la televisión vintage y los siete recuerdos obligatorios de la Beta 3.19.0.');
-  const [contractCss,investigationScript,evidenceAssets,filmCss,voiceStudio,scoreScript] = await Promise.all([
+  const [contractCss,investigationScript,evidenceAssets,filmCss,voiceStudio,scoreScript,documentaryCss,documentaryScript] = await Promise.all([
     responseFor('contrato-historia.css'+versionQuery).then(response=>response.text()),
     responseFor('expediente-investigacion.js'+versionQuery).then(response=>response.text()),
     Promise.all(evidenceFiles.map(async name=>[name,
       new Uint8Array(await responseFor(name+versionQuery).then(response=>response.arrayBuffer()))])),
     responseFor('historia-cinematica-3-18.css'+versionQuery).then(response=>response.text()),
     responseFor('voz-cinematografica.js'+versionQuery).then(response=>response.text()),
-    responseFor('terror-psicologico-0600.js'+versionQuery).then(response=>response.text())
+    responseFor('terror-psicologico-0600.js'+versionQuery).then(response=>response.text()),
+    responseFor('expediente-realista.css'+versionQuery).then(response=>response.text()),
+    responseFor('expediente-realista.js'+versionQuery).then(response=>response.text())
   ]);
   if(!html.includes('contrato-historia.css?v=1') || !html.includes('expediente-investigacion.js?v=1') ||
-    !html.includes('historia-cinematica-3-18.css?v=1') || !html.includes('voz-cinematografica.js?v=1'))
+    !html.includes('historia-cinematica-3-18.css?v=1') || !html.includes('voz-cinematografica.js?v=1') ||
+    !html.includes('expediente-realista.css?v=1') || !html.includes('expediente-realista.js?v=1'))
     throw new Error('El nuevo modo historia no enlaza los archivos de contrato y expediente.');
   const visualAssets = [...Object.values(JSON.parse(manifestText)), 'cinematic-hall.webp'];
   if (!visualAssets.includes('camera-hd-0.webp')) throw new Error('Falta el recurso de cámara del CRT.');
@@ -161,11 +170,11 @@ async function loadGameFiles() {
   const deskAssets = await Promise.all(deskFiles.map(async name => [
     name,new Uint8Array(await responseFor(name+versionQuery).then(response => response.arrayBuffer()))
   ]));
-  return {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, scoreScript};
+  return {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, scoreScript, documentaryCss, documentaryScript};
 }
 
 async function assembleOffline() {
-  const {html, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, scoreScript} = await loadGameFiles();
+  const {html, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, scoreScript, documentaryCss, documentaryScript} = await loadGameFiles();
   const replacements = await Promise.all(assets.map(async ([name, bytes]) => [
     name, await dataURL(bytes,fileTypes[name.split('.').at(-1)])
   ]));
@@ -189,11 +198,13 @@ async function assembleOffline() {
     ['historia-cinematica-3-18.css',new TextEncoder().encode(filmCss)],
     ['voz-cinematografica.js',new TextEncoder().encode(voiceStudio)],
     ['terror-psicologico-0600.js',new TextEncoder().encode(scoreScript)],
+    ['expediente-realista.css',new TextEncoder().encode(documentaryCss)],
+    ['expediente-realista.js',new TextEncoder().encode(documentaryScript)],
     ...evidenceAssets, ...deskAssets, ...helpers]);
 }
 
 async function assembleWeb() {
-  const {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, scoreScript} = await loadGameFiles();
+  const {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, scoreScript, documentaryCss, documentaryScript} = await loadGameFiles();
   const encoder = new TextEncoder();
   const gamePage = encoder.encode(html);
   return makeOfflineZip([
@@ -211,6 +222,8 @@ async function assembleWeb() {
     ['historia-cinematica-3-18.css', encoder.encode(filmCss)],
     ['voz-cinematografica.js', encoder.encode(voiceStudio)],
     ['terror-psicologico-0600.js', encoder.encode(scoreScript)],
+    ['expediente-realista.css', encoder.encode(documentaryCss)],
+    ['expediente-realista.js', encoder.encode(documentaryScript)],
     ...evidenceAssets, ...deskAssets,
     ['visual-renewal/assets.json', encoder.encode(manifestText)],
     ...assets
