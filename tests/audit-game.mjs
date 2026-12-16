@@ -155,10 +155,10 @@ try{
          contentLeft:Math.round(contentBox?.left??0),
          liLeft:Math.round(liBox.left)};
      }));
-     assert.equal(layouts.length,6,'Deben mostrarse seis novedades');
+     assert.equal(layouts.length,7,'Deben mostrarse siete novedades');
      const minWidth=viewport.width>700?300:155;
      for (const item of layouts) {
-       assert.ok(/^(00|0[1-5])$/.test(item.number??''),'Falta numeración de novedades: '+JSON.stringify(item));
+       assert.ok(/^(NEW|00|0[1-5])$/.test(item.number??''),'Falta numeración de novedades: '+JSON.stringify(item));
        assert.ok(item.textWidth>=minWidth,'Texto de novedades comprimido a una columna: '+JSON.stringify({viewport,item}));
        assert.ok(item.contentLeft>item.liLeft+30,'El texto ocupa la columna destinada al número: '+JSON.stringify({viewport,item}));
      }
@@ -184,7 +184,7 @@ try{
    await page.locator('#case-close').click();
    assert.equal(await page.locator('#case-file').evaluate(el=>el.classList.contains('is-open')),false);
    assert.equal(await page.locator('#case-open').getAttribute('aria-expanded'),'false');
-   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.19.0"]'])
+   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.19.0-hd"]'])
      assert.ok(await page.locator(selector).count()>0,selector+' ausente');
    const siteVersion=await page.locator('#version').innerText();
    assert.match(siteVersion,/Ocho formas de sobrevivir/i);
