@@ -12,7 +12,7 @@ import sys
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"release"
 OUT.mkdir(exist_ok=True)
-VERSION="3.22.3"
+VERSION="3.22.4"
 ASSET_PATHS=[
   "underdesk/brown-v5-rig.js",
   "underdesk/core-v4.js",
@@ -36,10 +36,11 @@ def patch_game_html(data):
             raise RuntimeError("Missing V4 Brown bridge reference in base ZIP")
         text=text.replace(OLD_BRIDGE,NEW_BRIDGE)
     if "brownV5:" not in text:
-        match=re.search(r"\b(?:const|let)\s+artSources\s*=\s*[^;]+;",text)
-        if not match:
-            raise RuntimeError("Cannot locate main character art source")
-        text=text[:match.end()]+'\nObject.assign(artSources,{brownV5:"underdesk/assets/brown_v5_frente.webp"});'+text[match.end():]
+        anchor='const slotsKey = '
+        pos=text.find(anchor)
+        if pos<0 or text.rfind('artSources',0,pos)<0:
+            raise RuntimeError("Cannot locate safe insertion point after artSources")
+        text=text[:pos]+'Object.assign(artSources,{brownV5:"underdesk/assets/brown_v5_frente.webp"});\n'+text[pos:]
     if NEW_SPRITE not in text:
         if OLD_SPRITE not in text:
             raise RuntimeError("Missing original Brown sprite code")
