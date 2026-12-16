@@ -52,13 +52,15 @@
     const walking=reduced?0:m.walking;
     const wave=Math.sin(m.phase),opposite=-wave;
     const stepLiftL=Math.max(0,wave)*9*walking,stepLiftR=Math.max(0,-wave)*9*walking;
-    const spread=wave*walking*10,bodyY=m.bob||0;
+    const hipDelay=Math.sin((m.hipYaw||0)-m.torsoYaw);
+    const headAdvance=Math.sin((m.headYaw||0)-m.torsoYaw);
+    const spread=wave*walking*10+hipDelay*3.1,bodyY=m.bob||0;
     const roll=wave*.023*walking;
     const lean = mode==='mirada' ? ease((t-7.5)/.83)*(1-ease((t-9.65)/.55)) : 0;
     const scan=reduced?0:Math.sin(t*.8)*.025;
     const nod=(reduced?0:Math.sin(t*1.35)*.016) + lean*.12;
-    const idle=Math.sin(t*1.78)*.003;
-    const keySway=reduced?0:Math.sin(t*8.6)*walking*.12+Math.sin(t*2.7)*.035;
+    const idle=reduced?0:Math.sin(t*1.78)*.003;
+    const keySway=reduced?0:Math.sin(t*8.6)*walking*.12+Math.sin(t*2.7)*.035+Math.sin(t*5.2)*.018*(1-walking);
     function part(id,pivot,ang,shift=[0,0],scaleX=1,scaleY=1){
       const pic=parts[id];if(!pic)return;
       g.save();g.translate(pivot[0]+shift[0],pivot[1]+shift[1]);g.rotate(ang);g.scale(scaleX,scaleY);
@@ -69,10 +71,10 @@
     part('legL',[157,531],-wave*.17*walking,[spread*.75,-stepLiftL+bodyY*.45]);
     // Los hombros no giran al mismo tiempo: un brazo llega primero y el otro queda atrás.
     part('armR',[303,286],-wave*.075*walking-idle,[-spread*.23,bodyY*.5]);
-    part('chest',[208,452],roll+idle,[(m.weight||0)*.35,bodyY],1+idle*.3,1-idle*.2);
+    part('chest',[208,452],roll+idle+hipDelay*.036,[(m.weight||0)*.35+hipDelay*5,bodyY],1+idle*.3,1-idle*.2);
     part('armL',[112,289],opposite*.09*walking+idle,[(m.weight||0)*.10,bodyY*.5]);
     // La cabeza inspecciona el suelo de manera independiente del torso.
-    part('head',[207,248],-roll*.5+nod+scan,[(m.weight||0)*.12+(m.scan||0)*18,bodyY*.4+lean*33]);
+    part('head',[207,248],-roll*.5+nod+scan+headAdvance*.023,[(m.weight||0)*.12+(m.scan||0)*18+headAdvance*13,bodyY*.4+lean*33+(m.inspect||0)*6]);
     if(view==='front' && !reduced){
       const strength=.14+.075*Math.sin(t*5.4);
       g.save();g.globalCompositeOperation='screen';
