@@ -12,6 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 DESKTOP = ROOT / "desktop"
 REQUIRED = (
     "index.html",
+    "ddt-icono-oficial.webp",
+    "locucion/rosa-00-bienvenida.ogg",
+    "locucion/rosa-01-primera-noche.ogg",
+    "locucion/rosa-02-lista.ogg",
     "recuerdos-7.html",
     "terror-psicologico-0600.js",
     "night-finale-0600.js",
@@ -54,7 +58,7 @@ if 'night-finale-0600.js?v=7' not in html or "3.19.0" not in html:
 
 icon_source = ROOT / "ddt-icono-oficial.webp"
 if not icon_source.exists():
-    raise SystemExit("Falta el icono original elmore-icon.png")
+    raise SystemExit("Falta el icono oficial ddt-icono-oficial.webp")
 original = Image.open(icon_source).convert("RGBA")
 original.save(destination / "elmore-icon.png", format="PNG")
 
