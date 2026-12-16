@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Stage the verified v3.20.0 offline game for native desktop builds."""
+"""Stage the verified v3.20.1 offline game with official DESPUÉS DEL TIMBRE cover icon."""
 from __future__ import annotations
 
 import shutil
 import sys
 import zipfile
+import hashlib
 from pathlib import Path, PurePosixPath
 from PIL import Image
 
@@ -13,6 +14,9 @@ DESKTOP = ROOT / "desktop"
 REQUIRED = (
     "index.html",
     "ddt-icono-oficial.webp",
+    "elmore-icon.png",
+    "favicon.ico",
+    "apple-touch-icon.png",
     "locucion/rosa-00-bienvenida.ogg",
     "locucion/rosa-01-primera-noche.ogg",
     "locucion/rosa-02-lista.ogg",
@@ -53,13 +57,21 @@ for name in REQUIRED:
         raise SystemExit(f"Falta recurso del juego: {name}")
 
 html = (destination / "index.html").read_text(encoding="utf-8")
-if 'night-finale-0600.js?v=7' not in html or "3.20.0" not in html:
-    raise SystemExit("El ZIP base no corresponde a la campaña 3.20.0 verificada.")
+if 'night-finale-0600.js?v=7' not in html or "3.20.1" not in html:
+    raise SystemExit("El ZIP base no corresponde a la campaña 3.20.1 verificada.")
 
 icon_source = ROOT / "ddt-icono-oficial.webp"
 if not icon_source.exists():
     raise SystemExit("Falta el icono oficial ddt-icono-oficial.webp")
+# Reject the obsolete green CRT logo and verify that the offline ZIP contains this exact cover.
+expected_sha256 = "c7ccb48d10f2f2f03d55ae1d0ee4873f29016d9f0f5c911af38b4d0dfac60e1b"
+source_hash = hashlib.sha256(icon_source.read_bytes()).hexdigest()
+packed_hash = hashlib.sha256((destination / "ddt-icono-oficial.webp").read_bytes()).hexdigest()
+if source_hash != expected_sha256 or packed_hash != expected_sha256:
+    raise SystemExit("El paquete no contiene el logo oficial aprobado de DESPUÉS DEL TIMBRE")
 original = Image.open(icon_source).convert("RGBA")
+if original.size != (512, 512):
+    raise SystemExit("El icono oficial debe ser cuadrado y de 512x512 píxeles")
 original.save(destination / "elmore-icon.png", format="PNG")
 
 assets = DESKTOP / "assets"

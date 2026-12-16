@@ -2,11 +2,11 @@ const downloadButton = document.getElementById('download-offline');
 const downloadStatus = document.getElementById('download-status');
 
 const fileTypes = {
-  png:'image/png', jpg:'image/jpeg', webp:'image/webp', wav:'audio/wav'
+  png:'image/png', jpg:'image/jpeg', webp:'image/webp', ico:'image/x-icon', wav:'audio/wav'
 };
 const sharedAssets = [
   'rubens-team-games.png', 'elmore-game-logo.webp', 'elmore-yearbook.jpg',
-  'elmore-sprites.png', 'elmore-rooms.png', 'elmore-office.png', 'elmore-radio.wav', 'ddt-icono-oficial.webp'
+  'elmore-sprites.png', 'elmore-rooms.png', 'elmore-office.png', 'elmore-radio.wav', 'ddt-icono-oficial.webp', 'elmore-icon.png', 'favicon.ico', 'apple-touch-icon.png'
 ];
 const narrationFiles = ['locucion/rosa-00-bienvenida.ogg','locucion/rosa-01-primera-noche.ogg','locucion/rosa-02-lista.ogg'];
 const offlineFiles = ['Actualizar-y-jugar-Windows.cmd', 'Jugar-Linux.sh', 'LEEME.txt'];
@@ -128,8 +128,8 @@ async function makeOfflineZip(files) {
   return new Blob([...local,...directory,end], {type:'application/zip'});
 }
 
-const versionQuery = '?v=beta-3.20.0';
-const archivePrefix = 'Elmore-Beta-3.20.0';
+const versionQuery = '?v=beta-3.20.1-icono';
+const archivePrefix = 'Elmore-Beta-3.20.1';
 
 async function loadGameFiles() {
   const [html, manifestText, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript] = await Promise.all([
@@ -143,7 +143,7 @@ async function loadGameFiles() {
     responseFor('recuerdos-7.html'+versionQuery).then(response => response.text()),
     responseFor('campanada-original.js'+versionQuery).then(response => response.text())
   ]);
-  if (!html.includes('Beta 3.20.0') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
+  if (!html.includes('Beta 3.20.1') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
   if (!html.includes('id="desk-crt-live"')) throw new Error('La versión descargable todavía no contiene el monitor CRT.');
   if (!html.includes('underdesk-integration.js?v=4')) throw new Error('La escena V4 de Brown no está enlazada.');
   if (!html.includes('night-finale-0600.js?v=7') || !sevenMemoriesHtml.includes('tv-theatre-integration') || !sevenMemoriesHtml.includes('DDT_NIGHT_MEMORY_COMPLETE') || !sevenMemoriesHtml.includes('DDTClockOriginalRecording') || !sevenMemoriesHtml.includes('terror-psicologico-0600.js?v=1') || !bellsScript.includes('data:audio/mp4;base64,')) throw new Error('Faltan la televisión vintage y los siete recuerdos obligatorios de la Beta 3.20.0.');
@@ -176,7 +176,9 @@ async function loadGameFiles() {
 
 async function assembleOffline() {
   const {html, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, scoreScript, documentaryCss, documentaryScript} = await loadGameFiles();
-  const replacements = await Promise.all(assets.map(async ([name, bytes]) => [
+  const iconFiles = new Set(['ddt-icono-oficial.webp','elmore-icon.png','favicon.ico','apple-touch-icon.png']);
+  // Keep the correct icon files as relative URLs, not data URIs with ?v cache parameters.
+  const replacements = await Promise.all(assets.filter(([name])=>!iconFiles.has(name)).map(async ([name, bytes]) => [
     name, await dataURL(bytes,fileTypes[name.split('.').at(-1)])
   ]));
   // Replace longest URLs first so CSS url('visual-renewal/camera-hd-0.webp')
@@ -202,7 +204,7 @@ async function assembleOffline() {
     ['expediente-realista.css',new TextEncoder().encode(documentaryCss)],
     ['expediente-realista.js',new TextEncoder().encode(documentaryScript)],
     // Los binarios de voz y el icono deben existir como archivos reales para Electron y offline.
-    ...assets.filter(([name])=>name==='ddt-icono-oficial.webp'||name.startsWith('locucion/')),
+    ...assets.filter(([name])=>iconFiles.has(name)||name.startsWith('locucion/')),
     ...evidenceAssets, ...deskAssets, ...helpers]);
 }
 

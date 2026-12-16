@@ -1,3 +1,10 @@
+## Hotfix Beta 3.20.1 — Icono oficial restaurado
+
+- Sustituido el antiguo icono verde por la portada oficial de DESPUÉS DEL TIMBRE en navegador, minijuegos CRT y aplicaciones nativas.
+- Imágenes cuadradas de 512 × 512 en WebP y PNG, multi-resolución .ico para Windows y Apple Touch Icon.
+- Comprobación estricta del archivo de arte oficial durante la compilación, para que no vuelva a aparecer el icono erróneo.
+- Conservados los siete recuerdos, 27 evidencias, guardados y banda sonora existentes.
+
 ## Novedades de la Beta 3.20.0 · Archivo restaurado
 
 - Cinco fotografías ficticias mejoradas en resolución y contraste, en historia y Archivo Elmore.

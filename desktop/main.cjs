@@ -63,8 +63,12 @@ function openGame() {
   gameWindow.on('closed', () => {gameWindow = null;});
 }
 
+// La identidad gráfica debe coincidir entre taskbar, Dock y título de ventana.
+app.setName('Después del Timbre');
+if (process.platform === 'win32') app.setAppUserModelId('es.rubensteamgames.despuesdeltimbre');
 app.whenReady().then(() => {
   Menu.setApplicationMenu(null);
+  if (process.platform === 'darwin' && app.dock) app.dock.setIcon(path.join(__dirname, 'assets', 'icon.png'));
   openGame();
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) openGame(); });
 });

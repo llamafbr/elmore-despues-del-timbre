@@ -25,6 +25,18 @@ const doorScript=await fs.readFile(path.join(root,'door-cinematics.js'),'utf8');
 assert.doesNotMatch(doorScript,/const sparks=1-ease\(age\/\.24\)|ctx\.moveTo\(x\+w-18,y\+96\)|ctx\.moveTo\(x\+w-12,y\+126\)/,
   'Las roturas deben usar abolladuras y texturas, no líneas dibujadas a mano');
 assert.match(site,/Beta 3.20.0/,'Version del sitio desfasada');
+assert.match(site,/elmore-icon\.png\?v=321/,'La portada oficial no se utiliza como favicon en la web');
+assert.match(game,/elmore-icon\.png\?v=321/,'La portada oficial no se utiliza como favicon en el juego');
+const realIcon=await fs.readFile(path.join(root,'ddt-icono-oficial.webp'));
+assert.ok(realIcon.length>40000,'Se ha restaurado el antiguo icono incorrecto de baja resolucion');
+assert.equal(realIcon.subarray(0,4).toString('ascii'),'RIFF','El icono original debe ser WebP');
+const iconPng=await fs.readFile(path.join(root,'elmore-icon.png'));
+assert.ok(iconPng.length>100000,'El icono PNG no contiene la portada completa');
+assert.equal(iconPng.subarray(1,4).toString('ascii'),'PNG','El icono no es un PNG valido');
+const iconIco=await fs.readFile(path.join(root,'favicon.ico'));
+assert.ok(iconIco.length>20000,'Falta el icono .ico real');
+assert.equal(iconIco.readUInt16LE(2),1,'No es un ICO de Windows');
+
 assert.match(site,/id="novedades-320"/,'No se ha publicado la galeria de fotos HD');
 assert.match(site,/Tres nuevas locuciones de HeyGen/i,'Faltan novedades de doblaje natural');
 assert.match(game,/underdesk-integration\.js\?v=4/,'No se carga el puente del escondite V4');
@@ -58,6 +70,7 @@ assert.match(television,/id="tv-mode-toggle"/,'Falta el botón físico de amplia
 assert.match(television,/id="crt-preview-controls"/,'Faltan los mandos del televisor');
 assert.match(television,/if\(previewParams\.get\('embed'\)==='1'\)/,'El prototipo no respeta la selección de noche de la campaña');
 assert.match(television,/<link rel="icon"[^>]+data:image\/png;base64,/,'Falta el icono oficial dentro del HTML autónomo');
+assert.doesNotMatch(television,/iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwH/,'El viejo icono del CRT verde sigue incrustado');
 assert.match(television,/DDT_NIGHT_MEMORY_COMPLETE/,'El recuerdo no comunica su restauración a la campaña');
 assert.match(television,/function gong\(/,'Falta la campana sintetizada de respaldo');
 assert.match(television,/2300\+i\*3000/,'Los seis golpes visuales no están sincronizados a 3 segundos');
@@ -1019,7 +1032,7 @@ try{
   await page.locator('#download-offline').click();
   const item=await promise;
   const name=item.suggestedFilename();
-  assert.ok(name.includes('3.20.0'),name);
+  assert.ok(name.includes('3.20.1'),name);
   const target=path.join(process.cwd(),'qa-offline.zip');
   await item.saveAs(target);
   const bytes=await fs.readFile(target);
@@ -1043,7 +1056,7 @@ try{
   assert.ok(existsSync(path.join(extracted,'night-finale-0600.js')),'Falta el reloj 06:00 en el ZIP offline');
   for(const name of ['contrato-historia.css','expediente-investigacion.js','evidencias/01-contrato.svg','evidencias/02-fotografia.svg','evidencias/09-plano.svg','historia-cinematica-3-18.css','voz-cinematografica.js','evidencias/10-sobre-rosa.svg','evidencias/14-gumball-ruta.svg','evidencias/16-anais-pizarra.svg','evidencias/20-nicole-nota.svg','evidencias/24-falso-timbre.svg','evidencias/27-salida-verdadera.svg'])
     assert.ok(existsSync(path.join(extracted,name)),'Falta prueba del nuevo modo historia: '+name);
-  for(const name of ['ddt-icono-oficial.webp','locucion/rosa-00-bienvenida.ogg','locucion/rosa-01-primera-noche.ogg','locucion/rosa-02-lista.ogg'])
+  for(const name of ['ddt-icono-oficial.webp','elmore-icon.png','favicon.ico','apple-touch-icon.png','locucion/rosa-00-bienvenida.ogg','locucion/rosa-01-primera-noche.ogg','locucion/rosa-02-lista.ogg'])
     assert.ok(existsSync(path.join(extracted,name)),'Falta archivo original de icono o doblaje: '+name);
   for(const name of ['expediente-realista.css','expediente-realista.js','evidencias/fotoreal/julian.webp','evidencias/fotoreal/rosa.webp','evidencias/fotoreal/foto-1998.webp','evidencias/fotoreal/pasillo-cctv.webp','evidencias/fotoreal/credencial-llaves.webp','evidencias/fotoreal/aula-vacia.webp'])
     assert.ok(existsSync(path.join(extracted,name)),'Falta recurso fotografico offline: '+name);
