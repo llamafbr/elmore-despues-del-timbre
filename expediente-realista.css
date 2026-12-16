@@ -23,6 +23,7 @@
   linear-gradient(142deg,#f1e4c9,#dbc29b 72%,#c9ac85);
   border:1px solid #917454;box-shadow:0 12px 30px #000b,3px 4px 0 #71523d52;
   transform:rotate(-.6deg);font-family:'Times New Roman',Georgia,serif;}
+.ddt-doc-paper[hidden]{display:none!important}
 .ddt-doc-paper::before{content:'';position:absolute;inset:7px;pointer-events:none;border:1px solid #64492f45;}
 .ddt-doc-paper::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
   background:radial-gradient(circle at 2% 12%,#5f493125 0 3px,transparent 5px),
