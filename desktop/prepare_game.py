@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage the verified v3.19.0 offline game for native desktop builds."""
+"""Stage the verified v3.20.0 offline game for native desktop builds."""
 from __future__ import annotations
 
 import shutil
@@ -53,8 +53,8 @@ for name in REQUIRED:
         raise SystemExit(f"Falta recurso del juego: {name}")
 
 html = (destination / "index.html").read_text(encoding="utf-8")
-if 'night-finale-0600.js?v=7' not in html or "3.19.0" not in html:
-    raise SystemExit("El ZIP base no corresponde a la campaña 3.19.0 verificada.")
+if 'night-finale-0600.js?v=7' not in html or "3.20.0" not in html:
+    raise SystemExit("El ZIP base no corresponde a la campaña 3.20.0 verificada.")
 
 icon_source = ROOT / "ddt-icono-oficial.webp"
 if not icon_source.exists():

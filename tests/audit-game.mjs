@@ -24,7 +24,9 @@ assert.doesNotMatch(game,/moveTo\(571,94\)|moveTo\(444\+i\*13,191\)|strokeRect\(
 const doorScript=await fs.readFile(path.join(root,'door-cinematics.js'),'utf8');
 assert.doesNotMatch(doorScript,/const sparks=1-ease\(age\/\.24\)|ctx\.moveTo\(x\+w-18,y\+96\)|ctx\.moveTo\(x\+w-12,y\+126\)/,
   'Las roturas deben usar abolladuras y texturas, no líneas dibujadas a mano');
-assert.match(site,/Beta 3.19.0/,'Version del sitio desfasada');
+assert.match(site,/Beta 3.20.0/,'Version del sitio desfasada');
+assert.match(site,/id="novedades-320"/,'No se ha publicado la galeria de fotos HD');
+assert.match(site,/Tres nuevas locuciones de HeyGen/i,'Faltan novedades de doblaje natural');
 assert.match(game,/underdesk-integration\.js\?v=4/,'No se carga el puente del escondite V4');
 assert.match(game,/night-finale-0600\.js\?v=7/,'El reloj y los recuerdos de las 06:00 no están enlazados');
 assert.match(game,/contrato-historia\.css\?v=1/,'Falta el contrato interactivo');
@@ -184,12 +186,12 @@ try{
    await page.locator('#case-close').click();
    assert.equal(await page.locator('#case-file').evaluate(el=>el.classList.contains('is-open')),false);
    assert.equal(await page.locator('#case-open').getAttribute('aria-expanded'),'false');
-   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.19.0-hd"]'])
+   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.20.0-hd"]'])
      assert.ok(await page.locator(selector).count()>0,selector+' ausente');
    const siteVersion=await page.locator('#version').innerText();
    assert.match(siteVersion,/Ocho formas de sobrevivir/i);
    const downloadText=await page.locator('#descargas').innerText();
-   assert.match(downloadText,/3.19.0/);
+   assert.match(downloadText,/3.20.0/);
    assert.match(downloadText,/expedientes/i);
   });
  await run('Expedientes de la web accesibles en movil',async()=>{
@@ -1017,7 +1019,7 @@ try{
   await page.locator('#download-offline').click();
   const item=await promise;
   const name=item.suggestedFilename();
-  assert.ok(name.includes('3.19.0'),name);
+  assert.ok(name.includes('3.20.0'),name);
   const target=path.join(process.cwd(),'qa-offline.zip');
   await item.saveAs(target);
   const bytes=await fs.readFile(target);

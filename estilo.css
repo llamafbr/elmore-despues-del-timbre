@@ -1004,3 +1004,26 @@ body.hero-gumball .masthead :where(a, button):focus-visible {
     border: 1px solid ButtonText;
   }
 }
+
+/* Archivo restaurado Beta 3.20.0 */
+.hd-release{position:relative;isolation:isolate;padding-top:clamp(58px,8vw,108px);padding-bottom:clamp(65px,8vw,112px)}
+.hd-release:before{content:"";position:absolute;inset:2% -2%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 60% 22%,#752f3324,transparent 65%)}
+.hd-release-heading{max-width:870px;margin:0 auto 34px;text-align:center}
+.hd-release-heading h2{color:#f2e7dc;font-size:clamp(32px,5.2vw,67px);line-height:1.04;letter-spacing:-.03em;margin:15px 0 25px}
+.hd-release-heading h2 span{color:#bb7770}
+.hd-release-heading>p:last-child{max-width:750px;margin:0 auto;color:#c5b7ad;font-size:clamp(15px,1.5vw,18px);line-height:1.7}
+.hd-release-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:28px}
+.hd-release-features article{min-width:0;padding:clamp(19px,2.7vw,32px);border:1px solid #6c4a4380;background:linear-gradient(142deg,#271e1dcc,#110f10e8);box-shadow:0 12px 40px #0005}
+.hd-release-features article span{font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.18em;color:#dba08e}
+.hd-release-features h3{font-size:clamp(18px,2vw,25px);line-height:1.16;margin:16px 0 10px;color:#f5e5d6}
+.hd-release-features p{font-size:14px;line-height:1.65;color:#c7bbb0;margin:0}
+.hd-release-gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.hd-release-gallery figure{margin:0;min-width:0;border:1px solid #72554b;background:#241c1c;overflow:hidden}
+.hd-release-gallery img{display:block;width:100%;height:clamp(160px,17vw,240px);object-fit:cover;filter:contrast(1.055);transition:transform .35s ease,filter .35s ease}
+.hd-release-gallery figure:hover img{transform:scale(1.035);filter:contrast(1.1) brightness(1.07)}
+.hd-release-gallery figcaption{padding:10px 12px 13px;color:#f0d7c6;font:700 11px/1.4 ui-monospace,monospace;letter-spacing:.04em}
+.hd-release-footnote{font-size:12px;line-height:1.6;color:#b8a99d;text-align:center;margin:19px auto 16px}
+.hd-release>.text-button{display:table;margin:auto}
+@media(max-width:850px){.hd-release-features{grid-template-columns:1fr}.hd-release-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:540px){.hd-release-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.hd-release-gallery img{height:170px}.hd-release-heading h2{font-size:clamp(30px,8vw,40px)}}
+@media(prefers-reduced-motion:reduce){.hd-release-gallery img{transition:none}}
