@@ -10,12 +10,12 @@ const $=id=>document.getElementById(id);
 const canvas=$('scene');const ctx=canvas.getContext('2d',{alpha:false});
 const stage=$('stage'),modal=$('intro'),starter=$('start'),caption=$('caption'),hint=$('cinematic-hint'),ending=$('end-screen'),status=$('status-text');
 let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ASSET_PATHS={office:'conserjeria_original.webp',room:'bajo_mesa_fondo.webp',foreground:'mesa_primer_plano.webp',brown:'brown_animatronico.png',brownBack:'brown_espalda_photoreal_v4.png',face:'brown_cabeza.png',keys:'llaves.png',chair:'silla_original.png'};
+const ASSET_PATHS={office:'conserjeria_original.webp',room:'bajo_mesa_fondo.webp',foreground:'mesa_primer_plano.webp',brown:'brown_v5_frente.webp',brownBack:'brown_v5_espalda.webp',face:'brown_v5_cabeza.webp',keys:'llaves.png',chair:'silla_original.png'};
 const frames={};let assetReady=false,loaded=0;
 const embedded=window.CONCEPT_ASSETS||{};
 for(const [key,file] of Object.entries(ASSET_PATHS)){
  const img=new Image();frames[key]=img;
- img.onload=()=>{loaded++;if(loaded===Object.keys(ASSET_PATHS).length){buildBrownRig();assetReady=true;status.textContent='ESCENA LISTA · DIRECTOR BROWN V4';draw(0);window.parent.postMessage({ddtDesk:'ready',v:4},'*');}};
+ img.onload=()=>{loaded++;if(loaded===Object.keys(ASSET_PATHS).length){buildBrownRig();assetReady=true;status.textContent='ESCENA LISTA · DIRECTOR BROWN V5.1';draw(0);window.parent.postMessage({ddtDesk:'ready',v:5.1},'*');}};
  img.onerror=()=>{loaded++;status.textContent='No se ha podido cargar el recurso '+file;window.parent.postMessage({ddtDesk:'error',file},'*');};
  img.src=embedded[key]||('assets/'+file);
 }
@@ -48,6 +48,7 @@ function polygonLayer(image,points){
 }
 function buildBrownRig(){
  if(!frames.brown?.naturalWidth||!frames.brownBack?.naturalWidth)return;
+ if(window.DDTBrownRigV5){brownRig=window.DDTBrownRigV5.build(frames.brown,frames.brownBack,frames.keys);return;}
  const front=frames.brown, back=frames.brownBack;
  brownRig={
   front:{
@@ -110,6 +111,7 @@ function motionBrown(t){
 // mediante recortes físicos de ambas imágenes, sin cambiar el material.
 function renderBrownRig(t,view){
  if(!brownRig)return null;
+ if(brownRig.v5)return window.DDTBrownRigV5.render(brownRig,t,view,motionBrown(t),mode,reduced);
  const r=brownRig, parts=r[view],g=r[view+'Ctx'],m=motionBrown(t);
  const back=view==='back';
  g.clearRect(0,0,416,700);
@@ -374,7 +376,7 @@ function drawBrown(t){
    ctx.drawImage(sprite,-broad*.5+shift,0,broad,height);
    ctx.restore();
  }
- if(blend<1)paint('front',1);
+ if(blend<1)paint('front',1-blend);
  if(blend>0)paint('back',blend);
  ctx.restore();
  // El pie que carga peso genera una sombra de contacto que se reduce
@@ -401,6 +403,7 @@ function drawTorch(t){if(mode!=='inspeccion'||t<6.2||t>10.9)return;
 }
 function drawImpact(t){if(mode!=='mirada')return;let quake=0;for(const tm of [5.82,8.74]){const d=Math.abs(t-tm);quake+= (tm<6?11:33)*Math.max(0,1-d/(tm<6?.37:.43));}if(reduced)quake=0;ctx.translate(Math.sin(t*76)*quake,Math.cos(t*83)*quake*.62);}
 function drawGraspingHand(t){if(mode!=='mirada'||t<6.9||t>10)return;
+ if(brownRig?.v5){window.DDTBrownRigV5.drawHand(ctx,brownRig,t,lookX,lookY);return;}
  const come=ease((t-6.95)/1.3)*(1-ease((t-9.62)/.42));if(come<=0)return;
  const x=1470-lookX*135,y=270+come*330+lookY*90;
  ctx.save();ctx.globalAlpha=come*.58;ctx.translate(x,y);ctx.rotate(-.27+come*.22);
