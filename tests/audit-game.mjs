@@ -475,10 +475,11 @@ try{
   assert.equal(result.phase,'playing');assert.equal(result.room,4);assert.equal(result.cast,5);assert.equal(result.monitor,true);assert.notEqual(result.style,'none');
  });
 
- await run('Brown V4: escondite cinematográfico integrado, pausa y cámara libre',async()=>{
+ await run('Brown V5.1: frente y espalda nuevos, animacion articulada, pausa y cuatro variantes',async()=>{
    await loaded('/jugar.html');
    await page.waitForFunction(()=>{try{return eval('artReady===true')}catch{return false;}},null,{timeout:45000});
    await page.waitForFunction(()=>window.DDTUnderDesk?.ready(),null,{timeout:45000});
+   assert.equal(await page.evaluate(()=>eval('art.brownV5?.naturalWidth>0')),true,'Brown nuevo no se ha cargado en vigilancia');
    assert.equal(await page.locator('#ddt-desk iframe').count(),1,'Falta escena bajo la mesa');
    for(const [roll,expected] of [
      [.02,'inspeccion'],[.60,'silencio'],[.83,'mirada'],[.99,'secreto']
@@ -505,9 +506,11 @@ try{
        const frame=byId('ddt-desk').querySelector('iframe');
        return {elapsed:game.elapsed,playing:frame.contentWindow.DDTDeskEmbedded?.state()?.playing,
          ready:frame.contentWindow.DDTDeskEmbedded?.state()?.ready,
+         rigV51:typeof frame.contentWindow.DDTBrownRigV5?.render==='function',
          visible:!byId('ddt-desk').hidden,gamePhase:game.phase};
      });
-     assert.equal(state.ready,true,'Faltan recursos para Brown V4');
+     assert.equal(state.ready,true,'Faltan recursos para Brown V5.1');
+     assert.equal(state.rigV51,true,'La animacion de Brown utiliza un rig anterior');
      assert.equal(state.visible,true,'El escondite no ocupa la escena');
      assert.equal(state.playing,true,'La animación de Brown no se reproduce');
      assert.ok(Math.abs(state.elapsed-before)<.01,'El reloj/IA avanza durante la cinemática');
