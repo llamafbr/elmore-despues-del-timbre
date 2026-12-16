@@ -14,7 +14,7 @@ const manifest=JSON.parse(await fs.readFile(path.join(root,'visual-renewal/asset
 const getScript=(source)=>[...source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)].filter(m=>!m[1].includes('src=')&&!m[1].includes('application/ld+json')).map(m=>m[2]);
 for(const [i,s] of getScript(game).entries())new vm.Script(s,{filename:'jugar:inline:'+i});
 for(const [i,s] of getScript(site).entries())new vm.Script(s,{filename:'web:inline:'+i});
-for(const name of ['descargas.js','expediente-investigacion.js','voz-cinematografica.js','door-cinematics.js','underdesk-integration.js','night-finale-0600.js','campanada-original.js','underdesk/core-v4.js','galeria.js','expedientes-web.js','hero-figure-motion.js','hero-motion.js'])
+for(const name of ['descargas.js','expediente-investigacion.js','voz-cinematografica.js','terror-psicologico-0600.js','door-cinematics.js','underdesk-integration.js','night-finale-0600.js','campanada-original.js','underdesk/core-v4.js','galeria.js','expedientes-web.js','hero-figure-motion.js','hero-motion.js'])
  new vm.Script(await fs.readFile(path.join(root,name),'utf8'),{filename:name});
 assert.match(game,/id="desk-crt-live"/,'Falta el CRT encendido en el juego');
 assert.match(game,/door-cinematics\.js\?v=3/,'La puerta sin trazos debe cargar la revisión 3');
@@ -41,6 +41,7 @@ for(const script of getScript(television))new vm.Script(script,{filename:'recuer
 assert.match(television,/tv-theatre-integration/,'No aparece la TV antigua en la conserjería');
 assert.match(television,/approved-photo-mode/,'Falta la imagen aprobada de la conserjería');
 assert.match(television,/CRTApprovedPreview/,'Falta el HUD CRT aprobado y sus controles');
+assert.match(television,/terror-psicologico-0600\.js\?v=1/,'No se carga la musica ambiental de los siete minijuegos');
 assert.match(television,/id="tv-mode-toggle"/,'Falta el botón físico de ampliar del televisor');
 assert.match(television,/id="crt-preview-controls"/,'Faltan los mandos del televisor');
 assert.match(television,/if\(previewParams\.get\('embed'\)==='1'\)/,'El prototipo no respeta la selección de noche de la campaña');
@@ -796,6 +797,56 @@ try{
   });
   assert.deepEqual(result,{migration:true,restored:true,repaired:true});
  });
+
+ await run('Banda sonora de terror psicologico: siete temas, pausa y sonido',async()=>{
+   const musicPage=await browser.newPage();
+   const bugs=[];
+   musicPage.on('pageerror',err=>bugs.push(err.message));
+   try{
+     await musicPage.goto(base+'/recuerdos-7.html?night=1',{waitUntil:'domcontentloaded',timeout:45000});
+     const states=await musicPage.evaluate(()=>{
+       const score=window.DDTPsychScore,preview=window.Finale0600Preview;
+       if(!score||!preview)return null;
+       const all=[];
+       for(let n=1;n<=7;n++){
+         preview.setNight(n);preview.arcade();
+         const s=score.status();
+         all.push({night:s.night,phase:preview.state().phase,score:s.score,enabled:s.enabled});
+       }
+       return {themes:score.profiles,all};
+     });
+     assert.ok(states,'No se inicializo el motor original de musica');
+     assert.equal(states.themes.length,7);
+     assert.equal(new Set(states.themes.map(t=>t.bpm+'|'+t.root)).size,7);
+     assert.deepEqual(states.all.map(s=>s.night),[1,2,3,4,5,6,7]);
+     assert.deepEqual(states.all.map(s=>s.phase),['arcade','special','special','special','special','special','special']);
+     assert.ok(states.all.every(s=>s.enabled&&s.score));
+     const pause=await musicPage.evaluate(()=>{
+       document.getElementById('pause-btn').click();
+       const paused=window.DDTPsychScore.status();
+       document.getElementById('pause-btn').click();
+       const resumed=window.DDTPsychScore.status();
+       return {paused:paused.paused,resumed:resumed.paused};
+     });
+     assert.deepEqual(pause,{paused:true,resumed:false},'La musica no sigue la pausa del minijuego');
+     const muted=await musicPage.evaluate(()=>{
+       document.getElementById('sound-toggle').click();
+       const off=window.DDTPsychScore.status();
+       document.getElementById('sound-toggle').click();
+       const on=window.DDTPsychScore.status();
+       return {off:off.enabled,on:on.enabled,night:on.night};
+     });
+     assert.deepEqual(muted,{off:false,on:true,night:7},'El control de sonido no controla la banda sonora');
+     const clock=await musicPage.evaluate(()=>{
+       window.Finale0600Preview.clock();
+       return {phase:window.Finale0600Preview.state().phase,
+         sound:window.DDTPsychScore.status().night};
+     });
+     assert.deepEqual(clock,{phase:'clock',sound:null},'La musica debe detenerse antes de las seis campanadas');
+     assert.deepEqual(bugs,[],'Errores JavaScript del motor de musica');
+   }finally{await musicPage.close()}
+ });
+
  await run('Recuerdos obligatorios: reloj, televisión vintage y siete mecánicas jugables',async()=>{
   await loaded('/jugar.html');
   await page.waitForTimeout(900); // Puede reabrirse una cinta pendiente creada por pruebas anteriores.
@@ -932,6 +983,7 @@ try{
   assert.match(html,/night-finale-0600\.js\?v=7/,'No se carga el reloj 06:00 offline');
   assert.ok(existsSync(path.join(extracted,'campanada-original.js')),'No se incluye el audio grabado en el ZIP offline');
   assert.ok(existsSync(path.join(extracted,'recuerdos-7.html')),'Falta la TV jugable en el ZIP offline');
+  assert.ok(existsSync(path.join(extracted,'terror-psicologico-0600.js')),'Falta la banda sonora original en el ZIP offline');
   assert.match(await fs.readFile(path.join(extracted,'recuerdos-7.html'),'utf8'),/tv-theatre-integration/,'La TV vintage no existe en el ZIP');
   assert.ok(existsSync(path.join(extracted,'finales-0600.html')),'Falta el prototipo original aprobado en el ZIP offline');
   assert.match(await fs.readFile(path.join(extracted,'finales-0600.html'),'utf8'),/window\.Finale0600Preview/,'El prototipo del ZIP está incompleto');
@@ -964,7 +1016,7 @@ try{
   await download.saveAs(target);
   execFileSync('unzip',['-t',target],{stdio:'pipe',timeout:45000});
   const listing=execFileSync('unzip',['-Z1',target],{encoding:'utf8'});
-  for(const file of ['index.html','jugar.html','visual-renewal/camera-hd-0.webp','visual-renewal/reception-desk-v2.webp','underdesk/scene.html','underdesk/core-v4.js','underdesk/assets/brown_espalda_photoreal_v4.png','underdesk-integration.js','night-minigames.html','night-finale-0600.js','finales-0600.html','recuerdos-7.html','campanada-original.js','contrato-historia.css','expediente-investigacion.js','evidencias/01-contrato.svg','evidencias/08-camara-00.svg','historia-cinematica-3-18.css','voz-cinematografica.js','evidencias/10-sobre-rosa.svg','evidencias/14-gumball-ruta.svg','evidencias/16-anais-pizarra.svg','evidencias/20-nicole-nota.svg','evidencias/24-falso-timbre.svg','evidencias/27-salida-verdadera.svg'])assert.ok(listing.includes(file),file);
+  for(const file of ['index.html','jugar.html','visual-renewal/camera-hd-0.webp','visual-renewal/reception-desk-v2.webp','underdesk/scene.html','underdesk/core-v4.js','underdesk/assets/brown_espalda_photoreal_v4.png','underdesk-integration.js','night-minigames.html','night-finale-0600.js','finales-0600.html','recuerdos-7.html','campanada-original.js','terror-psicologico-0600.js','contrato-historia.css','expediente-investigacion.js','evidencias/01-contrato.svg','evidencias/08-camara-00.svg','historia-cinematica-3-18.css','voz-cinematografica.js','evidencias/10-sobre-rosa.svg','evidencias/14-gumball-ruta.svg','evidencias/16-anais-pizarra.svg','evidencias/20-nicole-nota.svg','evidencias/24-falso-timbre.svg','evidencias/27-salida-verdadera.svg'])assert.ok(listing.includes(file),file);
  });
  await run('Pantalla pequena y componentes principales',async()=>{
   const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
