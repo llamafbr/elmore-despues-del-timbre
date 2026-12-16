@@ -26,13 +26,14 @@ function automate(param,target,seconds=.18){
   }catch(_){}
 }
 function scoreLevel(){
-  if(!active||!enabled||paused||focus)return focus&&active&&enabled&&!paused?.075:minGain;
+  if(!active||!enabled||paused)return minGain;
+  if(focus)return .075;
   return active.night===5?.26:.35;
 }
 function applyLevel(seconds=.18){
   if(active)automate(active.master.gain,scoreLevel(),seconds);
 }
-function connectConstant(ctx,kind,freq,amount,target,filter){
+function connectConstant(ctx,kind,freq,amount,filter){
   const osc=ctx.createOscillator(),gain=ctx.createGain();
   osc.type=kind;osc.frequency.value=freq;gain.gain.value=amount;
   osc.connect(gain);gain.connect(filter);osc.start();
@@ -59,7 +60,7 @@ function stop(){
     old.master.gain.setValueAtTime(Math.max(minGain,old.master.gain.value),now);
     old.master.gain.exponentialRampToValueAtTime(minGain,now+.11);
     for(const node of old.running)try{node.stop(now+.13)}catch(_){}
-    old.master.onended=null;
+    setTimeout(()=>{try{old.master.disconnect();}catch(_){}},180);
   }catch(_){}
 }
 function start(night,ctx,destination){
@@ -72,9 +73,9 @@ function start(night,ctx,destination){
     const filter=ctx.createBiquadFilter();filter.type='lowpass';
     filter.frequency.value=index===5?230:390;filter.Q.value=.55;
     filter.connect(master);
-    const d1=connectConstant(ctx,'sine',profile.root,.052,master,filter);
-    const d2=connectConstant(ctx,'triangle',profile.root*semitone(1)*.998,.022,master,filter);
-    const d3=connectConstant(ctx,'sine',profile.root*.5,.046,master,filter);
+    const d1=connectConstant(ctx,'sine',profile.root,.052,filter);
+    const d2=connectConstant(ctx,'triangle',profile.root*semitone(1)*.998,.022,filter);
+    const d3=connectConstant(ctx,'sine',profile.root*.5,.046,filter);
     const lfo=ctx.createOscillator(),lfoGain=ctx.createGain();
     lfo.type='sine';lfo.frequency.value=.07+index*.007;lfoGain.gain.value=profile.root*.004;
     lfo.connect(lfoGain);lfoGain.connect(d2.frequency);lfo.start();
@@ -125,7 +126,7 @@ function schedule(){
   while(nextBeat<now+.35){
     const i=stepIndex++,note=profile.notes[i%profile.notes.length];
     if(note!==null){
-      const frequency=profile.root*4*semitone(note+(Math.floor(i/profile.notes.length)%2?0:0));
+      const frequency=profile.root*4*semitone(note);
       tone(s.ctx,nextBeat,frequency,profile.pulse*(1+tension*.28),indexDuration(s.night,interval));
     }
     if(profile.heartbeat && i%(profile.heartbeat===2?4:8)===0){
