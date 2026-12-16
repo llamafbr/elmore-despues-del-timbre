@@ -1,0 +1,229 @@
+name: Build and verify Windows Early Access 3.22.5
+on:
+  push:
+    branches: [release/windows-3.22.5-yearbook]
+    paths: [.github/workflows/release-windows-3225-yearbook.yml]
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    timeout-minutes: 18
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Stage the vetted offline game and the latest yearbook
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'Elmore-Early-Access-3.22.4-Juego-offline.zip'
+          curl.exe --fail --location --retry 2 --output $zip 'https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.4/Elmore-Early-Access-3.22.4-Juego-offline.zip'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ine '35f360ee4cab7fbb0a81ecae7cf2fcce2ff1f83505c8ddd3a5ac000773926df6') { throw 'Unexpected offline base checksum' }
+          python -m pip install --disable-pip-version-check pillow
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python desktop/prepare_game.py $zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          @'
+          from pathlib import Path
+          from shutil import copy2
+          import re
+          
+          game = Path("desktop/game")
+          for name in ("anuario-v321.js", "anuario-v321.css"):
+              copy2(name, game / name)
+          
+          portraits = Path("visual-renewal/cast-early-access")
+          destination = game / portraits
+          destination.mkdir(parents=True, exist_ok=True)
+          for name in ("brown-early-access.webp", "nicole-early-access.webp", "richard-early-access.webp"):
+              source = portraits / name
+              if source.read_bytes()[8:12] != b"WEBP":
+                  raise RuntimeError(f"Invalid official portrait: {source}")
+              copy2(source, destination / name)
+          
+          page = game / "index.html"
+          html = page.read_text(encoding="utf-8")
+          html, title_count = re.subn(
+              r"(<title>[^<]+ · )(?:Beta|Early Access) 3\.22\.\d+(</title>)",
+              r"\g<1>Early Access 3.22.5\2",
+              html,
+          )
+          if title_count != 1 or "underdesk-integration.js?v=5.1" not in html:
+              raise RuntimeError("The offline game title or Brown V5.1 could not be verified")
+          for old, new in (
+              ("anuario-v321.css?v=321", "anuario-v321.css?v=early-access-3.22.5"),
+              ("anuario-v321.js?v=322-imagefix", "anuario-v321.js?v=early-access-3.22.5"),
+          ):
+              if old not in html:
+                  raise RuntimeError(f"Missing yearbook reference: {old}")
+              html = html.replace(old, new)
+          page.write_text(html, encoding="utf-8")
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build Windows portable EXE
+        shell: bash
+        working-directory: desktop
+        run: |
+          set -euo pipefail
+          npm pkg set version=3.22.5
+          npm install --no-audit --no-fund
+          npm run build:windows
+      - name: Open EXE, start a night, inspect the yearbook and observe Brown
+        shell: pwsh
+        run: |
+          npm install --prefix "$env:RUNNER_TEMP" --no-save --ignore-scripts playwright-core@1.58.2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $script = Join-Path $env:RUNNER_TEMP 'verify-windows.cjs'
+          @'
+          const assert = require('node:assert/strict');
+          const { createHash } = require('node:crypto');
+          const path = require('node:path');
+          const { chromium } = require(path.join(process.env.RUNNER_TEMP, 'node_modules', 'playwright-core'));
+          
+          async function main() {
+            const base = 'http://127.0.0.1:9347';
+            const deadline = Date.now() + 100_000;
+            let endpoint;
+            while (!endpoint && Date.now() < deadline) {
+              try {
+                const result = await fetch(base + '/json/version', {signal: AbortSignal.timeout(2000)});
+                if (result.ok) endpoint = (await result.json()).webSocketDebuggerUrl;
+              } catch {}
+              if (!endpoint) await new Promise(resolve => setTimeout(resolve, 750));
+            }
+            assert.ok(endpoint, 'The released portable EXE did not open a debuggable Electron window.');
+            const browser = await chromium.connectOverCDP(endpoint);
+            try {
+              const context = browser.contexts()[0];
+              const page = context.pages().find(tab => tab.url().includes('/game/index.html')) ??
+                await context.waitForEvent('page', {timeout: 30000});
+              await page.waitForURL(/\/game\/index\.html/, {timeout: 30000});
+              assert.match(page.url(), /^file:/);
+              const errors = [];
+              page.on('pageerror', error => errors.push(error.message));
+              await page.waitForFunction(() => {
+                try { return eval('artReady === true && art.brownV5?.naturalWidth > 0'); }
+                catch { return false; }
+              }, null, {timeout: 45000});
+              assert.match(await page.title(), /Early Access 3\.22\.5$/);
+              console.log('WINDOWS EXE STARTED: ' + await page.title());
+          
+              await page.evaluate(() => {
+                document.getElementById('intro-skip')?.click();
+                if (typeof showFront === 'function') showFront('turn');
+                selectedNight = 7;
+                startShift();
+                if (game.phase !== 'playing') throw new Error('The test night did not start');
+                game.cast.forEach(actor => { actor.arrival = 0; actor.nextMove = game.duration + 18; });
+              });
+              console.log('PLAYABLE CAMPAIGN SHIFT STARTED');
+              await page.evaluate(() => document.getElementById('guide').click());
+              await page.locator('#book-open').click();
+              const yearbook = await page.evaluate(() => ({
+                pages: document.querySelectorAll('#book-pages > .book-spread').length * 2,
+                cameras: document.querySelectorAll('.book-cam-tile-321').length,
+                profiles: document.querySelectorAll('[data-book-actor-321]').length,
+                mapZones: document.querySelectorAll('.book-map-node-321').length,
+                showOpen: document.getElementById('yearbook').open,
+                refreshedPortraits: document.querySelectorAll('.book-actor-photo-321--portrait').length,
+              }));
+              assert.equal(yearbook.showOpen, true);
+              assert.deepEqual([yearbook.pages, yearbook.cameras, yearbook.profiles, yearbook.mapZones], [24, 13, 8, 15]);
+              await page.locator('[data-book-jump321="4"]').click();
+              await page.waitForFunction(() => {
+                const images = Array.from(document.querySelectorAll('#book-cameras-main-321 img'));
+                return images.length >= 4 && images.every(image => image.complete && image.naturalWidth > 0);
+              }, null, {timeout: 20000});
+              assert.equal(yearbook.refreshedPortraits, 3, 'The updated yearbook should render three official portraits');
+              await page.evaluate(() => {
+                for (const image of document.querySelectorAll('img[data-official-portrait]')) image.loading = 'eager';
+              });
+              const expectedPortraits = {
+                2: 'brown-early-access.webp',
+                6: 'nicole-early-access.webp',
+                7: 'richard-early-access.webp',
+              };
+              await page.waitForFunction(expected => Object.entries(expected).every(([id, filename]) => {
+                const image = document.querySelector('img[data-official-portrait="' + id + '"]');
+                return image?.complete && image.naturalWidth > 0 &&
+                  image.currentSrc.startsWith('file:') &&
+                  image.currentSrc.endsWith('/visual-renewal/cast-early-access/' + filename);
+              }), expectedPortraits, {timeout: 20000});
+              console.log('YEARBOOK IN GAME: ' + JSON.stringify(yearbook));
+              console.log('LOCAL PORTRAITS RENDERED: Brown, Nicole and Richard');
+              await page.locator('#book-close').click();
+          
+              await page.waitForFunction(() => window.DDTUnderDesk?.ready(), null, {timeout: 30000});
+              await page.evaluate(() => {
+                const brown = game.cast[2];
+                brown.room = 0;
+                beginEncounter(brown);
+                refresh();
+                const hide = document.getElementById('brown-cover');
+                if (hide.disabled || hide.hidden) throw new Error('Hide-under-desk action unavailable');
+                const originalRandom = Math.random;
+                try { Math.random = () => .02; hide.click(); }
+                finally { Math.random = originalRandom; }
+              });
+              await page.waitForFunction(() => window.DDTUnderDesk?.inspect()?.started, null, {timeout: 20000});
+              const frame = page.frames().find(item => item.url().includes('/underdesk/scene.html'));
+              assert.ok(frame, 'Brown cinematic did not load');
+              await frame.waitForFunction(() => typeof window.DDTBrownRigV5?.render === 'function' &&
+                window.DDTDeskEmbedded?.state()?.playing, null, {timeout: 20000});
+              const canvas = frame.locator('#scene');
+              const before = await frame.evaluate(() => window.DDTDeskEmbedded.state());
+              const first = createHash('sha256').update(await canvas.screenshot({timeout: 10000})).digest('hex');
+              await frame.waitForFunction(seconds => window.DDTDeskEmbedded.state().seconds >= seconds + 0.6,
+                before.seconds, {timeout: 8000});
+              const second = createHash('sha256').update(await canvas.screenshot({timeout: 10000})).digest('hex');
+              assert.notEqual(first, second, 'The cinematic rendered an identical image after time advanced');
+              const after = await frame.evaluate(() => window.DDTDeskEmbedded.state());
+              console.log('BROWN V5.1 RENDERED AND MOVED: ' + JSON.stringify({mode: after.mode, from: before.seconds, to: after.seconds}));
+              assert.deepEqual(errors, [], 'Game JavaScript errors');
+            } finally { await browser.close(); }
+          }
+          
+          main().catch(error => { console.error(error); process.exitCode = 1; });
+          '@ | Set-Content -Encoding utf8 -Path $script
+          $exe = (Resolve-Path 'desktop/dist/Despues-del-Timbre-3.22.5-Windows-x64.exe').Path
+          $profile = Join-Path $env:RUNNER_TEMP 'ddt-verification-profile'
+          $process = Start-Process -FilePath $exe -PassThru -ArgumentList @('--remote-debugging-address=127.0.0.1','--remote-debugging-port=9347',('--user-data-dir="' + $profile + '"'))
+          try {
+            node $script
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally {
+            if (!$process.HasExited) { taskkill.exe /PID $process.Id /T /F | Out-Null }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-windows-exe
+          path: desktop/dist/Despues-del-Timbre-3.22.5-Windows-x64.exe
+          if-no-files-found: error
+  publish:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-windows-exe
+          path: release
+      - name: Publish the verified Windows executable
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file='release/Despues-del-Timbre-3.22.5-Windows-x64.exe'
+          sha256sum "$file"
+          gh release create v3.22.5 "$file" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title 'DESPUÉS DEL TIMBRE — Early Access 3.22.5 para Windows' \
+            --notes 'Actualización del ejecutable portátil de Windows: título interno Early Access 3.22.5 y retratos de Brown, Nicole y Richard en los expedientes desbloqueados del Anuario, disponibles sin conexión. Se conserva Brown V5.1. El ejecutable de esta publicación se probó en Windows antes de publicarse. El navegador, Linux, macOS y los paquetes ZIP siguen disponibles en 3.22.4.'
