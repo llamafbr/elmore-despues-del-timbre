@@ -1027,3 +1027,25 @@ body.hero-gumball .masthead :where(a, button):focus-visible {
 @media(max-width:850px){.hd-release-features{grid-template-columns:1fr}.hd-release-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:540px){.hd-release-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.hd-release-gallery img{height:170px}.hd-release-heading h2{font-size:clamp(30px,8vw,40px)}}
 @media(prefers-reduced-motion:reduce){.hd-release-gallery img{transition:none}}
+
+/* Anuario vivo · anuncio de la Beta 3.21.0 */
+.yearbook-release{position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(24px,4.4vw,70px);align-items:center;padding-top:clamp(60px,8vw,112px);padding-bottom:clamp(60px,8vw,112px)}
+.yearbook-release-copy h2{color:#f1e4da;font-size:clamp(32px,4.7vw,65px);line-height:1.08;letter-spacing:-.03em;margin:15px 0 23px}
+.yearbook-release-copy h2 span{color:#c68077}
+.yearbook-release-copy>p:not(.eyebrow,.yearbook-release-note){color:#c7bbb4;font-size:clamp(15px,1.55vw,18px);line-height:1.65}
+.yearbook-release-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:27px 0;padding:19px 0;border-top:1px solid #6c4b42;border-bottom:1px solid #6c4b42}
+.yearbook-release-stats div{display:grid;gap:5px}
+.yearbook-release-stats strong{font:800 clamp(30px,4vw,46px)/1.1 Georgia,serif;color:#edc4a4}
+.yearbook-release-stats span{font:650 10px/1.35 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:#b9a098}
+.yearbook-release-note{border-left:3px solid #a34a3c;padding:4px 13px;color:#c5a79a;font:italic 16px/1.6 Georgia,serif;margin:23px 0 29px}
+.yearbook-release-note small{display:block;font:700 10px ui-monospace,monospace;letter-spacing:.1em;color:#d09f8f;margin-top:8px}
+.yearbook-release-art{position:relative;min-width:0;padding:16px;background:linear-gradient(145deg,#321f1bcc,#100c0ca8);border:1px solid #705147}
+.yearbook-release-cover{display:block;width:100%;height:min(45vw,430px);object-fit:contain;filter:contrast(1.05);transform:rotate(-1deg)}
+.yearbook-release-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.yearbook-release-photos figure{margin:0;background:#1a1313;border:3px solid #ead2a9}
+.yearbook-release-photos img{display:block;width:100%;height:100px;object-fit:cover;filter:grayscale(.45) contrast(1.08)}
+.yearbook-release-photos figcaption{font:800 10px ui-monospace,monospace;letter-spacing:.02em;color:#4d352a;background:#ead2a9;padding:5px 8px}
+.yearbook-release-stamp{position:absolute;right:9px;top:17px;transform:rotate(8deg);border:3px double #b84d42;color:#d67b6c;padding:7px 10px;font:800 11px/1.4 ui-monospace,monospace;letter-spacing:.06em;background:#100b0bca}
+@media(max-width:850px){.yearbook-release{grid-template-columns:1fr;gap:30px}.yearbook-release-art{max-width:640px;margin:auto;width:100%}.yearbook-release-cover{height:min(70vw,460px)}}
+@media(max-width:470px){.yearbook-release-stats strong{font-size:30px}.yearbook-release-photos img{height:80px}}
+@media(prefers-reduced-motion:reduce){.yearbook-release-cover{transform:none}}

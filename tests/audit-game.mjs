@@ -14,7 +14,7 @@ const manifest=JSON.parse(await fs.readFile(path.join(root,'visual-renewal/asset
 const getScript=(source)=>[...source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)].filter(m=>!m[1].includes('src=')&&!m[1].includes('application/ld+json')).map(m=>m[2]);
 for(const [i,s] of getScript(game).entries())new vm.Script(s,{filename:'jugar:inline:'+i});
 for(const [i,s] of getScript(site).entries())new vm.Script(s,{filename:'web:inline:'+i});
-for(const name of ['descargas.js','expediente-investigacion.js','expediente-realista.js','voz-cinematografica.js','terror-psicologico-0600.js','door-cinematics.js','underdesk-integration.js','night-finale-0600.js','campanada-original.js','underdesk/core-v4.js','galeria.js','expedientes-web.js','hero-figure-motion.js','hero-motion.js'])
+for(const name of ['descargas.js','anuario-v321.js','expediente-investigacion.js','expediente-realista.js','voz-cinematografica.js','terror-psicologico-0600.js','door-cinematics.js','underdesk-integration.js','night-finale-0600.js','campanada-original.js','underdesk/core-v4.js','galeria.js','expedientes-web.js','hero-figure-motion.js','hero-motion.js'])
  new vm.Script(await fs.readFile(path.join(root,name),'utf8'),{filename:name});
 assert.match(game,/id="desk-crt-live"/,'Falta el CRT encendido en el juego');
 assert.match(game,/door-cinematics\.js\?v=3/,'La puerta sin trazos debe cargar la revisión 3');
@@ -24,7 +24,10 @@ assert.doesNotMatch(game,/moveTo\(571,94\)|moveTo\(444\+i\*13,191\)|strokeRect\(
 const doorScript=await fs.readFile(path.join(root,'door-cinematics.js'),'utf8');
 assert.doesNotMatch(doorScript,/const sparks=1-ease\(age\/\.24\)|ctx\.moveTo\(x\+w-18,y\+96\)|ctx\.moveTo\(x\+w-12,y\+126\)/,
   'Las roturas deben usar abolladuras y texturas, no líneas dibujadas a mano');
-assert.match(site,/Beta 3.20.1/,'Version del sitio desfasada');
+assert.match(site,/Beta 3.21.0/,'Version del sitio desfasada');
+assert.match(site,/id="anuario-expandido"/,'Falta la seccion del nuevo Anuario en la web');
+assert.match(game,/anuario-v321\.js\?v=321/,'Faltan las paginas nuevas del Anuario');
+assert.match(game,/anuario-v321\.css\?v=321/,'Falta el diseño nuevo del Anuario');
 assert.match(site,/elmore-icon\.png\?v=321/,'La portada oficial no se utiliza como favicon en la web');
 assert.match(game,/elmore-icon\.png\?v=321/,'La portada oficial no se utiliza como favicon en el juego');
 const realIcon=await fs.readFile(path.join(root,'ddt-icono-oficial.webp'));
@@ -180,6 +183,40 @@ try{
    }
    await page.setViewportSize({width:1366,height:768});
  });
+ await run('Anuario ampliado: 24 páginas, 13 cámaras, 8 rutas y secretos protegidos',async()=>{
+   const scholar=await browser.newPage({viewport:{width:1280,height:850}});
+   const yearbookErrors=[];scholar.on('pageerror',err=>yearbookErrors.push(err.message));
+   try{
+     await scholar.goto(base+'/jugar.html',{waitUntil:'domcontentloaded'});
+     await scholar.waitForFunction(()=>window.DDTYearbook321 && typeof window.DDTYearbook321.refresh==='function');
+     await scholar.evaluate(()=>document.getElementById('guide').click());
+     await scholar.locator('#book-open').click();
+     const found=await scholar.evaluate(()=>({
+       spreads:document.querySelectorAll('#book-pages>.book-spread').length,
+       cameras:document.querySelectorAll('.book-cam-tile-321').length,
+       unlocked:[...document.querySelectorAll('.book-cam-tile-321')].filter(x=>!x.disabled).length,
+       profiles:document.querySelectorAll('[data-book-actor-321]').length,
+       sealed:document.querySelectorAll('.book-sealed-321').length,
+       mapNodes:document.querySelectorAll('.book-map-node-321').length,
+       timeline:document.querySelectorAll('.book-shift-321').length,
+       confidential:document.querySelector('[data-book-actor-321="7"] .book-sealed-321')!==null,
+       bookOpen:document.getElementById('yearbook').open
+     }));
+     assert.equal(found.spreads,12,'El libro debe sumar 24 páginas');
+     assert.equal(found.cameras,13,'Falta algún canal');
+     assert.equal(found.unlocked,4,'Las cámaras futuras aparecen antes de tiempo');
+     assert.equal(found.profiles,8,'Falta una ficha de animatrónico');
+     assert.ok(found.sealed>=3 && found.confidential,'La campaña revela enemigos futuros prematuramente');
+     assert.equal(found.mapNodes,15,'Faltan zonas del plano de Elmore');
+     assert.equal(found.timeline,7,'Falta una noche en la cronología');
+     assert.equal(found.bookOpen,true);
+     await scholar.locator('[data-book-jump321="3"]').click();
+     assert.match(await scholar.locator('#book-pages-label').textContent(),/7.*8 de 24/);
+     assert.equal(await scholar.locator('#book-map-321 svg').count(),1);
+     await scholar.locator('#book-close').click();
+     assert.deepEqual(yearbookErrors,[],'Errores de JS en el nuevo anuario: '+yearbookErrors.join('; '));
+   }finally{await scholar.close();}
+ });
  await run('Novedades web y carpeta interactiva de siete objetos',async()=>{
    await loaded('/index.html');
    assert.equal(await page.locator('a[href="#expedientes"]').count()>=1,true,'Sin acceso al nuevo sector');
@@ -199,7 +236,7 @@ try{
    await page.locator('#case-close').click();
    assert.equal(await page.locator('#case-file').evaluate(el=>el.classList.contains('is-open')),false);
    assert.equal(await page.locator('#case-open').getAttribute('aria-expanded'),'false');
-   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.20.1-icono"]'])
+   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=beta-3.21.0-anuario"]'])
      assert.ok(await page.locator(selector).count()>0,selector+' ausente');
    const siteVersion=await page.locator('#version').innerText();
    assert.match(siteVersion,/Ocho formas de sobrevivir/i);
@@ -1032,7 +1069,7 @@ try{
   await page.locator('#download-offline').click();
   const item=await promise;
   const name=item.suggestedFilename();
-  assert.ok(name.includes('3.20.1'),name);
+  assert.ok(name.includes('3.21.0'),name);
   const target=path.join(process.cwd(),'qa-offline.zip');
   await item.saveAs(target);
   const bytes=await fs.readFile(target);
@@ -1049,12 +1086,13 @@ try{
   assert.ok(existsSync(path.join(extracted,'campanada-original.js')),'No se incluye el audio grabado en el ZIP offline');
   assert.ok(existsSync(path.join(extracted,'recuerdos-7.html')),'Falta la TV jugable en el ZIP offline');
   assert.ok(existsSync(path.join(extracted,'terror-psicologico-0600.js')),'Falta la banda sonora original en el ZIP offline');
+  for(const name of ['anuario-v321.js','anuario-v321.css']) assert.ok(existsSync(path.join(extracted,name)),'El ZIP offline no incluye el nuevo Anuario: '+name);
   assert.match(await fs.readFile(path.join(extracted,'recuerdos-7.html'),'utf8'),/tv-theatre-integration/,'La TV vintage no existe en el ZIP');
   assert.ok(existsSync(path.join(extracted,'finales-0600.html')),'Falta el prototipo original aprobado en el ZIP offline');
   assert.match(await fs.readFile(path.join(extracted,'finales-0600.html'),'utf8'),/window\.Finale0600Preview/,'El prototipo del ZIP está incompleto');
   assert.ok(existsSync(path.join(extracted,'night-minigames.html')),'Faltan los siete minijuegos en el ZIP offline');
   assert.ok(existsSync(path.join(extracted,'night-finale-0600.js')),'Falta el reloj 06:00 en el ZIP offline');
-  for(const name of ['contrato-historia.css','expediente-investigacion.js','evidencias/01-contrato.svg','evidencias/02-fotografia.svg','evidencias/09-plano.svg','historia-cinematica-3-18.css','voz-cinematografica.js','evidencias/10-sobre-rosa.svg','evidencias/14-gumball-ruta.svg','evidencias/16-anais-pizarra.svg','evidencias/20-nicole-nota.svg','evidencias/24-falso-timbre.svg','evidencias/27-salida-verdadera.svg'])
+  for(const name of ['contrato-historia.css','expediente-investigacion.js','evidencias/01-contrato.svg','evidencias/02-fotografia.svg','evidencias/09-plano.svg','historia-cinematica-3-18.css','voz-cinematografica.js','anuario-v321.js','anuario-v321.css','evidencias/10-sobre-rosa.svg','evidencias/14-gumball-ruta.svg','evidencias/16-anais-pizarra.svg','evidencias/20-nicole-nota.svg','evidencias/24-falso-timbre.svg','evidencias/27-salida-verdadera.svg'])
     assert.ok(existsSync(path.join(extracted,name)),'Falta prueba del nuevo modo historia: '+name);
   for(const name of ['ddt-icono-oficial.webp','elmore-icon.png','favicon.ico','apple-touch-icon.png','locucion/rosa-00-bienvenida.ogg','locucion/rosa-01-primera-noche.ogg','locucion/rosa-02-lista.ogg'])
     assert.ok(existsSync(path.join(extracted,name)),'Falta archivo original de icono o doblaje: '+name);
@@ -1085,7 +1123,7 @@ try{
   await download.saveAs(target);
   execFileSync('unzip',['-t',target],{stdio:'pipe',timeout:45000});
   const listing=execFileSync('unzip',['-Z1',target],{encoding:'utf8'});
-  for(const file of ['index.html','jugar.html','visual-renewal/camera-hd-0.webp','visual-renewal/reception-desk-v2.webp','underdesk/scene.html','underdesk/core-v4.js','underdesk/assets/brown_espalda_photoreal_v4.png','underdesk-integration.js','night-minigames.html','night-finale-0600.js','finales-0600.html','recuerdos-7.html','campanada-original.js','terror-psicologico-0600.js','expediente-realista.css','expediente-realista.js','contrato-historia.css','expediente-investigacion.js','evidencias/01-contrato.svg','evidencias/08-camara-00.svg','historia-cinematica-3-18.css','voz-cinematografica.js','evidencias/10-sobre-rosa.svg','evidencias/14-gumball-ruta.svg','evidencias/16-anais-pizarra.svg','evidencias/20-nicole-nota.svg','evidencias/24-falso-timbre.svg','evidencias/27-salida-verdadera.svg'])assert.ok(listing.includes(file),file);
+  for(const file of ['index.html','jugar.html','visual-renewal/camera-hd-0.webp','visual-renewal/reception-desk-v2.webp','underdesk/scene.html','underdesk/core-v4.js','underdesk/assets/brown_espalda_photoreal_v4.png','underdesk-integration.js','night-minigames.html','night-finale-0600.js','finales-0600.html','recuerdos-7.html','campanada-original.js','terror-psicologico-0600.js','expediente-realista.css','expediente-realista.js','contrato-historia.css','expediente-investigacion.js','evidencias/01-contrato.svg','evidencias/08-camara-00.svg','historia-cinematica-3-18.css','voz-cinematografica.js','anuario-v321.js','anuario-v321.css','evidencias/10-sobre-rosa.svg','evidencias/14-gumball-ruta.svg','evidencias/16-anais-pizarra.svg','evidencias/20-nicole-nota.svg','evidencias/24-falso-timbre.svg','evidencias/27-salida-verdadera.svg'])assert.ok(listing.includes(file),file);
  });
  await run('Pantalla pequena y componentes principales',async()=>{
   const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});

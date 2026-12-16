@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101311">
-<title>Después del timbre · El turno que falta · Beta 3.20.1</title>
+<title>Después del timbre · El turno que falta · Beta 3.21.0</title>
 <link rel="icon" type="image/png" sizes="512x512" href="elmore-icon.png?v=321">
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico?v=321">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=321">
+<link rel="stylesheet" href="anuario-v321.css?v=321">
 <style>
 :root{color-scheme:dark;--ink:#eeece0;--quiet:#aab1a9;--line:#343f37;--signal:#c7e38b;--warn:#ffab87;--panel:#171d18}
 *{box-sizing:border-box}
@@ -1116,7 +1117,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
             </div>
             <div class="terminal-body">
               <h2 id="title">El último en salir</h2>
-              <p id="description">La feria escolar ha terminado. Sus cinco animatrónicos siguen en marcha. Completa el turno de vigilancia hasta las 06:00.</p>
+              <p id="description">La feria escolar ha terminado. Las figuras del instituto siguen moviéndose. Empieza por reconocer las tres primeras amenazas y completa el turno hasta las 06:00.</p>
               <div id="night-select" class="night-select" aria-label="Elegir noche"><button type="button" class="night-choice" id="night-1" disabled>01</button>
 <button type="button" class="night-choice" id="night-2" disabled>02</button>
 <button type="button" class="night-choice" id="night-3" disabled>03</button>
@@ -1140,7 +1141,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
 
 <dialog id="yearbook" class="yearbook" aria-label="Anuario de Elmore y manual de vigilancia">
   <div class="book-tools">
-    <span>Instituto de Elmore</span>
+    <span>Anuario de Elmore · Edición de vigilancia 3.21</span>
     <button id="book-sheets" type="button" hidden>Hojas sueltas</button><button id="book-close" type="button">Cerrar anuario <kbd>Esc</kbd></button>
   </div>
   <div id="book-body"><section class="sheet-stack" id="sheet-pages" aria-label="Hojas sueltas del anuario" hidden></section>
@@ -1154,9 +1155,9 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
 <div id="book-pages" hidden>
       <section class="book-spread">
         <article class="book-page">
-          <h2>Las cuatro cámaras</h2>
+          <h2>Cuatro canales al inicio</h2>
           <figure><canvas data-plate="cameras" width="520" height="254" role="img" aria-label="Fotos de las cuatro cámaras numeradas"></canvas><figcaption>1 Pasillo · 2 Aula · 3 Gimnasio · 4 Escalera</figcaption></figure>
-          <p>Pulsa <kbd>1</kbd> a <kbd>4</kbd> o toca una cámara. Mira bien los rincones. Los animatrónicos se mueven entre salas.</p>
+          <p>Pulsa <kbd>1</kbd> a <kbd>4</kbd> o toca una cámara. Estas son las cuatro primeras; el plano se amplía hasta trece canales conforme progresas por las noches. Consulta el índice del nuevo anuario para ver los mapas.</p>
           <p class="book-note">Si la imagen se llena de ruido, puede ser Larry.</p>
           <span class="book-folio">1</span>
         </article>
@@ -1186,7 +1187,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
       </section>
       <section class="book-spread" hidden>
         <article class="book-page">
-          <h2>Los cinco de la feria</h2>
+          <h2>Cinco de los ocho ecos</h2>
           <figure><canvas data-plate="cast" width="520" height="254" role="img" aria-label="Fotos de Gumball, Darwin, el director Brown, Larry y el payaso"></canvas></figure>
           <ul class="book-cast">
             <li><b>Gumball</b> aprende si repites sala.</li>
@@ -1194,7 +1195,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
             <li><b>Director Brown</b> busca bajo la luz del marco. Métete debajo de la mesa.</li>
             <li><b>Larry</b> sabotea el circuito. Reinícialo desde conserjería.</li>
             <li><b>El payaso</b> aparece tarde. Usa la linterna.</li>
-          </ul>
+          </ul><p class="book-note">Las fichas siguientes documentan también a Anais, Nicole y Richard, con rutas, señales y recuerdos desbloqueables.</p>
           <span class="book-folio">5</span>
         </article>
         <article class="book-page">
@@ -1219,6 +1220,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
 </dialog>
 
 <script src="expediente-realista.js?v=2"></script>
+<script src="anuario-v321.js?v=321"></script>
 <script>
 const studioBrand="rubens-team-games.png";
 const gameBrand="elmore-game-logo.webp";

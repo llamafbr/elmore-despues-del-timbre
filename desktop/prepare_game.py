@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage the verified v3.20.1 offline game with official DESPUÉS DEL TIMBRE cover icon."""
+"""Stage the verified v3.21.0 offline game with official DESPUÉS DEL TIMBRE cover icon."""
 from __future__ import annotations
 
 import shutil
@@ -15,6 +15,8 @@ REQUIRED = (
     "index.html",
     "ddt-icono-oficial.webp",
     "elmore-icon.png",
+    "anuario-v321.js",
+    "anuario-v321.css",
     "favicon.ico",
     "apple-touch-icon.png",
     "locucion/rosa-00-bienvenida.ogg",
@@ -57,8 +59,8 @@ for name in REQUIRED:
         raise SystemExit(f"Falta recurso del juego: {name}")
 
 html = (destination / "index.html").read_text(encoding="utf-8")
-if 'night-finale-0600.js?v=7' not in html or "3.20.1" not in html:
-    raise SystemExit("El ZIP base no corresponde a la campaña 3.20.1 verificada.")
+if 'night-finale-0600.js?v=7' not in html or "3.21.0" not in html:
+    raise SystemExit("El ZIP base no corresponde a la campaña 3.21.0 verificada.")
 
 icon_source = ROOT / "ddt-icono-oficial.webp"
 if not icon_source.exists():

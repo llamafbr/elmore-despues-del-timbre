@@ -1,3 +1,9 @@
+## Beta 3.21.0 — El Anuario recupera el instituto
+
+El Anuario de la campaña pasa de seis a **24 páginas** sin sustituir el menú cinematográfico ni los guardados. Incluye plano interactivo de las 15 zonas, las 13 cámaras desbloqueables, fotografías auténticas de los canales, ocho fichas con rutas, señales y defensas de cada animatrónico, herramientas de vigilancia (lámpara, timbre, circuito, barreras, teléfono), la progresión de las siete noches y las siete cintas CRT con su música.
+
+Las anotaciones sobre MARGEN, la hora 15:47, el expediente de Rosa y el destino de Julián se revelan únicamente tras completar los capítulos: **no se anticipa la solución ni el final del juego**. Mantiene los siete objetos de la mesa, los expedientes, las fotografías HD, las voces de Rosa, las campanadas y todas las mecánicas anteriores. El manual consulta el progreso real por ranura, sin modificar claves de guardado.
+
 ## Hotfix Beta 3.20.1 — Icono oficial restaurado
 
 - Sustituido el antiguo icono verde por la portada oficial de DESPUÉS DEL TIMBRE en navegador, minijuegos CRT y aplicaciones nativas.

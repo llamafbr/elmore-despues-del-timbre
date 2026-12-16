@@ -128,8 +128,8 @@ async function makeOfflineZip(files) {
   return new Blob([...local,...directory,end], {type:'application/zip'});
 }
 
-const versionQuery = '?v=beta-3.20.1-icono';
-const archivePrefix = 'Elmore-Beta-3.20.1';
+const versionQuery = '?v=beta-3.21.0-anuario';
+const archivePrefix = 'Elmore-Beta-3.21.0';
 
 async function loadGameFiles() {
   const [html, manifestText, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript] = await Promise.all([
@@ -143,7 +143,7 @@ async function loadGameFiles() {
     responseFor('recuerdos-7.html'+versionQuery).then(response => response.text()),
     responseFor('campanada-original.js'+versionQuery).then(response => response.text())
   ]);
-  if (!html.includes('Beta 3.20.1') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
+  if (!html.includes('Beta 3.21.0') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
   if (!html.includes('id="desk-crt-live"')) throw new Error('La versión descargable todavía no contiene el monitor CRT.');
   if (!html.includes('underdesk-integration.js?v=4')) throw new Error('La escena V4 de Brown no está enlazada.');
   if (!html.includes('night-finale-0600.js?v=7') || !sevenMemoriesHtml.includes('tv-theatre-integration') || !sevenMemoriesHtml.includes('DDT_NIGHT_MEMORY_COMPLETE') || !sevenMemoriesHtml.includes('DDTClockOriginalRecording') || !sevenMemoriesHtml.includes('terror-psicologico-0600.js?v=1') || !bellsScript.includes('data:audio/mp4;base64,')) throw new Error('Faltan la televisión vintage y los siete recuerdos obligatorios de la Beta 3.20.0.');
@@ -162,6 +162,13 @@ async function loadGameFiles() {
     !html.includes('historia-cinematica-3-18.css?v=1') || !html.includes('voz-cinematografica.js?v=2') ||
     !html.includes('expediente-realista.css?v=2') || !html.includes('expediente-realista.js?v=2'))
     throw new Error('El nuevo modo historia no enlaza los archivos de contrato y expediente.');
+  const [yearbookScript,yearbookCss] = await Promise.all([
+    responseFor('anuario-v321.js'+versionQuery).then(response=>response.text()),
+    responseFor('anuario-v321.css'+versionQuery).then(response=>response.text())
+  ]);
+  if(!html.includes('anuario-v321.js?v=321')||!html.includes('anuario-v321.css?v=321')||
+    !yearbookScript.includes('installElmoreYearbook321')||!yearbookCss.includes('.book-actor-facts-321'))
+    throw new Error('El nuevo Anuario de vigilancia no está completo.');
   const visualAssets = [...Object.values(JSON.parse(manifestText)), 'cinematic-hall.webp'];
   if (!visualAssets.includes('camera-hd-0.webp')) throw new Error('Falta el recurso de cámara del CRT.');
   const paths = [...sharedAssets, ...narrationFiles, ...visualAssets.map(name => 'visual-renewal/'+name)];
@@ -171,11 +178,11 @@ async function loadGameFiles() {
   const deskAssets = await Promise.all(deskFiles.map(async name => [
     name,new Uint8Array(await responseFor(name+versionQuery).then(response => response.arrayBuffer()))
   ]));
-  return {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, scoreScript, documentaryCss, documentaryScript};
+  return {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, scoreScript, documentaryCss, documentaryScript, yearbookScript, yearbookCss};
 }
 
 async function assembleOffline() {
-  const {html, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, scoreScript, documentaryCss, documentaryScript} = await loadGameFiles();
+  const {html, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, scoreScript, documentaryCss, documentaryScript,yearbookScript,yearbookCss} = await loadGameFiles();
   const iconFiles = new Set(['ddt-icono-oficial.webp','elmore-icon.png','favicon.ico','apple-touch-icon.png']);
   // Keep the correct icon files as relative URLs, not data URIs with ?v cache parameters.
   const replacements = await Promise.all(assets.filter(([name])=>!iconFiles.has(name)).map(async ([name, bytes]) => [
@@ -190,6 +197,8 @@ async function assembleOffline() {
     name, new Uint8Array(await responseFor('descargas/'+name+versionQuery).then(response => response.arrayBuffer()))
   ]));
   return makeOfflineZip([['index.html', new TextEncoder().encode(portable)],
+    ['anuario-v321.js',new TextEncoder().encode(yearbookScript)],
+    ['anuario-v321.css',new TextEncoder().encode(yearbookCss)],
     ['underdesk-integration.js',new TextEncoder().encode(deskBridge)],
     ['night-finale-0600.js',new TextEncoder().encode(finaleScript)],
     ['night-minigames.html',new TextEncoder().encode(minigamesHtml)],
@@ -209,12 +218,14 @@ async function assembleOffline() {
 }
 
 async function assembleWeb() {
-  const {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, scoreScript, documentaryCss, documentaryScript} = await loadGameFiles();
+  const {html, manifestText, assets, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript, deskAssets, contractCss, investigationScript, evidenceAssets, filmCss, voiceStudio, scoreScript, documentaryCss, documentaryScript,yearbookScript,yearbookCss} = await loadGameFiles();
   const encoder = new TextEncoder();
   const gamePage = encoder.encode(html);
   return makeOfflineZip([
     ['index.html', gamePage],
     ['jugar.html', gamePage],
+    ['anuario-v321.js',encoder.encode(yearbookScript)],
+    ['anuario-v321.css',encoder.encode(yearbookCss)],
     ['door-cinematics.js', encoder.encode(doorScript)],
     ['underdesk-integration.js', encoder.encode(deskBridge)],
     ['night-finale-0600.js', encoder.encode(finaleScript)],
