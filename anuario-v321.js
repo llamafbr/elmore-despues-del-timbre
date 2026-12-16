@@ -36,7 +36,7 @@
       motion:'Gimnasio y escalera, con retornos al gimnasio. Si se corta el canal puede desplazarse al vecino.',
       origin:'Intentaba que nadie más desapareciera. Una mirada fija lo mantiene anclado al presente.',loreAt:3},
     {id:2,first:1,room:3,signal:'Cuatro tintineos de llaves y sombras cerca del marco.',
-      defense:'Baja el monitor y ESCÓNDETE BAJO LA MESA. En la escena V4 puedes mover la cabeza con el ratón, las flechas o el dedo. No salgas hasta que se alejen las llaves.',
+      defense:'Baja el monitor y ESCÓNDETE BAJO LA MESA. En la escena V5.1 puedes mover la cabeza con el ratón, las flechas o el dedo. No salgas hasta que se alejen las llaves.',
       motion:'Escalera → aula → pasillo → inspección de la conserjería. Se agacha, gira la cabeza y registra la mesa; sus pasos de retirada son animados.',
       origin:'Su eco continúa inspeccionando y borrando testigos. Ocultarse evita entrar en su campo de registro.',loreAt:4},
     {id:3,first:2,room:9,signal:'Dos ráfagas de estática y una caída del zumbido del monitor.',
@@ -72,6 +72,12 @@
   // Resolve assets against the script, not the current page or a <base> tag.
   // Some web deployments omit visual-renewal; keep a hosted fallback for those builds.
   const yearbookAssetBase=new URL('.',document.currentScript?.src||document.baseURI);
+  // Los perfiles desbloqueados muestran sus diseños oficiales, no una cámara genérica.
+  const officialActorPortraits=Object.freeze({
+    2:'brown-early-access.webp',
+    6:'nicole-early-access.webp',
+    7:'richard-early-access.webp'
+  });
   const cameraImage=room=>new URL('visual-renewal/camera-hd-'+room+'.webp',yearbookAssetBase).href;
   const cameraBackup=room=>{
     const names={0:'01-pasillo',1:'02-aula',2:'03-gimnasio',3:'04-escalera',6:'05-biblioteca',7:'06-cafeteria',8:'07-banos',9:'08-despacho',10:'09-almacen',11:'10-patio',12:'11-profesores',13:'12-ventilacion',14:'13-habitacion-secreta'};
@@ -91,6 +97,27 @@
       img.replaceWith(note);
     });
     img.src=sources[next++];
+  };
+  // En instalaciones offline se intenta primero el archivo local; si falta,
+  // hay respaldo publicado y finalmente el fotograma de vigilancia existente.
+  const setOfficialActorImage=(img,actor)=>{
+    const filename=officialActorPortraits[actor.id];
+    if(!filename){setCameraImage(img,actor.room);return false;}
+    const localPath='visual-renewal/cast-early-access/'+filename;
+    const sources=[new URL(localPath,yearbookAssetBase).href,
+      'https://raw.githubusercontent.com/llamafbr/elmore-despues-del-timbre/main/'+localPath,
+      cameraImage(actor.room),cameraBackup(actor.room)].filter(Boolean);
+    let next=0;
+    img.addEventListener('error',()=>{
+      if(next<sources.length){img.src=sources[next++];return;}
+      const note=document.createElement('span');
+      note.className='book-photo-unavailable-321';
+      note.textContent='RETRATO NO DISPONIBLE';
+      note.setAttribute('role','status');
+      img.replaceWith(note);
+    });
+    img.src=sources[next++];
+    return true;
   };
   const makeLeaf=(title,code,inner)=>{
     const a=document.createElement('article');a.className='book-page book-v321';
@@ -253,8 +280,12 @@
         card.innerHTML='<span aria-hidden="true">✦</span><strong>FICHA PRECINTADA</strong><p>La recepción todavía no ha autorizado este perfil. Se abrirá en la noche 0'+actor.first+'.</p>';
         host.append(card);continue;
       }
-      const pic=document.createElement('img');pic.className='book-actor-photo-321';setCameraImage(pic,actor.room);
-      pic.alt='Cámara relacionada con '+names[actor.id];pic.loading='lazy';
+      const pic=document.createElement('img');pic.className='book-actor-photo-321';
+      const officialPortrait=Boolean(officialActorPortraits[actor.id]);
+      if(officialPortrait){pic.classList.add('book-actor-photo-321--portrait');pic.dataset.officialPortrait=String(actor.id);}
+      setOfficialActorImage(pic,actor);
+      pic.alt=officialPortrait?'Retrato oficial renovado de '+names[actor.id]:'Cámara relacionada con '+names[actor.id];
+      pic.loading='lazy';pic.decoding='async';
       const dl=document.createElement('dl');dl.className='book-actor-facts-321';
       const entries=[
         ['Señal que lo delata',actor.signal],

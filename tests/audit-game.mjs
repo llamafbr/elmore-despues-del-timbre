@@ -67,6 +67,13 @@ assert.match(uniformPortraitCss,/#animatronicos \.dossier \.dossier-portrait--st
 assert.ok(site.includes('/releases/download/v3.22.2/Despues-del-Timbre-3.22.2-macOS-universal.dmg'),'Conservar descarga funcional para macOS');
 const yearbookSource = await fs.readFile(path.join(root,'anuario-v321.js'),'utf8');
 assert.match(yearbookSource,/setCameraImage\(img,entry.room\)/,'Falta correccion de imagenes del anuario');
+for(const [id,portrait] of [[2,'brown-early-access.webp'],[6,'nicole-early-access.webp'],[7,'richard-early-access.webp']]) {
+  assert.ok(yearbookSource.includes(id+":'"+portrait+"'"),'Falta retrato oficial en anuario: '+portrait);
+}
+assert.match(yearbookSource,/setOfficialActorImage\(pic,actor\)/,'Falta integrar retratos renovados en las fichas desbloqueadas');
+assert.match(yearbookSource,/book-actor-photo-321--portrait/,'Falta estilizar los retratos del nuevo elenco');
+assert.match(await fs.readFile(path.join(root,'anuario-v321.css'),'utf8'),/\.book-actor-photo-321--portrait\{/,'Falta el estilo del retrato oficial');
+
 for (const room of [0,1,2,3,6,7,8,9,10,11,12,13,14]) {
   const file=path.join(root,'visual-renewal','camera-hd-'+room+'.webp');
   const bytes=await fs.readFile(file);

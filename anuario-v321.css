@@ -103,3 +103,6 @@
 }
 @media(max-width:370px){.book-photo-grid-321{grid-template-columns:1fr}.book-equipment-321 div{grid-template-columns:1fr;gap:3px}}
 @media(prefers-reduced-motion:reduce){.book-cam-tile-321,.book-v321 *{scroll-behavior:auto!important}}
+/* Fotografías oficiales Early Access integradas en las fichas del anuario: */
+.book-actor-photo-321--portrait{height:clamp(195px,22vw,285px);object-fit:contain;object-position:center bottom;padding:5px 8px;border-color:#ecd8ba;background:radial-gradient(ellipse at 50% 58%,#665149 0%,#1d1b20 57%,#0b0b0e 100%);box-shadow:2px 4px 11px #24181966}
+@media(max-width:620px){.book-actor-photo-321--portrait{height:clamp(235px,63vw,350px)}}
