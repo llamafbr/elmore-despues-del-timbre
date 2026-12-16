@@ -30,7 +30,7 @@
   const availability=new Map();
   /* Publicar un MP3 no lo habilita automáticamente: antes se revisa el consentimiento
      del intérprete, el formato y la licencia para videojuego y publicidad. */
-  const approvedRecordings=new Set(['welcome_audio','call-1','call-2']);
+  const approvedRecordings=new Set(['welcome_audio','call-1','call-2','call-3','call-4','call-5']);
   function approveLicensedRecording(track){
     if(tracks[track])approvedRecordings.add(track);
   }
@@ -85,6 +85,7 @@
       const audio=new Audio(base+file);
       audio.preload='auto';audio.volume=.84;
       player=audio;active=true;
+      audio.addEventListener('canplay',()=>availability.set(file,true),{once:true});
       audio.addEventListener('ended',()=>{if(session===token){active=false;player=null;}},{once:true});
       audio.addEventListener('error',()=>{
         if(session!==token)return;
@@ -121,5 +122,5 @@
   if('speechSynthesis' in window)speechSynthesis.addEventListener?.('voiceschanged',()=>candidate('rosa'));
   window.DDTVoiceStudio={play,stop,interfere,isPlaying:speaking,pickVoice:candidate,
     tracks:Object.freeze({...tracks}),approveLicensedRecording,
-    hasRecordedAsset:track=>approvedRecordings.has(track)&&availability.get(tracks[track])===true};
+    hasRecordedAsset:track=>approvedRecordings.has(track) && availability.get(tracks[track])!==false};
 })();
