@@ -24,7 +24,7 @@ assert.doesNotMatch(game,/moveTo\(571,94\)|moveTo\(444\+i\*13,191\)|strokeRect\(
 const doorScript=await fs.readFile(path.join(root,'door-cinematics.js'),'utf8');
 assert.doesNotMatch(doorScript,/const sparks=1-ease\(age\/\.24\)|ctx\.moveTo\(x\+w-18,y\+96\)|ctx\.moveTo\(x\+w-12,y\+126\)/,
   'Las roturas deben usar abolladuras y texturas, no líneas dibujadas a mano');
-assert.match(site,/Beta 3.18.0/,'Version del sitio desfasada');
+assert.match(site,/Beta 3.19.0/,'Version del sitio desfasada');
 assert.match(game,/underdesk-integration\.js\?v=4/,'No se carga el puente del escondite V4');
 assert.match(game,/night-finale-0600\.js\?v=7/,'El reloj y los recuerdos de las 06:00 no están enlazados');
 assert.match(game,/contrato-historia\.css\?v=1/,'Falta el contrato interactivo');
