@@ -143,9 +143,9 @@ try{
   await loaded('/index.html');
   assert.equal(await page.locator('#download-offline').count(),1);
   assert.equal(await page.locator('#download-web').count(),1);
-  const release='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.20.1/';
-  assert.equal(await page.locator('#download-offline-file').getAttribute('href'),release+'Elmore-Beta-3.20.1-Juego-offline.zip');
-  assert.equal(await page.locator('#download-web-file').getAttribute('href'),release+'Elmore-Beta-3.20.1-Web.zip');
+  const release='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.21.0/';
+  assert.equal(await page.locator('#download-offline-file').getAttribute('href'),release+'Elmore-Beta-3.21.0-Juego-offline.zip');
+  assert.equal(await page.locator('#download-web-file').getAttribute('href'),release+'Elmore-Beta-3.21.0-Web.zip');
   const noScript=await browser.newPage({javaScriptEnabled:false});
   try {
    await noScript.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
@@ -241,7 +241,7 @@ try{
    const siteVersion=await page.locator('#version').innerText();
    assert.match(siteVersion,/Ocho formas de sobrevivir/i);
    const downloadText=await page.locator('#descargas').innerText();
-   assert.match(downloadText,/3.20.1/);
+   assert.match(downloadText,/3.21.0/);
    assert.match(downloadText,/expedientes/i);
   });
  await run('Expedientes de la web accesibles en movil',async()=>{
