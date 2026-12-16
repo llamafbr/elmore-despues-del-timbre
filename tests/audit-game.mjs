@@ -345,7 +345,7 @@ try{
  });
 
 
- await run('Archivo ilustrado: 18 anexos, 21 escenas y voces por personaje',async()=>{
+ await run('Archivo ilustrado: 18 anexos, 28 escenas y voces por personaje',async()=>{
    const scenePage=await browser.newPage({viewport:{width:1280,height:800}});
    const bugs=[];
    scenePage.on('pageerror',err=>bugs.push(err.message));
@@ -366,7 +366,7 @@ try{
      assert.deepEqual(state.nights,[1,2,3,4,5,6,7]);
      assert.equal(state.dossierLinks,true);
      assert.equal(state.cameraTraces,true);
-     assert.equal(state.sceneImages,21);
+     assert.equal(state.sceneImages,28);
      assert.equal(state.voices,true);
      await scenePage.evaluate(()=>playFilm('Noche 03 · No eran ellos',nights[3].scene,()=>{},{
        scene:{kind:'intro',night:3},skip:'Volver al menú'
