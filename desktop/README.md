@@ -1,6 +1,8 @@
-# DESPUÉS DEL TIMBRE — Edición de escritorio 3.18.0
+# DESPUÉS DEL TIMBRE — Edición de escritorio 3.19.0
 
-Esta carpeta contiene el empaquetador Electron de la **Beta 3.18.0 · El turno que falta**. El workflow `.github/workflows/release-story-3-18.yml` audita el código actual, genera un ZIP offline íntegro y lo empaqueta en Windows, Linux/Steam Deck y macOS. Incluye el contrato, la bienvenida de Rosa, las siete deducciones, 27 imágenes y 21 escenas ilustradas y todas las mecánicas de las versiones anteriores.
+**Novedad 3.19.0:** las siete memorias jugables incorporan música original de terror psicológico con perfiles propios, atenuación en pausas y prioridad de los sonidos de la secuencia rítmica. El motor `terror-psicologico-0600.js` está incluido en la descarga offline que se empaqueta en todos los sistemas.
+
+Esta carpeta contiene el empaquetador Electron de la **Beta 3.19.0 · El turno que falta**. El workflow `.github/workflows/release-story-3-19.yml` audita el código actual, genera un ZIP offline íntegro y lo empaqueta en Windows, Linux/Steam Deck y macOS. Incluye el contrato, la bienvenida de Rosa, las siete deducciones, 27 imágenes y 21 escenas ilustradas y todas las mecánicas de las versiones anteriores.
 
 | Plataforma | Descarga | Inicio |
 | --- | --- | --- |
@@ -16,6 +18,6 @@ La aplicación conserva la interfaz jugable y los efectos del navegador dentro d
 
 En Steam Deck el AppImage está orientado a SteamOS x86_64; no es una versión nativa de Steam ni se promete compatibilidad automática con mandos. El trackpad, ratón, teclado y Steam Input permiten mapear sus controles. Esta edición ha sido compilada en Linux CI, no probada físicamente en una Steam Deck.
 
-Para reconstruir la edición 3.18.0, utiliza `.github/workflows/release-story-3-18.yml`, que verifica el código fuente antes de compilar las tres plataformas y publicar también los ZIP offline y web. Los scripts de consola internos son solo para la cadena de compilación y **no deben ser ejecutados por los jugadores**.
+Para reconstruir la edición 3.19.0, utiliza `.github/workflows/release-story-3-19.yml`, que verifica el código fuente antes de compilar las tres plataformas y publicar también los ZIP offline y web. Los scripts de consola internos son solo para la cadena de compilación y **no deben ser ejecutados por los jugadores**.
 
 **Sitio web del juego:** https://llamafbr.github.io/elmore-despues-del-timbre/ .
