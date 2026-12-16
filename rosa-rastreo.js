@@ -139,6 +139,16 @@
     if(typeof alertPlayer==='function')alertPlayer('Interferencia: algo ha gritado junto al teléfono de Rosa.',true);
     if(typeof radioCrackle==='function')radioCrackle(7);
     window.DDTVoiceStudio?.interfere?.(950);
+    // Mute the telephone bus during the intrusion; restore its prior mix value.
+    // The effect bus remains audible, so the monster seems to break into the line.
+    if(typeof soundGraph!=='undefined' && soundGraph?.voice?.gain && typeof audio!=='undefined' && audio) {
+      const gain=soundGraph.voice.gain, previous=gain.value, moment=audio.currentTime;
+      gain.cancelScheduledValues(moment);
+      gain.setValueAtTime(previous,moment);
+      gain.linearRampToValueAtTime(0,moment+.07);
+      gain.setValueAtTime(0,moment+.84);
+      gain.linearRampToValueAtTime(previous,moment+.98);
+    }
     // El efecto usa el grito ya incluido en Blackout Edition. Respeta las preferencias de sustos.
     if(typeof audible!=='undefined' && audible &&
        (typeof mixPrefs==='undefined' || mixPrefs.scare!==false)) {
