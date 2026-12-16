@@ -1,10 +1,10 @@
 {
   "project": "DESPUÉS DEL TIMBRE",
-  "release": "3.22.0",
-  "status": "PENDIENTE — no se ha generado audio en esta cuenta",
+  "release": "3.22.1",
+  "status": "3 tomas nuevas creadas; call-6 y call-7 completas, primer fragmento de tape; 6 segmentos pendientes",
   "purpose": "Voces finales de prueba, manteniendo el texto original del juego",
   "count_tracks": 4,
-  "count_individual_clips": 9,
+  "count_individual_clips": 6,
   "source": "jugar.html — nightScripts[6].call, nightScripts[7].call, dossiers.tape.body, dossiers.margin.body",
   "rights_note": "Free Plan de HeyGen: únicamente uso personal/no comercial/evaluación interna; no se puede vender ni distribuir comercialmente y un cambio posterior de plan no lo convierte en licencia comercial.",
   "existing_complete": [
@@ -13,7 +13,9 @@
     "call-2",
     "call-3",
     "call-4",
-    "call-5"
+    "call-5",
+    "call-6",
+    "call-7"
   ],
   "tracks": [
     {
@@ -27,9 +29,11 @@
           "speaker": "Rosa",
           "text": "Dijeron que el último timbre sonó a las cuatro. El reloj no pasó de las tres cuarenta y siete. En la copia que te han dado falta un minuto entero. ¿Y si lo que falta somos nosotros?",
           "pace": "0.93–0.97",
-          "emotion": "preocupación que evoluciona hacia el miedo; pausas después de «entero» y antes de «nosotros»"
+          "emotion": "preocupación que evoluciona hacia el miedo; pausas después de «entero» y antes de «nosotros»",
+          "status": "integrado"
         }
-      ]
+      ],
+      "status": "integrado"
     },
     {
       "track": "call-7",
@@ -42,9 +46,11 @@
           "speaker": "Darwin",
           "text": "A Gumball le cuesta parar. Cada vez que el timbre lo llama, piensa que todavía me está buscando. Si recuerdas nuestros nombres, pronúncialos de uno en uno.",
           "pace": "0.96–1.00",
-          "emotion": "nostalgia, tristeza y esperanza temblorosa; sincero, sin caricatura"
+          "emotion": "nostalgia, tristeza y esperanza temblorosa; sincero, sin caricatura",
+          "status": "integrado"
         }
-      ]
+      ],
+      "status": "integrado"
     },
     {
       "track": "tape",
@@ -57,28 +63,33 @@
           "speaker": "Vidal",
           "text": "El primer retorno se adelanta cero coma ocho segundos.",
           "pace": "0.95",
-          "emotion": "análisis técnico; incredulidad controlada"
+          "emotion": "análisis técnico; incredulidad controlada",
+          "status": "integrado"
         },
         {
           "speaker": "Rosa",
           "text": "Cero cero cuatro siete en el contador. Es la lista de clase.",
           "pace": "0.96",
-          "emotion": "precisa, intentando entender la anomalía"
+          "emotion": "precisa, intentando entender la anomalía",
+          "status": "pendiente"
         },
         {
           "speaker": "Vidal",
           "text": "No borres la cinta.",
           "pace": "0.95",
-          "emotion": "advertencia súbita, casi en susurro"
+          "emotion": "advertencia súbita, casi en susurro",
+          "status": "pendiente"
         },
         {
           "speaker": "Brown",
           "text": "Cortad ese canal.",
           "pace": "0.90",
-          "emotion": "orden fría, autoritaria y sin levantar la voz"
+          "emotion": "orden fría, autoritaria y sin levantar la voz",
+          "status": "pendiente"
         }
       ],
-      "not_spoken": "La cinta conserva la orden y su eco en sentido inverso."
+      "not_spoken": "La cinta conserva la orden y su eco en sentido inverso.",
+      "status": "parcial"
     },
     {
       "track": "margin",
@@ -105,7 +116,22 @@
           "pace": "0.96",
           "emotion": "urgencia creciente con alivio contenido al final"
         }
-      ]
+      ],
+      "status": "pendiente"
+    }
+  ],
+  "completed_new": [
+    {
+      "file": "rosa-06-verdad.mp3",
+      "heygen_item_id": "7ec9a456-b778-4ade-979a-8974abee7335"
+    },
+    {
+      "file": "darwin-07-retorno.mp3",
+      "heygen_item_id": "0d7308d6-319c-4750-b891-7d76e3db16ad"
+    },
+    {
+      "file": "vidal-m02-fragmento-01.mp3",
+      "heygen_item_id": "2e007d0d-e9d8-4f60-bfda-d6fa52a3d37d"
     }
   ]
 }
