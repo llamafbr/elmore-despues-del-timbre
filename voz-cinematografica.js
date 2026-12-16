@@ -99,9 +99,27 @@
       return true;
     }catch{fallback();return active;}
   }
+  function interfere(milliseconds=950) {
+    const current=token;
+    if(player) {
+      const currentPlayer=player,volume=player.volume;
+      currentPlayer.volume=0;
+      setTimeout(()=>{
+        if(token===current && player===currentPlayer)currentPlayer.volume=volume;
+      },milliseconds);
+    }
+    if(utterance && 'speechSynthesis' in window) {
+      try {
+        speechSynthesis.pause();
+        setTimeout(()=>{
+          if(token===current && utterance) speechSynthesis.resume();
+        },milliseconds);
+      } catch {}
+    }
+  }
   // Prefiere voces naturales del dispositivo si están instaladas; nunca descarga audio sin permiso.
   if('speechSynthesis' in window)speechSynthesis.addEventListener?.('voiceschanged',()=>candidate('rosa'));
-  window.DDTVoiceStudio={play,stop,isPlaying:speaking,pickVoice:candidate,
+  window.DDTVoiceStudio={play,stop,interfere,isPlaying:speaking,pickVoice:candidate,
     tracks:Object.freeze({...tracks}),approveLicensedRecording,
     hasRecordedAsset:track=>approvedRecordings.has(track)&&availability.get(tracks[track])===true};
 })();
