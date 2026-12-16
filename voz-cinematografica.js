@@ -14,6 +14,7 @@
     'call-6':'rosa-06-verdad.mp3',
     'call-7':'darwin-07-retorno.mp3',
     'tape':'vidal-m02.mp3',
+    'tape-preview':'vidal-m02-fragmento-01.mp3',
     'margin':'anais-darwin-margen.mp3'
   };
   const roles={
@@ -30,7 +31,7 @@
   const availability=new Map();
   /* Publicar un MP3 no lo habilita automáticamente: antes se revisa el consentimiento
      del intérprete, el formato y la licencia para videojuego y publicidad. */
-  const approvedRecordings=new Set(['welcome_audio','call-1','call-2','call-3','call-4','call-5']);
+  const approvedRecordings=new Set(['welcome_audio','call-1','call-2','call-3','call-4','call-5','call-6','call-7','tape-preview']);
   function approveLicensedRecording(track){
     if(tracks[track])approvedRecordings.add(track);
   }
