@@ -1,4 +1,5 @@
 name: Publish Early Access 3.22.4 Brown V5.1 offline fix
+# Revision 2: validate HTML containing a single inlined main script
 on:
   push:
     branches: [main]
