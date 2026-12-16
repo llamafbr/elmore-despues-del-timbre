@@ -1,0 +1,104 @@
+name: Compilar correccion fotos del anuario Windows Linux y macOS
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-yearbook-imagefix.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar paquete oficial offline verificado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .base
+          gh release download v3.22.0 --repo "$GITHUB_REPOSITORY" --pattern 'Elmore-Beta-3.22.0-Juego-offline.zip' --dir .base
+          gh release download v3.22.0 --repo "$GITHUB_REPOSITORY" --pattern 'Elmore-Beta-3.22.0-Web.zip' --dir .base
+      - name: Integrar anuario corregido, recursos y comprobar ZIPs
+        run: |
+          python desktop/patch_yearbook_release.py .base/Elmore-Beta-3.22.0-Juego-offline.zip .base/Elmore-Beta-3.22.0-Web.zip
+          unzip -t release/Elmore-Beta-3.22.2-Juego-offline.zip >/dev/null
+          unzip -t release/Elmore-Beta-3.22.2-Web.zip >/dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: imagefix-offline-web
+          path: release/*.zip
+          if-no-files-found: error
+  build:
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {platform: windows, os: windows-latest, script: 'build:windows', file: 'Despues-del-Timbre-3.22.2-Windows-x64.exe'}
+          - {platform: linux, os: ubuntu-latest, script: 'build:linux', file: 'Despues-del-Timbre-3.22.2-Linux-x86_64.AppImage'}
+          - {platform: macos, os: macos-latest, script: 'build:mac', file: 'Despues-del-Timbre-3.22.2-macOS-universal.dmg'}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: imagefix-offline-web
+          path: .cache-offline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar juego y portada para Electron
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check pillow
+          python desktop/prepare_game.py .cache-offline/Elmore-Beta-3.22.2-Juego-offline.zip
+          test -s desktop/game/visual-renewal/camera-hd-0.webp
+          test -s desktop/game/visual-renewal/camera-hd-14.webp
+          grep -q 'setCameraImage' desktop/game/anuario-v321.js
+      - name: Compilar ejecutable
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        shell: bash
+        run: |
+          npm install --no-audit --no-fund
+          npm run ${{ matrix.script }}
+      - name: Validar binario
+        shell: bash
+        run: |
+          test -s "desktop/dist/${{ matrix.file }}"
+          test "$(wc -c < "desktop/dist/${{ matrix.file }}")" -gt 30000000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: imagefix-${{ matrix.platform }}
+          path: desktop/dist/${{ matrix.file }}
+          if-no-files-found: error
+  release:
+    needs: [build,package]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: imagefix-*
+          merge-multiple: true
+          path: release
+      - name: Confirmar los cinco formatos y publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for name in 'Despues-del-Timbre-3.22.2-Windows-x64.exe' 'Despues-del-Timbre-3.22.2-Linux-x86_64.AppImage' 'Despues-del-Timbre-3.22.2-macOS-universal.dmg' 'Elmore-Beta-3.22.2-Juego-offline.zip' 'Elmore-Beta-3.22.2-Web.zip'; do
+            test -s "release/$name"
+          done
+          if gh release view v3.22.2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "La release 3.22.2 ya existe; no sobrescribir binarios"; exit 1
+          fi
+          gh release create v3.22.2 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Despues del Timbre 3.22.2 - Anuario reparado" --notes "Revision de mantenimiento sobre los paquetes offline 3.22.0: imagenes de las 13 camaras corregidas y empaquetadas localmente, fotos de respaldo, sin cambiar las reglas de juego ni los guardados. Windows EXE, Linux / Steam Deck AppImage, macOS DMG, ZIP offline y ZIP web. Los binarios macOS no estan firmados ni notarizados."
