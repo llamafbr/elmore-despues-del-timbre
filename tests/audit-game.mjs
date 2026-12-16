@@ -56,8 +56,8 @@ assert.match(site,/id="disenos-renovados"/,'Falta la nueva galería de personaje
 for (const name of [
   'Despues-del-Timbre-3.22.3-Windows-x64.exe',
   'Despues-del-Timbre-3.22.3-Linux-x86_64.AppImage',
-  'Elmore-Early-Access-3.22.4-Juego-offline.zip',
-  'Elmore-Early-Access-3.22.4-Web.zip'
+  'Elmore-Early-Access-3.22.3-Juego-offline.zip',
+  'Elmore-Early-Access-3.22.3-Web.zip'
 ]) assert.ok(site.includes('/releases/download/v3.22.3/'+name),'Enlace desactualizado o roto: '+name);
 assert.ok(site.includes('/releases/download/v3.22.2/Despues-del-Timbre-3.22.2-macOS-universal.dmg'),'Conservar descarga funcional para macOS');
 const yearbookSource = await fs.readFile(path.join(root,'anuario-v321.js'),'utf8');
