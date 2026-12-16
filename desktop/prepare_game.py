@@ -52,22 +52,23 @@ html = (destination / "index.html").read_text(encoding="utf-8")
 if 'night-finale-0600.js?v=7' not in html or "3.19.0" not in html:
     raise SystemExit("El ZIP base no corresponde a la campaña 3.19.0 verificada.")
 
-icon_source = ROOT / "elmore-icon.png"
+icon_source = ROOT / "ddt-icono-oficial.webp"
 if not icon_source.exists():
     raise SystemExit("Falta el icono original elmore-icon.png")
-shutil.copy2(icon_source, destination / "elmore-icon.png")
+original = Image.open(icon_source).convert("RGBA")
+original.save(destination / "elmore-icon.png", format="PNG")
 
 assets = DESKTOP / "assets"
 (assets / "icons").mkdir(parents=True, exist_ok=True)
 original = Image.open(icon_source).convert("RGBA")
-# El icono es pixel art: conservar el contorno nítido al ampliarlo.
-icon = original.resize((1024, 1024), Image.Resampling.NEAREST)
+# Arte de portada: escalado Lanczos para conservar los detalles del diseño.
+icon = original.resize((1024, 1024), Image.Resampling.LANCZOS)
 icon.save(assets / "icon.png", format="PNG")
 icon.save(assets / "icon.icns", format="ICNS")
 icon.save(assets / "icon.ico", format="ICO", sizes=[
     (16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)
 ])
-icon.resize((512, 512), Image.Resampling.NEAREST).save(
+icon.resize((512, 512), Image.Resampling.LANCZOS).save(
     assets / "icons" / "512x512.png", format="PNG"
 )
 print(f"OK: juego offline y recursos listos ({sum(1 for _ in destination.rglob('*'))} entradas).")
