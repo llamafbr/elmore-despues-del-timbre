@@ -24,7 +24,10 @@ assert.doesNotMatch(game,/moveTo\(571,94\)|moveTo\(444\+i\*13,191\)|strokeRect\(
 const doorScript=await fs.readFile(path.join(root,'door-cinematics.js'),'utf8');
 assert.doesNotMatch(doorScript,/const sparks=1-ease\(age\/\.24\)|ctx\.moveTo\(x\+w-18,y\+96\)|ctx\.moveTo\(x\+w-12,y\+126\)/,
   'Las roturas deben usar abolladuras y texturas, no líneas dibujadas a mano');
-assert.match(site,/Beta 3.22.1/,'Version del sitio desfasada');
+assert.match(site,/Early Access 3.22.1/,'El navegador debe presentarse como Early Access');
+assert.match(site,/Early Access 3.22.2/,'Las descargas deben presentarse como Early Access');
+assert.match(site,/EARLY ACCESS 3.22.1/,'Falta distintivo Early Access en la web');
+assert.match(game,/<title>[^<]*Early Access 3.22.1<\/title>/,'La pestaña del juego mantiene marca Beta');
 assert.match(site,/id="anuario-expandido"/,'Falta la seccion del nuevo Anuario en la web');
 assert.match(game,/anuario-v321\.js\?v=322-imagefix/,'Falta la revision del Anuario con imagenes reparadas');
 assert.match(game,/anuario-v321\.css\?v=321/,'Falta el diseño nuevo del Anuario');
