@@ -21,7 +21,7 @@ def patch_zip(source, target, is_web):
     if not is_web:
         assert "index.html" in files, "Offline HTML missing"
         page = files["index.html"].decode("utf-8")
-        page, count = re.subn(r"anuario-v321.js\\?v=321", "anuario-v321.js?v=322-imagefix", page)
+        page, count = re.subn(r"anuario-v321[.]js[?]v=321", "anuario-v321.js?v=322-imagefix", page)
         assert count >= 1, "Anuario script tag missing"
         files["index.html"] = page.encode("utf-8")
     else:
