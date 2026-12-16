@@ -34,13 +34,14 @@ assert.match(game,/const investigationCases = \[/,'No existen los siete casos de
 assert.match(game,/const extraStoryClues = \[/,'No se han integrado las 18 pruebas adicionales');
 assert.match(game,/voz-cinematografica\.js\?v=2/,'No se carga la compatibilidad con locuciones originales');
 assert.match(game,/historia-cinematica-3-18\.css\?v=1/,'No se cargan las escenas ilustradas');
-assert.match(game,/expediente-realista\.css\?v=1/,'Falta estilo de contrato y documentos realistas');
-assert.match(game,/expediente-realista\.js\?v=1/,'Falta el motor interactivo de documentos');
+assert.match(game,/expediente-realista\.css\?v=2/,'Falta estilo de contrato y documentos realistas');
+assert.match(game,/expediente-realista\.js\?v=2/,'Falta el motor interactivo de documentos');
 for(const name of ["julian.webp","rosa.webp","foto-1998.webp","pasillo-cctv.webp","credencial-llaves.webp","aula-vacia.webp"]) {
   const file=await fs.readFile(path.join(root,'evidencias','fotoreal',name));
   assert.ok(file.byteLength>150,'Fotografia incompleta: '+name);
   assert.equal(file.subarray(0,4).toString('ascii'),'RIFF','Cabecera WEBP incorrecta: '+name);
   assert.equal(file.subarray(8,12).toString('ascii'),'WEBP','Formato WEBP incorrecto: '+name);
+  if(name!=='pasillo-cctv.webp')assert.ok(file.byteLength>60000,'La fotografía HD sigue utilizando un recurso de baja calidad: '+name);
 }
 
 assert.match(game,/const filmCluePictures=/,'Falta la imagen de cada escena narrativa');

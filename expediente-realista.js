@@ -6,9 +6,9 @@
 'use strict';
 const base='evidencias/fotoreal/';
 const F={
-  julian:base+'julian.webp',rosa:base+'rosa.webp',
-  class:base+'foto-1998.webp',cctv:base+'pasillo-cctv.webp',
-  locker:base+'credencial-llaves.webp',room:base+'aula-vacia.webp'
+  julian:base+'julian.webp?v=hd-20261216',rosa:base+'rosa.webp?v=hd-20261216',
+  class:base+'foto-1998.webp?v=hd-20261216',cctv:base+'pasillo-cctv.webp',
+  locker:base+'credencial-llaves.webp?v=hd-20261216',room:base+'aula-vacia.webp?v=hd-20261216'
 };
 const catalog={
  '01-contrato.svg':'julian','02-fotografia.svg':'class','03-credencial.svg':'locker',

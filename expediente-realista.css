@@ -57,7 +57,7 @@
 .ddt-doc-photograph::before{content:'';position:absolute;top:-14px;left:45%;width:26px;height:35px;border:5px solid #8a8370;
   border-bottom-color:transparent;border-radius:12px 12px 0 0;transform:rotate(14deg);opacity:.8;}
 .ddt-doc-photograph img{width:100%;max-height:265px;aspect-ratio:4/3;object-fit:cover;display:block;
-  filter:grayscale(.52) sepia(.24) contrast(.9) brightness(.93);border:1px solid #87735c;background:#3d3932}
+  filter:grayscale(.2) sepia(.09) contrast(1.07) brightness(1.015);border:1px solid #87735c;background:#3d3932}
 .ddt-doc-photograph img[hidden]{display:none}
 .ddt-doc-photo-fallback{display:grid;place-items:center;min-height:210px;color:#7a6350;font:12px monospace}
 .ddt-doc-photo-fallback[hidden]{display:none}
@@ -99,13 +99,13 @@
 /* Integración fotográfica con la cinta de recepción */
 .welcome-record-photo{width:min(230px,43%);float:right;margin:4px 0 14px 18px;padding:7px 7px 14px;
   background:#d0b9a1;transform:rotate(3deg);box-shadow:0 9px 22px #0009;border:1px solid #85664a;}
-.welcome-record-photo img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;filter:grayscale(.7) sepia(.17)}
+.welcome-record-photo img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;filter:grayscale(.42) sepia(.12) contrast(1.06)}
 .welcome-record-photo figcaption{text-align:center;font:italic 13px Georgia,serif;color:#50372a;margin-top:8px}
 .welcome-transcript{clear:both;}
 @media(max-width:420px){.welcome-record-photo{float:none;width:75%;max-width:240px;margin:12px auto}.welcome-transcript{clear:none}}
 /* Las escenas del modo historia muestran la foto, no el dibujo previo. */
 .lore-film-evidence.ddt-real-scene{margin:12px auto 18px;padding:9px;background:#c7af91;max-width:min(650px,100%);transform:rotate(-.5deg)}
 .lore-film-evidence.ddt-real-scene img{max-height:360px;object-fit:cover;aspect-ratio:16/9;
-  filter:grayscale(.58) sepia(.16) contrast(.88);background:#262420}
+  filter:contrast(1.055) brightness(1.015);background:#262420}
 .lore-film-evidence.ddt-real-scene figcaption{color:#503a2e;font:italic 13px/1.4 Georgia,serif;padding:10px 7px 3px;}
 @media(prefers-reduced-motion:reduce){.ddt-doc-control,.ddt-documentary *{transition:none!important}}

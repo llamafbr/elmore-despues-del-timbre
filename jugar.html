@@ -941,7 +941,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
 </style>
 <link rel="stylesheet" href="contrato-historia.css?v=1">
 <link rel="stylesheet" href="historia-cinematica-3-18.css?v=1">
-<link rel="stylesheet" href="expediente-realista.css?v=1">
+<link rel="stylesheet" href="expediente-realista.css?v=2">
 <style>.ddt-story-reader[hidden]{display:none!important}.ddt-story-reader{position:relative;margin:12px auto 18px;max-width:980px;padding:12px;border:1px solid #9a5d50;background:linear-gradient(145deg,#241713,#100b0b);max-height:min(65vh,680px);overflow:auto;box-shadow:0 12px 40px #000b}.ddt-story-reader>.ddt-documentary{margin-top:12px}.ddt-story-inspect{border-color:#a76560!important;background:#3a201e!important;color:#ffe0cc!important}</style>
 </head>
 <body>
@@ -1217,7 +1217,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
   <div id="lore-content"></div>
 </dialog>
 
-<script src="expediente-realista.js?v=1"></script>
+<script src="expediente-realista.js?v=2"></script>
 <script>
 const studioBrand="rubens-team-games.png";
 const gameBrand="elmore-game-logo.webp";
@@ -3149,7 +3149,7 @@ function showFirstWelcome(){
   controls.append(play,next,back);
   const portrait=loreElement('figure','','welcome-record-photo');
   const portraitImage=loreElement('img');
-  portraitImage.src='evidencias/fotoreal/rosa.webp';
+  portraitImage.src='evidencias/fotoreal/rosa.webp?v=hd-20261216';
   portraitImage.alt='Retrato de archivo de Rosa, recepcionista ficticia del Instituto de Elmore';
   portraitImage.loading='lazy';
   portrait.append(portraitImage,loreElement('figcaption','ROSA · RECEPCIÓN · 1998'));
