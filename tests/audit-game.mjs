@@ -25,7 +25,7 @@ const doorScript=await fs.readFile(path.join(root,'door-cinematics.js'),'utf8');
 assert.doesNotMatch(doorScript,/const sparks=1-ease\(age\/\.24\)|ctx\.moveTo\(x\+w-18,y\+96\)|ctx\.moveTo\(x\+w-12,y\+126\)/,
   'Las roturas deben usar abolladuras y texturas, no líneas dibujadas a mano');
 assert.match(site,/Early Access 3.22.1/,'El navegador debe presentarse como Early Access');
-assert.match(site,/Early Access 3.22.2/,'Las descargas deben presentarse como Early Access');
+assert.match(site,/Early Access 3.22.3/,'La nueva version debe presentarse como Early Access');
 assert.match(site,/EARLY ACCESS 3.22.1/,'Falta distintivo Early Access en la web');
 assert.match(game,/<title>[^<]*Early Access 3.22.1<\/title>/,'La pestaña del juego mantiene marca Beta');
 assert.match(site,/id="anuario-expandido"/,'Falta la seccion del nuevo Anuario en la web');
@@ -46,12 +46,12 @@ assert.equal(iconIco.readUInt16LE(2),1,'No es un ICO de Windows');
 assert.match(site,/id="novedades-320"/,'No se ha publicado la galeria de fotos HD');
 assert.match(site,/voces de Rosa/i,'La web debe conservar las voces de Rosa');
 for (const name of [
-  'Despues-del-Timbre-3.22.2-Windows-x64.exe',
-  'Despues-del-Timbre-3.22.2-Linux-x86_64.AppImage',
-  'Despues-del-Timbre-3.22.2-macOS-universal.dmg',
-  'Elmore-Beta-3.22.2-Juego-offline.zip',
-  'Elmore-Beta-3.22.2-Web.zip'
-]) assert.ok(site.includes('/releases/download/v3.22.2/'+name),'Enlace desactualizado o roto: '+name);
+  'Despues-del-Timbre-3.22.3-Windows-x64.exe',
+  'Despues-del-Timbre-3.22.3-Linux-x86_64.AppImage',
+  'Elmore-Early-Access-3.22.3-Juego-offline.zip',
+  'Elmore-Early-Access-3.22.3-Web.zip'
+]) assert.ok(site.includes('/releases/download/v3.22.3/'+name),'Enlace desactualizado o roto: '+name);
+assert.ok(site.includes('/releases/download/v3.22.2/Despues-del-Timbre-3.22.2-macOS-universal.dmg'),'Conservar descarga funcional para macOS');
 const yearbookSource = await fs.readFile(path.join(root,'anuario-v321.js'),'utf8');
 assert.match(yearbookSource,/setCameraImage\(img,entry.room\)/,'Falta correccion de imagenes del anuario');
 for (const room of [0,1,2,3,6,7,8,9,10,11,12,13,14]) {
@@ -168,9 +168,9 @@ try{
   await loaded('/index.html');
   assert.equal(await page.locator('#download-offline').count(),1);
   assert.equal(await page.locator('#download-web').count(),1);
-  const release='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.2/';
-  assert.equal(await page.locator('#download-offline-file').getAttribute('href'),release+'Elmore-Beta-3.22.2-Juego-offline.zip');
-  assert.equal(await page.locator('#download-web-file').getAttribute('href'),release+'Elmore-Beta-3.22.2-Web.zip');
+  const release='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.3/';
+  assert.equal(await page.locator('#download-offline-file').getAttribute('href'),release+'Elmore-Early-Access-3.22.3-Juego-offline.zip');
+  assert.equal(await page.locator('#download-web-file').getAttribute('href'),release+'Elmore-Early-Access-3.22.3-Web.zip');
   const noScript=await browser.newPage({javaScriptEnabled:false});
   try {
    await noScript.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
@@ -272,7 +272,7 @@ try{
    const siteVersion=await page.locator('#version').innerText();
    assert.match(siteVersion,/Ocho formas de sobrevivir/i);
    const downloadText=await page.locator('#descargas').innerText();
-   assert.match(downloadText,/3.22.2/);
+   assert.match(downloadText,/3.22.3/);
    assert.match(downloadText,/expedientes/i);
   });
  await run('Expedientes de la web accesibles en movil',async()=>{
