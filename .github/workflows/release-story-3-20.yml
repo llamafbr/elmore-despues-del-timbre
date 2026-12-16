@@ -1,0 +1,157 @@
+name: Publicar beta 3.20.0 - Archivo restaurado
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-story-3-20.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: elmore-release-story-3-20-0
+  cancel-in-progress: false
+
+jobs:
+  package:
+    name: Validar juego y empaquetar versiones ZIP
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preparar pruebas de Chromium
+        run: npm install --no-save --ignore-scripts playwright-core@1.58.2
+      - name: Auditar campaña, contrato, siete casos, guardados y ZIPs
+        run: |
+          node tests/audit-game.mjs
+          test -s qa-offline.zip
+          test -s qa-web.zip
+          unzip -t qa-offline.zip >/dev/null
+          unzip -t qa-web.zip >/dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: story-zip-packages
+          path: |
+            qa-offline.zip
+            qa-web.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  build:
+    name: ${{ matrix.platform }}
+    needs: [package]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows
+            os: windows-latest
+            script: build:windows
+            pattern: '*.exe'
+          - platform: linux-steamdeck
+            os: ubuntu-latest
+            script: build:linux
+            pattern: '*.AppImage'
+          - platform: macos
+            os: macos-latest
+            script: build:mac
+            pattern: '*.dmg'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: story-zip-packages
+          path: .cache-offline
+      - name: Preparar la campaña local 3.20.0 y sus iconos
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check pillow
+          python desktop/prepare_game.py .cache-offline/qa-offline.zip
+      - name: Instalar empaquetador de Electron
+        shell: bash
+        working-directory: desktop
+        run: npm install --no-audit --no-fund
+      - name: Compilar juego nativo
+        shell: bash
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npm run ${{ matrix.script }}
+      - name: Validar el ejecutable creado
+        shell: bash
+        run: |
+          case '${{ matrix.platform }}' in
+            windows) file='desktop/dist/Despues-del-Timbre-3.20.0-Windows-x64.exe' ;;
+            linux-steamdeck) file='desktop/dist/Despues-del-Timbre-3.20.0-Linux-x86_64.AppImage' ;;
+            macos) file='desktop/dist/Despues-del-Timbre-3.20.0-macOS-universal.dmg' ;;
+          esac
+          test -s "$file"
+          test "$(wc -c < "$file")" -gt 30000000
+          echo "PAQUETE OK: $file"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: story-desktop-${{ matrix.platform }}
+          path: desktop/dist/${{ matrix.pattern }}
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Publicar las cinco descargas oficiales
+    needs: [build,package]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: story-zip-packages
+          path: release
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: story-desktop-*
+          merge-multiple: true
+          path: release
+      - name: Renombrar y verificar archivos
+        shell: bash
+        run: |
+          mv release/qa-offline.zip release/Elmore-Beta-3.20.0-Juego-offline.zip
+          mv release/qa-web.zip release/Elmore-Beta-3.20.0-Web.zip
+          for name in \
+            'Despues-del-Timbre-3.20.0-Windows-x64.exe' \
+            'Despues-del-Timbre-3.20.0-Linux-x86_64.AppImage' \
+            'Despues-del-Timbre-3.20.0-macOS-universal.dmg' \
+            'Elmore-Beta-3.20.0-Juego-offline.zip' \
+            'Elmore-Beta-3.20.0-Web.zip'; do
+            test -s "release/$name"
+          done
+          ls -lh release
+      - name: Crear publicacion 3.20.0 de Archivo restaurado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          tag=v3.20.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "La release $tag ya existe. No se sobrescriben binarios publicos."
+            exit 1
+          fi
+          gh release create "$tag" release/*.exe release/*.AppImage release/*.dmg release/*.zip \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Despues del Timbre 3.20.0 - Archivo restaurado" \
+            --notes "NUEVO 3.20: cinco fotografías de archivo restauradas HD, documentos inspeccionables durante la historia, 3 locuciones originales de Rosa producidas con HeyGen en español (bienvenida y noches 1 y 2). Se conservan los siete minijuegos con música original de terror psicológico, las campanadas de las 06:00, las 27 pruebas, todas las noches, finales y guardados. Windows EXE, Linux/Steam Deck AppImage, macOS DMG, ZIP offline y ZIP web. Instaladores sin firmar ni notarizar."
