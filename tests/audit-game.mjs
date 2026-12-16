@@ -32,7 +32,7 @@ assert.match(game,/expediente-investigacion\.js\?v=1/,'No se carga el tablero de
 assert.match(game,/function showFirstWelcome\(/,'Falta la llamada inicial de Rosa');
 assert.match(game,/const investigationCases = \[/,'No existen los siete casos del expediente');
 assert.match(game,/const extraStoryClues = \[/,'No se han integrado las 18 pruebas adicionales');
-assert.match(game,/voz-cinematografica\.js\?v=1/,'No se carga la compatibilidad con locuciones originales');
+assert.match(game,/voz-cinematografica\.js\?v=2/,'No se carga la compatibilidad con locuciones originales');
 assert.match(game,/historia-cinematica-3-18\.css\?v=1/,'No se cargan las escenas ilustradas');
 assert.match(game,/expediente-realista\.css\?v=1/,'Falta estilo de contrato y documentos realistas');
 assert.match(game,/expediente-realista\.js\?v=1/,'Falta el motor interactivo de documentos');
