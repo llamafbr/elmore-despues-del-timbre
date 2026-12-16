@@ -26,7 +26,7 @@ assert.doesNotMatch(doorScript,/const sparks=1-ease\(age\/\.24\)|ctx\.moveTo\(x\
   'Las roturas deben usar abolladuras y texturas, no líneas dibujadas a mano');
 assert.match(site,/Beta 3.22.1/,'Version del sitio desfasada');
 assert.match(site,/id="anuario-expandido"/,'Falta la seccion del nuevo Anuario en la web');
-assert.match(game,/anuario-v321\.js\?v=321/,'Faltan las paginas nuevas del Anuario');
+assert.match(game,/anuario-v321\.js\?v=322-imagefix/,'Falta la revision del Anuario con imagenes reparadas');
 assert.match(game,/anuario-v321\.css\?v=321/,'Falta el diseño nuevo del Anuario');
 assert.match(site,/elmore-icon\.png\?v=321/,'La portada oficial no se utiliza como favicon en la web');
 assert.match(game,/elmore-icon\.png\?v=321/,'La portada oficial no se utiliza como favicon en el juego');
