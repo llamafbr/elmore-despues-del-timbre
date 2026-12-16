@@ -6,8 +6,9 @@ const fileTypes = {
 };
 const sharedAssets = [
   'rubens-team-games.png', 'elmore-game-logo.webp', 'elmore-yearbook.jpg',
-  'elmore-sprites.png', 'elmore-rooms.png', 'elmore-office.png', 'elmore-radio.wav'
+  'elmore-sprites.png', 'elmore-rooms.png', 'elmore-office.png', 'elmore-radio.wav', 'ddt-icono-oficial.webp'
 ];
+const narrationFiles = ['locucion/rosa-00-bienvenida.ogg','locucion/rosa-01-primera-noche.ogg','locucion/rosa-02-lista.ogg'];
 const offlineFiles = ['Actualizar-y-jugar-Windows.cmd', 'Jugar-Linux.sh', 'LEEME.txt'];
 const evidenceFiles = [
   "evidencias/01-contrato.svg",
@@ -127,7 +128,7 @@ async function makeOfflineZip(files) {
   return new Blob([...local,...directory,end], {type:'application/zip'});
 }
 
-const versionQuery = '?v=beta-3.19.0';
+const versionQuery = '?v=beta-3.19.1';
 const archivePrefix = 'Elmore-Beta-3.19.0';
 
 async function loadGameFiles() {
@@ -158,12 +159,12 @@ async function loadGameFiles() {
     responseFor('expediente-realista.js'+versionQuery).then(response=>response.text())
   ]);
   if(!html.includes('contrato-historia.css?v=1') || !html.includes('expediente-investigacion.js?v=1') ||
-    !html.includes('historia-cinematica-3-18.css?v=1') || !html.includes('voz-cinematografica.js?v=1') ||
+    !html.includes('historia-cinematica-3-18.css?v=1') || !html.includes('voz-cinematografica.js?v=2') ||
     !html.includes('expediente-realista.css?v=1') || !html.includes('expediente-realista.js?v=1'))
     throw new Error('El nuevo modo historia no enlaza los archivos de contrato y expediente.');
   const visualAssets = [...Object.values(JSON.parse(manifestText)), 'cinematic-hall.webp'];
   if (!visualAssets.includes('camera-hd-0.webp')) throw new Error('Falta el recurso de cámara del CRT.');
-  const paths = [...sharedAssets, ...visualAssets.map(name => 'visual-renewal/'+name)];
+  const paths = [...sharedAssets, ...narrationFiles, ...visualAssets.map(name => 'visual-renewal/'+name)];
   const assets = await Promise.all(paths.map(async name => [
     name, new Uint8Array(await responseFor(name+versionQuery).then(response => response.arrayBuffer()))
   ]));
