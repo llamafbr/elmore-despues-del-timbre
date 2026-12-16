@@ -1,4 +1,5 @@
 name: Compilar correccion fotos del anuario Windows Linux y macOS
+# Revision 2: empaquetado offline corregido
 on:
   push:
     branches: [main]
