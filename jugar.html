@@ -942,6 +942,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
 <link rel="stylesheet" href="contrato-historia.css?v=1">
 <link rel="stylesheet" href="historia-cinematica-3-18.css?v=1">
 <link rel="stylesheet" href="expediente-realista.css?v=1">
+<style>.ddt-story-reader[hidden]{display:none!important}.ddt-story-reader{position:relative;margin:12px auto 18px;max-width:980px;padding:12px;border:1px solid #9a5d50;background:linear-gradient(145deg,#241713,#100b0b);max-height:min(65vh,680px);overflow:auto;box-shadow:0 12px 40px #000b}.ddt-story-reader>.ddt-documentary{margin-top:12px}.ddt-story-inspect{border-color:#a76560!important;background:#3a201e!important;color:#ffe0cc!important}</style>
 </head>
 <body>
 <section id="ddt-intro" class="premium" aria-label="Introducción cinematográfica" role="dialog" aria-modal="true">
@@ -2870,6 +2871,9 @@ function playRadio(track,text,profile=0,offset=0) {
   if(track==='welcome_audio') return playWelcomeVoice(text);
   stopVoice();
   if(!audible || !audio) return false;
+  if(window.DDTVoiceStudio?.hasRecordedAsset?.(track) || ['call-1','call-2'].includes(track)) {
+    if(window.DDTVoiceStudio?.play(track,text,{role:'rosa'}))return true;
+  }
   const clip=radioTracks[track];
   if(!clip) return speakLine(text,profile);
   const request=voiceRequest;
@@ -3224,11 +3228,11 @@ function filmFrame() {
     },'ddt-story-inspect');
     reader.append(closeReader,scenePaper);
     controls.append(inspectButton);
-    section.append(reader);
+    // La inspección se abre junto al texto narrativo sin salir del fotograma.
   }
   controls.append(next);
   if(film.options.skip) controls.append(loreButton(film.options.skip,finishFilm));
-  section.append(headline,view,...(illustration?[illustration]:[]),loreElement('p',caption),controls);
+  section.append(headline,view,...(illustration?[illustration]:[]),loreElement('p',caption),...(scenePaper?[reader]:[]),controls);
   loreContent.append(section);
   radioCrackle(film.index);
   next.focus();
