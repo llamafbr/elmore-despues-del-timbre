@@ -4,7 +4,7 @@
 - Documentos inspeccionables directamente durante la narración (zoom, reverso, contraste), sin afectar guardados.
 - Tres locuciones en español con HeyGen: bienvenida y dos llamadas iniciales de Rosa. Las demás voces siguen pendientes.
 - Siete minijuegos CRT con música original de terror psicológico y campanadas conservadas.
-- La edición web incorpora los cambios; los ejecutables se actualizarán cuando estén compilados.
+- Edición web y descargas 3.20.0 publicadas: Windows EXE, Linux/Steam Deck AppImage, macOS DMG y los dos ZIP.
 
 # DESPUÉS DEL TIMBRE · Beta 3.20.0 · EL TURNO QUE FALTA
 
