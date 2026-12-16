@@ -36,10 +36,10 @@ def patch_game_html(data):
             raise RuntimeError("Missing V4 Brown bridge reference in base ZIP")
         text=text.replace(OLD_BRIDGE,NEW_BRIDGE)
     if "brownV5:" not in text:
-        anchor='const artSources = {"sprites":"elmore-sprites.png","rooms":"elmore-rooms.png","office":"elmore-office.png"};'
-        if anchor not in text:
-            raise RuntimeError("Cannot patch main character art source")
-        text=text.replace(anchor,anchor+'\nObject.assign(artSources,{brownV5:"underdesk/assets/brown_v5_frente.webp"});',1)
+        match=re.search(r"\\b(?:const|let)\\s+artSources\\s*=\\s*[^;]+;",text)
+        if not match:
+            raise RuntimeError("Cannot locate main character art source")
+        text=text[:match.end()]+'\\nObject.assign(artSources,{brownV5:"underdesk/assets/brown_v5_frente.webp"});'+text[match.end():]
     if NEW_SPRITE not in text:
         if OLD_SPRITE not in text:
             raise RuntimeError("Missing original Brown sprite code")
