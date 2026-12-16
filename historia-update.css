@@ -14,3 +14,20 @@
 .story-evidence-grid .evidence-code{display:block;padding:11px 10px 0;color:#c48069;font:.68rem/1.3 monospace;letter-spacing:.13em}
 @media(max-width:850px){.story-evidence-header{display:block}.story-evidence-header .text-button{margin-top:13px}.story-evidence-grid{gap:12px}}
 @media(max-width:640px){.story-evidence-grid{grid-template-columns:minmax(0,1fr)}.story-evidence-grid img{aspect-ratio:16/9}.story-evidence-preview{padding-top:35px}}
+
+/* Muestras documentales con texto accesible, no letras dentro de una ilustración. */
+.story-evidence-grid .evidence-paper-preview{position:relative;display:flex;flex-direction:column;justify-content:center;
+  gap:8px;aspect-ratio:3/2;padding:clamp(16px,2.4vw,25px);overflow:hidden;
+  color:#34281f;background:radial-gradient(circle at 90% 82%,transparent 0 35px,#8d634625 36px 39px,transparent 41px),
+   linear-gradient(140deg,#eee0c2,#d7b98e);border:1px solid #ac8d65;
+  box-shadow:inset 0 0 26px #7f583828,4px 5px 0 #61432b7a;font-family:Georgia,serif;}
+.evidence-paper-preview::before{content:'';position:absolute;inset:8px;border:1px solid #76563f55;pointer-events:none}
+.story-evidence-grid .evidence-paper-preview span{font:700 clamp(8px,1vw,12px)/1.3 ui-monospace,monospace;letter-spacing:.07em;color:#604a38}
+.story-evidence-grid .evidence-paper-preview strong{font:800 clamp(16px,1.9vw,22px)/1.15 Georgia,serif;border-top:2px solid #674b37;padding-top:10px;color:#31271f}
+.story-evidence-grid .evidence-paper-preview small{font:700 clamp(9px,1vw,12px)/1.3 ui-monospace,monospace;color:#634d39}
+.story-evidence-grid .evidence-paper-preview p{font:clamp(10px,1.1vw,13px)/1.3 Georgia,serif;margin:0;color:#3e3025}
+.story-evidence-grid .evidence-paper-preview em{font:700 clamp(10px,1.2vw,14px)/1.2 Georgia,serif;color:#903c31;border:2px double #a85b4b;
+    align-self:flex-end;padding:4px 9px;transform:rotate(-6deg)}
+.story-evidence-grid img[src*="/fotoreal/"]{filter:grayscale(.52) sepia(.17) contrast(.9);aspect-ratio:3/2;}
+.story-evidence-fiction{font:italic 12px/1.5 Georgia,serif;color:#a38b7b;margin:18px 0 0}
+@media(max-width:640px){.story-evidence-grid .evidence-paper-preview{aspect-ratio:16/9}}
