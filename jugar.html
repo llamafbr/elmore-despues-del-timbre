@@ -2924,7 +2924,10 @@ function currentTrace() {
   const echo=voidTrace();
   if(echo) return echo;
   if(game.phase!=='playing' || game.room===game.fault) return null;
-  return (eventsByNight[game.night]||[]).find(event=>event.room===game.room && timelineTime()>=event.at && timelineTime()<event.end);
+  const visible=(eventsByNight[game.night]||[]).filter(event=>event.room===game.room &&
+    timelineTime()>=event.at && timelineTime()<event.end);
+  // Cuando coinciden varias pistas, dar prioridad a las no archivadas.
+  return visible.find(event=>!has(event.key,...(event.extra?[event.extra]:[])))||visible[0]||null;
 }
 
 function recordTrace() {
