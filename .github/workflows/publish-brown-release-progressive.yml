@@ -1,0 +1,56 @@
+name: Publicacion progresiva de Early Access 3.22.3
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-brown-release-progressive.yml'
+  workflow_run:
+    workflows: ['Publicar Early Access 3.22.3 con Director Brown V5.1']
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  initial:
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Obtener ejecutables validados y ZIPs de Brown V5.1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          gh run download 49866502600 --repo "$GITHUB_REPOSITORY" -n brown-v51-windows --dir release
+          gh run download 49866502600 --repo "$GITHUB_REPOSITORY" -n brown-v51-linux --dir release
+          gh run download 49866502600 --repo "$GITHUB_REPOSITORY" -n brown-v51-offline-web --dir release
+          for name in 'Despues-del-Timbre-3.22.3-Windows-x64.exe' 'Despues-del-Timbre-3.22.3-Linux-x86_64.AppImage' 'Elmore-Early-Access-3.22.3-Juego-offline.zip' 'Elmore-Early-Access-3.22.3-Web.zip'; do
+            test -s "release/$name"
+          done
+          if gh release view v3.22.3 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "La release ya existe; se conservan los binarios publicados"; exit 0
+          fi
+          gh release create v3.22.3 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "DESPUES DEL TIMBRE - Early Access 3.22.3 | Director Brown V5.1" --notes "Director Brown V5.1 con nuevo frente y espalda, animacion articulada, perspectiva de 1.95 m y camara a 42 cm. Cuatro variantes bajo la mesa, preservando la IA y guardados. Windows, Linux/Steam Deck y ZIP offline/web publicados; macOS se agregara a esta misma release al completarse su compilacion."
+  macos:
+    if: ${{ github.event_name == 'workflow_run' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publicar macOS cuando exista un instalador validado
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          if ! gh release view v3.22.3 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Todavia no se ha creado v3.22.3"; exit 0
+          fi
+          mkdir -p release
+          if ! gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" -n brown-v51-macos --dir release; then
+            echo "No hay DMG validado en esta ejecucion"; exit 0
+          fi
+          test -s release/Despues-del-Timbre-3.22.3-macOS-universal.dmg
+          gh release upload v3.22.3 release/Despues-del-Timbre-3.22.3-macOS-universal.dmg --repo "$GITHUB_REPOSITORY" --clobber
+          echo "MacOS publicado en Early Access 3.22.3"
