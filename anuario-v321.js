@@ -69,7 +69,29 @@
     {n:6,title:'La hora imposible',help:'Las campanadas y la cinta original no coinciden. Busca la prueba antes de decidir sobre el parte.'},
     {n:7,title:'Cámara sin número',help:'Se abre el canal reservado. Los nombres, los documentos y las memorias determinan la salida.'}
   ];
-  const cameraImage=room=>'visual-renewal/camera-hd-'+room+'.webp';
+  // Resolve assets against the script, not the current page or a <base> tag.
+  // Some web deployments omit visual-renewal; keep a hosted fallback for those builds.
+  const yearbookAssetBase=new URL('.',document.currentScript?.src||document.baseURI);
+  const cameraImage=room=>new URL('visual-renewal/camera-hd-'+room+'.webp',yearbookAssetBase).href;
+  const cameraBackup=room=>{
+    const names={0:'01-pasillo',1:'02-aula',2:'03-gimnasio',3:'04-escalera',6:'05-biblioteca',7:'06-cafeteria',8:'07-banos',9:'08-despacho',10:'09-almacen',11:'10-patio',12:'11-profesores',13:'12-ventilacion',14:'13-habitacion-secreta'};
+    return names[room]?new URL('capturas/'+names[room]+'.webp',yearbookAssetBase).href:null;
+  };
+  const setCameraImage=(img,room)=>{
+    const filename='camera-hd-'+room+'.webp';
+    const sources=[cameraImage(room),cameraBackup(room),
+      'https://raw.githubusercontent.com/llamafbr/elmore-despues-del-timbre/main/visual-renewal/'+filename].filter(Boolean);
+    let next=0;
+    img.addEventListener('error',()=>{
+      if(next<sources.length){img.src=sources[next++];return;}
+      const note=document.createElement('span');
+      note.className='book-photo-unavailable-321';
+      note.textContent='FOTOGRAMA NO DISPONIBLE';
+      note.setAttribute('role','status');
+      img.replaceWith(note);
+    });
+    img.src=sources[next++];
+  };
   const makeLeaf=(title,code,inner)=>{
     const a=document.createElement('article');a.className='book-page book-v321';
     a.innerHTML='<div class="book-stamp">'+code+'</div><h2>'+title+'</h2>'+inner;
@@ -159,7 +181,7 @@
     selectedRoom=room;
     const channel=String(room>=6?room-1:room+1).padStart(2,'0');
     detail.replaceChildren();
-    const img=document.createElement('img');img.src=cameraImage(room);img.alt='Imagen de '+entry.name;img.loading='lazy';
+    const img=document.createElement('img');setCameraImage(img,room);img.alt='Imagen de '+entry.name;img.loading='lazy';
     const name=document.createElement('strong');name.textContent='CAM '+channel+' · '+entry.name;
     const lead=document.createElement('p');lead.textContent=entry.clue;
     const lore=document.createElement('p');lore.className='book-note';lore.textContent=entry.lead;
@@ -213,7 +235,7 @@
         const title=document.createElement('strong');title.textContent='CAM '+camera+' · '+(locked?'Sin registrar':entry.name);
         if(locked){const msg=document.createElement('span');msg.textContent='NOCHE 0'+entry.first+' · PRECINTADA';b.append(msg);}
         else{
-          const img=document.createElement('img');img.src=cameraImage(entry.room);img.alt='Fotograma de '+entry.name;
+          const img=document.createElement('img');setCameraImage(img,entry.room);img.alt='Fotograma de '+entry.name;
           img.loading='lazy';img.decoding='async';b.append(img);
           const desc=document.createElement('small');desc.textContent=entry.clue;b.append(desc);
           b.addEventListener('click',()=>{openRoom(entry.room);turnPage(3);});
@@ -231,7 +253,7 @@
         card.innerHTML='<span aria-hidden="true">✦</span><strong>FICHA PRECINTADA</strong><p>La recepción todavía no ha autorizado este perfil. Se abrirá en la noche 0'+actor.first+'.</p>';
         host.append(card);continue;
       }
-      const pic=document.createElement('img');pic.className='book-actor-photo-321';pic.src=cameraImage(actor.room);
+      const pic=document.createElement('img');pic.className='book-actor-photo-321';setCameraImage(pic,actor.room);
       pic.alt='Cámara relacionada con '+names[actor.id];pic.loading='lazy';
       const dl=document.createElement('dl');dl.className='book-actor-facts-321';
       const entries=[
