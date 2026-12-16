@@ -1,0 +1,39 @@
+/* DESPUÉS DEL TIMBRE — Galería oficial de diseños renovados (Early Access) */
+.cast-art--renewed::before{display:none!important}
+.cast-art--renewed{position:relative;padding:14px 10px 24px}
+.cast-art--renewed img{position:relative;z-index:1;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 18px 22px rgba(0,0,0,.52))}
+.dossier:has(.cast-art--renewed) .dossier-portrait{background:radial-gradient(ellipse at 50% 62%,rgba(108,43,46,.23),transparent 66%),linear-gradient(180deg,#121012,#09090b)}
+#dossier-nicole .dossier-portrait{background:radial-gradient(ellipse at 48% 60%,rgba(25,77,97,.27),transparent 65%),#0a1116}
+#dossier-richard .dossier-portrait{background:radial-gradient(ellipse at 52% 64%,rgba(122,48,69,.27),transparent 68%),#120e11}
+#dossier-brown .dossier-portrait{background:radial-gradient(ellipse at 50% 65%,rgba(136,82,42,.22),transparent 70%),#110d0b}
+.cast-renewal{margin-top:clamp(34px,6vw,78px);padding-top:clamp(28px,5vw,55px);border-top:1px solid #594333}
+.cast-renewal-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
+.cast-renewal-label{display:block;color:#cc7558;font:600 .67rem/1.6 var(--mono,monospace);letter-spacing:.18em;text-transform:uppercase}
+.cast-renewal-heading h3{margin:9px 0 0;color:#eadac7;font:400 clamp(2.2rem,4.4vw,4.3rem)/.97 var(--display,Georgia,serif);text-transform:uppercase}
+.cast-renewal-heading>p{max-width:36ch;color:#ac9783;font-size:.88rem;line-height:1.75}
+.cast-renewal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:clamp(12px,1.8vw,22px)}
+.cast-renewal-card{position:relative;overflow:hidden;border:1px solid #45332e;background:linear-gradient(180deg,#15100f,#0a0909);min-width:0}
+.cast-renewal-card::before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:#a8513f;opacity:.72}
+.cast-renewal-frame{position:relative;isolation:isolate;display:grid;place-items:end center;height:clamp(350px,38vw,505px);overflow:hidden;background:radial-gradient(ellipse at 50% 60%,rgba(112,47,45,.28),transparent 58%),linear-gradient(150deg,#151114,#070707)}
+.cast-renewal-card--nicole .cast-renewal-frame{background:radial-gradient(ellipse at 50% 67%,rgba(26,79,98,.31),transparent 65%),linear-gradient(145deg,#101c22,#080b0f)}
+.cast-renewal-card--richard .cast-renewal-frame{background:radial-gradient(ellipse at 50% 62%,rgba(104,35,53,.34),transparent 65%),linear-gradient(145deg,#170e15,#0b0809)}
+.cast-renewal-card--brown .cast-renewal-frame{background:radial-gradient(ellipse at 50% 61%,rgba(108,79,48,.3),transparent 65%),linear-gradient(145deg,#19140f,#090807)}
+.cast-renewal-frame::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(0deg,transparent 0 4px,rgba(0,0,0,.06) 5px 6px);opacity:.55}
+.cast-renewal-frame::after{content:"";position:absolute;z-index:2;inset:auto 0 0;height:22%;pointer-events:none;background:linear-gradient(0deg,#080709 0%,transparent)}
+.cast-renewal-frame img{display:block;height:100%;width:100%;object-fit:contain;object-position:50% 100%;padding:15px 7px 0;filter:drop-shadow(0 16px 21px rgba(0,0,0,.6));transition:transform .65s cubic-bezier(.15,.55,.2,1)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.cast-renewal-card:hover .cast-renewal-frame img{transform:translateY(-8px) scale(1.025)}}
+.cast-renewal-stamp{position:absolute;z-index:3;top:17px;left:17px;max-width:calc(100% - 34px);padding:5px 9px;color:#edcbb2;background:rgba(9,8,8,.7);border:1px solid rgba(189,117,84,.34);font:500 .58rem/1.6 var(--mono,monospace);letter-spacing:.11em}
+.cast-renewal-content{padding:21px clamp(16px,2.4vw,26px) 25px}
+.cast-renewal-index{color:#c07c66;font:600 .62rem/1.5 var(--mono,monospace);letter-spacing:.13em;text-transform:uppercase}
+.cast-renewal-content h4{margin:6px 0 13px;color:#f1ddc2;font:400 clamp(1.8rem,2.5vw,2.8rem)/1.07 var(--display,Georgia,serif);text-transform:uppercase}
+.cast-renewal-content>p{color:#bcaa9b;font:.84rem/1.75 system-ui,sans-serif}
+.cast-renewal-more{margin-top:17px;border-top:1px solid #43342d}
+.cast-renewal-more summary{cursor:pointer;min-height:44px;padding:13px 10px;color:#e3aa8f;font:600 .67rem/1.5 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase}
+.cast-renewal-more summary:focus-visible{outline:2px solid #e6a077;outline-offset:-2px}
+.cast-renewal-back-frame{height:310px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse,#4a352723,#0a0a0b 72%)}
+.cast-renewal-back-frame img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 14px 20px #0008)}
+.cast-renewal-more p{margin:12px 0 0;color:#b29c88;font:.77rem/1.6 system-ui,sans-serif}
+.cast-renewal-footer{margin:19px 0 0;color:#8e7c6f;font:500 .69rem/1.7 var(--mono,monospace)}
+@media(max-width:950px){.cast-renewal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cast-renewal-card--brown{grid-column:span 2}.cast-renewal-card--brown .cast-renewal-frame{height:440px}}
+@media(max-width:610px){.cast-renewal-heading{display:block}.cast-renewal-heading>p{margin-top:17px}.cast-renewal-grid{grid-template-columns:1fr}.cast-renewal-card--brown{grid-column:auto}.cast-renewal-frame,.cast-renewal-card--brown .cast-renewal-frame{height:min(118vw,490px)}.cast-renewal-content h4{font-size:2.5rem}}
+@media(prefers-reduced-motion:reduce){.cast-renewal-frame img{transition:none!important}}
