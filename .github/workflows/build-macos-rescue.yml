@@ -1,0 +1,90 @@
+name: Recuperar macOS Early Access 3.22.3
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-macos-rescue.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  macos-portable:
+    name: macOS .app en ZIP (alternativa al DMG)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Descargar paquete jugable 3.22.3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p .base
+          gh release download v3.22.3 --repo "$GITHUB_REPOSITORY" --pattern 'Elmore-Early-Access-3.22.3-Juego-offline.zip' --dir .base
+          python -m pip install --disable-pip-version-check pillow
+          python desktop/prepare_game.py .base/Elmore-Early-Access-3.22.3-Juego-offline.zip
+          test -s desktop/game/underdesk/assets/brown_v5_frente.webp
+          test -s desktop/game/underdesk/assets/brown_v5_espalda.webp
+          grep -q 'underdesk-integration.js?v=5.1' desktop/game/index.html
+      - name: Crear apps para Intel y Apple Silicon
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund
+          npx electron-builder --mac zip --x64 --publish never -c.mac.artifactName='Despues-del-Timbre-${version}-macOS-Intel.${ext}'
+          npx electron-builder --mac zip --arm64 --publish never -c.mac.artifactName='Despues-del-Timbre-${version}-macOS-AppleSilicon.${ext}'
+      - name: Comprobar aplicaciones y publicarlas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for name in 'Despues-del-Timbre-3.22.3-macOS-Intel.zip' 'Despues-del-Timbre-3.22.3-macOS-AppleSilicon.zip'; do
+            file="desktop/dist/$name"
+            test -s "$file"
+            test "$(wc -c < "$file")" -gt 30000000
+            unzip -t "$file" >/dev/null
+            unzip -Z1 "$file" | grep -q 'Contents/Resources/app.asar$'
+          done
+          gh release upload v3.22.3 desktop/dist/Despues-del-Timbre-3.22.3-macOS-Intel.zip desktop/dist/Despues-del-Timbre-3.22.3-macOS-AppleSilicon.zip --repo "$GITHUB_REPOSITORY" --clobber
+  macos-dmg:
+    name: DMG macOS en un runner alternativo
+    runs-on: macos-15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recuperar juego offline oficial
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .base
+          gh release download v3.22.3 --repo "$GITHUB_REPOSITORY" --pattern 'Elmore-Early-Access-3.22.3-Juego-offline.zip' --dir .base
+          python -m pip install --disable-pip-version-check pillow
+          python desktop/prepare_game.py .base/Elmore-Early-Access-3.22.3-Juego-offline.zip
+      - name: Compilar DMG universal
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          npm install --no-audit --no-fund
+          npm run build:mac
+          test -s dist/Despues-del-Timbre-3.22.3-macOS-universal.dmg
+      - name: Publicar DMG
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v3.22.3 desktop/dist/Despues-del-Timbre-3.22.3-macOS-universal.dmg --repo "$GITHUB_REPOSITORY" --clobber
