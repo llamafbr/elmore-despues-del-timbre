@@ -1,4 +1,4 @@
-# DESPUÉS DEL TIMBRE · Beta 3.15.3 · LOS SIETE RECUERDOS DAÑADOS
+# DESPUÉS DEL TIMBRE · Beta 3.17.0 · EL TURNO QUE FALTA
 
 ## Actualización narrativa · El turno que falta
 
