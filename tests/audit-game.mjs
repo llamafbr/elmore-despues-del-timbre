@@ -211,7 +211,7 @@ try{
          contentLeft:Math.round(contentBox?.left??0),
          liLeft:Math.round(liBox.left)};
      }));
-     assert.equal(layouts.length,7,'Deben mostrarse siete novedades');
+     assert.equal(layouts.length,8,'Deben mostrarse ocho novedades, incluida la correccion 3.22.4');
      const minWidth=viewport.width>700?300:155;
      for (const item of layouts) {
        assert.ok(/^(NEW|00|0[1-5])$/.test(item.number??''),'Falta numeración de novedades: '+JSON.stringify(item));
