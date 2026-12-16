@@ -39,7 +39,7 @@ def patch_game_html(data):
         anchor='const artSources = {"sprites":"elmore-sprites.png","rooms":"elmore-rooms.png","office":"elmore-office.png"};'
         if anchor not in text:
             raise RuntimeError("Cannot patch main character art source")
-        text=text.replace(anchor,anchor+'\\nObject.assign(artSources,{brownV5:"underdesk/assets/brown_v5_frente.webp"});',1)
+        text=text.replace(anchor,anchor+'\nObject.assign(artSources,{brownV5:"underdesk/assets/brown_v5_frente.webp"});',1)
     if NEW_SPRITE not in text:
         if OLD_SPRITE not in text:
             raise RuntimeError("Missing original Brown sprite code")
