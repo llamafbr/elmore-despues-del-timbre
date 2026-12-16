@@ -485,9 +485,9 @@
     <section class="download-section" id="descargas" aria-labelledby="download-title">
       <div class="wrap section">
         <div class="download-heading">
-          <p class="eyebrow">EARLY ACCESS · Navegador 3.22.1 · Windows/Linux 3.22.3 · macOS 3.22.2 · Gratis</p>
+          <p class="eyebrow">EARLY ACCESS · Navegador 3.22.1 · Escritorio 3.22.3 · Gratis</p>
           <h2 id="download-title">Tu turno empieza aquí.</h2>
-          <p><strong>Early Access 3.22.1 disponible en el navegador</strong> con el Anuario ampliado, mapas, fichas de movimiento y la historia progresiva. <strong>Descargas verificadas: Early Access 3.22.3</strong> para Windows, Linux/Steam Deck y ZIP. macOS continúa en la edición 3.22.2 mientras se completa su compilación. La edición Early Access 3.22.3 actualiza al Director Brown con frente y espalda renovados, pasos y giros articulados y mejor perspectiva al esconderte bajo la mesa; conserva la reparación del Anuario, las cámaras HD y los recursos offline. Este Early Access es gratuito y sigue en desarrollo. La edición de navegador 3.22.1 conserva sus mejoras adicionales; la actualización de escritorio parte de la versión estable 3.22.0. Windows, Linux y macOS se abren sin comandos.</p>
+          <p><strong>Early Access 3.22.1 disponible en el navegador</strong> con el Anuario ampliado, mapas, fichas de movimiento y la historia progresiva. <strong>Descargas verificadas: Early Access 3.22.3</strong> para Windows, Linux/Steam Deck, macOS (Intel y Apple Silicon) y ZIP. En Mac, los nuevos archivos se distribuyen como aplicaciones .app dentro de ZIP; el instalador universal DMG anterior se mantiene como opción de compatibilidad. La edición Early Access 3.22.3 actualiza al Director Brown con frente y espalda renovados, pasos y giros articulados y mejor perspectiva al esconderte bajo la mesa; conserva la reparación del Anuario, las cámaras HD y los recursos offline. Este Early Access es gratuito y sigue en desarrollo. La edición de navegador 3.22.1 conserva sus mejoras adicionales; la actualización de escritorio parte de la versión estable 3.22.0. Windows, Linux y macOS se abren sin comandos.</p>
         </div>
 
         <div class="download-platform-grid" aria-label="Elige tu plataforma">
@@ -533,13 +533,15 @@
           <article class="platform-card" data-number="04">
             <div class="platform-card__top">
               <span class="platform-card__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="4" width="20" height="19" rx="1.5"/><path d="M3 27h26l-2-4H5l-2 4Zm11 0h4"/></svg></span>
-              <div class="platform-card__classification"><span class="platform-card__eyebrow">MACOS · INTEL / APPLE SILICON</span><span class="platform-card__version">Escritorio · Early Access 3.22.2</span></div>
+              <div class="platform-card__classification"><span class="platform-card__eyebrow">MACOS · INTEL / APPLE SILICON</span><span class="platform-card__version">Early Access 3.22.3 · App ZIP</span></div>
             </div>
             <h3>macOS</h3>
-            <p>Descarga el <strong>.dmg</strong>, ábrelo y arrastra el juego a Aplicaciones. La primera apertura puede solicitar permiso por tratarse de una versión de acceso anticipado sin firmar.</p>
+            <p>Selecciona tu tipo de Mac, descarga el <strong>ZIP con la aplicación .app</strong>, descomprímelo y arrástrala a Aplicaciones. Las nuevas versiones incluyen al Director Brown V5.1 y todos los recursos offline.</p>
             <div class="platform-card__footer">
-              <a class="platform-card__cta" href="https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.2/Despues-del-Timbre-3.22.2-macOS-universal.dmg"><span>Descargar para Mac</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 18v3h16v-3"/></svg></a>
-              <p class="platform-card__note">242 MB · Aplicación universal · Sin notarizar</p>
+              <a class="platform-card__cta" href="https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.3/Despues-del-Timbre-3.22.3-macOS-AppleSilicon.zip"><span>Apple Silicon (M1 o posterior) · ZIP</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 18v3h16v-3"/></svg></a>
+              <a class="platform-card__cta" href="https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.3/Despues-del-Timbre-3.22.3-macOS-Intel.zip"><span>Intel · ZIP</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 18v3h16v-3"/></svg></a>
+              <p class="platform-card__note">Ambas aplicaciones están sin firma ni notarización de Apple; macOS podría solicitar autorización manual. Compiladas y verificadas como ZIP, pero aún no probadas en un Mac físico.</p>
+              <p class="platform-card__note"><a href="https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.2/Despues-del-Timbre-3.22.2-macOS-universal.dmg">Instalador DMG universal anterior (3.22.2)</a> · No incluye Brown V5.1.</p>
             </div>
           </article>
         </div>
@@ -572,6 +574,7 @@
     </section>
 
     <section class="wrap section" id="preguntas" aria-labelledby="faq-title"><div class="section-head"><div><p class="eyebrow">Antes de entrar</p><h2 id="faq-title">Unas últimas respuestas.</h2></div><p>Las demás están dentro del instituto.</p></div><div class="faq-list">
+      <details><summary>¿Cómo instalar el Early Access 3.22.3 en macOS?</summary><p>Descarga el ZIP de Apple Silicon si tu Mac tiene un chip M1 o posterior; en caso contrario, utiliza el ZIP Intel. Extrae la aplicación .app y muévela a Aplicaciones. Es una compilación sin firma ni notarización de Apple, de modo que macOS puede bloquear la primera apertura. Si confías en el archivo descargado desde el repositorio oficial, revisa la opción «Abrir de todos modos» en Ajustes del Sistema &gt; Privacidad y seguridad. También conservamos el DMG universal anterior, versión 3.22.2.</p></details>
       <details><summary>¿Es gratis? ¿Necesito registrarme?</summary><p>Sí. El Early Access 3.22.1 es gratuito y puedes jugarlo en el navegador sin registro. La descarga offline más reciente es la versión Early Access 3.22.3.</p></details>
       <details><summary>¿Qué incluye el Early Access?</summary><p>Una campaña de siete noches, trece cámaras desbloqueables, ocho animatrónicos, siete expedientes de objetos, el Archivo Elmore, seis recuerdos jugables, seis desenlaces y cuatro modos extra. El contenido se va abriendo con tu progreso; la séptima noche también requiere avanzar en la investigación.</p></details>
       <details><summary>¿Cómo funcionan los nuevos expedientes de la mesa?</summary><p>Durante el turno, vuelve a conserjería y pulsa uno de los siete objetos. La carpeta se abre con una animación y muestra descripciones, pistas, conexiones y tus anotaciones. El tiempo del turno se pausa mientras investigas. Los avances se guardan localmente en la ranura activa y también están incluidos en el ZIP offline de la edición Early Access 3.22.3.</p></details>
