@@ -21,6 +21,12 @@ assert.match(game,/door-cinematics\.js\?v=3/,'La puerta sin trazos debe cargar l
 // Regresión visual: las líneas de la puerta y la cara no son parte del arte real.
 assert.doesNotMatch(game,/moveTo\(571,94\)|moveTo\(444\+i\*13,191\)|strokeRect\(358,78,228,284\)/,
   'Se han reintroducido rayas artificiales en la escena de conserjería');
+const deskIntegration=await fs.readFile(path.join(root,'underdesk-integration.js'),'utf8');
+assert.match(deskIntegration,/hudBeforeDesk=\\{/, 'El escondite debe guardar el estado del HUD');
+assert.match(deskIntegration,/hud\\.inert=hudBeforeDesk\\.inert/, 'El HUD debe restaurar su interactividad anterior');
+assert.match(deskIntegration,/hud\\.style\\.visibility=hudBeforeDesk\\.visibility/, 'El HUD debe recuperar su visibilidad original');
+assert.match(deskIntegration,/hud\\.style\\.pointerEvents=hudBeforeDesk\\.pointerEvents/, 'El HUD debe recuperar sus eventos originales');
+assert.match(deskIntegration,/pauseButton\\.textContent='PAUSA · ESC'/, 'La pausa del escondite debe reiniciarse al comenzar');
 const doorScript=await fs.readFile(path.join(root,'door-cinematics.js'),'utf8');
 assert.doesNotMatch(doorScript,/const sparks=1-ease\(age\/\.24\)|ctx\.moveTo\(x\+w-18,y\+96\)|ctx\.moveTo\(x\+w-12,y\+126\)/,
   'Las roturas deben usar abolladuras y texturas, no líneas dibujadas a mano');
