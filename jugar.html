@@ -8028,7 +8028,8 @@ function ddtSettleLayout(p,character,time){
 
 function ddtRenderActor(p,character,time,filter,route){
   if(!p||p.alpha<=0)return;
-  const source=character.id<5?sprites[character.id]:restoredActors[character.id];
+  const source=character.id===2 && art.brownV5 ? art.brownV5 :
+    character.id<5 ? sprites[character.id] : restoredActors[character.id];
   if(!source)return;
   ddtSettleLayout(p,character,time);
   p.width=p.height*source.width/source.height;
