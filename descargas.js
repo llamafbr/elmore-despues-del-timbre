@@ -131,7 +131,7 @@ async function makeOfflineZip(files) {
   return new Blob([...local,...directory,end], {type:'application/zip'});
 }
 
-const versionQuery = '?v=early-access-3.22.4-brown-v51';
+const versionQuery = '?v=early-access-3.22.6-brown-cctv';
 const archivePrefix = 'Elmore-Early-Access-3.22.4';
 
 async function loadGameFiles() {
