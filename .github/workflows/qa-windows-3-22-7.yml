@@ -33,7 +33,7 @@ jobs:
           const assert = require('node:assert/strict');
           const {spawn} = require('node:child_process');
           const {setTimeout: delay} = require('node:timers/promises');
-          const {chromium, expect} = require('playwright-core');
+          const {chromium} = require('playwright-core');
           const path = require('node:path');
           const address = 'http://127.0.0.1:9237';
           const exe = path.resolve('game.exe');
@@ -66,7 +66,8 @@ jobs:
               assert.ok(gamePage, 'La app no abrió la página de juego incluida en app.asar');
               const errors = [];
               gamePage.on('pageerror', error => errors.push(error.message));
-              await gamePage.waitForFunction(() => artReady === true && !document.getElementById('start').disabled, null, {timeout: 45000});
+              await gamePage.waitForLoadState('load', {timeout: 45000});
+              await gamePage.waitForFunction(() => typeof artReady !== 'undefined' && artReady === true && document.getElementById('start')?.disabled === false, null, {timeout: 45000});
               if (await gamePage.locator('#intro-skip').isVisible()) await gamePage.locator('#intro-skip').click();
               assert.match(await gamePage.title(), /Early Access 3\.22\.7/);
               console.log('PASS Windows: ventana Electron abierta; menú 3.22.7 y recursos cargados desde app.asar.');
@@ -111,6 +112,7 @@ jobs:
                 switchRoom(13);
               });
               await gamePage.waitForFunction(() => qaRichardFrames.some(frame => frame.phase === 'idle'));
+              const idleFrame = await gamePage.evaluate(() => qaRichardFrames.find(frame => frame.phase === 'idle'));
               await gamePage.evaluate(() => {
                 window.qaRichardFrames = [];
                 const actor = game.cast.find(a => a.id === 7);
@@ -122,7 +124,7 @@ jobs:
                 feed: document.getElementById('feed').textContent
               }));
               assert.match(results.feed, /CAM 12.*Ventilación/i);
-              for (const frame of results.frames) {
+              for (const frame of [idleFrame, ...results.frames]) {
                 assert.match(frame.source, /\/visual-renewal\/cast-early-access\/richard-early-access\.webp$/);
                 assert.equal(frame.width, 780);
               }
