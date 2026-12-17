@@ -1,0 +1,141 @@
+name: Comprobar el EXE publicado de Windows 3.22.7
+on:
+  push:
+    branches: [qa/windows-3.22.7-richard-crt]
+    paths: ['.github/workflows/qa-windows-3-22-7.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Descargar el EXE oficial y verificar SHA-256
+        shell: pwsh
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          $url = 'https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.7/Despues-del-Timbre-3.22.7-Windows-x64.exe'
+          Invoke-WebRequest -Uri $url -OutFile game.exe
+          $actual = (Get-FileHash game.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne '6538cec7c84d74402ff0f2991b16b8dd76b731ad0e891bd53b7eaeb0e9495406') {
+            throw "Hash inesperado: $actual"
+          }
+          Write-Host "EXE oficial: $actual"
+      - name: Abrir el ejecutable y comprobar la partida
+        shell: pwsh
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.58.2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          @'
+          const assert = require('node:assert/strict');
+          const {spawn} = require('node:child_process');
+          const {setTimeout: delay} = require('node:timers/promises');
+          const {chromium, expect} = require('playwright-core');
+          const path = require('node:path');
+          const address = 'http://127.0.0.1:9237';
+          const exe = path.resolve('game.exe');
+
+          async function attach(portable) {
+            for (let tries = 0; tries < 75; tries++) {
+              try {
+                const response = await fetch(address + '/json/version', {signal: AbortSignal.timeout(1000)});
+                if (response.ok) return await chromium.connectOverCDP(address, {timeout: 5000});
+              } catch {}
+              await delay(1000);
+            }
+            throw new Error('El ejecutable no abrió un puerto de inspección. Estado del proceso: ' + portable.exitCode);
+          }
+
+          (async () => {
+            const portable = spawn(exe, ['--remote-debugging-address=127.0.0.1', '--remote-debugging-port=9237'], {
+              stdio: 'inherit', windowsHide: false
+            });
+            let browser;
+            try {
+              browser = await attach(portable);
+              const context = browser.contexts()[0];
+              assert.ok(context);
+              let gamePage;
+              for (let tries = 0; tries < 30 && !gamePage; tries++) {
+                gamePage = context.pages().find(page => /app\.asar\/game\/index\.html(?:[?#].*)?$/.test(page.url()));
+                if (!gamePage) await delay(1000);
+              }
+              assert.ok(gamePage, 'La app no abrió la página de juego incluida en app.asar');
+              const errors = [];
+              gamePage.on('pageerror', error => errors.push(error.message));
+              await gamePage.waitForFunction(() => artReady === true && !document.getElementById('start').disabled, null, {timeout: 45000});
+              if (await gamePage.locator('#intro-skip').isVisible()) await gamePage.locator('#intro-skip').click();
+              assert.match(await gamePage.title(), /Early Access 3\.22\.7/);
+              console.log('PASS Windows: ventana Electron abierta; menú 3.22.7 y recursos cargados desde app.asar.');
+
+              await gamePage.evaluate(() => {
+                showFront('turn');
+                selectedNight = 7;
+                startShift();
+                refresh();
+                if (game.phase !== 'playing') throw new Error('No comenzó la noche 7');
+                game.cast.forEach(actor => { actor.arrival = game.duration + 120; actor.nextMove = actor.arrival; });
+              });
+              const crt = gamePage.locator('#desk-crt-live');
+              await crt.waitFor({state: 'visible'});
+              const measure = () => gamePage.evaluate(() => document.getElementById('desk-crt-live').getBoundingClientRect().toJSON());
+              const lit = await measure();
+              assert.ok(lit.width > 0 && lit.height > 0);
+              for (const desired of [false, true]) {
+                await gamePage.evaluate(() => openDesk(deskObjects.find(item => item.id === 'lamp')));
+                await gamePage.locator('#action-light').click();
+                await gamePage.locator('#close-archive').click();
+                await gamePage.waitForFunction(() => game.phase === 'playing');
+                assert.equal(await gamePage.evaluate(() => deskLight), desired);
+                assert.deepEqual(await measure(), lit);
+              }
+              console.log('PASS CRT al apagar y encender la lámpara con su control: ' + JSON.stringify(lit));
+
+              await gamePage.evaluate(() => {
+                window.qaRichardFrames = [];
+                const oldBody = ddtDrawBody;
+                ddtDrawBody = function(ink, character, pose, sprite, ...args) {
+                  oldBody(ink, character, pose, sprite, ...args);
+                  if (character.id === 7 && pose.room === 13 && window.qaRichardFrames.length < 60) {
+                    const {phase, room} = pose;
+                    window.qaRichardFrames.push({phase, room, source: new URL(sprite.src).pathname, width: sprite.naturalWidth});
+                  }
+                };
+                const actor = game.cast.find(a => a.id === 7);
+                actor.arrival = 0;
+                actor.room = 13;
+                actor.motion = null;
+                switchRoom(13);
+              });
+              await gamePage.waitForFunction(() => qaRichardFrames.some(frame => frame.phase === 'idle'));
+              await gamePage.evaluate(() => {
+                window.qaRichardFrames = [];
+                const actor = game.cast.find(a => a.id === 7);
+                actor.motion = {from: 9, to: 13, start: game.elapsed - 1, duration: 2};
+              });
+              await gamePage.waitForFunction(() => qaRichardFrames.some(frame => frame.phase !== 'idle'));
+              const results = await gamePage.evaluate(() => ({
+                frames: qaRichardFrames,
+                feed: document.getElementById('feed').textContent
+              }));
+              assert.match(results.feed, /CAM 12.*Ventilación/i);
+              for (const frame of results.frames) {
+                assert.match(frame.source, /\/visual-renewal\/cast-early-access\/richard-early-access\.webp$/);
+                assert.equal(frame.width, 780);
+              }
+              assert.deepEqual(errors, []);
+              console.log('PASS Richard Early Access en la cámara de ventilación, quieto y caminando: ' + JSON.stringify(results.frames[0]));
+            } finally {
+              try { await browser?.close(); } catch {}
+              if (portable.pid) spawn('taskkill', ['/PID', String(portable.pid), '/T', '/F'], {stdio:'ignore'});
+            }
+          })().catch(error => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+          '@ | Set-Content -Encoding utf8 -Path test-game.cjs
+          node test-game.cjs
+          exit $LASTEXITCODE
