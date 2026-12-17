@@ -899,7 +899,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
 
 </style>
 <style id="desk-crt-live-style">
-/* CRT visible as a separate video surface, unaffected by scene repaint order. */
+/* The monitor glass is anchored to the same position in both reception plates. */
 #shift-area.immersive-hud .desk-crt-live {
   position:absolute; left:32.82%; top:68.77%; width:8.48%; height:9.22%;
   z-index:3; pointer-events:none; overflow:hidden; isolation:isolate;
@@ -909,9 +909,6 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
   box-shadow:0 0 .42rem rgba(63,207,191,.30),inset 0 0 .25rem rgba(6,21,24,.87);
 }
 #shift-area.immersive-hud .desk-crt-live[data-jammed="true"] .desk-crt-feed{filter:grayscale(1) contrast(.45) brightness(.53)}
-#shift-area.immersive-hud .desk-crt-live[data-light="off"] {
-  left:33.66%; top:70.25%; width:8.36%; height:9.00%;
-}
 #shift-area.immersive-hud .desk-crt-live::after {
   content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
   background:repeating-linear-gradient(0deg,rgba(0,7,9,.22) 0px,rgba(0,7,9,.22) 1px,transparent 1px,transparent 3px),
@@ -1418,7 +1415,7 @@ function refreshShortcuts() {
   }
 }
 
-Object.assign(artSources,{"reception":"visual-renewal/reception-desk-v2.webp","receptionNight":"visual-renewal/reception-desk-v2-night.webp","receptionLampOff":"visual-renewal/reception-desk-v2-lamp-off.webp","feed0":"visual-renewal/camera-hd-0.webp","feed1":"visual-renewal/camera-hd-1.webp","feed2":"visual-renewal/camera-hd-2.webp","feed3":"visual-renewal/camera-hd-3.webp","feed6":"visual-renewal/camera-hd-6.webp","entrance":"visual-renewal/entrance.webp","feed7":"visual-renewal/camera-hd-7.webp","feed8":"visual-renewal/camera-hd-8.webp","feed9":"visual-renewal/camera-hd-9.webp","feed10":"visual-renewal/camera-hd-10.webp","feed11":"visual-renewal/camera-hd-11.webp","feed12":"visual-renewal/camera-hd-12.webp","feed13":"visual-renewal/camera-hd-13.webp","feed14":"visual-renewal/camera-hd-14.webp","actor5":"visual-renewal/actor5.webp","actor6":"visual-renewal/actor6.webp","actor7":"visual-renewal/actor7.webp","propphone":"visual-renewal/propphone.webp","propfolder":"visual-renewal/propfolder.webp","propphoto":"visual-renewal/propphoto.webp","propwatch":"visual-renewal/propwatch.webp","propkeys":"visual-renewal/propkeys.webp","propmug":"visual-renewal/propmug.webp"});
+Object.assign(artSources,{"reception":"visual-renewal/reception-desk-v2.webp","receptionNight":"visual-renewal/reception-desk-v2-night.webp","receptionLampOff":"visual-renewal/reception-desk-v2-lamp-off.webp","feed0":"visual-renewal/camera-hd-0.webp","feed1":"visual-renewal/camera-hd-1.webp","feed2":"visual-renewal/camera-hd-2.webp","feed3":"visual-renewal/camera-hd-3.webp","feed6":"visual-renewal/camera-hd-6.webp","entrance":"visual-renewal/entrance.webp","feed7":"visual-renewal/camera-hd-7.webp","feed8":"visual-renewal/camera-hd-8.webp","feed9":"visual-renewal/camera-hd-9.webp","feed10":"visual-renewal/camera-hd-10.webp","feed11":"visual-renewal/camera-hd-11.webp","feed12":"visual-renewal/camera-hd-12.webp","feed13":"visual-renewal/camera-hd-13.webp","feed14":"visual-renewal/camera-hd-14.webp","actor5":"visual-renewal/actor5.webp","actor6":"visual-renewal/actor6.webp","actor7":"visual-renewal/cast-early-access/richard-early-access.webp","propphone":"visual-renewal/propphone.webp","propfolder":"visual-renewal/propfolder.webp","propphoto":"visual-renewal/propphoto.webp","propwatch":"visual-renewal/propwatch.webp","propkeys":"visual-renewal/propkeys.webp","propmug":"visual-renewal/propmug.webp"});
 Object.assign(artSources,{
   receptionDoorLit:"visual-renewal/reception-door-v3.webp",
   receptionDoorUnlit:"visual-renewal/reception-door-v3-lamp-off.webp"
@@ -1517,7 +1514,6 @@ function refresh() {
   const hour = String(Math.min(6, Math.floor(game.elapsed * 6 / (game.duration || nightLength)))).padStart(2,'0');
   byId('clock').textContent = hour + ':00';
   byId('desk-crt-time').textContent = hour + ':00';
-  byId('desk-crt-live').dataset.light = deskLight ? 'on' : 'off';
   byId('desk-crt-live').dataset.jammed = String(activeEncounter()?.id===3);
   byId('feed').textContent = game.room === OFFICE ? 'Conserjería' : 'CAM '+cameraNumber(game.room)+' · '+rooms[game.room].name;
   byId('pause').disabled = game.phase !== 'playing' && game.phase !== 'paused';
@@ -7853,7 +7849,9 @@ const ddtRigs=[
   [.49,.833,.54,[[.31,.50],[.17,.54],[.04,.53],[.03,.62],[.09,.70],[.23,.71],[.31,.62]],[[.73,.49],[.80,.52],[.88,.66],[.92,.78],[.82,.84],[.75,.71],[.69,.56]]],
   [.32,.70,.49,[[.24,.37],[.10,.40],[.02,.52],[.08,.56],[.54,.56],[.67,.52],[.52,.46],[.30,.44]],[[.73,.38],[.88,.43],[.95,.57],[.98,.69],[.90,.73],[.82,.68],[.80,.55],[.71,.48]]],
   [.23,.59,.49,[[.26,.27],[.18,.30],[.10,.49],[.02,.63],[.01,.70],[.12,.72],[.20,.64],[.22,.50],[.31,.33]],[[.73,.27],[.82,.31],[.88,.49],[.95,.63],[.99,.71],[.88,.73],[.81,.65],[.76,.50],[.68,.34]]],
-  [.345,.68,.50,[[.26,.34],[.13,.40],[.05,.51],[0,.66],[0,.79],[.15,.81],[.22,.72],[.22,.58],[.28,.44]],[[.73,.34],[.86,.39],[.95,.52],[1,.65],[1,.79],[.85,.81],[.79,.72],[.78,.58],[.74,.44]]]
+  [.33,.67,.49,
+    [[.26,.28],[.15,.32],[.03,.41],[.01,.57],[.04,.70],[.16,.75],[.25,.68],[.21,.57],[.23,.46],[.31,.34]],
+    [[.73,.31],[.82,.33],[.92,.43],[.99,.60],[.96,.72],[.83,.75],[.76,.68],[.80,.55],[.75,.45],[.69,.36]]]
 ];
 // Calibrated against the unchanged source art: each seam follows the gap
 // between the legs, so local-file play needs no pixel readback for rigging.
@@ -7865,7 +7863,7 @@ const ddtLegSeams=[
   [[0.536932,0.858372],[0.534091,0.859518],[0.535511,0.860665],[0.535511,0.862959],[0.536932,0.864106],[0.534091,0.865252],[0.535511,0.866399],[0.534091,0.867546],[0.542614,0.868693],[0.539773,0.869839],[0.541193,0.870986],[0.541193,0.874427],[0.538352,0.87672],[0.538352,0.877867],[0.535511,0.879014],[0.535511,0.882454],[0.536932,0.883601],[0.534091,0.884748],[0.534091,0.887041],[0.53267,0.888188],[0.53267,0.899656],[0.53125,0.900803],[0.534091,0.904243],[0.534091,0.906537],[0.53267,0.907683],[0.534091,0.90883],[0.53267,0.909977],[0.53267,0.912271],[0.535511,0.913417],[0.53267,0.915711],[0.53267,0.916858],[0.534091,0.918005],[0.534091,0.920298],[0.53267,0.921445],[0.53267,0.922592],[0.534091,0.923739],[0.53267,0.924885],[0.53267,0.927179],[0.53125,0.928326],[0.53267,0.929472],[0.53267,0.93406],[0.53125,0.935206],[0.53125,0.938647],[0.53267,0.939794],[0.53267,0.950115],[0.53125,0.951261],[0.53125,0.965023],[0.534091,0.968463],[0.53267,0.971904],[0.542614,0.97305],[0.541193,0.974197],[0.535511,0.976491],[0.535511,0.977638],[0.53267,0.979931],[0.53267,0.981078],[0.534091,0.982225],[0.534091,0.999427]],
   [[0.505952,0.725833],[0.505952,0.730833],[0.502976,0.7325],[0.502976,0.7425],[0.505952,0.744167],[0.505952,0.7475],[0.502976,0.749167],[0.505952,0.750833],[0.502976,0.7525],[0.502976,0.755833],[0.505952,0.7575],[0.502976,0.759167],[0.502976,0.764167],[0.5,0.765833],[0.502976,0.7675],[0.502976,0.779167],[0.505952,0.780833],[0.505952,0.7875],[0.502976,0.789167],[0.502976,0.800833],[0.497024,0.8025],[0.497024,0.804167],[0.502976,0.805833],[0.502976,0.810833],[0.497024,0.8125],[0.497024,0.814167],[0.502976,0.815833],[0.502976,0.824167],[0.505952,0.825833],[0.505952,0.830833],[0.502976,0.8325],[0.502976,0.844167],[0.505952,0.845833],[0.505952,0.8475],[0.502976,0.849167],[0.502976,0.854167],[0.505952,0.855833],[0.505952,0.859167],[0.502976,0.860833],[0.502976,0.864167],[0.505952,0.865833],[0.505952,0.870833],[0.502976,0.8725],[0.502976,0.8775],[0.505952,0.879167],[0.502976,0.880833],[0.502976,0.8825],[0.505952,0.884167],[0.505952,0.895833],[0.5,0.899167],[0.5,0.900833],[0.502976,0.9025],[0.502976,0.905833],[0.505952,0.9075],[0.505952,0.9325],[0.502976,0.934167],[0.505952,0.935833],[0.505952,0.9425],[0.502976,0.944167],[0.502976,0.945833],[0.497024,0.9475],[0.502976,0.949167],[0.505952,0.950833],[0.505952,0.9575],[0.502976,0.959167],[0.502976,0.9675],[0.497024,0.969167],[0.502976,0.970833],[0.502976,0.9775],[0.505952,0.979167],[0.502976,0.980833],[0.505952,0.9825],[0.505952,0.994167],[0.508929,0.995833],[0.505952,0.9975],[0.505952,0.999167]],
   [[0.433198,0.615833],[0.433198,0.649167],[0.435223,0.650833],[0.435223,0.6575],[0.437247,0.659167],[0.437247,0.660833],[0.435223,0.6625],[0.439271,0.665833],[0.435223,0.6675],[0.435223,0.6875],[0.433198,0.689167],[0.433198,0.7025],[0.435223,0.704167],[0.435223,0.705833],[0.439271,0.7075],[0.439271,0.709167],[0.435223,0.710833],[0.435223,0.7225],[0.433198,0.724167],[0.433198,0.729167],[0.435223,0.730833],[0.435223,0.8125],[0.437247,0.814167],[0.437247,0.8275],[0.435223,0.829167],[0.435223,0.859167],[0.437247,0.860833],[0.437247,0.8675],[0.435223,0.869167],[0.435223,0.870833],[0.437247,0.8725],[0.435223,0.874167],[0.437247,0.875833],[0.437247,0.8825],[0.435223,0.884167],[0.435223,0.894167],[0.439271,0.899167],[0.437247,0.900833],[0.441296,0.9025],[0.441296,0.905833],[0.439271,0.9075],[0.439271,0.910833],[0.437247,0.9125],[0.437247,0.9175],[0.439271,0.919167],[0.437247,0.920833],[0.437247,0.9325],[0.439271,0.934167],[0.439271,0.9375],[0.437247,0.939167],[0.437247,0.940833],[0.439271,0.9425],[0.439271,0.955833],[0.437247,0.9575],[0.439271,0.959167],[0.439271,0.974167],[0.441296,0.975833],[0.439271,0.9775],[0.439271,0.984167],[0.44332,0.985833],[0.445344,0.9875],[0.44332,0.989167],[0.445344,0.990833],[0.445344,0.995833],[0.449393,0.9975],[0.449393,0.999167]],
-  [[0.492424,0.705833],[0.492424,0.810833],[0.491162,0.8125],[0.492424,0.814167],[0.491162,0.819167],[0.492424,0.820833],[0.491162,0.8225],[0.491162,0.830833],[0.489899,0.8325],[0.489899,0.8375],[0.491162,0.839167],[0.489899,0.840833],[0.489899,0.8475],[0.487374,0.849167],[0.487374,0.8525],[0.484848,0.855833],[0.486111,0.859167],[0.489899,0.860833],[0.487374,0.8625],[0.488636,0.865833],[0.488636,0.874167],[0.484848,0.879167],[0.482323,0.880833],[0.483586,0.8825],[0.483586,0.894167],[0.484848,0.895833],[0.484848,0.899167],[0.483586,0.900833],[0.483586,0.904167],[0.484848,0.905833],[0.483586,0.9075],[0.484848,0.910833],[0.481061,0.914167],[0.481061,0.949167],[0.482323,0.950833],[0.479798,0.955833],[0.481061,0.9575],[0.481061,0.970833],[0.479798,0.974167],[0.482323,0.979167],[0.482323,0.984167],[0.483586,0.985833],[0.493687,0.9875],[0.483586,0.989167],[0.483586,0.9925],[0.486111,0.995833],[0.484848,0.9975],[0.488636,0.999167]]
+  [[.49,.68],[.47,.72],[.46,.79],[.46,.86],[.47,.97],[.47,1]]
 ];
 const ddtPartsBySprite=new WeakMap();
 const ddtLayoutByActor=new WeakMap();
