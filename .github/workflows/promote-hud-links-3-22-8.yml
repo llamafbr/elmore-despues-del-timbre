@@ -1,0 +1,53 @@
+name: Activar enlaces verificados de 3.22.8
+on:
+  workflow_run:
+    workflows: ['Publicar correcciones de HUD 3.22.8']
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - name: Confirmar que todas las descargas existen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view v3.22.8 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' > /tmp/release-assets
+          for name in \
+            Despues-del-Timbre-3.22.8-Windows-x64.exe \
+            Despues-del-Timbre-3.22.8-Linux-x86_64.AppImage \
+            Despues-del-Timbre-3.22.8-macOS-Intel.zip \
+            Despues-del-Timbre-3.22.8-macOS-AppleSilicon.zip \
+            Elmore-Early-Access-3.22.8-Juego-offline.zip \
+            Elmore-Early-Access-3.22.8-Web.zip; do
+            grep -Fxq "$name" /tmp/release-assets
+          done
+      - name: Cambiar URLs, textos y pruebas tras confirmar los archivos
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          for filename in ['index.html','jugar.html','descargas.js','tests/audit-game.mjs']:
+              path=Path(filename)
+              text=path.read_text(encoding='utf-8')
+              if '3.22.7' not in text:
+                  if '3.22.8' in text: continue
+                  raise SystemExit(f'No version marker in {filename}')
+              path.write_text(text.replace('3.22.7','3.22.8'),encoding='utf-8')
+          PY
+      - name: Guardar página con enlaces nuevos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html jugar.html descargas.js tests/audit-game.mjs
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish verified Early Access 3.22.8 download links"
+          git pull --rebase origin main
+          git push origin HEAD:main
