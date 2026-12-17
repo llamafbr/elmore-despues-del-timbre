@@ -1,0 +1,186 @@
+name: Publicar correccion Brown en camaras Early Access 3.22.6
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-brown-cctv-3-22-6.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar paquetes estables
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .base release
+          gh release download v3.22.4 --repo "$GITHUB_REPOSITORY" --pattern 'Elmore-Early-Access-3.22.4-*.zip' --dir .base
+      - name: Corregir modelo Brown en cada paquete conservando la campana y partidas
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile
+          old="const source=character.id<5?sprites[character.id]:restoredActors[character.id];"
+          new="const source=character.id===2 && art.brownV5 ? art.brownV5 :\n    character.id<5 ? sprites[character.id] : restoredActors[character.id];"
+          for kind in ('Juego-offline','Web'):
+              src=Path('.base')/f'Elmore-Early-Access-3.22.4-{kind}.zip'
+              dst=Path('release')/f'Elmore-Early-Access-3.22.6-{kind}.zip'
+              with zipfile.ZipFile(src) as z, zipfile.ZipFile(dst,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=5) as out:
+                  found=0
+                  for info in z.infolist():
+                      content=z.read(info.filename)
+                      if info.filename in ('index.html','jugar.html'):
+                          text=content.decode('utf-8')
+                          if old in text:
+                              text=text.replace(old,new)
+                              found+=1
+                          elif new not in text: raise RuntimeError(f'Missing Brown renderer in {kind}/{info.filename}')
+                          if 'brown_v5_frente.webp' not in text: raise RuntimeError('Brown V5 source unavailable')
+                          content=text.encode('utf-8')
+                      if info.filename=='anuario-v321.js':
+                          content=Path('anuario-v321.js').read_bytes()
+                      if info.filename=='anuario-v321.css':
+                          content=Path('anuario-v321.css').read_bytes()
+                      out.writestr(info,content)
+              if not found: raise RuntimeError(f'No replacement in {kind}')
+              with zipfile.ZipFile(dst) as z:
+                  assert z.testzip() is None
+                  assert 'index.html' in z.namelist()
+                  assert new in z.read('index.html').decode('utf-8')
+              print(dst,'OK')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brown-cctv-zips
+          path: release/*.zip
+          if-no-files-found: error
+  native:
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {platform: windows, os: windows-latest, script: 'build:windows', file: 'Despues-del-Timbre-3.22.6-Windows-x64.exe'}
+          - {platform: linux, os: ubuntu-latest, script: 'build:linux', file: 'Despues-del-Timbre-3.22.6-Linux-x86_64.AppImage'}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: brown-cctv-zips
+          path: .cache-offline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Construir desde el ZIP corregido
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check pillow
+          python desktop/prepare_game.py .cache-offline/Elmore-Early-Access-3.22.6-Juego-offline.zip
+          grep -q 'character.id===2 && art.brownV5' desktop/game/index.html
+          node -e "let fs=require('fs'),p=require('./desktop/package.json');p.version='3.22.6';fs.writeFileSync('desktop/package.json',JSON.stringify(p,null,2))"
+      - name: Compilar
+        shell: bash
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          npm install --no-audit --no-fund
+          npm run ${{ matrix.script }}
+      - name: Comprobar binario
+        shell: bash
+        run: |
+          test -s 'desktop/dist/${{ matrix.file }}'
+          test "$(wc -c < 'desktop/dist/${{ matrix.file }}')" -gt 30000000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brown-cctv-${{ matrix.platform }}
+          path: desktop/dist/${{ matrix.file }}
+          if-no-files-found: error
+  macos:
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: brown-cctv-zips
+          path: .cache-offline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar juego
+        run: |
+          python -m pip install --disable-pip-version-check pillow
+          python desktop/prepare_game.py .cache-offline/Elmore-Early-Access-3.22.6-Juego-offline.zip
+          node -e "let fs=require('fs'),p=require('./desktop/package.json');p.version='3.22.6';fs.writeFileSync('desktop/package.json',JSON.stringify(p,null,2))"
+      - name: Compilar aplicaciones Mac Intel y Apple Silicon
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          npm install --no-audit --no-fund
+          npx electron-builder --mac zip --x64 --publish never -c.mac.artifactName='Despues-del-Timbre-${version}-macOS-Intel.${ext}'
+          npx electron-builder --mac zip --arm64 --publish never -c.mac.artifactName='Despues-del-Timbre-${version}-macOS-AppleSilicon.${ext}'
+      - name: Validar aplicaciones
+        run: |
+          for f in desktop/dist/Despues-del-Timbre-3.22.6-macOS-{Intel,AppleSilicon}.zip; do test -s "$f"; unzip -t "$f" >/dev/null; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brown-cctv-macos
+          path: desktop/dist/Despues-del-Timbre-3.22.6-macOS-*.zip
+          if-no-files-found: error
+  release:
+    needs: [package,native,macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: brown-cctv-*
+          merge-multiple: true
+          path: release
+      - name: Publicar binarios comprobados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for f in Despues-del-Timbre-3.22.6-Windows-x64.exe Despues-del-Timbre-3.22.6-Linux-x86_64.AppImage Despues-del-Timbre-3.22.6-macOS-Intel.zip Despues-del-Timbre-3.22.6-macOS-AppleSilicon.zip Elmore-Early-Access-3.22.6-Juego-offline.zip Elmore-Early-Access-3.22.6-Web.zip; do test -s "release/$f"; done
+          gh release create v3.22.6 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Despues del Timbre Early Access 3.22.6 - Brown en CCTV" --notes "La camara utiliza el mismo Director Brown V5 que el escondite bajo la mesa. Conserva las animaciones, el anuario, las pruebas y los guardados."
+      - name: Actualizar enlaces de descarga solo tras publicacion
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('index.html')
+          s=p.read_text()
+          for old,new in (('3.22.5','3.22.6'),('3.22.4','3.22.6')):
+              s=s.replace('releases/download/v'+old+'/','releases/download/v3.22.6/')
+          for osname in ('Windows-x64.exe','Linux-x86_64.AppImage','macOS-Intel.zip','macOS-AppleSilicon.zip'):
+              s=s.replace('Despues-del-Timbre-3.22.5-'+osname,'Despues-del-Timbre-3.22.6-'+osname)
+              s=s.replace('Despues-del-Timbre-3.22.4-'+osname,'Despues-del-Timbre-3.22.6-'+osname)
+          for kind in ('Juego-offline','Web'):
+              s=s.replace('Elmore-Early-Access-3.22.4-'+kind+'.zip','Elmore-Early-Access-3.22.6-'+kind+'.zip')
+          s=s.replace('descargas.js?v=early-access-3.22.4-links','descargas.js?v=brown-cctv-3.22.6')
+          p.write_text(s)
+          p=Path('descargas.js')
+          s=p.read_text().replace("const versionQuery = '?v=early-access-3.22.4-brown-v51';","const versionQuery = '?v=early-access-3.22.6-brown-cctv';")
+          p.write_text(s)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html descargas.js
+          git commit -m "Update download links to verified Brown CCTV 3.22.6 release"
+          git pull --rebase origin main
+          git push origin HEAD:main
