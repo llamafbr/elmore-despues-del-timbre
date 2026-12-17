@@ -16,7 +16,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p .base release
-          gh release download v3.22.8 --repo "$GITHUB_REPOSITORY" --pattern 'Elmore-Early-Access-3.22.8-*.zip' --dir .base
+          gh release download v3.22.7 --repo "$GITHUB_REPOSITORY" --pattern 'Elmore-Early-Access-3.22.7-*.zip' --dir .base
       - name: Aplicar el parche a los dos paquetes
         run: python desktop/patch_hud_3_22_8.py .base release
       - uses: actions/upload-artifact@v4
