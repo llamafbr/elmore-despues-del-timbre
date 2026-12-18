@@ -75,6 +75,7 @@
   // Los perfiles desbloqueados muestran sus diseños oficiales, no una cámara genérica.
   const officialActorPortraits=Object.freeze({
     2:'brown-early-access.webp',
+    5:'anais-early-access.webp',
     6:'nicole-early-access.webp',
     7:'richard-early-access.webp'
   });

@@ -63,9 +63,9 @@ for name in REQUIRED:
         raise SystemExit(f"Falta recurso del juego: {name}")
 
 html = (destination / "index.html").read_text(encoding="utf-8")
-if 'night-finale-0600.js?v=7' not in html or not any(version in html for version in ("3.22.0", "3.22.1", "3.22.7", "3.22.8")):
+if 'night-finale-0600.js?v=7' not in html or not any(version in html for version in ("3.22.0", "3.22.1", "3.22.7", "3.22.8", "3.22.9")):
     raise SystemExit("El ZIP base no corresponde a la campaña estable 3.22.x.")
-if "anuario-v321.js?v=322-imagefix" not in html:
+if not any(marker in html for marker in ("anuario-v321.js?v=322-imagefix", "anuario-v321.js?v=early-access-3.22.9")):
     raise SystemExit("El juego offline no contiene el anuario corregido.")
 
 icon_source = ROOT / "ddt-icono-oficial.webp"

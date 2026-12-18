@@ -131,8 +131,8 @@ async function makeOfflineZip(files) {
   return new Blob([...local,...directory,end], {type:'application/zip'});
 }
 
-const versionQuery = '?v=richard-crt-3.22.8';
-const archivePrefix = 'Elmore-Early-Access-3.22.8';
+const versionQuery = '?v=anais-nicole-3.22.9';
+const archivePrefix = 'Elmore-Early-Access-3.22.9';
 
 async function loadGameFiles() {
   const [html, manifestText, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript] = await Promise.all([
@@ -146,7 +146,7 @@ async function loadGameFiles() {
     responseFor('recuerdos-7.html'+versionQuery).then(response => response.text()),
     responseFor('campanada-original.js'+versionQuery).then(response => response.text())
   ]);
-  if (!html.includes('Early Access 3.22.8') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
+  if (!html.includes('Early Access 3.22.9') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
   if (!html.includes('id="desk-crt-live"')) throw new Error('La versión descargable todavía no contiene el monitor CRT.');
   if (!html.includes('underdesk-integration.js?v=5.1')) throw new Error('La escena V5.1 de Brown no está enlazada.');
   if (!html.includes('night-finale-0600.js?v=7') || !sevenMemoriesHtml.includes('tv-theatre-integration') || !sevenMemoriesHtml.includes('DDT_NIGHT_MEMORY_COMPLETE') || !sevenMemoriesHtml.includes('DDTClockOriginalRecording') || !sevenMemoriesHtml.includes('terror-psicologico-0600.js?v=1') || !bellsScript.includes('data:audio/mp4;base64,')) throw new Error('Faltan la televisión vintage y los siete recuerdos obligatorios de la Beta 3.20.0.');
@@ -171,10 +171,10 @@ async function loadGameFiles() {
     responseFor('anuario-v321.js'+versionQuery).then(response=>response.text()),
     responseFor('anuario-v321.css'+versionQuery).then(response=>response.text())
   ]);
-  if(!html.includes('anuario-v321.js?v=early-access-3.22.4')||!html.includes('anuario-v321.css?v=early-access-3.22.4')||
+  if(!html.includes('anuario-v321.js?v=early-access-3.22.9')||!html.includes('anuario-v321.css?v=early-access-3.22.4')||
     !yearbookScript.includes('installElmoreYearbook321')||!yearbookCss.includes('.book-actor-facts-321'))
     throw new Error('El nuevo Anuario de vigilancia no está completo.');
-  const visualAssets = [...Object.values(JSON.parse(manifestText)), 'cinematic-hall.webp'];
+  const visualAssets = [...new Set([...Object.values(JSON.parse(manifestText)), 'cinematic-hall.webp','cast-early-access/brown-early-access.webp','cast-early-access/brown-espalda-early-access.webp'])];
   if (!visualAssets.includes('camera-hd-0.webp')) throw new Error('Falta el recurso de cámara del CRT.');
   const paths = [...sharedAssets, ...narrationFiles, ...visualAssets.map(name => 'visual-renewal/'+name)];
   const assets = await Promise.all(paths.map(async name => [

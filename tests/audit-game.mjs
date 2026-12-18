@@ -36,11 +36,11 @@ assert.match(deskIntegration,/pauseButton\.textContent='PAUSA · ESC'/, 'La paus
 const doorScript=await fs.readFile(path.join(root,'door-cinematics.js'),'utf8');
 assert.doesNotMatch(doorScript,/const sparks=1-ease\(age\/\.24\)|ctx\.moveTo\(x\+w-18,y\+96\)|ctx\.moveTo\(x\+w-12,y\+126\)/,
   'Las roturas deben usar abolladuras y texturas, no líneas dibujadas a mano');
-assert.match(site,/Early Access 3.22.8/,'La nueva version debe presentarse como Early Access');
-assert.match(site,/EARLY ACCESS 3\.22\.7/,'Falta distintivo Early Access en la web');
-assert.match(game,/<title>[^<]*Early Access 3\.22\.7<\/title>/,'La pestaña del juego mantiene marca Beta');
+assert.match(site,/Early Access 3.22.9/,'La nueva version debe presentarse como Early Access');
+assert.match(site,/EARLY ACCESS 3\.22\.8/,'Falta distintivo Early Access en la web');
+assert.match(game,/<title>[^<]*Early Access 3\.22\.9<\/title>/,'La pestaña del juego mantiene marca Beta');
 assert.match(site,/id="anuario-expandido"/,'Falta la seccion del nuevo Anuario en la web');
-assert.match(game,/anuario-v321\.js\?v=early-access-3\.22\.4/,'Falta la revision del Anuario con imagenes reparadas');
+assert.match(game,/anuario-v321\.js\?v=early-access-3\.22\.9/,'Falta la revision del Anuario con imagenes reparadas');
 assert.match(game,/anuario-v321\.css\?v=early-access-3\.22\.4/,'Falta el diseño nuevo del Anuario');
 assert.match(site,/elmore-icon\.png\?v=321/,'La portada oficial no se utiliza como favicon en la web');
 assert.match(game,/elmore-icon\.png\?v=321/,'La portada oficial no se utiliza como favicon en el juego');
@@ -56,7 +56,7 @@ assert.equal(iconIco.readUInt16LE(2),1,'No es un ICO de Windows');
 
 assert.match(site,/id="novedades-320"/,'No se ha publicado la galeria de fotos HD');
 assert.match(site,/voces de Rosa/i,'La web debe conservar las voces de Rosa');
-for(const name of ['nicole-early-access.webp','richard-early-access.webp','brown-early-access.webp','brown-espalda-early-access.webp']){
+for(const name of ['anais-early-access.webp','nicole-early-access.webp','richard-early-access.webp','brown-early-access.webp','brown-espalda-early-access.webp']){
   const file=path.join(root,'visual-renewal','cast-early-access',name);
   const bytes=await fs.readFile(file);
   assert.ok(bytes.length>25000,'Falta imagen oficial: '+name);
@@ -75,10 +75,10 @@ assert.equal((site.match(/class="dossier-portrait dossier-portrait--staged"/g)||
 const uniformPortraitCss=await fs.readFile(path.join(root,'cast-renewal.css'),'utf8');
 assert.match(uniformPortraitCss,/#animatronicos \.dossier \.dossier-portrait--staged/,'Falta fondo uniforme para los ocho retratos');
 assert.ok(site.includes('/releases/download/v3.22.8/Despues-del-Timbre-3.22.8-Windows-x64.exe'),'Falta el ejecutable actualizado de Windows');
-assert.doesNotMatch(site,/\/releases\/download\/v(?!3\.22\.7\/)/,'La página debe enlazar a la última edición de cada plataforma');
+assert.doesNotMatch(site,/\/releases\/download\/v(?!3\.22\.8\/)/,'La página debe enlazar a la última edición de cada plataforma');
 const yearbookSource = await fs.readFile(path.join(root,'anuario-v321.js'),'utf8');
 assert.match(yearbookSource,/setCameraImage\(img,entry.room\)/,'Falta correccion de imagenes del anuario');
-for(const [id,portrait] of [[2,'brown-early-access.webp'],[6,'nicole-early-access.webp'],[7,'richard-early-access.webp']]) {
+for(const [id,portrait] of [[2,'brown-early-access.webp'],[5,'anais-early-access.webp'],[6,'nicole-early-access.webp'],[7,'richard-early-access.webp']]) {
   assert.ok(yearbookSource.includes(id+":'"+portrait+"'"),'Falta retrato oficial en anuario: '+portrait);
 }
 assert.match(yearbookSource,/setOfficialActorImage\(pic,actor\)/,'Falta integrar retratos renovados en las fichas desbloqueadas');
@@ -314,7 +314,7 @@ try{
    await page.locator('#case-close').click();
    assert.equal(await page.locator('#case-file').evaluate(el=>el.classList.contains('is-open')),false);
    assert.equal(await page.locator('#case-open').getAttribute('aria-expanded'),'false');
-   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=richard-crt-3.22.8"]'])
+   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=anais-nicole-3.22.9"]'])
      assert.ok(await page.locator(selector).count()>0,selector+' ausente');
    const siteVersion=await page.locator('#version').innerText();
    assert.match(siteVersion,/Ocho formas de sobrevivir/i);

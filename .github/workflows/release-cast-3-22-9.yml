@@ -1,0 +1,163 @@
+name: Publicar Anais y Nicole 3.22.9
+# Keep existing download links until the six new assets are verified.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-cast-3-22-9.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar el codigo y la escala
+        run: node tests/verify-cast-3-22-9.mjs
+      - name: Descargar paquetes estables
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .base release
+          gh release download v3.22.8 --repo "$GITHUB_REPOSITORY" --pattern 'Elmore-Early-Access-3.22.8-*.zip' --dir .base
+      - name: Aplicar el nuevo elenco a los dos paquetes
+        run: python desktop/patch_cast_3_22_9.py .base release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cast-hotfix-zips
+          path: release/*.zip
+          if-no-files-found: error
+  native:
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {platform: windows, os: windows-latest, script: 'build:windows', file: 'Despues-del-Timbre-3.22.9-Windows-x64.exe'}
+          - {platform: linux, os: ubuntu-latest, script: 'build:linux', file: 'Despues-del-Timbre-3.22.9-Linux-x86_64.AppImage'}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: cast-hotfix-zips
+          path: .cache-offline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Construir desde el ZIP corregido
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check pillow
+          python desktop/prepare_game.py .cache-offline/Elmore-Early-Access-3.22.9-Juego-offline.zip
+          grep -q 'cast-early-access/anais-early-access.webp' desktop/game/index.html
+          grep -q 'cast-early-access/nicole-early-access.webp' desktop/game/index.html
+          node -e "let fs=require('fs'),p=require('./desktop/package.json');p.version='3.22.9';fs.writeFileSync('desktop/package.json',JSON.stringify(p,null,2))"
+      - name: Compilar
+        shell: bash
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          npm install --no-audit --no-fund
+          npm run ${{ matrix.script }}
+      - name: Comprobar binario
+        shell: bash
+        run: |
+          test -s 'desktop/dist/${{ matrix.file }}'
+          test "$(wc -c < 'desktop/dist/${{ matrix.file }}')" -gt 30000000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cast-hotfix-${{ matrix.platform }}
+          path: desktop/dist/${{ matrix.file }}
+          if-no-files-found: error
+  macos:
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: cast-hotfix-zips
+          path: .cache-offline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar juego
+        run: |
+          python -m pip install --disable-pip-version-check pillow
+          python desktop/prepare_game.py .cache-offline/Elmore-Early-Access-3.22.9-Juego-offline.zip
+          node -e "let fs=require('fs'),p=require('./desktop/package.json');p.version='3.22.9';fs.writeFileSync('desktop/package.json',JSON.stringify(p,null,2))"
+      - name: Compilar aplicaciones Mac Intel y Apple Silicon
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          npm install --no-audit --no-fund
+          npx electron-builder --mac zip --x64 --publish never -c.mac.artifactName='Despues-del-Timbre-${version}-macOS-Intel.${ext}'
+          npx electron-builder --mac zip --arm64 --publish never -c.mac.artifactName='Despues-del-Timbre-${version}-macOS-AppleSilicon.${ext}'
+      - name: Validar aplicaciones
+        run: |
+          for f in desktop/dist/Despues-del-Timbre-3.22.9-macOS-{Intel,AppleSilicon}.zip; do test -s "$f"; unzip -t "$f" >/dev/null; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cast-hotfix-macos
+          path: desktop/dist/Despues-del-Timbre-3.22.9-macOS-*.zip
+          if-no-files-found: error
+  release:
+    needs: [package,native,macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cast-hotfix-*
+          merge-multiple: true
+          path: release
+      - name: Publicar binarios comprobados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for f in Despues-del-Timbre-3.22.9-Windows-x64.exe Despues-del-Timbre-3.22.9-Linux-x86_64.AppImage Despues-del-Timbre-3.22.9-macOS-Intel.zip Despues-del-Timbre-3.22.9-macOS-AppleSilicon.zip Elmore-Early-Access-3.22.9-Juego-offline.zip Elmore-Early-Access-3.22.9-Web.zip; do test -s "release/$f"; done
+          gh release create v3.22.9 release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Después del Timbre Early Access 3.22.9" --notes "Anais renovada con Daisy, tamaño infantil, nuevo modelo en CCTV y Anuario; Nicole corregida en cámaras. Conserva los parches de Richard, Brown y el monitor."
+
+      - name: Confirmar todos los recursos y activar enlaces
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view v3.22.9 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' > /tmp/verified-assets
+          for file in release/*; do grep -Fxq "$(basename "$file")" /tmp/verified-assets; done
+          git fetch origin main
+          git checkout main
+          git pull --ff-only origin main
+          python - <<'PY'
+          from pathlib import Path
+          site=Path('index.html')
+          s=site.read_text(encoding='utf-8')
+          s=s.replace('3.22.8','3.22.9')
+          s=s.replace('La versión de navegador incorpora Anais renovada y la corrección de Nicole (3.22.9). Las descargas de escritorio permanecen en la última versión verificada hasta completar la publicación.','Anais renovada, tamaño infantil y Nicole corregida en cámaras. Los paquetes 3.22.9 están disponibles para todas las plataformas.')
+          s=s.replace('La edición de navegador incorpora el parche; las descargas se actualizan cuando se validan sus nuevos paquetes.','Disponible en navegador y en los nuevos paquetes descargables.')
+          site.write_text(s,encoding='utf-8')
+          p=Path('descargas.js')
+          p.write_text(p.read_text(encoding='utf-8').replace('3.22.8','3.22.9'),encoding='utf-8')
+          p=Path('tests/audit-game.mjs')
+          s=p.read_text(encoding='utf-8').replace('3.22.8','3.22.9').replace(r'3\.22\.8',r'3\.22\.9')
+          p.write_text(s,encoding='utf-8')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html descargas.js tests/audit-game.mjs
+          git diff --cached --quiet || git commit -m "Activate verified Early Access 3.22.9 downloads"
+          git push origin HEAD:main

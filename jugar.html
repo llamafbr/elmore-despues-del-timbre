@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101311">
-<title>Después del timbre · El turno que falta · Early Access 3.22.8</title>
+<title>Después del timbre · El turno que falta · Early Access 3.22.9</title>
 <link rel="icon" type="image/png" sizes="512x512" href="elmore-icon.png?v=321">
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico?v=321">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=321">
@@ -1217,7 +1217,7 @@ html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive
 </dialog>
 
 <script src="expediente-realista.js?v=2"></script>
-<script src="anuario-v321.js?v=early-access-3.22.4"></script>
+<script src="anuario-v321.js?v=early-access-3.22.9"></script>
 <script>
 const studioBrand="rubens-team-games.png";
 const gameBrand="elmore-game-logo.webp";
@@ -1415,7 +1415,7 @@ function refreshShortcuts() {
   }
 }
 
-Object.assign(artSources,{"reception":"visual-renewal/reception-desk-v2.webp","receptionNight":"visual-renewal/reception-desk-v2-night.webp","receptionLampOff":"visual-renewal/reception-desk-v2-lamp-off.webp","feed0":"visual-renewal/camera-hd-0.webp","feed1":"visual-renewal/camera-hd-1.webp","feed2":"visual-renewal/camera-hd-2.webp","feed3":"visual-renewal/camera-hd-3.webp","feed6":"visual-renewal/camera-hd-6.webp","entrance":"visual-renewal/entrance.webp","feed7":"visual-renewal/camera-hd-7.webp","feed8":"visual-renewal/camera-hd-8.webp","feed9":"visual-renewal/camera-hd-9.webp","feed10":"visual-renewal/camera-hd-10.webp","feed11":"visual-renewal/camera-hd-11.webp","feed12":"visual-renewal/camera-hd-12.webp","feed13":"visual-renewal/camera-hd-13.webp","feed14":"visual-renewal/camera-hd-14.webp","actor5":"visual-renewal/actor5.webp","actor6":"visual-renewal/cast-early-access/nicole-early-access.webp","actor7":"visual-renewal/cast-early-access/richard-early-access.webp","propphone":"visual-renewal/propphone.webp","propfolder":"visual-renewal/propfolder.webp","propphoto":"visual-renewal/propphoto.webp","propwatch":"visual-renewal/propwatch.webp","propkeys":"visual-renewal/propkeys.webp","propmug":"visual-renewal/propmug.webp"});
+Object.assign(artSources,{"reception":"visual-renewal/reception-desk-v2.webp","receptionNight":"visual-renewal/reception-desk-v2-night.webp","receptionLampOff":"visual-renewal/reception-desk-v2-lamp-off.webp","feed0":"visual-renewal/camera-hd-0.webp","feed1":"visual-renewal/camera-hd-1.webp","feed2":"visual-renewal/camera-hd-2.webp","feed3":"visual-renewal/camera-hd-3.webp","feed6":"visual-renewal/camera-hd-6.webp","entrance":"visual-renewal/entrance.webp","feed7":"visual-renewal/camera-hd-7.webp","feed8":"visual-renewal/camera-hd-8.webp","feed9":"visual-renewal/camera-hd-9.webp","feed10":"visual-renewal/camera-hd-10.webp","feed11":"visual-renewal/camera-hd-11.webp","feed12":"visual-renewal/camera-hd-12.webp","feed13":"visual-renewal/camera-hd-13.webp","feed14":"visual-renewal/camera-hd-14.webp","actor5":"visual-renewal/cast-early-access/anais-early-access.webp","actor6":"visual-renewal/cast-early-access/nicole-early-access.webp","actor7":"visual-renewal/cast-early-access/richard-early-access.webp","propphone":"visual-renewal/propphone.webp","propfolder":"visual-renewal/propfolder.webp","propphoto":"visual-renewal/propphoto.webp","propwatch":"visual-renewal/propwatch.webp","propkeys":"visual-renewal/propkeys.webp","propmug":"visual-renewal/propmug.webp"});
 Object.assign(artSources,{
   receptionDoorLit:"visual-renewal/reception-door-v3.webp",
   receptionDoorUnlit:"visual-renewal/reception-door-v3-lamp-off.webp"
@@ -6445,6 +6445,7 @@ function prepareRestoredActors() {
 }
 
 function restoredEcho(ink,id,x,y,height) {
+  if(id===0){const originalHeight=height;height*=.65;y+=originalHeight-height;}
   const picture=restoredActors[id+5];
   if(!picture) return;
   const width=height*picture.width/picture.height;
@@ -6452,6 +6453,7 @@ function restoredEcho(ink,id,x,y,height) {
 }
 
 function refinedFamilyActor(character,x,feet,height,filter,movement,time) {
+  if(character.id===5)height*=.65;
   const sprite = tintSprite(restoredActors[character.id],filter);
   const shape = actorMotion[character.id];
   const idle = actorBreath(character,time,movement);
@@ -7801,7 +7803,7 @@ function pose(input){const {actor,room,time,office=false,slot=0,count=1,reduced=
  if(kind==='cut'&&moving)v=smooth(u);
  const startFeet=portal?.entryFeet??(office?(vent?144:271):base[1]-42);
  const startHeight=portal?.entryHeight??(office?(vent?54:62):base[2]*.49);
- const x=mix(entry,center,v),feet=mix(startFeet,base[1],v),height=mix(startHeight,base[2],v);
+ const x=mix(entry,center,v),feet=mix(startFeet,base[1],v),height=mix(startHeight,base[2],v)*(actor.id===5?.65:1);
  const alpha=moving?smooth(u/.10):1;
  const contact=smooth(f/.12)*smooth((1-f)/.12);
  const stride=moving&&!reduced?(.28+.62*Math.sin(Math.PI*f))*Math.min(1.3,p.gait)*contact:0;
@@ -7847,7 +7849,8 @@ const ddtRigs=[
   [.49,.755,.521,[[.28,.43],[.16,.47],[.04,.59],[.12,.71],[.24,.71],[.29,.62],[.34,.52]],[[.82,.56],[.90,.43],[.92,.34],[.98,.30],[.99,.53],[.89,.65],[.82,.67]]],
   [.465,.704,.496,[[.31,.48],[.22,.49],[.15,.62],[.18,.79],[.30,.83],[.33,.75],[.28,.61],[.37,.52]],[[.62,.49],[.72,.52],[.82,.46],[.92,.37],[.99,.38],[.94,.54],[.78,.65],[.63,.57]]],
   [.49,.833,.54,[[.31,.50],[.17,.54],[.04,.53],[.03,.62],[.09,.70],[.23,.71],[.31,.62]],[[.73,.49],[.80,.52],[.88,.66],[.92,.78],[.82,.84],[.75,.71],[.69,.56]]],
-  [.32,.70,.49,[[.24,.37],[.10,.40],[.02,.52],[.08,.56],[.54,.56],[.67,.52],[.52,.46],[.30,.44]],[[.73,.38],[.88,.43],[.95,.57],[.98,.69],[.90,.73],[.82,.68],[.80,.55],[.71,.48]]],
+  // Anais Early Access: the ears, dress and Daisy plush stay connected to the upper body.
+  [.46,.735,.50,[[.25,.43],[.38,.43],[.48,.47],[.53,.61],[.43,.70],[.27,.70],[.23,.57]],[[.61,.46],[.70,.47],[.74,.53],[.76,.59],[.83,.65],[.84,.77],[.76,.78],[.69,.71],[.68,.64],[.63,.57]]],
   // Nicole Early Access: long arms, narrower torso and lower mechanical joints.
   [.29,.52,.50,[[.37,.30],[.30,.31],[.24,.35],[.27,.37],[.21,.44],[.10,.54],[.06,.64],[.06,.68],[.13,.70],[.21,.69],[.27,.64],[.26,.59],[.28,.54],[.33,.46],[.36,.40],[.38,.36]],[[.66,.30],[.72,.31],[.77,.35],[.76,.38],[.81,.45],[.88,.52],[.91,.56],[.94,.64],[.93,.68],[.88,.70],[.80,.69],[.75,.65],[.75,.60],[.78,.57],[.71,.49],[.67,.43],[.64,.37]]],
   [.33,.67,.49,
@@ -7862,7 +7865,7 @@ const ddtLegSeams=[
   [[0.501078,0.77972],[0.5,0.781119],[0.501078,0.783916],[0.5,0.785315],[0.501078,0.786713],[0.501078,0.790909],[0.50431,0.797902],[0.50431,0.809091],[0.502155,0.816084],[0.503233,0.817483],[0.502155,0.82028],[0.502155,0.825874],[0.503233,0.827273],[0.502155,0.828671],[0.503233,0.831469],[0.503233,0.834266],[0.502155,0.835664],[0.502155,0.838462],[0.503233,0.83986],[0.503233,0.842657],[0.502155,0.844056],[0.502155,0.869231],[0.50431,0.874825],[0.50431,0.877622],[0.503233,0.879021],[0.50431,0.881818],[0.501078,0.884615],[0.502155,0.891608],[0.498922,0.894406],[0.502155,0.9],[0.501078,0.901399],[0.502155,0.902797],[0.501078,0.904196],[0.503233,0.908392],[0.502155,0.911189],[0.505388,0.916783],[0.505388,0.927972],[0.506466,0.929371],[0.506466,0.933566],[0.50431,0.936364],[0.506466,0.940559],[0.505388,0.95035],[0.506466,0.953147],[0.509698,0.955944],[0.515086,0.958741],[0.518319,0.961538],[0.525862,0.964336],[0.536638,0.971329],[0.537716,0.972727],[0.542026,0.974126],[0.546336,0.976923],[0.550647,0.978322],[0.546336,0.97972],[0.564655,0.981119],[0.564655,0.999301]],
   [[0.449198,0.729271],[0.447861,0.730528],[0.447861,0.735553],[0.449198,0.738065],[0.447861,0.739322],[0.447861,0.754397],[0.446524,0.755653],[0.449198,0.75691],[0.447861,0.759422],[0.449198,0.761935],[0.447861,0.763191],[0.447861,0.770729],[0.446524,0.771985],[0.446524,0.780779],[0.449198,0.783291],[0.449198,0.788317],[0.446524,0.789573],[0.447861,0.790829],[0.447861,0.794598],[0.449198,0.795854],[0.446524,0.798367],[0.446524,0.802136],[0.449198,0.803392],[0.446524,0.804648],[0.447861,0.807161],[0.446524,0.808417],[0.446524,0.832286],[0.449198,0.833543],[0.446524,0.834799],[0.447861,0.836055],[0.447861,0.84108],[0.446524,0.842337],[0.446524,0.861181],[0.447861,0.862437],[0.447861,0.86495],[0.446524,0.866206],[0.446524,0.902638],[0.44385,0.903894],[0.44385,0.906407],[0.446524,0.907663],[0.446524,0.955402],[0.447861,0.956658],[0.446524,0.961683],[0.449198,0.96294],[0.449198,0.965452],[0.447861,0.966709],[0.449198,0.967965],[0.447861,0.969221],[0.450535,0.971734],[0.450535,0.97299],[0.449198,0.974246],[0.438503,0.975503],[0.447861,0.976759],[0.447861,0.999372]],
   [[0.536932,0.858372],[0.534091,0.859518],[0.535511,0.860665],[0.535511,0.862959],[0.536932,0.864106],[0.534091,0.865252],[0.535511,0.866399],[0.534091,0.867546],[0.542614,0.868693],[0.539773,0.869839],[0.541193,0.870986],[0.541193,0.874427],[0.538352,0.87672],[0.538352,0.877867],[0.535511,0.879014],[0.535511,0.882454],[0.536932,0.883601],[0.534091,0.884748],[0.534091,0.887041],[0.53267,0.888188],[0.53267,0.899656],[0.53125,0.900803],[0.534091,0.904243],[0.534091,0.906537],[0.53267,0.907683],[0.534091,0.90883],[0.53267,0.909977],[0.53267,0.912271],[0.535511,0.913417],[0.53267,0.915711],[0.53267,0.916858],[0.534091,0.918005],[0.534091,0.920298],[0.53267,0.921445],[0.53267,0.922592],[0.534091,0.923739],[0.53267,0.924885],[0.53267,0.927179],[0.53125,0.928326],[0.53267,0.929472],[0.53267,0.93406],[0.53125,0.935206],[0.53125,0.938647],[0.53267,0.939794],[0.53267,0.950115],[0.53125,0.951261],[0.53125,0.965023],[0.534091,0.968463],[0.53267,0.971904],[0.542614,0.97305],[0.541193,0.974197],[0.535511,0.976491],[0.535511,0.977638],[0.53267,0.979931],[0.53267,0.981078],[0.534091,0.982225],[0.534091,0.999427]],
-  [[0.505952,0.725833],[0.505952,0.730833],[0.502976,0.7325],[0.502976,0.7425],[0.505952,0.744167],[0.505952,0.7475],[0.502976,0.749167],[0.505952,0.750833],[0.502976,0.7525],[0.502976,0.755833],[0.505952,0.7575],[0.502976,0.759167],[0.502976,0.764167],[0.5,0.765833],[0.502976,0.7675],[0.502976,0.779167],[0.505952,0.780833],[0.505952,0.7875],[0.502976,0.789167],[0.502976,0.800833],[0.497024,0.8025],[0.497024,0.804167],[0.502976,0.805833],[0.502976,0.810833],[0.497024,0.8125],[0.497024,0.814167],[0.502976,0.815833],[0.502976,0.824167],[0.505952,0.825833],[0.505952,0.830833],[0.502976,0.8325],[0.502976,0.844167],[0.505952,0.845833],[0.505952,0.8475],[0.502976,0.849167],[0.502976,0.854167],[0.505952,0.855833],[0.505952,0.859167],[0.502976,0.860833],[0.502976,0.864167],[0.505952,0.865833],[0.505952,0.870833],[0.502976,0.8725],[0.502976,0.8775],[0.505952,0.879167],[0.502976,0.880833],[0.502976,0.8825],[0.505952,0.884167],[0.505952,0.895833],[0.5,0.899167],[0.5,0.900833],[0.502976,0.9025],[0.502976,0.905833],[0.505952,0.9075],[0.505952,0.9325],[0.502976,0.934167],[0.505952,0.935833],[0.505952,0.9425],[0.502976,0.944167],[0.502976,0.945833],[0.497024,0.9475],[0.502976,0.949167],[0.505952,0.950833],[0.505952,0.9575],[0.502976,0.959167],[0.502976,0.9675],[0.497024,0.969167],[0.502976,0.970833],[0.502976,0.9775],[0.505952,0.979167],[0.502976,0.980833],[0.505952,0.9825],[0.505952,0.994167],[0.508929,0.995833],[0.505952,0.9975],[0.505952,0.999167]],
+  [[.50,.745],[.50,.78],[.50,.85],[.50,.92],[.50,.97],[.50,1]],
   [[.50,.55],[.50,.59],[.495,.63],[.49,.68],[.48,.72],[.48,.80],[.48,.90],[.48,.96],[.48,1]],
   [[.49,.68],[.47,.72],[.46,.79],[.46,.86],[.47,.97],[.47,1]]
 ];
@@ -7975,6 +7978,19 @@ function ddtDrawBody(ink,character,pose,sprite,time,original=sprite,filter='none
   const bob=Math.abs(Math.sin(gait))*h*.019*stride*(.9+spec.weight*.4),peek=pose.peekWeight||0;
   ink.translate(ddtBodyPadding,ddtBodyPadding);ink.scale(pose.height/h,pose.height/h);
   if(!stride&&!pose.idle&&!peek){ink.drawImage(tintSprite(sprite,filter),0,0);return;}
+  if(id===5){
+    // Keep the head, floppy ears, dress and the arm holding Daisy in one connected silhouette.
+    // Only the two mechanical legs below the dress swing independently.
+    const upper=Math.round(h*.745),split=Math.round(w*.50),overlap=Math.max(2,Math.round(h*.015));
+    const source=tintSprite(original,filter),legY=upper-overlap;
+    for(const [sx,sw,angle] of [[0,split,axis*.085],[split,w-split,-axis*.085]]){
+      ink.save();ink.translate(sx+sw*.5,upper);ink.rotate(angle);
+      ink.drawImage(source,sx,legY,sw,h-legY,-sw*.5,-overlap,sw,h-legY);ink.restore();
+    }
+    ink.save();ink.translate(w*.5,upper);ink.rotate(tilt*.35+idle*.25);ink.translate(-w*.5,-upper);
+    ink.drawImage(source,0,0,w,upper+overlap,0,0,w,upper+overlap);ink.restore();
+    return;
+  }
   const rig=ddtRigLayers(original,id);
   // Broad shared hips keep both legs joined while the heels alternate. Their
   // floor contact remains independent of the torso's small vertical movement.
@@ -8204,12 +8220,12 @@ const blackoutProfiles = [
   {dark:2.95, hold:.35, rush:.48, steps:[1.08,1.87,2.65], side:0, weight:1, eyes:[.52,.62,.15]},
   {dark:2.8, hold:.38, rush:.42, steps:[.96,1.5,2.05,2.55], side:-1, weight:.6, eyes:[.36,.51,.29]},
   {dark:3.55, hold:.68, rush:.38, steps:[1.25,2.15,3.04], side:0, weight:.62, eyes:[.45,.64,.19]},
-  {dark:2.88, hold:.3, rush:.42, steps:[.98,1.35,1.74,2.12,2.52], side:-.55, weight:.33, eyes:[.41,.63,.22]},
+  {dark:2.88, hold:.3, rush:.42, steps:[.98,1.35,1.74,2.12,2.52], side:-.55, weight:.33, eyes:[.43,.59,.307]},
   {dark:2.48, hold:.18, rush:.36, steps:[.85,1.12,1.42,1.73,2.05,2.31], side:.45, weight:.8, eyes:[.40,.64,.16]},
   {dark:3.46, hold:.35, rush:.62, steps:[1.35,2.16,3.05], side:-1, weight:1, eyes:[.44,.60,.19]}
 ];
-const blackoutNecks = [.445,.447,.49,.465,.49,.34,.29,.33];
-const blackoutHips = [.728,.64,.755,.704,.833,.65,.52,.65];
+const blackoutNecks = [.445,.447,.49,.465,.49,.46,.29,.33];
+const blackoutHips = [.728,.64,.755,.704,.833,.745,.52,.65];
 const blackoutVoices = new Set();
 let blackout = null;
 let blackoutScream = null;
@@ -8419,11 +8435,11 @@ function blackoutPose(t, state) {
   } else if (id === 5) {
     x = lerp(635,540,approach);
     feet = lerp(365,790,approach);
-    height = lerp(55,450,approach);
+    height = lerp(47,234,approach);
   } else {
     x += profile.side * lerp(0,155,approach);
   }
-  height = lerp(height,id === 5 ? 1250 : id === 7 ? 1050 : 1400,rush);
+  height = lerp(height,id === 5 ? 910 : id === 7 ? 1050 : 1400,rush);
   x = lerp(x,560,rush);
   feet = lerp(feet,350+height*(1-blackoutNecks[id]*.53),rush);
   const lean = reducedMotion ? 0
@@ -8449,7 +8465,8 @@ function drawBlackoutSprite(state, pose, t, brightness) {
   ctx.translate(x,feet);
   ctx.rotate(lean);
   ctx.filter = 'brightness('+brightness+') saturate(.79) contrast(1.13)';
-  if (!walking || reducedMotion) {
+  if (!walking || reducedMotion || id===5) {
+    // The full Anais silhouette keeps the ears and held plush intact during the lunge.
     ctx.drawImage(sprite,-width/2,-height,width,height);
   } else {
     ctx.translate(0,-Math.abs(Math.sin(t*12))*height*.013*walking);

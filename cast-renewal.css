@@ -104,3 +104,11 @@
 #animatronicos #dossier-anais .dossier-portrait--staged{--stage-glow:rgba(116,68,91,.31)}
 #animatronicos #dossier-nicole .dossier-portrait--staged{--stage-glow:rgba(35,97,128,.32)}
 #animatronicos #dossier-richard .dossier-portrait--staged{--stage-glow:rgba(138,53,81,.32)}
+
+/* 3.22.9 - Anais: altura infantil, cuatro fichas equilibradas. */
+.cast-renewal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cast-renewal-card--anais .cast-renewal-frame{background:radial-gradient(ellipse at 50% 70%,rgba(123,53,85,.35),transparent 65%),#120c11}
+.cast-renewal-card--anais .cast-renewal-frame img{height:65%;align-self:end}
+#dossier-anais .cast-art--child img{max-height:65%;object-position:center bottom}
+@media(max-width:950px){.cast-renewal-card--brown{grid-column:auto}}
+@media(max-width:610px){.cast-renewal-grid{grid-template-columns:1fr}}
