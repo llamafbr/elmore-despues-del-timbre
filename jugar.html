@@ -3495,7 +3495,8 @@ const endingInteractions = {
         "JULIÁN: SIN CONSTANCIA"
       ],
       "reply": "Impresora: «Parte archivado». Tu firma confirma la versión que necesitaba Brown.",
-      "sound": "stamp"
+      "sound": "stamp",
+      "setup": "Brown espera junto al parte. La impresora acaba de recibir tu firma."
     },
     "Epílogo · Otro contrato": {
       "kind": "paper",
@@ -3512,7 +3513,8 @@ const endingInteractions = {
         "CICLO: SIN RESOLVER"
       ],
       "reply": "La oferta se ha reimpreso. El siguiente empleado ocupará una plaza cuyo pasado ha sido borrado.",
-      "sound": "stamp"
+      "sound": "stamp",
+      "setup": "En recepción hay un sobre con la misma referencia que tu contrato."
     }
   },
   "bad": {
@@ -3531,7 +3533,8 @@ const endingInteractions = {
         "CONTRADICCIÓN DOCUMENTAL: NO DISPONIBLE"
       ],
       "reply": "La terminal no puede comparar el original. La versión falsa prevalece.",
-      "sound": "stamp"
+      "sound": "stamp",
+      "setup": "Los fragmentos del acta siguen sobre el escritorio."
     },
     "El último minuto de tu guardia": {
       "kind": "terminal",
@@ -3548,7 +3551,8 @@ const endingInteractions = {
         "SALIDA DENEGADA"
       ],
       "reply": "La pantalla borra tu nombre. No estás despedido: el sistema ya no recuerda que existes.",
-      "sound": "fail"
+      "sound": "fail",
+      "setup": "La puerta permanece cerrada. La terminal solicita tu credencial."
     },
     "CAM 00 · La silla al otro lado": {
       "kind": "camera",
@@ -3566,7 +3570,8 @@ const endingInteractions = {
       ],
       "reply": "Tu sombra se une a la de Julián. Desde aquí solo puedes esperar que otra persona conserve tu nombre.",
       "sound": "static",
-      "shadow": 2
+      "shadow": 2,
+      "setup": "Hay un reflejo al otro lado del cristal. La cámara no reconoce su origen."
     },
     "UNA SEMANA DESPUÉS · Cambio de perspectiva": {
       "kind": "paper",
@@ -3582,8 +3587,9 @@ const endingInteractions = {
         "VIGILANTE ANTERIOR: SIN FIRMA",
         "ACCESO A CONSERJERÍA: AUTORIZADO"
       ],
-      "reply": "El nuevo vigilante no sabe que el contrato repite las condiciones del tuyo. La escena no modifica tu partida ni tu firma real.",
-      "sound": "stamp"
+      "reply": "El relevo recibe las llaves de la conserjería. En el contrato figura una baja voluntaria; no hay ninguna mención a tu desaparición.",
+      "sound": "stamp",
+      "setup": "El instituto vuelve a abrir. Ahora estás viendo la recepción desde los ojos del empleado que te sustituye."
     },
     "Primera guardia · La llamada de Rosa": {
       "kind": "phone",
@@ -3601,7 +3607,8 @@ const endingInteractions = {
       ],
       "reply": "Rosa: «Escúchame. No firmes el parte de las seis. El otro vigilante intentó ayudarme. Si encuentras algo suyo, no lo tires».",
       "sound": "phone",
-      "role": "rosa"
+      "role": "rosa",
+      "setup": "El teléfono empieza a sonar. La pantalla muestra el nombre de Rosa."
     },
     "00:17 · Un objeto que no debería estar ahí": {
       "kind": "paper",
@@ -3618,7 +3625,8 @@ const endingInteractions = {
         "ANOTACIÓN DEL RELEVO: CONSERVAR"
       ],
       "reply": "El relevo consigue leer tu nombre durante un instante antes de que desaparezca. Anota que la credencial pertenecía a otro empleado.",
-      "sound": "stamp"
+      "sound": "stamp",
+      "setup": "Al abrir un cajón, el relevo encuentra una credencial que no es la suya."
     },
     "CÁMARA SIN NÚMERO · El otro vigilante": {
       "kind": "camera",
@@ -3636,7 +3644,8 @@ const endingInteractions = {
       ],
       "reply": "Desde el cristal, intentas advertirle. El nuevo vigilante reconoce una figura en tu silla. No eres un enemigo: eres la prueba de que el ciclo se repite.",
       "sound": "static",
-      "shadow": 1
+      "shadow": 1,
+      "setup": "Entre los canales aparece un número que no figura en el plano. El sonido llega desde el monitor."
     },
     "06:00 · El ciclo empieza otra vez": {
       "kind": "clock",
@@ -3653,7 +3662,8 @@ const endingInteractions = {
         "SIGUIENTE TURNO: PENDIENTE"
       ],
       "reply": "Las seis campanadas pertenecen a la versión que fabricó Brown. Tu sucesor sigue dentro del mismo ciclo.",
-      "sound": "clock"
+      "sound": "clock",
+      "setup": "El primer turno del relevo llega a las seis. El monitor sigue encendido."
     }
   },
   "good": {
@@ -3672,7 +3682,8 @@ const endingInteractions = {
         "ALBA SEGUÍ · PRESENTE"
       ],
       "reply": "La lista y el negativo vuelven a coincidir. Los tres nombres ya no son errores administrativos.",
-      "sound": "restore"
+      "sound": "restore",
+      "setup": "El registro muestra tres líneas en blanco. La fotografía conserva las marcas del borrado."
     },
     "15:47 · Una puerta que falta abrir": {
       "kind": "camera",
@@ -3690,7 +3701,8 @@ const endingInteractions = {
       ],
       "reply": "Julián sigue detrás del cristal. Has recuperado tres identidades, no la salida completa.",
       "sound": "static",
-      "shadow": 1
+      "shadow": 1,
+      "setup": "La lista se ha recuperado, pero un canal continúa activo."
     }
   },
   "secret": {
@@ -3709,7 +3721,8 @@ const endingInteractions = {
         "RETORNO: LOCALIZADO"
       ],
       "reply": "La voz coincide con el movimiento. Darwin no está intentando atraparte; está señalando el camino hacia Julián.",
-      "sound": "phone"
+      "sound": "phone",
+      "setup": "Una voz se oye antes que el movimiento de su imagen. El interfono está abierto."
     },
     "Julián · Un testigo vivo": {
       "kind": "camera",
@@ -3728,7 +3741,8 @@ const endingInteractions = {
       "reply": "Julián: «Me oyes. Eso significa que todavía hay una salida». La comunicación no abre por sí sola el paso seguro.",
       "sound": "knock",
       "shadow": 1,
-      "role": "julian"
+      "role": "julian",
+      "setup": "Al otro lado del cristal suenan tres golpes. La figura espera."
     }
   },
   "truth": {
@@ -3747,7 +3761,8 @@ const endingInteractions = {
         "ACTA DE BROWN: PRESERVADA"
       ],
       "reply": "Las pruebas ya no dependen de un único registro controlado por la dirección.",
-      "sound": "restore"
+      "sound": "restore",
+      "setup": "Los tres soportes originales están reunidos. El canal de transmisión está preparado."
     },
     "La cámara 00 · Julián": {
       "kind": "camera",
@@ -3766,7 +3781,8 @@ const endingInteractions = {
       "reply": "Julián: «Pensé que ya no quedaba nadie que recordara mi nombre. Gracias». La silla al otro lado queda vacía.",
       "sound": "restore",
       "shadow": 0,
-      "role": "julian"
+      "role": "julian",
+      "setup": "Julián espera detrás del cristal. La ruta de salida ya está restaurada."
     },
     "Registro de seguridad · Sala técnica": {
       "kind": "clock",
@@ -3783,7 +3799,8 @@ const endingInteractions = {
         "REINICIO DE LAS 06:00: INTERRUMPIDO"
       ],
       "reply": "El minutero avanza. La grabación deja de repetirse; ya no hay que ocupar otra plaza para recuperar a alguien.",
-      "sound": "restore"
+      "sound": "restore",
+      "setup": "La grabación de Vidal vuelve a mostrar el instante del cierre."
     },
     "Recepción · La última firma": {
       "kind": "register",
@@ -3801,7 +3818,8 @@ const endingInteractions = {
       ],
       "reply": "Rosa: «Ya está. Ahora nadie puede decir que no existieron». El caso deja de depender de la dirección.",
       "sound": "restore",
-      "role": "rosa"
+      "role": "rosa",
+      "setup": "Rosa llega a recepción con la copia del expediente. Julián espera junto a ella."
     },
     "Epílogo · El último registro": {
       "kind": "door",
@@ -3818,7 +3836,8 @@ const endingInteractions = {
         "PUERTA: ABIERTA"
       ],
       "reply": "Por primera vez la puerta se abre sin borrar a nadie. El reloj continúa avanzando.",
-      "sound": "silence"
+      "sound": "silence",
+      "setup": "La tarjeta sigue en el lector. La puerta de salida espera la última validación."
     }
   },
   "void": {
@@ -3838,7 +3857,8 @@ const endingInteractions = {
       ],
       "reply": "El sistema solo reconoce una plaza. Al liberar a Julián sin corregir la lista, tu presencia empieza a ocupar la suya.",
       "sound": "static",
-      "shadow": 1
+      "shadow": 1,
+      "setup": "Julián espera en el otro lado. El registro aún conserva una sola plaza."
     },
     "El relevo": {
       "kind": "register",
@@ -3855,7 +3875,8 @@ const endingInteractions = {
         "CAM 00: OCUPADA"
       ],
       "reply": "Has conseguido devolver a Julián, pero tu firma ha desaparecido. La salida ha sido un intercambio, no un rescate completo.",
-      "sound": "fail"
+      "sound": "fail",
+      "setup": "La impresora ha actualizado la lista de empleados. Dos nombres cambian de posición."
     }
   }
 };
@@ -3882,9 +3903,10 @@ function endingActionSound(sound){
   else if(sound==='restore'){[196,261.63,329.63].forEach((hz,i)=>tone(hz,.45,.025,'sine',i*.11));}
   else if(sound==='clock'){tone(82,.2,.04,'triangle');tone(61,.2,.035,'triangle',.28);}
 }
-function mountEndingAction(id,label,view,image,next) {
+function mountEndingAction(id,label,view,image,next,{captionNode,illustration,inspectButton}={}) {
   const spec=endingInteractions[id]?.[label];
   if(!spec)return null;
+  const fullCaption=captionNode?.textContent||'';
   const panel=loreElement('section','','ddt-ending-action');
   panel.dataset.kind=spec.kind;
   const perspective=loreElement('p',spec.pov,'ddt-ending-pov');
@@ -3913,6 +3935,9 @@ function mountEndingAction(id,label,view,image,next) {
     button.disabled=revealed;
     voice.hidden=!revealed;
     next.disabled=!revealed;
+    if(captionNode)captionNode.textContent=revealed?fullCaption:spec.setup;
+    if(illustration)illustration.hidden=!revealed;
+    if(inspectButton)inspectButton.disabled=!revealed;
     reply.textContent=revealed?endingText(spec.reply):'Interactúa con la escena para comprobar qué ha ocurrido.';
     if(revealed){
       film.endingSeen.add(frameIndex);
@@ -3975,7 +4000,7 @@ function filmFrame() {
   },'primary');
   // Los documentos aparecen en la propia escena sin revelar noches futuras.
   // Se inspeccionan sin salir de la historia ni alterar los guardados.
-  let reader;
+  let reader,inspectButton;
   const scenePaper=window.DDTDocumentary?.build({
     title:label,body:caption,type:'Documento',media:photo||''
   },'',{eager:true});
@@ -3987,7 +4012,7 @@ function filmFrame() {
       reader.hidden=true;
       inspectButton.focus({preventScroll:true});
     });
-    const inspectButton=loreButton('Examinar documento / información',()=>{
+    inspectButton=loreButton('Examinar documento / información',()=>{
       reader.hidden=false;
       reader.querySelector('button')?.focus({preventScroll:true});
     },'ddt-story-inspect');
@@ -4002,15 +4027,17 @@ function filmFrame() {
     const listen=loreButton('Escuchar narración',()=>{
       if(!audible){narrationStatus.textContent='Activa el sonido en Ajustes o lee el texto de la escena.';return;}
       if(window.DDTVoiceStudio?.isPlaying()){stopVoice();narrationStatus.textContent='Narración detenida.';return;}
-      const ok=window.DDTVoiceStudio?.play(null,caption,{role:'neutral'});
+      const text=endingInteractions[endingId]?.[label]&&!film.endingSeen?.has(film.index)?endingInteractions[endingId][label].setup:caption;
+      const ok=window.DDTVoiceStudio?.play(null,text,{role:'neutral'});
       narrationStatus.textContent=ok?'Narración en reproducción · pulsa de nuevo para detenerla.':'No hay una voz española disponible; el texto completo permanece visible.';
     });
     controls.append(listen,narrationStatus);
   }
   controls.append(next);
   if(film.options.skip) controls.append(loreButton(film.options.skip,finishFilm));
-  const interaction=endingId?mountEndingAction(endingId,label,view,image,next):null;
-  section.append(headline,view,...(interaction?[interaction.panel]:[]),loreElement('p',caption),...(illustration?[illustration]:[]),...(scenePaper?[reader]:[]),controls);
+  const captionNode=loreElement('p',caption);
+  const interaction=endingId?mountEndingAction(endingId,label,view,image,next,{captionNode,illustration,inspectButton}):null;
+  section.append(headline,view,...(interaction?[interaction.panel]:[]),captionNode,...(illustration?[illustration]:[]),...(scenePaper?[reader]:[]),controls);
   loreContent.append(section);
   if(!(endingId==='truth' && finalFrame)) radioCrackle(film.index);
   if(interaction&&!interaction.button.disabled)interaction.button.focus({preventScroll:true});else next.focus({preventScroll:true});
