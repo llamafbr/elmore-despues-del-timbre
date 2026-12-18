@@ -11,6 +11,12 @@ const root=process.cwd();
 const game=await fs.readFile(path.join(root,'jugar.html'),'utf8');
 const site=await fs.readFile(path.join(root,'index.html'),'utf8');
 const manifest=JSON.parse(await fs.readFile(path.join(root,'visual-renewal/assets.json'),'utf8'));
+// Nicole must use the official Early Access design in live CCTV and offline archives.
+assert.equal(manifest.actor6,'cast-early-access/nicole-early-access.webp','Nicole sigue usando el modelo antiguo en el manifiesto');
+assert.ok(game.includes('"actor6":"visual-renewal/'+manifest.actor6+'"'),'Las cámaras no cargan el modelo oficial de Nicole');
+assert.ok(!game.includes('"actor6":"visual-renewal/actor6.webp"'),'Se ha restaurado la antigua Nicole');
+assert.match(game,/restoredActors\[id\] = art\['actor'\+id\]/,'El motor no utiliza el arte familiar actualizado');
+assert.match(game,/character\.id<5 \? sprites\[character\.id\] : restoredActors\[character\.id\]/,'El render CCTV no consume el modelo actualizado');
 const getScript=(source)=>[...source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)].filter(m=>!m[1].includes('src=')&&!m[1].includes('application/ld+json')).map(m=>m[2]);
 for(const [i,s] of getScript(game).entries())new vm.Script(s,{filename:'jugar:inline:'+i});
 for(const [i,s] of getScript(site).entries())new vm.Script(s,{filename:'web:inline:'+i});
