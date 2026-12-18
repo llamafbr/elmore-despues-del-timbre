@@ -1,0 +1,172 @@
+name: Publicar Cinemáticas 3.23.1
+on:
+  push:
+    branches: [release-cinematicas-3-23-1]
+    paths: ['.github/workflows/build-cinematicas-3231.yml']
+  workflow_dispatch:
+concurrency:
+  group: cinematicas-3231-3-23-0
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar paquetes estables
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .base release
+          gh release download v3.23.0 --repo "$GITHUB_REPOSITORY" --pattern 'Elmore-Early-Access-3.23.0-Juego-offline.zip' --dir .base
+      - name: Reconstruir los paquetes aprobados
+        run: python desktop/patch_cinematicas_3_23_1.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - name: Verificar los seis finales y las nuevas imágenes
+        working-directory: .game-test
+        run: node ../tests/cinematicas-3231.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinematicas-3231-zips
+          path: release/*.zip
+          if-no-files-found: error
+  native:
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {platform: windows, os: windows-latest, script: 'build:windows', file: 'Despues-del-Timbre-3.23.1-Windows-x64.exe'}
+          - {platform: linux, os: ubuntu-24.04, script: 'build:linux', file: 'Despues-del-Timbre-3.23.1-Linux-x86_64.AppImage'}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: cinematicas-3231-zips
+          path: .cache-offline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Construir desde el ZIP corregido
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check pillow
+          python desktop/prepare_game.py .cache-offline/Elmore-Early-Access-3.23.1-Juego-offline.zip
+          grep -q 'endingVisualStage' desktop/game/index.html
+          grep -q 'Early Access 3.23.1' desktop/game/index.html
+          test -s desktop/game/evidencias/fotoreal/relevo-final-normal.webp
+          test "$(find desktop/game/visual-renewal/cinematics-3231 -name '*.webp' | wc -l)" -eq 10
+          node -e "let fs=require('fs'),p=require('./desktop/package.json');p.version='3.23.1';fs.writeFileSync('desktop/package.json',JSON.stringify(p,null,2))"
+      - name: Compilar
+        shell: bash
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          npm install --no-audit --no-fund
+          npm run ${{ matrix.script }}
+      - name: Comprobar binario
+        shell: bash
+        run: |
+          test -s 'desktop/dist/${{ matrix.file }}'
+          test "$(wc -c < 'desktop/dist/${{ matrix.file }}')" -gt 30000000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinematicas-3231-${{ matrix.platform }}
+          path: desktop/dist/${{ matrix.file }}
+          if-no-files-found: error
+  macos:
+    needs: package
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: cinematicas-3231-zips
+          path: .cache-offline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar juego
+        run: |
+          python -m pip install --disable-pip-version-check pillow
+          python desktop/prepare_game.py .cache-offline/Elmore-Early-Access-3.23.1-Juego-offline.zip
+          node -e "let fs=require('fs'),p=require('./desktop/package.json');p.version='3.23.1';fs.writeFileSync('desktop/package.json',JSON.stringify(p,null,2))"
+      - name: Compilar aplicaciones Mac Intel y Apple Silicon
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          npm install --no-audit --no-fund
+          npx electron-builder --mac zip --x64 --publish never -c.mac.artifactName='Despues-del-Timbre-${version}-macOS-Intel.${ext}'
+          npx electron-builder --mac zip --arm64 --publish never -c.mac.artifactName='Despues-del-Timbre-${version}-macOS-AppleSilicon.${ext}'
+      - name: Validar aplicaciones
+        run: |
+          for f in desktop/dist/Despues-del-Timbre-3.23.1-macOS-{Intel,AppleSilicon}.zip; do test -s "$f"; unzip -t "$f" >/dev/null; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinematicas-3231-macos
+          path: desktop/dist/Despues-del-Timbre-3.23.1-macOS-*.zip
+          if-no-files-found: error
+  release:
+    needs: [package, native, macos]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cinematicas-3231-*
+          merge-multiple: true
+          path: release
+      - name: Preparar actualización web sin cambiar producción
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse origin/main:jugar.html)" = aa951344c8a407aae0b48d9434543dd5ac46f07f
+          cp desktop/publish_cinematicas_3_23_1.py /tmp/publish_cinematicas.py
+          cp desktop/prepare_game.py /tmp/prepare_game.py
+          git checkout -B publicacion-3231 origin/main
+          cp /tmp/prepare_game.py desktop/prepare_game.py
+          python /tmp/publish_cinematicas.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html jugar.html descargas.js expediente-realista.js cinematicas-manifiesto.json visual-renewal/cinematics-3231 evidencias/fotoreal/relevo-final-normal.webp desktop/prepare_game.py
+          git diff --cached --stat
+          git commit -m "Publica Early Access 3.23.1: diez cinematograficas y retrato del relevo"
+      - name: Publicar los seis paquetes completos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for f in Despues-del-Timbre-3.23.1-Windows-x64.exe Despues-del-Timbre-3.23.1-Linux-x86_64.AppImage Despues-del-Timbre-3.23.1-macOS-Intel.zip Despues-del-Timbre-3.23.1-macOS-AppleSilicon.zip Elmore-Early-Access-3.23.1-Juego-offline.zip Elmore-Early-Access-3.23.1-Web.zip; do test -s "release/$f"; done
+          test "$(find release -maxdepth 1 -type f | wc -l)" -eq 6
+          gh release create v3.23.1 release/* --repo "$GITHUB_REPOSITORY" --target "${GITHUB_SHA}" --draft --prerelease --title "Después del Timbre Early Access 3.23.1 — Cinemáticas" --notes "Diez nuevas imágenes exclusivas (seis finales y cuatro escenas de campaña), textos narrativos ampliados, retrato propio del nuevo vigilante. Conserva los 42 planos de cierre, 21 interacciones, decisiones y guardados. Edición normal, sin herramientas de QA."
+          gh release view v3.23.1 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' > /tmp/verified-assets
+          for f in release/*; do grep -Fxq "$(basename "$f")" /tmp/verified-assets; done
+          gh release edit v3.23.1 --repo "$GITHUB_REPOSITORY" --draft=false
+      - name: Activar únicamente los enlaces verificados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for f in release/*; do
+            curl --fail --location --silent --show-error --retry 4 --range 0-0 --output /dev/null "https://github.com/$GITHUB_REPOSITORY/releases/download/v3.23.1/$(basename "$f")"
+          done
+          git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "El repositorio necesita iniciar su despliegue de Pages habitual."
