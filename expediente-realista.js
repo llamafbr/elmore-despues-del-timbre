@@ -103,13 +103,13 @@ function infer(item,key=''){
     type:item.type||'Documento',
     body:item.body||item.note||item.question||'Registro incompleto.',
     observation:source.note||item.conclusion||item.question||'Se requiere cotejar esta copia con los demás registros.',
-    photo:photoFor(item.media)||F[source.photo]||F.room,
-    photoLabel:source.photo==='julian'?'Julián Salcedo · identificación de archivo':
+    photo:item.photoOverride||photoFor(item.media)||F[source.photo]||F.room,
+    photoLabel:item.photoLabelOverride||(source.photo==='julian'?'Julián Salcedo · identificación de archivo':
       source.photo==='rosa'?'Rosa · recepción, fotografía recuperada':
       source.photo==='class'?'Fotografía de clase · septiembre de 1998':
       source.photo==='cctv'?'Captura CCTV · pasillo interior':
       source.photo==='locker'?'Taquilla 116 · prueba conservada':
-      'Instituto de Elmore · imagen de archivo'
+      'Instituto de Elmore · imagen de archivo')
   };
 }
 function el(tag,cl,content){

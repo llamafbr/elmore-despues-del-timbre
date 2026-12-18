@@ -45,7 +45,8 @@ const evidenceFiles = [
   "evidencias/fotoreal/foto-1998.webp",
   "evidencias/fotoreal/pasillo-cctv.webp",
   "evidencias/fotoreal/credencial-llaves.webp",
-  "evidencias/fotoreal/aula-vacia.webp"
+  "evidencias/fotoreal/aula-vacia.webp",
+  "evidencias/fotoreal/relevo-final-normal.webp"
 ];
 const deskFiles = [
   'underdesk/scene.html','underdesk/core-v4.js','underdesk/brown-v5-rig.js',
@@ -131,8 +132,8 @@ async function makeOfflineZip(files) {
   return new Blob([...local,...directory,end], {type:'application/zip'});
 }
 
-const versionQuery = '?v=finales-3.23.0';
-const archivePrefix = 'Elmore-Early-Access-3.23.0';
+const versionQuery = '?v=cinematicas-3.23.1';
+const archivePrefix = 'Elmore-Early-Access-3.23.1';
 
 async function loadGameFiles() {
   const [html, manifestText, doorScript, deskBridge, finaleScript, minigamesHtml, originalFinaleHtml, sevenMemoriesHtml, bellsScript] = await Promise.all([
@@ -146,7 +147,7 @@ async function loadGameFiles() {
     responseFor('recuerdos-7.html'+versionQuery).then(response => response.text()),
     responseFor('campanada-original.js'+versionQuery).then(response => response.text())
   ]);
-  if (!html.includes('Early Access 3.23.0') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
+  if (!html.includes('Early Access 3.23.1') || !html.includes('id="richard-phone"')) throw new Error('El juego descargable aún no se ha actualizado.');
   if (!html.includes('id="desk-crt-live"')) throw new Error('La versión descargable todavía no contiene el monitor CRT.');
   if (!html.includes('underdesk-integration.js?v=5.1')) throw new Error('La escena V5.1 de Brown no está enlazada.');
   if (!html.includes('night-finale-0600.js?v=7') || !sevenMemoriesHtml.includes('tv-theatre-integration') || !sevenMemoriesHtml.includes('DDT_NIGHT_MEMORY_COMPLETE') || !sevenMemoriesHtml.includes('DDTClockOriginalRecording') || !sevenMemoriesHtml.includes('terror-psicologico-0600.js?v=1') || !bellsScript.includes('data:audio/mp4;base64,')) throw new Error('Faltan la televisión vintage y los siete recuerdos obligatorios de la Beta 3.20.0.');
@@ -165,7 +166,7 @@ async function loadGameFiles() {
   if(!html.includes('rosa-rastreo.js?v=2')) throw new Error('Falta el seguimiento narrativo de Rosa.');
   if(!html.includes('contrato-historia.css?v=1') || !html.includes('expediente-investigacion.js?v=1') ||
     !html.includes('historia-cinematica-3-18.css?v=1') || !html.includes('voz-cinematografica.js?v=4') ||
-    !html.includes('expediente-realista.css?v=2') || !html.includes('expediente-realista.js?v=2'))
+    !html.includes('expediente-realista.css?v=2') || !html.includes('expediente-realista.js?v=3231'))
     throw new Error('El nuevo modo historia no enlaza los archivos de contrato y expediente.');
   const [yearbookScript,yearbookCss] = await Promise.all([
     responseFor('anuario-v321.js'+versionQuery).then(response=>response.text()),
@@ -174,7 +175,7 @@ async function loadGameFiles() {
   if(!html.includes('anuario-v321.js?v=early-access-3.22.9')||!html.includes('anuario-v321.css?v=early-access-3.22.4')||
     !yearbookScript.includes('installElmoreYearbook321')||!yearbookCss.includes('.book-actor-facts-321'))
     throw new Error('El nuevo Anuario de vigilancia no está completo.');
-  const visualAssets = [...new Set([...Object.values(JSON.parse(manifestText)), 'cinematic-hall.webp','cast-early-access/brown-early-access.webp','cast-early-access/brown-espalda-early-access.webp'])];
+  const visualAssets = [...new Set([...Object.values(JSON.parse(manifestText)), 'cinematic-hall.webp','cast-early-access/brown-early-access.webp','cast-early-access/brown-espalda-early-access.webp', 'cinematics-3231/bueno-nombres-restaurados.webp', 'cinematics-3231/malo-vigilante-relevo.webp', 'cinematics-3231/noche-01-rosa-recepcion.webp', 'cinematics-3231/noche-03-archivo-m02.webp', 'cinematics-3231/noche-04-archivo-margen.webp', 'cinematics-3231/noche-05-pasillo-conducto.webp', 'cinematics-3231/normal-parte-archivado.webp', 'cinematics-3231/secreto-julian-cristal.webp', 'cinematics-3231/vacio-intercambio.webp', 'cinematics-3231/verdadero-rosa-julian.webp'])];
   if (!visualAssets.includes('camera-hd-0.webp')) throw new Error('Falta el recurso de cámara del CRT.');
   const paths = [...sharedAssets, ...narrationFiles, ...visualAssets.map(name => 'visual-renewal/'+name)];
   const assets = await Promise.all(paths.map(async name => [
@@ -257,7 +258,7 @@ function bindVerifiedZip(button, status, link) {
   if (!button || !status || !link) return;
   button.hidden = false;
   button.addEventListener('click', () => {
-    status.textContent = 'Descargando el ZIP oficial de Early Access 3.23.0.';
+    status.textContent = 'Descargando el ZIP oficial de Early Access 3.23.1.';
     window.location.assign(link.href);
   });
 }

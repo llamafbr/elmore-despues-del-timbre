@@ -1,0 +1,87 @@
+{
+  "base": "3.23.0",
+  "candidate": "3.23.1",
+  "private": false,
+  "scenes": {
+    "normal": {
+      "06:00 · El sello": {
+        "src": "visual-renewal/cinematics-3231/normal-parte-archivado.webp",
+        "alt": "Detalle del sellado del parte de evacuación en la conserjería.",
+        "tag": "CONSERJERÍA · EL PARTE ACEPTADO",
+        "detail": "La tinta del sello se seca mientras los tres huecos dejan de aparecer en el parte. Lo que has firmado no es una salida de emergencia: es una certificación que contradice la fotografía y los recuerdos. Brown dispone ahora de un testimonio externo que respalda su versión. Sobrevivir al turno no ha devuelto a nadie."
+      }
+    },
+    "bad": {
+      "CÁMARA SIN NÚMERO · El otro vigilante": {
+        "src": "visual-renewal/cinematics-3231/malo-vigilante-relevo.webp",
+        "alt": "Un vigilante de relevo contempla una presencia atrapada en el monitor.",
+        "tag": "CONSERJERÍA · PRIMERA GUARDIA DEL RELEVO",
+        "detail": "El relevo compara la credencial recuperada con la señal del monitor. La figura no está intentando entrar en la oficina: intenta comunicarse desde un lugar que ya no consta en el plano. El nuevo vigilante conserva la credencial en vez de desecharla. Esa pequeña decisión podría evitar que tu desaparición se trate como otra baja voluntaria, aunque todavía no ha descubierto cómo liberarte."
+      }
+    },
+    "good": {
+      "Lectura de asistencia": {
+        "src": "visual-renewal/cinematics-3231/bueno-nombres-restaurados.webp",
+        "alt": "El libro de asistencia recupera los nombres de Mara Vela, Teo Aranda y Alba Seguí.",
+        "tag": "REGISTRO RECUPERADO · TRES IDENTIDADES",
+        "detail": "Mara Vela, Teo Aranda y Alba Seguí vuelven a figurar en las listas del aula 2-B. Ya no son tres espacios inexplicables: sus compañeros pueden recordar a quién pertenecían los pupitres y los objetos que dejaron atrás. La restitución de esas identidades debilita el encubrimiento. Sin embargo, recuperar sus nombres no confirma por sí solo el regreso físico de todos los desaparecidos."
+      }
+    },
+    "secret": {
+      "Julián · Un testigo vivo": {
+        "src": "visual-renewal/cinematics-3231/secreto-julian-cristal.webp",
+        "alt": "Julián Salcedo apoya la mano en el cristal que lo separa del vigilante.",
+        "tag": "CÁMARA 00 · CONTACTO SIN RESCATE",
+        "detail": "Reconoces las facciones de Julián de la credencial de la taquilla 116. Cuando le respondes, mueve la mano en lugar de repetir el mismo gesto de la cinta. Ese detalle distingue a un testigo consciente de un eco automático. El contacto demuestra que puede escucharte, pero la barrera sigue intacta: abrirla sin restaurar los registros podría dejar a otro vigilante atrapado."
+      }
+    },
+    "void": {
+      "El relevo": {
+        "src": "visual-renewal/cinematics-3231/vacio-intercambio.webp",
+        "alt": "Julián alcanza el lado real mientras otra figura queda tras el cristal.",
+        "tag": "CÁMARA 00 · INTERCAMBIO INCOMPLETO",
+        "detail": "La luz del pasillo alcanza a Julián, pero al otro lado queda tu silueta. No es una segunda salida: la misma plaza de seguridad se ha reasignado. El nombre que aparece en el libro corresponde ahora a Julián y tu firma se pierde. Has conseguido salvar a una persona, pagando el precio que el registro todavía exige. El instituto conserva la grieta y los demás desaparecidos no han sido recuperados plenamente."
+      }
+    },
+    "truth": {
+      "Recepción · La última firma": {
+        "src": "visual-renewal/cinematics-3231/verdadero-rosa-julian.webp",
+        "alt": "Rosa y Julián revisan el expediente recuperado juntos, al amanecer.",
+        "tag": "RECEPCIÓN · DESPUÉS DEL RESCATE",
+        "detail": "Rosa coloca la copia que protegió junto a la declaración de Julián. Ambos pueden cotejar lo vivido sin depender de una grabación interrumpida ni de la lista que manipuló Brown. Por primera vez la plaza del vigilante no exige que desaparezca otro nombre. Rosa vuelve a identificar a los tres alumnos y Julián puede declarar lo que ocurrió. El expediente saldrá del instituto: ya no será la dirección quien decida qué recuerdos se conservan."
+      }
+    },
+    "welcome": {
+      "Primera noche. Bienvenido.": {
+        "src": "visual-renewal/cinematics-3231/noche-01-rosa-recepcion.webp",
+        "alt": "Rosa habla por teléfono desde recepción mientras revisa sus papeles.",
+        "tag": "RECEPCIÓN · MENSAJE DE BIENVENIDA",
+        "detail": "La voz procede de recepción, no de un personaje que esté físicamente contigo en la conserjería. Rosa empieza por las instrucciones de seguridad, pero su advertencia final es distinta: conserva cualquier prueba que encuentres. El anterior vigilante figura como baja voluntaria y ella no logra acabar la frase sobre él. Su interrupción es una primera pista, no una confirmación de dónde está Julián."
+      }
+    },
+    "3": {
+      "Nota del vigilante": {
+        "src": "visual-renewal/cinematics-3231/noche-03-archivo-m02.webp",
+        "alt": "Reconstrucción del trabajo de Rosa y Julián con documentos y equipo de grabación en el archivo.",
+        "tag": "ARCHIVO ESCOLAR · RECONSTRUCCIÓN ANTERIOR A LA DESAPARICIÓN",
+        "detail": "Esta imagen reconstruye el tipo de investigación que realizaban Rosa y Julián antes de que él desapareciera; no es una transmisión que esté sucediendo esta noche. Los documentos y la señal permiten comparar lo que se oye con lo que se ve. La cinta M-02 contiene un desfase de 0,8 segundos: la voz puede anticiparse al movimiento. Las notas de Julián plantean una explicación para las conductas repetitivas de los ecos, pero su ubicación sigue sin confirmarse."
+      }
+    },
+    "4": {
+      "Dirección · carpeta MARGEN": {
+        "src": "visual-renewal/cinematics-3231/noche-04-archivo-margen.webp",
+        "alt": "Carpeta MARGEN, fotografías, planos y registros de investigación en un archivo escolar.",
+        "tag": "ARCHIVO ESCOLAR · PROYECTO MARGEN",
+        "detail": "La carpeta permite distinguir el fenómeno de su explotación: el Vacío ya existía, mientras que Brown y Vidal estudiaron cómo afectaba a los registros. Las pruebas verificables son la del 17/09/1998 y el cierre firmado el 16/10/1998 a las 15:47. Una fotografía, una lista y una cinta pueden conservar información diferente. No confundas las anotaciones decorativas de esta reconstrucción con las fechas y datos del expediente original, que puedes inspeccionar aquí."
+      }
+    },
+    "5": {
+      "Instrucciones de Julián": {
+        "src": "visual-renewal/cinematics-3231/noche-05-pasillo-conducto.webp",
+        "alt": "Reconstrucción de Julián inspeccionando un conducto en el pasillo con una linterna.",
+        "tag": "PASILLO DE SERVICIO · RECONSTRUCCIÓN DEL VIGILANTE ANTERIOR",
+        "detail": "La escena ilustra la búsqueda anterior de Julián, no su presencia actual. Sus instrucciones sugieren observar los recorridos y las respuestas de los ecos antes de actuar. Una marca en un plano no es una prueba de que exista una salida segura: todavía debes contrastar las grabaciones, la asistencia y la información del anexo. Las defensas del turno tienen sentido porque los ecos repiten propósitos incompletos, no porque todos quieran hacerte daño de la misma manera."
+      }
+    }
+  }
+}
