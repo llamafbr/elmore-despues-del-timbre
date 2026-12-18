@@ -96,3 +96,15 @@ jobs:
           if jq -e '.isDraft' release.json >/dev/null; then
             gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease
           fi
+      - name: Indicar cómo abrir el ZIP offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body > notas-publicas.md
+          if ! grep -Fq 'desde la carpeta extraída' notas-publicas.md; then
+            cat >> notas-publicas.md <<'OFFLINE'
+
+          **ZIP offline:** extrae el ZIP completo en una carpeta y abre `index.html` desde la carpeta extraída. Los lanzadores incluidos copian únicamente el HTML y pueden dejar el juego sin sus recursos.
+          OFFLINE
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file notas-publicas.md
+          fi
