@@ -1,0 +1,899 @@
+{
+  "sourceSha256": "41b01614c5e9b48474bc3f8852507a1f8838d766adb67b0e684386ee8662c967",
+  "sourceBytes": 30560809,
+  "overlayBytes": 4208587,
+  "parts": [
+    "release-input/3.23.1/overlay-00.b64",
+    "release-input/3.23.1/overlay-01.b64",
+    "release-input/3.23.1/overlay-02.b64",
+    "release-input/3.23.1/overlay-03.b64",
+    "release-input/3.23.1/overlay-04.b64",
+    "release-input/3.23.1/overlay-05.b64"
+  ],
+  "entries": [
+    {
+      "path": "Actualizar-y-jugar-Windows.cmd",
+      "crc": 4063760864,
+      "size": 39
+    },
+    {
+      "path": "Jugar-Linux.sh",
+      "crc": 1846085448,
+      "size": 101
+    },
+    {
+      "path": "LEEME.txt",
+      "crc": 848214159,
+      "size": 1086
+    },
+    {
+      "path": "anuario-v321.css",
+      "crc": 275632394,
+      "size": 9931
+    },
+    {
+      "path": "anuario-v321.js",
+      "crc": 3879428007,
+      "size": 29227
+    },
+    {
+      "path": "apple-touch-icon.png",
+      "crc": 2240842031,
+      "size": 64183
+    },
+    {
+      "path": "assets/fonts/Girassol-Regular.ttf",
+      "crc": 757288420,
+      "size": 37644
+    },
+    {
+      "path": "assets/fonts/OFL-Girassol.txt",
+      "crc": 739537219,
+      "size": 4489
+    },
+    {
+      "path": "campanada-original.js",
+      "crc": 4248403136,
+      "size": 7026
+    },
+    {
+      "path": "capturas/00-conserjeria-abierta.webp",
+      "crc": 2054025380,
+      "size": 66590
+    },
+    {
+      "path": "capturas/00-conserjeria-cerrada.webp",
+      "crc": 4016083814,
+      "size": 63190
+    },
+    {
+      "path": "capturas/00-menu.webp",
+      "crc": 2881621549,
+      "size": 35980
+    },
+    {
+      "path": "capturas/01-pasillo.webp",
+      "crc": 746568366,
+      "size": 55644
+    },
+    {
+      "path": "capturas/02-aula.webp",
+      "crc": 817741784,
+      "size": 63698
+    },
+    {
+      "path": "capturas/03-gimnasio.webp",
+      "crc": 1007455278,
+      "size": 45986
+    },
+    {
+      "path": "capturas/04-escalera.webp",
+      "crc": 2619207358,
+      "size": 51384
+    },
+    {
+      "path": "capturas/05-biblioteca.webp",
+      "crc": 464262494,
+      "size": 62234
+    },
+    {
+      "path": "capturas/06-cafeteria.webp",
+      "crc": 3773171797,
+      "size": 66070
+    },
+    {
+      "path": "capturas/07-banos.webp",
+      "crc": 3230441913,
+      "size": 53922
+    },
+    {
+      "path": "capturas/08-despacho.webp",
+      "crc": 2336984049,
+      "size": 55134
+    },
+    {
+      "path": "capturas/09-almacen.webp",
+      "crc": 3727623188,
+      "size": 66594
+    },
+    {
+      "path": "capturas/10-patio.webp",
+      "crc": 277624173,
+      "size": 66728
+    },
+    {
+      "path": "capturas/11-profesores.webp",
+      "crc": 1369102731,
+      "size": 63756
+    },
+    {
+      "path": "capturas/12-ventilacion.webp",
+      "crc": 1400806969,
+      "size": 57052
+    },
+    {
+      "path": "capturas/13-habitacion-secreta.webp",
+      "crc": 1837509821,
+      "size": 59250
+    },
+    {
+      "path": "capturas/anterior-conserjeria.webp",
+      "crc": 815030840,
+      "size": 31456
+    },
+    {
+      "path": "capturas/anterior-menu.webp",
+      "crc": 2042791398,
+      "size": 32758
+    },
+    {
+      "path": "capturas/conserjeria-amenaza.webp",
+      "crc": 3227320820,
+      "size": 61568
+    },
+    {
+      "path": "capturas/conserjeria-puerta-v3.webp",
+      "crc": 3041942012,
+      "size": 233756
+    },
+    {
+      "path": "capturas/menu-cinematografico.webp",
+      "crc": 2791439708,
+      "size": 27646
+    },
+    {
+      "path": "cinematicas-manifiesto.json",
+      "crc": 3923928791,
+      "size": 7435
+    },
+    {
+      "path": "contrato-historia.css",
+      "crc": 2530252461,
+      "size": 7775
+    },
+    {
+      "path": "ddt-icono-oficial.webp",
+      "crc": 189751411,
+      "size": 65498
+    },
+    {
+      "path": "door-cinematics.js",
+      "crc": 325701413,
+      "size": 14542
+    },
+    {
+      "path": "elmore-game-logo.webp",
+      "crc": 1008277991,
+      "size": 123812
+    },
+    {
+      "path": "elmore-icon.png",
+      "crc": 692862064,
+      "size": 394293
+    },
+    {
+      "path": "elmore-office.png",
+      "crc": 1534816206,
+      "size": 2471414
+    },
+    {
+      "path": "elmore-radio.wav",
+      "crc": 142054962,
+      "size": 2363590
+    },
+    {
+      "path": "elmore-rooms.png",
+      "crc": 3602568947,
+      "size": 2518627
+    },
+    {
+      "path": "elmore-sprites.png",
+      "crc": 2212359147,
+      "size": 2280337
+    },
+    {
+      "path": "elmore-yearbook.jpg",
+      "crc": 3728699652,
+      "size": 106113
+    },
+    {
+      "path": "evidencias/01-contrato.svg",
+      "crc": 1810582142,
+      "size": 3725
+    },
+    {
+      "path": "evidencias/02-fotografia.svg",
+      "crc": 277480583,
+      "size": 4883
+    },
+    {
+      "path": "evidencias/03-credencial.svg",
+      "crc": 3404285499,
+      "size": 3190
+    },
+    {
+      "path": "evidencias/04-pasillo.svg",
+      "crc": 302604543,
+      "size": 3207
+    },
+    {
+      "path": "evidencias/05-informe.svg",
+      "crc": 326928254,
+      "size": 2922
+    },
+    {
+      "path": "evidencias/06-reloj.svg",
+      "crc": 3558491700,
+      "size": 3583
+    },
+    {
+      "path": "evidencias/07-cinta.svg",
+      "crc": 1175637245,
+      "size": 2907
+    },
+    {
+      "path": "evidencias/08-camara-00.svg",
+      "crc": 1974813902,
+      "size": 2890
+    },
+    {
+      "path": "evidencias/09-plano.svg",
+      "crc": 3913238917,
+      "size": 3912
+    },
+    {
+      "path": "evidencias/10-sobre-rosa.svg",
+      "crc": 1109100173,
+      "size": 3616
+    },
+    {
+      "path": "evidencias/11-taquilla-116.svg",
+      "crc": 1654213109,
+      "size": 5467
+    },
+    {
+      "path": "evidencias/12-turnos-larry.svg",
+      "crc": 4034387478,
+      "size": 3630
+    },
+    {
+      "path": "evidencias/13-agenda-mara.svg",
+      "crc": 589158629,
+      "size": 3607
+    },
+    {
+      "path": "evidencias/14-gumball-ruta.svg",
+      "crc": 4257039645,
+      "size": 4487
+    },
+    {
+      "path": "evidencias/15-darwin-onda.svg",
+      "crc": 3518191506,
+      "size": 12577
+    },
+    {
+      "path": "evidencias/16-anais-pizarra.svg",
+      "crc": 1646047822,
+      "size": 4422
+    },
+    {
+      "path": "evidencias/17-margen-etapas.svg",
+      "crc": 1351003885,
+      "size": 4615
+    },
+    {
+      "path": "evidencias/18-brown-orden.svg",
+      "crc": 1385159681,
+      "size": 3776
+    },
+    {
+      "path": "evidencias/19-larry-factura.svg",
+      "crc": 794376386,
+      "size": 3648
+    },
+    {
+      "path": "evidencias/20-nicole-nota.svg",
+      "crc": 2753259307,
+      "size": 3597
+    },
+    {
+      "path": "evidencias/21-richard-contador.svg",
+      "crc": 4242099316,
+      "size": 4443
+    },
+    {
+      "path": "evidencias/22-familia-pizarra.svg",
+      "crc": 2192897073,
+      "size": 5711
+    },
+    {
+      "path": "evidencias/23-julian-ultima-nota.svg",
+      "crc": 3401534928,
+      "size": 3610
+    },
+    {
+      "path": "evidencias/24-falso-timbre.svg",
+      "crc": 702220447,
+      "size": 12587
+    },
+    {
+      "path": "evidencias/25-camara00-trazado.svg",
+      "crc": 480390032,
+      "size": 3441
+    },
+    {
+      "path": "evidencias/26-lista-restaurada.svg",
+      "crc": 497293961,
+      "size": 3807
+    },
+    {
+      "path": "evidencias/27-salida-verdadera.svg",
+      "crc": 172828017,
+      "size": 4436
+    },
+    {
+      "path": "evidencias/fotoreal/aula-vacia.webp",
+      "crc": 2991222938,
+      "size": 66300
+    },
+    {
+      "path": "evidencias/fotoreal/credencial-llaves.webp",
+      "crc": 3719106046,
+      "size": 100428
+    },
+    {
+      "path": "evidencias/fotoreal/foto-1998.webp",
+      "crc": 3914062878,
+      "size": 162292
+    },
+    {
+      "path": "evidencias/fotoreal/julian.webp",
+      "crc": 3581723237,
+      "size": 92788
+    },
+    {
+      "path": "evidencias/fotoreal/pasillo-cctv.webp",
+      "crc": 4259231269,
+      "size": 982
+    },
+    {
+      "path": "evidencias/fotoreal/rosa.webp",
+      "crc": 938482922,
+      "size": 69764
+    },
+    {
+      "path": "expediente-investigacion.js",
+      "crc": 1446816303,
+      "size": 17152
+    },
+    {
+      "path": "expediente-realista.css",
+      "crc": 1557647378,
+      "size": 9735
+    },
+    {
+      "path": "expediente-realista.js",
+      "crc": 3861462562,
+      "size": 13532
+    },
+    {
+      "path": "favicon.ico",
+      "crc": 2457906721,
+      "size": 175461
+    },
+    {
+      "path": "finales-0600.html",
+      "crc": 1404405712,
+      "size": 149426
+    },
+    {
+      "path": "historia-cinematica-3-18.css",
+      "crc": 292506672,
+      "size": 1083
+    },
+    {
+      "path": "index.html",
+      "crc": 807892902,
+      "size": 1286637
+    },
+    {
+      "path": "jugar.html",
+      "crc": 807892902,
+      "size": 1286637
+    },
+    {
+      "path": "locucion/brown-04-orden.mp3",
+      "crc": 2977860633,
+      "size": 205787
+    },
+    {
+      "path": "locucion/guiones-pendientes.json",
+      "crc": 431499095,
+      "size": 5292
+    },
+    {
+      "path": "locucion/nicole-05-llamada.mp3",
+      "crc": 2270024399,
+      "size": 176530
+    },
+    {
+      "path": "locucion/rosa-00-bienvenida.ogg",
+      "crc": 555212182,
+      "size": 62916
+    },
+    {
+      "path": "locucion/rosa-01-primera-noche.ogg",
+      "crc": 296319937,
+      "size": 14668
+    },
+    {
+      "path": "locucion/rosa-02-lista.ogg",
+      "crc": 1143382367,
+      "size": 22056
+    },
+    {
+      "path": "locucion/vidal-03-eco.mp3",
+      "crc": 194055107,
+      "size": 189487
+    },
+    {
+      "path": "night-finale-0600.js",
+      "crc": 107131184,
+      "size": 3728
+    },
+    {
+      "path": "night-minigames.html",
+      "crc": 4220264612,
+      "size": 25645
+    },
+    {
+      "path": "recuerdos-7.html",
+      "crc": 1861580217,
+      "size": 1495011
+    },
+    {
+      "path": "rosa-rastreo.js",
+      "crc": 3892247977,
+      "size": 11973
+    },
+    {
+      "path": "rubens-team-games.png",
+      "crc": 4129325216,
+      "size": 1013379
+    },
+    {
+      "path": "terror-psicologico-0600.js",
+      "crc": 404310886,
+      "size": 8033
+    },
+    {
+      "path": "tipografia.css",
+      "crc": 371411892,
+      "size": 7582
+    },
+    {
+      "path": "tv-referencia-aprobada.svg",
+      "crc": 3675734658,
+      "size": 135810
+    },
+    {
+      "path": "underdesk/assets/bajo_mesa_fondo.webp",
+      "crc": 1530636287,
+      "size": 48968
+    },
+    {
+      "path": "underdesk/assets/brown_animatronico.png",
+      "crc": 79486438,
+      "size": 477044
+    },
+    {
+      "path": "underdesk/assets/brown_cabeza.png",
+      "crc": 3836373604,
+      "size": 186572
+    },
+    {
+      "path": "underdesk/assets/brown_espalda_photoreal_v4.png",
+      "crc": 3598680320,
+      "size": 364341
+    },
+    {
+      "path": "underdesk/assets/brown_v5_cabeza.webp",
+      "crc": 2873679309,
+      "size": 68106
+    },
+    {
+      "path": "underdesk/assets/brown_v5_espalda.webp",
+      "crc": 261279046,
+      "size": 198606
+    },
+    {
+      "path": "underdesk/assets/brown_v5_frente.webp",
+      "crc": 1094369965,
+      "size": 191046
+    },
+    {
+      "path": "underdesk/assets/conserjeria_original.webp",
+      "crc": 752636176,
+      "size": 84170
+    },
+    {
+      "path": "underdesk/assets/llaves.png",
+      "crc": 3814496722,
+      "size": 150977
+    },
+    {
+      "path": "underdesk/assets/mesa_primer_plano.webp",
+      "crc": 3280845027,
+      "size": 47024
+    },
+    {
+      "path": "underdesk/assets/silla_original.png",
+      "crc": 2336431233,
+      "size": 50288
+    },
+    {
+      "path": "underdesk/brown-v5-rig.js",
+      "crc": 3257192178,
+      "size": 7125
+    },
+    {
+      "path": "underdesk/core-v4.js",
+      "crc": 1896702758,
+      "size": 39678
+    },
+    {
+      "path": "underdesk/scene.html",
+      "crc": 883918707,
+      "size": 2701
+    },
+    {
+      "path": "underdesk-integration.js",
+      "crc": 441669130,
+      "size": 6642
+    },
+    {
+      "path": "visual-renewal/actor5.webp",
+      "crc": 1945945702,
+      "size": 50088
+    },
+    {
+      "path": "visual-renewal/actor6.webp",
+      "crc": 4273470684,
+      "size": 63050
+    },
+    {
+      "path": "visual-renewal/actor7.webp",
+      "crc": 1053058976,
+      "size": 86414
+    },
+    {
+      "path": "visual-renewal/assets.json",
+      "crc": 3461625215,
+      "size": 1072
+    },
+    {
+      "path": "visual-renewal/camera-hd-0.webp",
+      "crc": 868036429,
+      "size": 224080
+    },
+    {
+      "path": "visual-renewal/camera-hd-1.webp",
+      "crc": 118175709,
+      "size": 205724
+    },
+    {
+      "path": "visual-renewal/camera-hd-10.webp",
+      "crc": 4229784247,
+      "size": 234476
+    },
+    {
+      "path": "visual-renewal/camera-hd-11.webp",
+      "crc": 2657817253,
+      "size": 310890
+    },
+    {
+      "path": "visual-renewal/camera-hd-12.webp",
+      "crc": 3088792634,
+      "size": 207548
+    },
+    {
+      "path": "visual-renewal/camera-hd-13.webp",
+      "crc": 796595129,
+      "size": 100822
+    },
+    {
+      "path": "visual-renewal/camera-hd-14.webp",
+      "crc": 2545103726,
+      "size": 207706
+    },
+    {
+      "path": "visual-renewal/camera-hd-2.webp",
+      "crc": 1713842796,
+      "size": 145230
+    },
+    {
+      "path": "visual-renewal/camera-hd-3.webp",
+      "crc": 1277849456,
+      "size": 175758
+    },
+    {
+      "path": "visual-renewal/camera-hd-6.webp",
+      "crc": 3722105417,
+      "size": 188520
+    },
+    {
+      "path": "visual-renewal/camera-hd-7.webp",
+      "crc": 2406106720,
+      "size": 205394
+    },
+    {
+      "path": "visual-renewal/camera-hd-8.webp",
+      "crc": 1342454914,
+      "size": 183918
+    },
+    {
+      "path": "visual-renewal/camera-hd-9.webp",
+      "crc": 2004271976,
+      "size": 148702
+    },
+    {
+      "path": "visual-renewal/cast-early-access/anais-early-access.webp",
+      "crc": 4088434839,
+      "size": 254284
+    },
+    {
+      "path": "visual-renewal/cast-early-access/brown-early-access.webp",
+      "crc": 2614364778,
+      "size": 191412
+    },
+    {
+      "path": "visual-renewal/cast-early-access/brown-espalda-early-access.webp",
+      "crc": 3259084311,
+      "size": 248352
+    },
+    {
+      "path": "visual-renewal/cast-early-access/nicole-early-access.webp",
+      "crc": 2694918372,
+      "size": 211714
+    },
+    {
+      "path": "visual-renewal/cast-early-access/richard-early-access.webp",
+      "crc": 2933412330,
+      "size": 351082
+    },
+    {
+      "path": "visual-renewal/cinematic-hall.webp",
+      "crc": 1936860067,
+      "size": 639114
+    },
+    {
+      "path": "visual-renewal/cinematics-3231/bueno-nombres-restaurados.webp",
+      "crc": 4171245634,
+      "size": 360204
+    },
+    {
+      "path": "visual-renewal/cinematics-3231/malo-vigilante-relevo.webp",
+      "crc": 586080689,
+      "size": 232120
+    },
+    {
+      "path": "visual-renewal/cinematics-3231/noche-01-rosa-recepcion.webp",
+      "crc": 814007812,
+      "size": 272842
+    },
+    {
+      "path": "visual-renewal/cinematics-3231/noche-03-archivo-m02.webp",
+      "crc": 1276279426,
+      "size": 325506
+    },
+    {
+      "path": "visual-renewal/cinematics-3231/noche-04-archivo-margen.webp",
+      "crc": 3627969154,
+      "size": 490840
+    },
+    {
+      "path": "visual-renewal/cinematics-3231/noche-05-pasillo-conducto.webp",
+      "crc": 1579313708,
+      "size": 337626
+    },
+    {
+      "path": "visual-renewal/cinematics-3231/normal-parte-archivado.webp",
+      "crc": 3184394994,
+      "size": 281732
+    },
+    {
+      "path": "visual-renewal/cinematics-3231/secreto-julian-cristal.webp",
+      "crc": 354329173,
+      "size": 294006
+    },
+    {
+      "path": "visual-renewal/cinematics-3231/vacio-intercambio.webp",
+      "crc": 446709930,
+      "size": 314708
+    },
+    {
+      "path": "visual-renewal/cinematics-3231/verdadero-rosa-julian.webp",
+      "crc": 3970815685,
+      "size": 322642
+    },
+    {
+      "path": "visual-renewal/entrance.webp",
+      "crc": 808967902,
+      "size": 89902
+    },
+    {
+      "path": "visual-renewal/feed10.webp",
+      "crc": 243946642,
+      "size": 71312
+    },
+    {
+      "path": "visual-renewal/feed11.webp",
+      "crc": 197832996,
+      "size": 73510
+    },
+    {
+      "path": "visual-renewal/feed12.webp",
+      "crc": 227136611,
+      "size": 64142
+    },
+    {
+      "path": "visual-renewal/feed13.webp",
+      "crc": 2955324097,
+      "size": 57922
+    },
+    {
+      "path": "visual-renewal/feed14.webp",
+      "crc": 2750034848,
+      "size": 70420
+    },
+    {
+      "path": "visual-renewal/feed6.webp",
+      "crc": 2773295267,
+      "size": 67176
+    },
+    {
+      "path": "visual-renewal/feed7.webp",
+      "crc": 3953687069,
+      "size": 66628
+    },
+    {
+      "path": "visual-renewal/feed8.webp",
+      "crc": 3267457170,
+      "size": 45040
+    },
+    {
+      "path": "visual-renewal/feed9.webp",
+      "crc": 470238709,
+      "size": 52178
+    },
+    {
+      "path": "visual-renewal/hero-gumball-bathroom-v1.webp",
+      "crc": 3639133328,
+      "size": 66232
+    },
+    {
+      "path": "visual-renewal/hero-title-gumball-v1.webp",
+      "crc": 2640485041,
+      "size": 1122376
+    },
+    {
+      "path": "visual-renewal/propfolder.webp",
+      "crc": 1247576394,
+      "size": 22778
+    },
+    {
+      "path": "visual-renewal/propkeys.webp",
+      "crc": 2572653064,
+      "size": 24812
+    },
+    {
+      "path": "visual-renewal/propmug.webp",
+      "crc": 3389511567,
+      "size": 19788
+    },
+    {
+      "path": "visual-renewal/propphone.webp",
+      "crc": 2441672100,
+      "size": 32392
+    },
+    {
+      "path": "visual-renewal/propphoto.webp",
+      "crc": 2115824275,
+      "size": 34134
+    },
+    {
+      "path": "visual-renewal/propwatch.webp",
+      "crc": 1057025294,
+      "size": 21150
+    },
+    {
+      "path": "visual-renewal/reception-desk-v2-lamp-off.webp",
+      "crc": 2234472284,
+      "size": 322728
+    },
+    {
+      "path": "visual-renewal/reception-desk-v2-night.webp",
+      "crc": 1723231008,
+      "size": 194828
+    },
+    {
+      "path": "visual-renewal/reception-desk-v2.webp",
+      "crc": 1260923283,
+      "size": 457700
+    },
+    {
+      "path": "visual-renewal/reception-door-v3-lamp-off.webp",
+      "crc": 4005081899,
+      "size": 157692
+    },
+    {
+      "path": "visual-renewal/reception-door-v3.webp",
+      "crc": 1209243514,
+      "size": 209668
+    },
+    {
+      "path": "visual-renewal/reception-night.webp",
+      "crc": 1820969908,
+      "size": 244832
+    },
+    {
+      "path": "visual-renewal/reception.webp",
+      "crc": 3410671169,
+      "size": 181922
+    },
+    {
+      "path": "visual-renewal/yearbook-cutout-v1.webp",
+      "crc": 3616962006,
+      "size": 531798
+    },
+    {
+      "path": "voz-cinematografica.js",
+      "crc": 1563099699,
+      "size": 5939
+    },
+    {
+      "path": "evidencias/fotoreal/relevo-final-normal.webp",
+      "crc": 2643920647,
+      "size": 265404
+    }
+  ],
+  "overlayEntries": [
+    "Actualizar-y-jugar-Windows.cmd",
+    "Jugar-Linux.sh",
+    "LEEME.txt",
+    "cinematicas-manifiesto.json",
+    "expediente-realista.js",
+    "jugar.html",
+    "visual-renewal/cinematics-3231/bueno-nombres-restaurados.webp",
+    "visual-renewal/cinematics-3231/malo-vigilante-relevo.webp",
+    "visual-renewal/cinematics-3231/noche-01-rosa-recepcion.webp",
+    "visual-renewal/cinematics-3231/noche-03-archivo-m02.webp",
+    "visual-renewal/cinematics-3231/noche-04-archivo-margen.webp",
+    "visual-renewal/cinematics-3231/noche-05-pasillo-conducto.webp",
+    "visual-renewal/cinematics-3231/normal-parte-archivado.webp",
+    "visual-renewal/cinematics-3231/secreto-julian-cristal.webp",
+    "visual-renewal/cinematics-3231/vacio-intercambio.webp",
+    "visual-renewal/cinematics-3231/verdadero-rosa-julian.webp",
+    "evidencias/fotoreal/relevo-final-normal.webp"
+  ]
+}
