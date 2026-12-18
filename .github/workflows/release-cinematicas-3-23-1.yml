@@ -2,10 +2,10 @@ name: Publicar Cinemáticas 3.23.1
 on:
   push:
     branches: [release-cinematicas-3-23-1]
-    paths: ['.github/workflows/build-cinematicas-3231.yml']
+    paths: ['.github/workflows/release-cinematicas-3-23-1.yml']
   workflow_dispatch:
 concurrency:
-  group: cinematicas-3231-3-23-0
+  group: cinematicas-3231-release
   cancel-in-progress: false
 permissions:
   contents: read
