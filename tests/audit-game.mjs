@@ -36,9 +36,9 @@ assert.match(deskIntegration,/pauseButton\.textContent='PAUSA · ESC'/, 'La paus
 const doorScript=await fs.readFile(path.join(root,'door-cinematics.js'),'utf8');
 assert.doesNotMatch(doorScript,/const sparks=1-ease\(age\/\.24\)|ctx\.moveTo\(x\+w-18,y\+96\)|ctx\.moveTo\(x\+w-12,y\+126\)/,
   'Las roturas deben usar abolladuras y texturas, no líneas dibujadas a mano');
-assert.match(site,/Early Access 3.22.9/,'La nueva version debe presentarse como Early Access');
-assert.match(site,/EARLY ACCESS 3\.22\.9/,'Falta distintivo Early Access en la web');
-assert.match(game,/<title>[^<]*Early Access 3\.22\.9<\/title>/,'La pestaña del juego mantiene marca Beta');
+assert.match(site,/Early Access 3.23.0/,'La nueva version debe presentarse como Early Access');
+assert.match(site,/EARLY ACCESS 3\.23\.0/,'Falta distintivo Early Access en la web');
+assert.match(game,/<title>[^<]*Early Access 3\.23\.0<\/title>/,'La pestaña del juego mantiene marca Beta');
 assert.match(site,/id="anuario-expandido"/,'Falta la seccion del nuevo Anuario en la web');
 assert.match(game,/anuario-v321\.js\?v=early-access-3\.22\.9/,'Falta la revision del Anuario con imagenes reparadas');
 assert.match(game,/anuario-v321\.css\?v=early-access-3\.22\.4/,'Falta el diseño nuevo del Anuario');
@@ -65,17 +65,17 @@ for(const name of ['anais-early-access.webp','nicole-early-access.webp','richard
 }
 assert.match(site,/id="disenos-renovados"/,'Falta la nueva galería de personajes');
 for (const name of [
-  'Despues-del-Timbre-3.22.9-Linux-x86_64.AppImage',
-  'Despues-del-Timbre-3.22.9-macOS-AppleSilicon.zip',
-  'Despues-del-Timbre-3.22.9-macOS-Intel.zip',
-  'Elmore-Early-Access-3.22.9-Juego-offline.zip',
-  'Elmore-Early-Access-3.22.9-Web.zip'
-]) assert.ok(site.includes('/releases/download/v3.22.9/'+name),'Enlace desactualizado o roto: '+name);
+  'Despues-del-Timbre-3.23.0-Linux-x86_64.AppImage',
+  'Despues-del-Timbre-3.23.0-macOS-AppleSilicon.zip',
+  'Despues-del-Timbre-3.23.0-macOS-Intel.zip',
+  'Elmore-Early-Access-3.23.0-Juego-offline.zip',
+  'Elmore-Early-Access-3.23.0-Web.zip'
+]) assert.ok(site.includes('/releases/download/v3.23.0/'+name),'Enlace desactualizado o roto: '+name);
 assert.equal((site.match(/class="dossier-portrait dossier-portrait--staged"/g)||[]).length,8,'Los ocho animatronicos deben compartir el fondo cinematografico');
 const uniformPortraitCss=await fs.readFile(path.join(root,'cast-renewal.css'),'utf8');
 assert.match(uniformPortraitCss,/#animatronicos \.dossier \.dossier-portrait--staged/,'Falta fondo uniforme para los ocho retratos');
-assert.ok(site.includes('/releases/download/v3.22.9/Despues-del-Timbre-3.22.9-Windows-x64.exe'),'Falta el ejecutable actualizado de Windows');
-assert.doesNotMatch(site,/\/releases\/download\/v(?!3\.22\.9\/)/,'La página debe enlazar a la última edición de cada plataforma');
+assert.ok(site.includes('/releases/download/v3.23.0/Despues-del-Timbre-3.23.0-Windows-x64.exe'),'Falta el ejecutable actualizado de Windows');
+assert.doesNotMatch(site,/\/releases\/download\/v(?!3\.23\.0\/)/,'La página debe enlazar a la última edición de cada plataforma');
 const yearbookSource = await fs.readFile(path.join(root,'anuario-v321.js'),'utf8');
 assert.match(yearbookSource,/setCameraImage\(img,entry.room\)/,'Falta correccion de imagenes del anuario');
 for(const [id,portrait] of [[2,'brown-early-access.webp'],[5,'anais-early-access.webp'],[6,'nicole-early-access.webp'],[7,'richard-early-access.webp']]) {
@@ -199,9 +199,9 @@ try{
   await loaded('/index.html');
   assert.equal(await page.locator('#download-offline').count(),1);
   assert.equal(await page.locator('#download-web').count(),1);
-  const release='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.22.9/';
-  assert.equal(await page.locator('#download-offline-file').getAttribute('href'),release+'Elmore-Early-Access-3.22.9-Juego-offline.zip');
-  assert.equal(await page.locator('#download-web-file').getAttribute('href'),release+'Elmore-Early-Access-3.22.9-Web.zip');
+  const release='https://github.com/llamafbr/elmore-despues-del-timbre/releases/download/v3.23.0/';
+  assert.equal(await page.locator('#download-offline-file').getAttribute('href'),release+'Elmore-Early-Access-3.23.0-Juego-offline.zip');
+  assert.equal(await page.locator('#download-web-file').getAttribute('href'),release+'Elmore-Early-Access-3.23.0-Web.zip');
   const releaseDownloads = release+'*';
   await page.route(releaseDownloads, route => route.fulfill({
     status: 200,
@@ -314,12 +314,12 @@ try{
    await page.locator('#case-close').click();
    assert.equal(await page.locator('#case-file').evaluate(el=>el.classList.contains('is-open')),false);
    assert.equal(await page.locator('#case-open').getAttribute('aria-expanded'),'false');
-   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=anais-nicole-3.22.9"]'])
+   for(const selector of ['#download-offline','#download-web','a[href="jugar.html?v=finales-3.23.0"]'])
      assert.ok(await page.locator(selector).count()>0,selector+' ausente');
    const siteVersion=await page.locator('#version').innerText();
    assert.match(siteVersion,/Ocho formas de sobrevivir/i);
    const downloadText=await page.locator('#descargas').innerText();
-   assert.match(downloadText,/3.22.9/);
+   assert.match(downloadText,/3.23.0/);
    assert.match(downloadText,/expedientes/i);
   });
  await run('Expedientes de la web accesibles en movil',async()=>{
@@ -1147,8 +1147,8 @@ try{
  await run('ZIP offline con el CRT incluido',async()=>{
   await loaded('/index.html');
   const target=path.join(process.cwd(),'qa-offline.zip');
-  execFileSync('gh',['release','download','v3.22.9','--repo','llamafbr/elmore-despues-del-timbre',
-    '--pattern','Elmore-Early-Access-3.22.9-Juego-offline.zip','--output',target],
+  execFileSync('gh',['release','download','v3.23.0','--repo','llamafbr/elmore-despues-del-timbre',
+    '--pattern','Elmore-Early-Access-3.23.0-Juego-offline.zip','--output',target],
     {stdio:'pipe',timeout:120000});
   const bytes=await fs.readFile(target);
   assert.ok(bytes.length>100000,'El ZIP offline esta vacio');
@@ -1220,8 +1220,8 @@ try{
  await run('ZIP web contiene el motor y los fondos HD',async()=>{
   await loaded('/index.html');
   const target=path.join(process.cwd(),'qa-web.zip');
-  execFileSync('gh',['release','download','v3.22.9','--repo','llamafbr/elmore-despues-del-timbre',
-    '--pattern','Elmore-Early-Access-3.22.9-Web.zip','--output',target],
+  execFileSync('gh',['release','download','v3.23.0','--repo','llamafbr/elmore-despues-del-timbre',
+    '--pattern','Elmore-Early-Access-3.23.0-Web.zip','--output',target],
     {stdio:'pipe',timeout:120000});
   execFileSync('unzip',['-t',target],{stdio:'pipe',timeout:45000});
   const listing=execFileSync('unzip',['-Z1',target],{encoding:'utf8'});
