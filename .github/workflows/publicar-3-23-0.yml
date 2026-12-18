@@ -1,0 +1,98 @@
+name: Publicar los seis paquetes verificados de Early Access 3.23.0
+on:
+  push:
+    branches: [publicar-3.23.0]
+    paths: ['.github/workflows/publicar-3-23-0.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: publicar-3-23-0
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BUILD_SHA: bc8524f40e13234e4644d33a21a0c96953b01ff5
+      BUILD_RUN: '50293378284'
+      TAG: v3.23.0
+    steps:
+      - name: Descargar y comprobar los artefactos de la compilación original
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN" |
+            jq -e --arg sha "$BUILD_SHA" '.head_sha == $sha and .conclusion == "success"'
+          mkdir release
+          while read -r id digest; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$id.zip"
+            echo "$digest  $id.zip" | sha256sum --check
+            unzip -nq "$id.zip" -d release
+          done <<'ARTIFACTS'
+          17226205403 c42a7dd11cf4d3d144538fc4e4cfaf1242509eb599157ada12fb832bcfb54d46
+          17224722115 bb89f19fd52e0f9b755207840c7ea1a9534b2aaf25b8680d3a0156e67b881457
+          17224564251 b6afe31d564df75058023b93dc5f01e3a9c699f4ac6e14cdc6f2270f778b14c8
+          17223853544 228371c33f81cb90d77e86d3d570c6f73d63d00eeee8f0845a8506809f76ea82
+          ARTIFACTS
+          expected=(
+            Despues-del-Timbre-3.23.0-Windows-x64.exe
+            Despues-del-Timbre-3.23.0-Linux-x86_64.AppImage
+            Despues-del-Timbre-3.23.0-macOS-AppleSilicon.zip
+            Despues-del-Timbre-3.23.0-macOS-Intel.zip
+            Elmore-Early-Access-3.23.0-Juego-offline.zip
+            Elmore-Early-Access-3.23.0-Web.zip
+          )
+          cd release
+          diff -u <(printf '%s\n' "${expected[@]}" | LC_ALL=C sort) <(printf '%s\n' * | LC_ALL=C sort)
+          for f in "${expected[@]}"; do test -s "$f"; done
+          for f in *.zip; do unzip -tq "$f"; done
+          for f in Elmore-*.zip; do
+            unzip -p "$f" index.html > ../game.html
+            grep -q 'Early Access 3.23.0' ../game.html
+            grep -q 'endingVisualStage' ../game.html
+          done
+          sha256sum "${expected[@]}" > ../SHA256SUMS
+      - name: Subir los seis archivos al borrador
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,assets > existing.json; then
+            if jq -e '.isDraft' existing.json >/dev/null; then
+              echo 'Ya existe un borrador de esta versión. Se requiere revisar sus archivos.'
+              exit 1
+            fi
+          else
+            cat > notas.md <<'NOTES'
+          Los seis finales de Después del Timbre amplían sus epílogos con 42 escenas y 21 interacciones. Incluyen nuevos planos, documentos y el selector CAM 01/02/00 del final malo. Se conservan las condiciones de desbloqueo y se puede reanudar una escena con sus interacciones ya completadas.
+
+          Descargas para Windows x64, Linux/Steam Deck, macOS Apple Silicon e Intel, ZIP offline y paquete web. Las aplicaciones de macOS se distribuyen sin firma ni notarización de Apple.
+          NOTES
+            gh release create "$TAG" release/* --repo "$GITHUB_REPOSITORY" --target "$BUILD_SHA" \
+              --draft --prerelease --title "Después del Timbre Early Access 3.23.0" --notes-file notas.md
+          fi
+      - name: Confirmar integridad en GitHub y publicar
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json databaseId,isDraft,tagName > release.json 2>/dev/null ||
+            gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,tagName > release.json
+          id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.tag_name == "v3.23.0") | .id')
+          test -n "$id"
+          gh api "repos/$GITHUB_REPOSITORY/releases/$id/assets" > assets.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          expected = {}
+          for line in Path('SHA256SUMS').read_text().splitlines():
+              digest, name = line.split()
+              expected[name] = ('sha256:' + digest, (Path('release') / name).stat().st_size, 'uploaded')
+          assets = json.loads(Path('assets.json').read_text())
+          actual = {asset['name']: (asset['digest'], asset['size'], asset['state']) for asset in assets}
+          if len(assets) != 6 or actual != expected:
+              raise SystemExit('Los archivos de la release no coinciden con la compilación.')
+          print('SHA-256 y tamaño coinciden en los seis archivos.')
+          PY
+          if jq -e '.isDraft' release.json >/dev/null; then
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease
+          fi
