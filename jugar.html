@@ -2530,13 +2530,264 @@ const bookLore = [
   ["7 · Cámara 00","El vigilante del otro lado.","No era tu reflejo. Era Julián. Para devolverlo hay que rescatar los nombres, conservar el acta y cerrar la grieta sin intercambiar otro vigilante.","margin"]
 ];
 
+// Finales ampliados: misma clave de final, mismas condiciones y escenas reanudables.
 const endings = {
-  normal:{title:"Final normal · Parte archivado",scenes:[["06:00 · El sello","Firmas el parte de Brown. La impresora añade tu nombre a la lista de testigos, pero no el de Julián Salcedo. En la cámara 00 alguien vuelve a levantar la vista.","office"],["Aula 2-B · mañana","Las mochilas de Mara, Teo y Alba siguen junto a tres pupitres vacíos. Nadie puede recordar a quién pertenecían. El sistema anuncia otro turno.","classroom"]]},
-  bad:{title:"Final malo · Turno sin relevo",scenes:[["El documento roto","Destruyes el acta antes de guardar una copia. Las cámaras pierden los nombres de los alumnos; el sistema deja de reconocerte también a ti.","office"],["Sin relevo","Una plaza aparece vacía en el contrato de la semana siguiente. En recepción Rosa pregunta por el nuevo vigilante. Tu propia sombra espera en la cámara 00.","void"]]},
-  good:{title:"Final bueno · Presentes",scenes:[["Lectura de asistencia","Repones Mara Vela, Teo Aranda y Alba Seguí en el libro. Tres lámparas se encienden; las siluetas del aula dejan de perseguir el ruido.","classroom"],["Salida parcial","Se oye a Darwin llamar a Gumball fuera del pasillo. Pero la cámara 00 sigue transmitiendo: Julián todavía sostiene la copia original detrás del cristal.","hall"]]},
-  secret:{title:"Final secreto · La voz de retorno",scenes:[["Canal de retorno","Darwin logra retrasar su propia voz un segundo para indicarte dónde está la cámara 00. Al otro lado, Julián golpea el cristal tres veces.","gym"],["Anotación de Anais","Una nota aparece en la copia del plano: «Ya sabes dónde está. Ahora hay que demostrar por qué lo borraron». La grieta permanece abierta.","classroom"]]},
-  truth:{title:"Final verdadero · Después del timbre",scenes:[["Transmisión · 15:47","Difundes el negativo original, el acta de Brown y las memorias recuperadas. La lista completa devuelve a Mara, Teo y Alba un lugar que la realidad debe reconocer.","classroom"],["La cámara 00","Julián Salcedo vuelve a la conserjería, todavía sosteniendo la cinta M-02. El reflejo de la silla deja de imitar al vigilante que eres tú.","office"],["Cinco","Richard termina su cuenta. Nicole retira la mano de la escalera y Gumball reconoce la voz de Darwin. Los ecos se detienen por primera vez.","stairs"],["Después del timbre","La televisión emite silencio. No esperas una falsa señal de las seis: sales por una puerta que ya no necesita borrar a nadie para cerrarse.","hall"]]},
-  void:{title:"Final del Vacío · Sin número",scenes:[["Sala omitida","Abres la grieta sin restaurar el registro. Encuentras a Julián atrapado entre fotogramas, pero el Vacío exige que haya un vigilante en su lugar.","void"],["El relevo","Julián aparece en la lista de empleados. En la siguiente fotografía de la conserjería falta una persona, y tu silla está al otro lado del cristal.","office"]]}
+  "normal": {
+    "title": "Final normal · Parte archivado",
+    "scenes": [
+      [
+        "06:00 · El sello",
+        "Brown deja el parte bajo la luz de la mesa. Firmas la evacuación que certifica que no falta nadie. La impresora reconoce tu firma y sustituye los huecos por líneas en blanco. La misma firma que se exigía en tu contrato era el testimonio que la dirección necesitaba para sostener su versión. No has detenido el fenómeno: has validado el registro falso.",
+        "office",
+        "evidencias/01-contrato.svg"
+      ],
+      [
+        "Aula 2-B · La mañana siguiente",
+        "El instituto abre. Tres mochilas siguen junto a tres pupitres. Una profesora pregunta de quién son; nadie sabe responder. Mara Vela, Teo Aranda y Alba Seguí no han regresado. Sus recuerdos continúan en el margen, y la rutina escolar ha aprendido a convivir con su ausencia.",
+        "classroom",
+        "evidencias/02-fotografia.svg"
+      ],
+      [
+        "Recepción · La última llamada",
+        "Rosa consigue dejar un mensaje: «Julián tampoco firmó su baja. Por eso necesitaba que alguien de fuera me creyera». El teléfono corta la frase. Su paradero queda sin verificar; la firma no ha recuperado a Julián ni ha aclarado dónde está ella.",
+        "office",
+        "evidencias/10-sobre-rosa.svg"
+      ],
+      [
+        "15:47 · Lo que no cambió",
+        "El reloj de la cinta original sigue inmóvil. Las seis campanadas no demuestran una salida: son la señal de evacuación que Brown hizo repetir. Los ecos conservan sus órdenes incompletas. En la cámara sin número, Julián vuelve a mirar hacia el cristal.",
+        "void",
+        "evidencias/24-falso-timbre.svg"
+      ],
+      [
+        "Epílogo · Otro contrato",
+        "Si das por terminada la investigación, puedes abandonar el puesto, pero el centro queda atrapado en su misma mentira. Una nueva oferta de siete guardias aparece en recepción. Sobre el impreso queda el hueco de la firma que viste al llegar. El sistema todavía necesita testigos.",
+        "hall",
+        "evidencias/01-contrato.svg"
+      ],
+      [
+        "EXPEDIENTE CERRADO · POR LA DIRECCIÓN",
+        "Has sobrevivido y has firmado. Los tres alumnos y Julián siguen atrapados; Rosa continúa sin localizar y MARGEN permanece oculto. El caso solo está cerrado sobre el papel. Puedes volver a investigar desde las noches disponibles de tu partida.",
+        "office"
+      ]
+    ]
+  },
+  "bad": {
+    "title": "Final malo · Turno sin relevo",
+    "scenes": [
+      [
+        "06:00 · El documento roto",
+        "Rompes el acta sin conservar una copia. Crees haber destruido el instrumento de Brown, pero el registro falso sigue intacto y ya no hay un original que lo contradiga. El Vacío comienza a eliminar las referencias de los alumnos; después desaparece la firma del contrato que te trajo hasta aquí.",
+        "office",
+        "evidencias/18-brown-orden.svg"
+      ],
+      [
+        "Sin relevo",
+        "Rosa abre el registro de personal y encuentra una plaza vacía. Recuerda que debía llamar a alguien, pero no consigue pronunciar tu nombre. En la cámara 00, la sombra de otro vigilante aparece junto a la de Julián. No has destruido la grieta; has perdido tu ancla a la realidad.",
+        "void",
+        "evidencias/08-camara-00.svg"
+      ],
+      [
+        "La prueba que faltaba",
+        "En la cinta M-02 se oye la negativa de Julián a retirar tres nombres. Su error no fue enfrentarse a Brown: fue quedarse sin un testimonio que pudiera salir del instituto. Al eliminar el acta, has repetido la pérdida de ese testimonio.",
+        "office",
+        "evidencias/23-julian-ultima-nota.svg"
+      ],
+      [
+        "Una familia que no termina de reunirse",
+        "El eco de Richard continúa contando hasta cuatro. Nicole sigue protegiendo la escalera. Gumball busca a Darwin. No eran monstruos que hubiera que destruir: sus intenciones quedaron congeladas. La decisión que has tomado no ha devuelto ninguna de ellas al presente.",
+        "stairs",
+        "evidencias/22-familia-pizarra.svg"
+      ],
+      [
+        "Epílogo · ¿Quién está ahí?",
+        "En el siguiente turno suena el teléfono. Rosa pregunta si hay alguien en la conserjería. Se escucha una respiración en el canal sin número, pero ninguna voz consigue identificarse. La silla está ocupada aunque el registro dice que está vacía.",
+        "void"
+      ],
+      [
+        "EXPEDIENTE INTERRUMPIDO · SIN TESTIGO",
+        "Los nombres siguen borrados y tu propia identidad queda atrapada en el registro. Rosa no está localizada. Romper la evidencia no destruyó el sistema que la manipulaba. La investigación puede revisarse desde tus guardados para buscar otro desenlace.",
+        "office"
+      ]
+    ]
+  },
+  "good": {
+    "title": "Final bueno · Presentes",
+    "scenes": [
+      [
+        "Lectura de asistencia",
+        "Repones Mara Vela, Teo Aranda y Alba Seguí en el libro. Cada nombre recuperado ocupa el espacio que había dejado en blanco. Por primera vez la fotografía y la lista coinciden. El registro ya no puede afirmar que esos tres alumnos nunca existieron.",
+        "classroom",
+        "evidencias/02-fotografia.svg"
+      ],
+      [
+        "Salida parcial",
+        "Darwin llama a Gumball y la respuesta llega por el mismo pasillo, no por una grabación adelantada. Anais deja de esconder la hoja que custodiaba. Algunas figuras recuperan un instante de su propósito original, pero la cámara 00 aún muestra a Julián detrás del cristal.",
+        "hall",
+        "evidencias/15-darwin-onda.svg"
+      ],
+      [
+        "Lo que has salvado",
+        "En recepción reaparecen las fichas escolares de Mara, Teo y Alba. Sus nombres vuelven a tener compañeros, trabajos y recuerdos asociados. Has restaurado su lugar en la memoria; todavía no puedes asegurar que todas las personas atrapadas hayan regresado físicamente.",
+        "classroom",
+        "evidencias/13-agenda-mara.svg"
+      ],
+      [
+        "Rosa · Copia pendiente",
+        "La última anotación de Rosa explica por qué conservó la lista: una persona puede desaparecer de un registro, pero una segunda copia puede devolverle su nombre. Su ubicación física sigue sin confirmarse y el acta de cierre aún no ha sido difundida.",
+        "office",
+        "evidencias/10-sobre-rosa.svg"
+      ],
+      [
+        "15:47 · Una puerta que falta abrir",
+        "El reloj no avanza. La cinta de Julián sigue al otro lado y la falsa evacuación no ha sido desmentida por completo. Restaurar los nombres ha debilitado el bucle, pero no basta para rescatar al vigilante ni a todos los ecos sin dejar a alguien en su lugar.",
+        "void",
+        "evidencias/06-reloj.svg"
+      ],
+      [
+        "EPÍLOGO · TRES NOMBRES, UNA PUERTA",
+        "La historia de Mara, Teo y Alba ya no puede reducirse a tres huecos. Has conseguido una victoria real. Si reúnes el negativo, el acta sin censura y los recuerdos necesarios, todavía podrás intentar el rescate completo en la noche 07.",
+        "hall"
+      ]
+    ]
+  },
+  "secret": {
+    "title": "Final secreto · La voz de retorno",
+    "scenes": [
+      [
+        "Canal de retorno",
+        "Darwin logra retrasar su propia voz hasta hacerla coincidir con la imagen. No está intentando atraerte a una trampa: señala un retorno que no figura en el plano. Al otro lado de la cámara 00, Julián Salcedo golpea el cristal tres veces y espera respuesta.",
+        "gym",
+        "evidencias/15-darwin-onda.svg"
+      ],
+      [
+        "Anotación de Anais",
+        "Anais deja una nota junto al trazado: «Ya sabes dónde está. Ahora hay que demostrar por qué lo borraron». La cámara sin número no era un canal averiado. Es el lugar donde el Vacío conserva lo que la lista oficial dejó fuera.",
+        "classroom",
+        "evidencias/25-camara00-trazado.svg"
+      ],
+      [
+        "Julián · Un testigo vivo",
+        "La cinta M-02 permite reconocer la voz del vigilante anterior. «No me fui. Encontré los nombres y me negué a retirarlos». Su reflejo responde de forma distinta al tuyo. Has establecido que conserva conciencia; aún no has abierto una salida segura.",
+        "void",
+        "evidencias/08-camara-00.svg"
+      ],
+      [
+        "Rosa · Última señal",
+        "El interfono devuelve una copia del mensaje que Rosa dejó al recuperar la hoja. La interferencia comparte el circuito de la cámara 00. Por fin sabes adónde conducía su rastro, pero la grabación no basta para confirmar que ella esté físicamente allí ni que haya salido.",
+        "office",
+        "evidencias/26-lista-restaurada.svg"
+      ],
+      [
+        "Epílogo · La siguiente pregunta",
+        "Julián señala la fotografía, el acta y la cinta. Abrir la grieta sin restaurar esas pruebas puede sustituir un nombre por otro. No cruzas a ciegas: conservas el descubrimiento y el canal de retorno como una vía para volver a intentar el rescate.",
+        "void",
+        "evidencias/25-camara00-trazado.svg"
+      ],
+      [
+        "ARCHIVO ABIERTO · CONTACTO ESTABLECIDO",
+        "Has identificado a Julián y localizado la ruta de retorno; no has liberado a todos. Los registros de los alumnos, el acta de MARGEN y el destino físico de Rosa requieren un cierre completo. El secreto es una respuesta importante, no una victoria fingida.",
+        "hall"
+      ]
+    ]
+  },
+  "truth": {
+    "title": "Final verdadero · Después del timbre",
+    "scenes": [
+      [
+        "Transmisión · 15:47",
+        "Colocas juntos el negativo, el acta sin censura y las memorias recuperadas. La prueba del 17/09/1998 y el sellado del 16/10/1998 demuestran que Brown utilizó MARGEN para manipular registros, grabación e imagen. El Vacío ya existía: la dirección aprovechó sus efectos. Transmites la copia para que ningún soporte aislado pueda borrar de nuevo a Mara, Teo y Alba.",
+        "classroom",
+        "evidencias/17-margen-etapas.svg"
+      ],
+      [
+        "La cámara 00 · Julián",
+        "Una figura sale del otro lado del cristal con la cinta M-02 en las manos. Es Julián Salcedo, el vigilante que se negó a certificar la falsa evacuación. «Pensé que ya no quedaba nadie que recordara mi nombre». Su sombra y su cuerpo vuelven a coincidir. No ocupa tu silla: la salida ha recuperado a alguien sin borrar a otro.",
+        "office",
+        "evidencias/08-camara-00.svg"
+      ],
+      [
+        "Registro de seguridad · Sala técnica",
+        "Rosa empalma el fotograma 0047 con la tarjeta de cierre. Vidal tenía asignado el aviso que nunca llegó a dar: su voz y su turno quedaron repetidos en M-02, y el sistema te asignó esa plaza. No eres un simple relevo elegido al azar. El eco de Vidal completa el aviso pendiente. El reloj original abandona las 15:47; las seis campanadas artificiales pierden su función de reinicio.",
+        "void",
+        "evidencias/24-falso-timbre.svg"
+      ],
+      [
+        "Cinco · Una familia reunida",
+        "Richard cuenta: uno, dos, tres, cuatro... y esta vez se oye el cinco. Nicole reconoce a los suyos y suelta la puerta. Darwin responde a Gumball; Anais deja la hoja a la vista. Comprendes por qué funcionaban las defensas: cada una devolvía a un eco una parte de su último propósito. Los gestos dejan de repetirse y las siluetas se retiran.",
+        "stairs",
+        "evidencias/22-familia-pizarra.svg"
+      ],
+      [
+        "Después del timbre · Una salida real",
+        "Larry restablece el canal sin que se corte otra vez. El señuelo del payaso se deshace con la última interferencia. La cámara 00 deja de necesitar una presencia sustitutiva. El monitor permanece en silencio; el siguiente minuto llega de verdad. El acta firmada por Brown queda preservada para que su responsabilidad no desaparezca con el circuito.",
+        "hall",
+        "evidencias/27-salida-verdadera.svg"
+      ],
+      [
+        "Recepción · La última firma",
+        "La línea deja de duplicar la voz de Rosa. Esta vez no llama desde una cinta: aparece en recepción con la copia que intentó sacar del anexo. Julián la reconoce. «Por fin puedo decir que terminó el turno». Rosa abre el libro y escribe los cuatro nombres recuperados. Anais añade una nota: «Esta vez no falta nadie».",
+        "office",
+        "evidencias/26-lista-restaurada.svg"
+      ],
+      [
+        "Días después · Aula 2-B",
+        "Las fichas y la fotografía de clase coinciden. Mara, Teo y Alba vuelven a tener un lugar en Elmore, y sus compañeros pueden recordarlos. Julián entrega su declaración junto a la copia de Rosa. El expediente se remite fuera del instituto: ya no depende de la dirección decidir qué ocurrió.",
+        "classroom",
+        "evidencias/02-fotografia.svg"
+      ],
+      [
+        "Epílogo · El último registro",
+        "En la conserjería queda la tarjeta del turno y el contrato que firmaste al llegar. La plaza ya no necesita repetirse: nadie ocupa la silla por obligación. Sales al pasillo. El reloj continúa avanzando y la puerta se abre. El Vacío no ha dejado de existir, pero el circuito de MARGEN ha perdido la forma de seguir utilizando los registros para repetir esa noche.",
+        "hall"
+      ],
+      [
+        "DESPUÉS DEL TIMBRE · EXPEDIENTE RESUELTO",
+        "Mara, Teo, Alba y Julián han regresado; Rosa ha salido y ha conservado las pruebas. Los ecos dejan de estar sujetos al bucle. La manipulación de Brown queda documentada y el aviso de Vidal se ha completado. Has sobrevivido, has comprendido lo sucedido y has cerrado la grieta sin sacrificar a otro vigilante. Esta vez, el turno termina de verdad.",
+        "office"
+      ]
+    ]
+  },
+  "void": {
+    "title": "Final del Vacío · Sin número",
+    "scenes": [
+      [
+        "Sala omitida",
+        "Abres la grieta sin restaurar el registro. Encuentras a Julián atrapado entre fotogramas. Te tiende la cinta, pero el canal conserva una sola plaza de vigilante: si una presencia sale sin que se corrija el registro, la otra ocupa el hueco que deja.",
+        "void",
+        "evidencias/25-camara00-trazado.svg"
+      ],
+      [
+        "El relevo",
+        "Julián vuelve a aparecer en el libro de empleados. En la siguiente imagen de la conserjería falta una persona: tú. El cristal refleja tu silla al otro lado. El rescate de Julián ha sido real, pero has repetido el intercambio que lo retuvo.",
+        "office",
+        "evidencias/08-camara-00.svg"
+      ],
+      [
+        "Julián · La cuenta incompleta",
+        "Julián vuelve al pasillo y encuentra su credencial. Se da cuenta de que una segunda firma se está borrando. Intenta llamar a la persona que lo ayudó, pero el interfono solo devuelve el sonido de una silla. Conserva la cinta: aún puede demostrar que hubo alguien más.",
+        "hall",
+        "evidencias/23-julian-ultima-nota.svg"
+      ],
+      [
+        "Rosa · Un nombre menos",
+        "Una nueva anotación en el expediente de Rosa señala la coincidencia entre el regreso de Julián y la desaparición de otro registro. El rastro de su llamada sigue ligado al canal 00; su ubicación física no se ha verificado. La lista de los alumnos aún no ha sido restaurada de forma completa.",
+        "office",
+        "evidencias/26-lista-restaurada.svg"
+      ],
+      [
+        "Epílogo · Al otro lado",
+        "La cámara muestra el puesto desde una perspectiva imposible. Comprendes por qué Julián miraba hacia el cristal: esperaba que alguien pudiera reconocerlo. Ahora eres tú quien espera. El reloj sigue en las 15:47 y las seis falsas campanadas vuelven a sonar.",
+        "void",
+        "evidencias/24-falso-timbre.svg"
+      ],
+      [
+        "EXPEDIENTE ABIERTO · RELEVO FORZADO",
+        "Julián ha salido, pero tu nombre ocupa el margen. La grieta y los ecos permanecen activos, y los tres alumnos no han sido rescatados plenamente. La salida completa exige reparar el registro, no intercambiar una persona por otra.",
+        "void"
+      ]
+    ]
+  }
 };
 
 const memories = [
@@ -2722,8 +2973,7 @@ for(const [key,file] of Object.entries({"offer":"01-contrato.svg","photo":"02-fo
   if(dossiers[key]) dossiers[key].media='evidencias/'+file;
 }
 
-endings.truth.scenes.push(['Después de los créditos · Recepción',
-  'Rosa recoge el último parte y encuentra una cuarta firma junto a los tres nombres: JULIÁN SALCEDO · PRESENTE. Anais ha escrito en el margen: «Esta vez no falta nadie».','office']);
+// La recepción de Rosa se integra ahora en el final verdadero, sin duplicados.
 
 let story = restoreStory();
 /* Migración no destructiva, ejecutada solamente después de cargar las noches
@@ -3184,8 +3434,15 @@ function playFilm(title,scenes,onFinish,options={}) {
 function filmFrame() {
   if(film.options.scene) saveScene({...film.options.scene,index:film.index});
   openLore('film',film.title);
-  const [label,caption,room]=film.scenes[film.index];
+  const [label,caption,room,endingPhoto]=film.scenes[film.index];
+  const endingId=Object.keys(endings).find(id=>endings[id].scenes===film.scenes);
+  if(endingId) stopVoice();
   const section=loreElement('section','','lore-film');
+  if(endingId){
+    const chapterLabel=loreElement('p','SECUENCIA DE CIERRE · '+(film.index+1)+' / '+film.scenes.length,'front-help');
+    chapterLabel.setAttribute('aria-label','Escena '+(film.index+1)+' de '+film.scenes.length);
+    section.append(chapterLabel);
+  }
   const headline=loreElement('h2',label);
   const image=plate(room,null,room==='void'?'void':'film');
   const view=loreElement('div','','lore-film-frame');
@@ -3194,7 +3451,7 @@ function filmFrame() {
   let illustration;
   const chapter=film.options.scene?.kind==='intro' ? film.options.scene.night :
     Number(film.title.match(/^Noche 0([1-7])/)?.[1]||0);
-  const photo=filmCluePictures[chapter]?.[film.index];
+  const photo=endingId?endingPhoto:filmCluePictures[chapter]?.[film.index];
   if(photo){
     illustration=loreElement('figure','','lore-film-evidence');
     const img=loreElement('img');
@@ -3202,12 +3459,12 @@ function filmFrame() {
     img.loading='lazy';img.decoding='async';illustration.classList.add('ddt-real-scene');
     img.alt='Prueba original de archivo asociada a: '+label;
     img.addEventListener('error',()=>illustration?.remove(),{once:true});
-    const note=loreElement('figcaption','PRUEBA DE ARCHIVO · '+label);
+    const note=loreElement('figcaption',(endingId?'ARCHIVO DE CIERRE · ':'PRUEBA DE ARCHIVO · ')+label);
     illustration.append(img,note);
   }
   const controls=loreElement('div','','lore-actions');
   const finalFrame=film.index===film.scenes.length-1;
-  const next=loreButton(finalFrame?'Continuar':'Siguiente',()=>{
+  const next=loreButton(finalFrame?(endingId?'Cerrar expediente':'Continuar'):(endingId?'Siguiente escena':'Siguiente'),()=>{
     if(!finalFrame) { film.index++; filmFrame(); }
     else finishFilm();
   },'primary');
@@ -3233,11 +3490,23 @@ function filmFrame() {
     controls.append(inspectButton);
     // La inspección se abre junto al texto narrativo sin salir del fotograma.
   }
+  if(endingId){
+    if(film.index>0) controls.prepend(loreButton('Escena anterior',()=>{film.index--;filmFrame();}));
+    const narrationStatus=loreElement('p','','front-help');
+    narrationStatus.setAttribute('role','status');
+    const listen=loreButton('Escuchar narración',()=>{
+      if(!audible){narrationStatus.textContent='Activa el sonido en Ajustes o lee el texto de la escena.';return;}
+      if(window.DDTVoiceStudio?.isPlaying()){stopVoice();narrationStatus.textContent='Narración detenida.';return;}
+      const ok=window.DDTVoiceStudio?.play(null,caption,{role:'neutral'});
+      narrationStatus.textContent=ok?'Narración en reproducción · pulsa de nuevo para detenerla.':'No hay una voz española disponible; el texto completo permanece visible.';
+    });
+    controls.append(listen,narrationStatus);
+  }
   controls.append(next);
   if(film.options.skip) controls.append(loreButton(film.options.skip,finishFilm));
   section.append(headline,view,...(illustration?[illustration]:[]),loreElement('p',caption),...(scenePaper?[reader]:[]),controls);
   loreContent.append(section);
-  radioCrackle(film.index);
+  if(!(endingId==='truth' && finalFrame)) radioCrackle(film.index);
   next.focus();
 }
 
@@ -5916,8 +6185,7 @@ function completeVoidTrace(event) {
 
 dossiers.signed.body+=' En el parte original, Vidal figura como vigilante de cierre. Quedó fuera de la reimpresión porque entró en la sala técnica a las 15:47. La cinta M-02 conservó su voz como relevo y el sistema te asignó esa misma plaza.';
 dossiers.blueprint.body+=' La nota de Rosa indica que Vidal iba a tocar la campana desde la sala técnica. Cuando se cortó su canal, el reloj del pasillo retuvo el último fotograma en vez de avanzar.';
-endings.truth.scenes.splice(2,0,['Registro de seguridad · Sala técnica',
-  'Rosa empalma el fotograma 0047 con la tarjeta de cierre. Vidal se ve al otro lado de la puerta, todavía con la mano sobre la campana. Tu tarjeta lleva su número de puesto. Rosa reconoce la voz que sale de tu interfono: eres el turno de Vidal repetido por la cinta. Al dar el aviso que quedó pendiente, el reloj vuelve a avanzar.','void']);
+// La revelación de Vidal ya forma parte del final verdadero ampliado.
 
 
 
