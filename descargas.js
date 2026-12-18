@@ -257,7 +257,7 @@ function bindVerifiedZip(button, status, link) {
   if (!button || !status || !link) return;
   button.hidden = false;
   button.addEventListener('click', () => {
-    status.textContent = 'Descargando el ZIP oficial de Early Access 3.22.8.';
+    status.textContent = 'Descargando el ZIP oficial de Early Access 3.22.9.';
     window.location.assign(link.href);
   });
 }
