@@ -1,10 +1,13 @@
 name: Publicar Anais y Nicole 3.22.9
-# Keep existing download links until the six new assets are verified.
+# Re-run after testing the child scale at matched depth instead of matched time.
 on:
   push:
     branches: [main]
     paths: ['.github/workflows/release-cast-3-22-9.yml']
   workflow_dispatch:
+concurrency:
+  group: cast-release-3-22-9
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:

@@ -29,7 +29,11 @@ for(const room of [0,1,2,3,6,7,8,9,10,11,12,13,14]){
   for(const time of [0,.5,1,2]){
     const move={from:0,to:room,start:0,duration:1.4,kind:'walk'};
     const a=pose(5,time,move),adult=pose(6,time,move);
-    assert.ok(Math.abs(a.height/adult.height-.65)<1e-8,'Anais debe ser mas baja en toda la trayectoria');
+    // Different profiles advance at different speeds; compare at each actor's own depth.
+    const size=motion.DDTMotion.rooms[room].anchor[2];
+    const expected=p=>size*(.49+.51*p.depth);
+    assert.ok(Math.abs(a.height/expected(a)-.65)<1e-8,'Anais debe conservar su escala infantil a cualquier profundidad');
+    assert.ok(Math.abs(adult.height/expected(adult)-1)<1e-8,'La escala adulta no debe cambiar');
   }
 }
 const office=id=>motion.DDTMotion.pose({actor:{id,room:5},room:4,time:1,office:true});
