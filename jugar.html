@@ -681,6 +681,31 @@ body.intro-reveal #menu-principal,body.intro-reveal #menu-pie,body.intro-reveal 
 .encounter-status[hidden],#brown-cover[hidden],#anais-lamp[hidden],#richard-phone[hidden]{display:none}
 </style>
 <style>
+
+/* Finales interactivos: acabado de expediente y CRT, sin tocar las pantallas de juego. */
+.ddt-ending-view{position:relative;isolation:isolate}
+.ddt-ending-view-label{position:absolute;top:14px;right:13px;z-index:3;max-width:85%;padding:5px 9px;background:#0b0a09dd;color:#e4ccba;border-left:2px solid #a34a3b;font:600 clamp(10px,1.4vw,12px)/1.4 ui-monospace,monospace;letter-spacing:.08em;text-align:right}
+.ddt-ending-view[data-ending-revealed=true] .lore-plate{animation:ddt-ending-reveal .7s ease-out both}
+@keyframes ddt-ending-reveal{0%{opacity:.42;filter:brightness(.7)}100%{opacity:1;filter:brightness(1)}}
+.ddt-ending-action{margin:12px 0 18px;padding:clamp(12px,2.4vw,22px);background:linear-gradient(145deg,#231815,#0b0a09 68%);border:1px solid #735044;box-shadow:0 12px 30px #0007;color:#e7d8ca;overflow-wrap:anywhere}
+.ddt-ending-pov{margin:0 0 9px!important;color:#dca38f!important;font:600 .74rem/1.5 ui-monospace,monospace;letter-spacing:.13em}
+.ddt-ending-console{background:#0b100d;border:1px solid #495a4a;box-shadow:inset 0 0 30px #050705;padding:15px;margin-bottom:12px;min-height:110px}
+.ddt-ending-lines{display:grid;gap:7px;font:600 clamp(12px,2vw,15px)/1.5 ui-monospace,monospace;letter-spacing:.06em;color:#adc4ae}
+.ddt-ending-lines strong{color:#e0e9ce;font-size:1.04em}
+.ddt-ending-action[data-kind=paper] .ddt-ending-console,.ddt-ending-action[data-kind=register] .ddt-ending-console{background:linear-gradient(150deg,#ded0b3,#b6a485);border:1px solid #9a8567;box-shadow:inset 0 0 20px #5c3a221f}
+.ddt-ending-action[data-kind=paper] .ddt-ending-lines,.ddt-ending-action[data-kind=register] .ddt-ending-lines{color:#30271f}
+.ddt-ending-action[data-kind=paper] .ddt-ending-lines strong,.ddt-ending-action[data-kind=register] .ddt-ending-lines strong{color:#702e26}
+.ddt-ending-action[data-kind=clock] .ddt-ending-lines strong{font-size:clamp(16px,3vw,26px);color:#e3ddbd}
+.ddt-ending-action[data-revealed=true] .ddt-ending-console{border-color:#b08e70;animation:ddt-ending-console-reveal .5s ease-out both}
+@keyframes ddt-ending-console-reveal{from{opacity:.45}to{opacity:1}}
+.ddt-ending-action .ddt-ending-button,.ddt-ending-action .ddt-ending-voice{display:inline-flex!important;align-items:center;margin:3px 12px 3px 0;padding:8px 14px!important;min-height:44px;background:#201512!important;border:1px solid #885343!important;color:#f1ddca!important;white-space:normal;text-align:left}
+.ddt-ending-action .ddt-ending-button:not(:disabled):hover,.ddt-ending-action .ddt-ending-voice:hover{background:#40231c!important}
+.ddt-ending-action .ddt-ending-button:disabled{opacity:.55}
+.ddt-ending-action .ddt-ending-voice[hidden]{display:none!important}
+.ddt-ending-reply{min-height:2em;margin:10px 0 0!important;line-height:1.65!important;color:#dfcbb9!important}
+@media(max-width:600px){.ddt-ending-view-label{top:9px;right:8px}.ddt-ending-action{padding:10px}.ddt-ending-console{padding:12px}}
+@media(prefers-reduced-motion:reduce){.ddt-ending-view[data-ending-revealed=true] .lore-plate,.ddt-ending-action[data-revealed=true] .ddt-ending-console{animation:none!important}}
+
 /* Immersive HUD V1. Only the running turn uses this layout. */
 html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive-hud:not([hidden])) {overflow:hidden;overscroll-behavior:none}
 #shift-area.immersive-hud {
@@ -1401,7 +1426,7 @@ function resumeScene(scene) {
   refresh();
   if(kind==='outro') endChapter(true);
   else playFilm(endings[id].title,endings[id].scenes,()=>campaignPicker('won'),{
-    index,skip:'Cerrar escena',scene:{kind,night,id}
+    index,endingRevealed:scene.endingRevealed===true,skip:'Cerrar escena',scene:{kind,night,id}
   });
 }
 
@@ -2577,36 +2602,54 @@ const endings = {
     "scenes": [
       [
         "06:00 · El documento roto",
-        "Rompes el acta sin conservar una copia. Crees haber destruido el instrumento de Brown, pero el registro falso sigue intacto y ya no hay un original que lo contradiga. El Vacío comienza a eliminar las referencias de los alumnos; después desaparece la firma del contrato que te trajo hasta aquí.",
+        "Rompes el parte. Los trozos caen sobre la mesa. La copia oficial, que ya estaba impresa, permanece en el sistema. Al eliminar el original, acabas de destruir la prueba que podía contradecirla.",
         "office",
         "evidencias/18-brown-orden.svg"
       ],
       [
-        "Sin relevo",
-        "Rosa abre el registro de personal y encuentra una plaza vacía. Recuerda que debía llamar a alguien, pero no consigue pronunciar tu nombre. En la cámara 00, la sombra de otro vigilante aparece junto a la de Julián. No has destruido la grieta; has perdido tu ancla a la realidad.",
+        "El último minuto de tu guardia",
+        "Intentas fichar para salir. La terminal no reconoce la credencial que te entregaron al contratarte. El reloj no se mueve. La oficina está exactamente igual, salvo por el hecho de que tu presencia ha dejado de contar para el registro.",
+        "office",
+        "evidencias/01-contrato.svg"
+      ],
+      [
+        "CAM 00 · La silla al otro lado",
+        "La imagen de la conserjería llega con retraso. Hay una silla detrás del cristal, junto a la sombra de Julián. Intentas tocar la puerta, pero ya no existe en el plano. El Vacío ha conservado tu presencia y ha borrado tu identidad de la lista.",
         "void",
         "evidencias/08-camara-00.svg"
       ],
       [
-        "La prueba que faltaba",
-        "En la cinta M-02 se oye la negativa de Julián a retirar tres nombres. Su error no fue enfrentarse a Brown: fue quedarse sin un testimonio que pudiera salir del instituto. Al eliminar el acta, has repetido la pérdida de ese testimonio.",
+        "UNA SEMANA DESPUÉS · Cambio de perspectiva",
+        "Un nuevo vigilante entra por recepción. A partir de ahora observas el instituto desde su punto de vista. Sobre la mesa le espera una oferta de siete guardias, exactamente como la que recibiste al principio.",
+        "hall"
+      ],
+      [
+        "Primera guardia · La llamada de Rosa",
+        "El relevo entra en la conserjería y escucha el teléfono. Rosa intenta advertirle sobre las desapariciones, pero ha olvidado tu nombre. Todavía recuerda que alguien intentó ayudarla.",
         "office",
-        "evidencias/23-julian-ultima-nota.svg"
+        "evidencias/10-sobre-rosa.svg"
       ],
       [
-        "Una familia que no termina de reunirse",
-        "El eco de Richard continúa contando hasta cuatro. Nicole sigue protegiendo la escalera. Gumball busca a Darwin. No eran monstruos que hubiera que destruir: sus intenciones quedaron congeladas. La decisión que has tomado no ha devuelto ninguna de ellas al presente.",
-        "stairs",
-        "evidencias/22-familia-pizarra.svg"
+        "00:17 · Un objeto que no debería estar ahí",
+        "El nuevo vigilante encuentra tu credencial en un cajón. La fotografía y el número de puesto se conservan; el nombre aparece borrado. La prueba que has dejado es tan incompleta como la que dejó Julián antes de ti.",
+        "office",
+        "evidencias/03-credencial.svg"
       ],
       [
-        "Epílogo · ¿Quién está ahí?",
-        "En el siguiente turno suena el teléfono. Rosa pregunta si hay alguien en la conserjería. Se escucha una respiración en el canal sin número, pero ninguna voz consigue identificarse. La silla está ocupada aunque el registro dice que está vacía.",
-        "void"
+        "CÁMARA SIN NÚMERO · El otro vigilante",
+        "El nuevo vigilante localiza una señal que no aparece en su plano. La silla de la conserjería se ve desde el lado contrario. Una presencia intenta identificarse en el interfono. Esa presencia eres tú.",
+        "office",
+        "evidencias/25-camara00-trazado.svg"
       ],
       [
-        "EXPEDIENTE INTERRUMPIDO · SIN TESTIGO",
-        "Los nombres siguen borrados y tu propia identidad queda atrapada en el registro. Rosa no está localizada. Romper la evidencia no destruyó el sistema que la manipulaba. La investigación puede revisarse desde tus guardados para buscar otro desenlace.",
+        "06:00 · El ciclo empieza otra vez",
+        "Las seis falsas campanadas anuncian el fin de la primera guardia del nuevo vigilante. En la cámara 00, el reloj continúa detenido a las 15:47. La señal vuelve a empezar. El relevo abre el mismo expediente que tú encontraste al llegar.",
+        "void",
+        "evidencias/24-falso-timbre.svg"
+      ],
+      [
+        "TURNO SIN RELEVO · Epílogo",
+        "Tu sucesor ha encontrado una pista de tu existencia, pero no te ha rescatado. Julián y los tres alumnos siguen en el margen, Rosa continúa investigando y la orden de Brown permanece sin desmentir. El caso no ha terminado: ahora alguien más tendrá que impedir que el instituto olvide tu nombre.",
         "office"
       ]
     ]
@@ -3428,11 +3471,473 @@ function beginChapter(index=0) {
 function playFilm(title,scenes,onFinish,options={}) {
   stopVoice();
   film={title,scenes,onFinish,index:Math.min(options.index??0,scenes.length-1),options};
+  if(options.endingRevealed) film.endingSeen=new Set([film.index]);
   filmFrame();
 }
 
+
+/* Cierres interactivos: acciones narrativas aisladas del motor de turnos y de los guardados.
+   Las escenas usan las salas del juego; los documentos del epílogo son utilería, no el contrato real. */
+const endingInteractions = {
+  "normal": {
+    "06:00 · El sello": {
+      "kind": "paper",
+      "pov": "TU ÚLTIMA GUARDIA",
+      "button": "Revisar el parte firmado",
+      "before": [
+        "PARTE DE EVACUACIÓN",
+        "TESTIGO: {guard}",
+        "AUSENTES: 3 · SIN REGISTRAR"
+      ],
+      "after": [
+        "ARCHIVO ACEPTADO",
+        "AUSENTES: 0 · DECLARACIÓN FALSA",
+        "JULIÁN: SIN CONSTANCIA"
+      ],
+      "reply": "Impresora: «Parte archivado». Tu firma confirma la versión que necesitaba Brown.",
+      "sound": "stamp"
+    },
+    "Epílogo · Otro contrato": {
+      "kind": "paper",
+      "pov": "RECEPCIÓN · NUEVA SEMANA",
+      "button": "Abrir la nueva oferta",
+      "before": [
+        "SUSTITUCIÓN EV-07",
+        "VACANTE ABIERTA",
+        "FIRMA ANTERIOR: —"
+      ],
+      "after": [
+        "7 GUARDIAS · INCORPORACIÓN INMEDIATA",
+        "NUEVO TESTIGO: PENDIENTE",
+        "CICLO: SIN RESOLVER"
+      ],
+      "reply": "La oferta se ha reimpreso. El siguiente empleado ocupará una plaza cuyo pasado ha sido borrado.",
+      "sound": "stamp"
+    }
+  },
+  "bad": {
+    "06:00 · El documento roto": {
+      "kind": "paper",
+      "pov": "TU ÚLTIMA GUARDIA",
+      "button": "Recoger los restos del parte",
+      "before": [
+        "ACTA ORIGINAL · ROTA",
+        "16/10/1998",
+        "COPIA NO CONSERVADA"
+      ],
+      "after": [
+        "TESTIMONIO ORIGINAL: PERDIDO",
+        "REIMPRESIÓN DE DIRECCIÓN: ACTIVA",
+        "CONTRADICCIÓN DOCUMENTAL: NO DISPONIBLE"
+      ],
+      "reply": "La terminal no puede comparar el original. La versión falsa prevalece.",
+      "sound": "stamp"
+    },
+    "El último minuto de tu guardia": {
+      "kind": "terminal",
+      "pov": "TU ÚLTIMA GUARDIA",
+      "button": "Intentar fichar la salida",
+      "before": [
+        "CONTROL DE PERSONAL · 06:00",
+        "VIGILANTE: {guard}",
+        "ESTADO: VALIDANDO"
+      ],
+      "after": [
+        "ERROR · IDENTIDAD NO ENCONTRADA",
+        "VIGILANTE: ———",
+        "SALIDA DENEGADA"
+      ],
+      "reply": "La pantalla borra tu nombre. No estás despedido: el sistema ya no recuerda que existes.",
+      "sound": "fail"
+    },
+    "CAM 00 · La silla al otro lado": {
+      "kind": "camera",
+      "pov": "TU PERSPECTIVA · SIN REGISTRO",
+      "button": "Buscar tu reflejo",
+      "before": [
+        "CAM 00 · 15:47",
+        "SEÑAL SIN ASIGNAR",
+        "PERSONAL REGISTRADO: 0"
+      ],
+      "after": [
+        "CAM 00 · 15:47",
+        "DOS PRESENCIAS · SIN IDENTIDAD",
+        "RETORNO: BLOQUEADO"
+      ],
+      "reply": "Tu sombra se une a la de Julián. Desde aquí solo puedes esperar que otra persona conserve tu nombre.",
+      "sound": "static",
+      "shadow": 2
+    },
+    "UNA SEMANA DESPUÉS · Cambio de perspectiva": {
+      "kind": "paper",
+      "pov": "NUEVO VIGILANTE · RECEPCIÓN",
+      "button": "Firmar el contrato del relevo",
+      "before": [
+        "CONTRATO EV-07 · NUEVA CONTRATACIÓN",
+        "VIGILANTE DE RELEVO",
+        "BAJA DEL ANTERIOR: VOLUNTARIA"
+      ],
+      "after": [
+        "NUEVO VIGILANTE: CONTRATO ACEPTADO",
+        "VIGILANTE ANTERIOR: SIN FIRMA",
+        "ACCESO A CONSERJERÍA: AUTORIZADO"
+      ],
+      "reply": "El nuevo vigilante no sabe que el contrato repite las condiciones del tuyo. La escena no modifica tu partida ni tu firma real.",
+      "sound": "stamp"
+    },
+    "Primera guardia · La llamada de Rosa": {
+      "kind": "phone",
+      "pov": "NUEVO VIGILANTE · CONSERJERÍA",
+      "button": "Descolgar el teléfono",
+      "before": [
+        "INTERFONO · LLAMADA ENTRANTE",
+        "ROSA / RECEPCIÓN",
+        "00:01"
+      ],
+      "after": [
+        "ROSA · CONEXIÓN INESTABLE",
+        "«HABÍA OTRO VIGILANTE ANTES QUE TÚ...»",
+        "«NO PUEDO RECORDAR SU NOMBRE»"
+      ],
+      "reply": "Rosa: «Escúchame. No firmes el parte de las seis. El otro vigilante intentó ayudarme. Si encuentras algo suyo, no lo tires».",
+      "sound": "phone",
+      "role": "rosa"
+    },
+    "00:17 · Un objeto que no debería estar ahí": {
+      "kind": "paper",
+      "pov": "NUEVO VIGILANTE · CAJÓN DEL ESCRITORIO",
+      "button": "Girar la credencial encontrada",
+      "before": [
+        "CREDENCIAL DE SERVICIO",
+        "NÚMERO DE PUESTO: EV-07",
+        "TITULAR: BORROSO"
+      ],
+      "after": [
+        "NOMBRE: {guard} · ECO DE UN INSTANTE",
+        "TITULAR: NO RECONOCIDO",
+        "ANOTACIÓN DEL RELEVO: CONSERVAR"
+      ],
+      "reply": "El relevo consigue leer tu nombre durante un instante antes de que desaparezca. Anota que la credencial pertenecía a otro empleado.",
+      "sound": "stamp"
+    },
+    "CÁMARA SIN NÚMERO · El otro vigilante": {
+      "kind": "camera",
+      "pov": "NUEVO VIGILANTE · MONITOR",
+      "button": "Sintonizar la cámara 00",
+      "before": [
+        "MONITOR · CANAL SIN SEÑAL",
+        "00:00:00",
+        "SELECCIONAR CANAL 00"
+      ],
+      "after": [
+        "CAM 00 · 15:47",
+        "PRESENCIA: {guard} / ECO",
+        "INTERFONO: «NO ROMPAS LA COPIA»"
+      ],
+      "reply": "Desde el cristal, intentas advertirle. El nuevo vigilante reconoce una figura en tu silla. No eres un enemigo: eres la prueba de que el ciclo se repite.",
+      "sound": "static",
+      "shadow": 1
+    },
+    "06:00 · El ciclo empieza otra vez": {
+      "kind": "clock",
+      "pov": "NUEVO VIGILANTE · FIN DEL PRIMER TURNO",
+      "button": "Consultar la grabación del reloj",
+      "before": [
+        "FIN DE TURNO · 06:00",
+        "6 CAMPANADAS · REGISTRO DE SALIDA",
+        "CAM 00: CONSULTANDO"
+      ],
+      "after": [
+        "CINTA ORIGINAL: 15:47",
+        "EVACUACIÓN AUTOMÁTICA: FALSA",
+        "SIGUIENTE TURNO: PENDIENTE"
+      ],
+      "reply": "Las seis campanadas pertenecen a la versión que fabricó Brown. Tu sucesor sigue dentro del mismo ciclo.",
+      "sound": "clock"
+    }
+  },
+  "good": {
+    "Lectura de asistencia": {
+      "kind": "register",
+      "pov": "TU ÚLTIMA GUARDIA",
+      "button": "Restituir los tres nombres",
+      "before": [
+        "AULA 2-B · LIBRO DE ASISTENCIA",
+        "01 ———   02 ———   03 ———",
+        "FOTOGRAFÍA: INCOMPLETA"
+      ],
+      "after": [
+        "MARA VELA · PRESENTE",
+        "TEO ARANDA · PRESENTE",
+        "ALBA SEGUÍ · PRESENTE"
+      ],
+      "reply": "La lista y el negativo vuelven a coincidir. Los tres nombres ya no son errores administrativos.",
+      "sound": "restore"
+    },
+    "15:47 · Una puerta que falta abrir": {
+      "kind": "camera",
+      "pov": "CONSERJERÍA · RESCATE PARCIAL",
+      "button": "Comprobar la cámara 00",
+      "before": [
+        "CAM 00 · CONSULTANDO",
+        "LISTA: TRES NOMBRES RECUPERADOS",
+        "SALIDA: PENDIENTE"
+      ],
+      "after": [
+        "CAM 00 · 15:47",
+        "JULIÁN SALCEDO: RETENIDO",
+        "ACTA SIN CENSURA: NO DIFUNDIDA"
+      ],
+      "reply": "Julián sigue detrás del cristal. Has recuperado tres identidades, no la salida completa.",
+      "sound": "static",
+      "shadow": 1
+    }
+  },
+  "secret": {
+    "Canal de retorno": {
+      "kind": "phone",
+      "pov": "INTERFONO · CÁMARA 00",
+      "button": "Responder a la señal de Darwin",
+      "before": [
+        "CANAL SIN NÚMERO",
+        "VOZ: ADELANTADA",
+        "SINCRONIZACIÓN: 0,8 S"
+      ],
+      "after": [
+        "VOZ E IMAGEN: SINCRONIZADAS",
+        "DARWIN: «POR AQUÍ»",
+        "RETORNO: LOCALIZADO"
+      ],
+      "reply": "La voz coincide con el movimiento. Darwin no está intentando atraparte; está señalando el camino hacia Julián.",
+      "sound": "phone"
+    },
+    "Julián · Un testigo vivo": {
+      "kind": "camera",
+      "pov": "CÁMARA 00 · CONTACTO",
+      "button": "Emitir tres golpes de respuesta",
+      "before": [
+        "CAM 00 · 15:47",
+        "TRES GOLPES · ORIGEN DESCONOCIDO",
+        "RESPUESTA: PENDIENTE"
+      ],
+      "after": [
+        "JULIÁN SALCEDO · IDENTIFICADO",
+        "TRES GOLPES · RESPUESTA RECIBIDA",
+        "RESCATE FÍSICO: PENDIENTE"
+      ],
+      "reply": "Julián: «Me oyes. Eso significa que todavía hay una salida». La comunicación no abre por sí sola el paso seguro.",
+      "sound": "knock",
+      "shadow": 1,
+      "role": "julian"
+    }
+  },
+  "truth": {
+    "Transmisión · 15:47": {
+      "kind": "terminal",
+      "pov": "SALA DE TRANSMISIÓN",
+      "button": "Transmitir las pruebas completas",
+      "before": [
+        "PROYECTO MARGEN · ARCHIVO ORIGINAL",
+        "NEGATIVO / ACTA / MEMORIAS",
+        "DESTINO: COPIA EXTERNA"
+      ],
+      "after": [
+        "TRANSMISIÓN COMPLETADA",
+        "MARA / TEO / ALBA: RESTITUIDOS",
+        "ACTA DE BROWN: PRESERVADA"
+      ],
+      "reply": "Las pruebas ya no dependen de un único registro controlado por la dirección.",
+      "sound": "restore"
+    },
+    "La cámara 00 · Julián": {
+      "kind": "camera",
+      "pov": "TU PERSPECTIVA · ÚLTIMO CONTACTO",
+      "button": "Abrir el retorno restaurado",
+      "before": [
+        "CAM 00 · 15:47",
+        "JULIÁN SALCEDO: RETENIDO",
+        "PROTOCOLO: SIN SUSTITUCIÓN"
+      ],
+      "after": [
+        "JULIÁN SALCEDO: RECUPERADO",
+        "VIGILANTE ACTUAL: PRESENTE",
+        "RETORNO: VACÍO"
+      ],
+      "reply": "Julián: «Pensé que ya no quedaba nadie que recordara mi nombre. Gracias». La silla al otro lado queda vacía.",
+      "sound": "restore",
+      "shadow": 0,
+      "role": "julian"
+    },
+    "Registro de seguridad · Sala técnica": {
+      "kind": "clock",
+      "pov": "REGISTRO ORIGINAL · VIDAL",
+      "button": "Completar el aviso pendiente",
+      "before": [
+        "16/10/1998 · 15:47",
+        "TURNO DE VIDAL: INTERRUMPIDO",
+        "AVISO DE CIERRE: NO EMITIDO"
+      ],
+      "after": [
+        "15:48 · REGISTRO EN CURSO",
+        "AVISO COMPLETADO",
+        "REINICIO DE LAS 06:00: INTERRUMPIDO"
+      ],
+      "reply": "El minutero avanza. La grabación deja de repetirse; ya no hay que ocupar otra plaza para recuperar a alguien.",
+      "sound": "restore"
+    },
+    "Recepción · La última firma": {
+      "kind": "register",
+      "pov": "RECEPCIÓN · ROSA Y JULIÁN",
+      "button": "Abrir el expediente recuperado",
+      "before": [
+        "LIBRO DE RECEPCIÓN · ORIGINAL",
+        "TRES ALUMNOS / UN VIGILANTE",
+        "ROSA: LOCALIZACIÓN PENDIENTE"
+      ],
+      "after": [
+        "MARA · TEO · ALBA: PRESENTES",
+        "JULIÁN SALCEDO: PRESENTE",
+        "ROSA: A SALVO · COPIA PRESERVADA"
+      ],
+      "reply": "Rosa: «Ya está. Ahora nadie puede decir que no existieron». El caso deja de depender de la dirección.",
+      "sound": "restore",
+      "role": "rosa"
+    },
+    "Epílogo · El último registro": {
+      "kind": "door",
+      "pov": "CONSERJERÍA · FIN REAL DEL TURNO",
+      "button": "Fichar y salir del instituto",
+      "before": [
+        "CONTRATO EV-07 · {guard}",
+        "TURNO: PENDIENTE DE SALIDA",
+        "PUERTA: CERRADA"
+      ],
+      "after": [
+        "{guard} · SALIDA REGISTRADA",
+        "TURNO FINALIZADO",
+        "PUERTA: ABIERTA"
+      ],
+      "reply": "Por primera vez la puerta se abre sin borrar a nadie. El reloj continúa avanzando.",
+      "sound": "silence"
+    }
+  },
+  "void": {
+    "Sala omitida": {
+      "kind": "camera",
+      "pov": "CÁMARA 00 · SALIDA NO RESTAURADA",
+      "button": "Cruzar la grieta",
+      "before": [
+        "CAM 00 · 15:47",
+        "JULIÁN: RETENIDO",
+        "REGISTRO: UNA PLAZA"
+      ],
+      "after": [
+        "JULIÁN: EN TRÁNSITO",
+        "NUEVO OCUPANTE: {guard}",
+        "INTERCAMBIO ACTIVADO"
+      ],
+      "reply": "El sistema solo reconoce una plaza. Al liberar a Julián sin corregir la lista, tu presencia empieza a ocupar la suya.",
+      "sound": "static",
+      "shadow": 1
+    },
+    "El relevo": {
+      "kind": "register",
+      "pov": "CONSERJERÍA · INTERCAMBIO",
+      "button": "Consultar el registro de personal",
+      "before": [
+        "PERSONAL · EV-07",
+        "JULIÁN: SIN REGISTRO",
+        "{guard}: PRESENTE"
+      ],
+      "after": [
+        "JULIÁN SALCEDO: PRESENTE",
+        "{guard}: SIN REGISTRO",
+        "CAM 00: OCUPADA"
+      ],
+      "reply": "Has conseguido devolver a Julián, pero tu firma ha desaparecido. La salida ha sido un intercambio, no un rescate completo.",
+      "sound": "fail"
+    }
+  }
+};
+function endingText(value) {
+  const name=typeof story.contract?.name==='string' && story.contract.name.trim()?story.contract.name.trim():'VIGILANTE ANTERIOR';
+  return String(value).split('{guard}').join(name);
+}
+function endingShadow(ink,x,y,scale) {
+  ink.save();
+  ink.translate(x,y);ink.scale(scale,scale);
+  const shade=ink.createLinearGradient(-18,0,20,78);
+  shade.addColorStop(0,'rgba(9,12,15,.9)');shade.addColorStop(1,'rgba(3,5,7,.35)');
+  ink.fillStyle=shade;ink.shadowColor='rgba(0,0,0,.8)';ink.shadowBlur=6;
+  ink.beginPath();ink.ellipse(0,-29,11,15,0,0,Math.PI*2);ink.fill();
+  ink.beginPath();ink.moveTo(-9,-12);ink.quadraticCurveTo(-24,-8,-25,19);ink.lineTo(-18,47);ink.lineTo(-10,43);ink.lineTo(-8,77);ink.lineTo(0,79);ink.lineTo(4,44);ink.lineTo(9,77);ink.lineTo(18,76);ink.lineTo(15,17);ink.lineTo(22,42);ink.lineTo(29,38);ink.quadraticCurveTo(22,-7,8,-12);ink.closePath();ink.fill();
+  ink.restore();
+}
+function endingActionSound(sound){
+  if(!audible)return;
+  if(sound==='stamp'){tone(122,.07,.07,'triangle');tone(78,.09,.04,'sine',.10);}
+  else if(sound==='fail'){tone(104,.15,.06,'triangle');tone(71,.22,.045,'triangle',.17);}
+  else if(sound==='static'||sound==='phone'){radioCrackle(1);}
+  else if(sound==='knock'){[0,.21,.42].forEach(t=>tone(92,.09,.075,'triangle',t));}
+  else if(sound==='restore'){[196,261.63,329.63].forEach((hz,i)=>tone(hz,.45,.025,'sine',i*.11));}
+  else if(sound==='clock'){tone(82,.2,.04,'triangle');tone(61,.2,.035,'triangle',.28);}
+}
+function mountEndingAction(id,label,view,image,next) {
+  const spec=endingInteractions[id]?.[label];
+  if(!spec)return null;
+  const panel=loreElement('section','','ddt-ending-action');
+  panel.dataset.kind=spec.kind;
+  const perspective=loreElement('p',spec.pov,'ddt-ending-pov');
+  const consoleView=loreElement('div','','ddt-ending-console');
+  const consoleLines=loreElement('div','','ddt-ending-lines');
+  consoleView.append(consoleLines);
+  const reply=loreElement('p','','ddt-ending-reply');
+  reply.setAttribute('role','status');
+  reply.setAttribute('aria-live','polite');
+  const button=loreButton(spec.button,()=>show(true,true),'ddt-ending-button');
+  const voice=loreButton('Escuchar diálogo',()=>{
+    if(!audible){reply.textContent=endingText(spec.reply)+' · Activa el sonido para escuchar.';return;}
+    if(window.DDTVoiceStudio?.isPlaying()){stopVoice();return;}
+    window.DDTVoiceStudio?.play(null,endingText(spec.reply),{role:spec.role||'neutral'});
+  },'ddt-ending-voice');
+  voice.hidden=true;
+  const viewLabel=loreElement('span',spec.pov,'ddt-ending-view-label');
+  viewLabel.setAttribute('aria-hidden','true');
+  view.classList.add('ddt-ending-view');view.append(viewLabel);
+  const frameIndex=film.index;
+  film.endingSeen??=new Set();
+  function show(revealed,withSound=false){
+    panel.dataset.revealed=String(revealed);
+    view.dataset.endingRevealed=String(revealed);
+    consoleLines.replaceChildren(...(revealed?spec.after:spec.before).map((line,i)=>loreElement(i===0?'strong':'span',endingText(line))));
+    button.disabled=revealed;
+    voice.hidden=!revealed;
+    next.disabled=!revealed;
+    reply.textContent=revealed?endingText(spec.reply):'Interactúa con la escena para comprobar qué ha ocurrido.';
+    if(revealed){
+      film.endingSeen.add(frameIndex);
+      if(film.options.scene) saveScene({...film.options.scene,index:frameIndex,endingRevealed:true});
+      if(spec.kind==='camera'){
+        const ink=image.getContext('2d');
+        filmRoom(ink,'void',image.width,image.height,'void');
+        if(spec.shadow>0) {
+          endingShadow(ink,image.width*.57,image.height*.53,1.3);
+          if(spec.shadow===2)endingShadow(ink,image.width*.43,image.height*.58,.97);
+        }
+        ink.fillStyle='#b9c9b0';ink.font='12px monospace';
+        ink.fillText('CAM 00 / RETORNO',15,image.height-18);
+        image.setAttribute('aria-label',spec.shadow>0?'Cámara 00: una presencia se distingue al otro lado del cristal':'Cámara 00: el retorno se ha liberado');
+      }
+      if(withSound){stopVoice();endingActionSound(spec.sound);next.focus({preventScroll:true});}
+    }
+  }
+  panel.append(perspective,consoleView,button,voice,reply);
+  show(film.endingSeen.has(frameIndex));
+  return {panel,button};
+}
+
 function filmFrame() {
-  if(film.options.scene) saveScene({...film.options.scene,index:film.index});
+  if(film.options.scene) saveScene({...film.options.scene,index:film.index,...(film.options.scene.kind==='ending'?{endingRevealed:Boolean(film.endingSeen?.has(film.index))}:{})});
   openLore('film',film.title);
   const [label,caption,room,endingPhoto]=film.scenes[film.index];
   const endingId=Object.keys(endings).find(id=>endings[id].scenes===film.scenes);
@@ -3504,10 +4009,11 @@ function filmFrame() {
   }
   controls.append(next);
   if(film.options.skip) controls.append(loreButton(film.options.skip,finishFilm));
-  section.append(headline,view,...(illustration?[illustration]:[]),loreElement('p',caption),...(scenePaper?[reader]:[]),controls);
+  const interaction=endingId?mountEndingAction(endingId,label,view,image,next):null;
+  section.append(headline,view,...(interaction?[interaction.panel]:[]),loreElement('p',caption),...(illustration?[illustration]:[]),...(scenePaper?[reader]:[]),controls);
   loreContent.append(section);
   if(!(endingId==='truth' && finalFrame)) radioCrackle(film.index);
-  next.focus();
+  if(interaction&&!interaction.button.disabled)interaction.button.focus({preventScroll:true});else next.focus({preventScroll:true});
 }
 
 function finishFilm() {
