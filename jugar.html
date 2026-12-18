@@ -706,6 +706,42 @@ body.intro-reveal #menu-principal,body.intro-reveal #menu-pie,body.intro-reveal 
 @media(max-width:600px){.ddt-ending-view-label{top:9px;right:8px}.ddt-ending-action{padding:10px}.ddt-ending-console{padding:12px}}
 @media(prefers-reduced-motion:reduce){.ddt-ending-view[data-ending-revealed=true] .lore-plate,.ddt-ending-action[data-revealed=true] .ddt-ending-console{animation:none!important}}
 
+
+/* Capa de puesta en escena de los seis desenlaces. */
+#lore-dialog:has(.ddt-ending-film){width:min(1120px,calc(100% - 24px));max-width:1120px}
+.ddt-ending-film .lore-film-frame{isolation:isolate;border-block:clamp(8px,2vw,22px) solid #050505;background:#060706}
+.ddt-ending-film .lore-plate{width:100%;max-height:min(480px,54vh);object-fit:cover;border:0}
+.ddt-ending-vignette{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 48%,transparent 34%,#0009 100%)}
+.ddt-ending-slate{position:absolute;top:14px;left:14px;z-index:4;font:600 clamp(9px,1.3vw,12px)/1.4 ui-monospace,monospace;letter-spacing:.13em;background:#100b09b5;padding:6px 9px;color:#e3cbbb;border-left:2px solid #aa5141}
+.ddt-ending-stage{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none;overflow:hidden}
+.ddt-ending-prop{position:relative;width:min(76%,540px);max-height:70%;padding:clamp(10px,2.4vw,27px);background:#101715ef;border:1px solid #688076;box-shadow:0 12px 45px #000b,inset 0 0 28px #000a;display:grid;gap:10px;font:600 clamp(10px,1.8vw,16px)/1.45 ui-monospace,monospace;color:#c6d9c2;overflow:hidden;overflow-wrap:anywhere;transform:rotate(-.7deg)}
+.ddt-ending-prop-title{font-size:clamp(12px,2.25vw,23px);color:#e1eadb;border-bottom:1px solid #9aab943f;padding-bottom:7px;letter-spacing:.08em}
+.ddt-ending-prop-body{display:grid;gap:5px}
+.ddt-ending-seal{justify-self:end;border:1px solid currentColor;padding:3px 6px;font-size:clamp(8px,1vw,10px);letter-spacing:.08em;opacity:.8}
+.ddt-ending-view[data-ending-kind=paper] .ddt-ending-prop,.ddt-ending-view[data-ending-kind=register] .ddt-ending-prop{background:linear-gradient(135deg,#d9ceb7,#9e8d70);color:#322a21;border:1px solid #bba78a;box-shadow:0 18px 50px #000d,inset 0 0 25px #79552c29;transform:rotate(-2deg)}
+.ddt-ending-view[data-ending-kind=paper] .ddt-ending-prop-title,.ddt-ending-view[data-ending-kind=register] .ddt-ending-prop-title{color:#5d2923;border-color:#785c4555}
+.ddt-ending-view[data-ending-kind=paper] .ddt-ending-seal,.ddt-ending-view[data-ending-kind=register] .ddt-ending-seal{color:#7b352a;transform:rotate(-7deg)}
+.ddt-ending-view[data-ending-kind=camera] .ddt-ending-prop{align-self:end;width:auto;max-width:70%;margin-bottom:10%;padding:7px 12px;opacity:.92;transform:none;font-size:clamp(9px,1.3vw,12px)}
+.ddt-ending-view[data-ending-kind=camera] .ddt-ending-prop-title{font-size:clamp(10px,1.4vw,14px)}
+.ddt-ending-view[data-ending-kind=camera] .ddt-ending-seal{display:none}
+.ddt-ending-view[data-ending-kind=clock] .ddt-ending-prop{width:min(74%,400px);background:#0b0b0bf2;border:4px solid #60584d;box-shadow:0 18px 45px #000d}
+.ddt-ending-view[data-ending-kind=clock] .ddt-ending-prop-title{font-variant-numeric:tabular-nums;color:#e8c69b;font-size:clamp(14px,3vw,30px)}
+.ddt-ending-view[data-ending-kind=phone] .ddt-ending-prop{width:min(80%,520px);border-color:#b3916e;background:linear-gradient(155deg,#392c22f5,#0b0a09fa)}
+.ddt-ending-view[data-ending-kind=door] .ddt-ending-stage[data-revealed=true] .ddt-ending-motion{position:absolute;inset:0;background:linear-gradient(95deg,transparent 15%,#f2cd9b36 60%,#f8e5bb8c 100%)}
+.ddt-ending-take{position:absolute;right:13px;bottom:13px;color:#d9bd9e;background:#090807d9;padding:5px 8px;font:600 clamp(9px,1.2vw,11px) ui-monospace,monospace;letter-spacing:.08em}
+.ddt-ending-stage.ddt-ending-play .ddt-ending-prop{animation:ddt-ending-prop-in .7s ease-out both}
+@keyframes ddt-ending-prop-in{0%{opacity:.15;filter:brightness(.7);translate:0 8px}100%{opacity:1;filter:brightness(1);translate:0 0}}
+.ddt-ending-view[data-ending-kind=camera] .ddt-ending-stage.ddt-ending-play .ddt-ending-motion{position:absolute;inset:0;background:repeating-linear-gradient(0deg,#a4cfb011 0 1px,transparent 1px 5px);animation:ddt-ending-signal .6s ease-out both}
+@keyframes ddt-ending-signal{from{opacity:.8;transform:translateY(-9px)}to{opacity:.15;transform:translateY(0)}}
+.ddt-ending-camera-controls{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}
+.ddt-ending-camera-controls .ddt-ending-channel{min-height:44px;background:#141d17!important;border:1px solid #647c6b!important;color:#d6e5ce!important;padding:8px 13px!important}
+.ddt-ending-camera-controls .ddt-ending-channel[aria-pressed=true]{border-color:#e3d6a5!important;color:#f1ddac!important}
+.ddt-ending-camera-status{flex-basis:100%;margin:0!important;color:#c5d7bd!important;font-size:.85rem!important}
+.ddt-ending-action .ddt-ending-button[hidden]{display:none!important}
+@media(max-width:600px){.ddt-ending-prop{width:83%;gap:5px;padding:8px;max-height:65%}.ddt-ending-view[data-ending-kind=camera] .ddt-ending-prop{margin-bottom:15%;max-width:85%}.ddt-ending-slate{top:7px;left:7px;max-width:43%;font-size:8px}.ddt-ending-take{right:7px;bottom:7px;font-size:8px}.ddt-ending-prop-body{gap:2px}.ddt-ending-seal{display:none}}
+@media(prefers-reduced-motion:reduce){.ddt-ending-stage.ddt-ending-play .ddt-ending-prop,.ddt-ending-stage.ddt-ending-play .ddt-ending-motion{animation:none!important}}
+[data-low-effects=true] .ddt-ending-stage.ddt-ending-play .ddt-ending-prop,[data-low-effects=true] .ddt-ending-stage.ddt-ending-play .ddt-ending-motion{animation:none!important}
+
 /* Immersive HUD V1. Only the running turn uses this layout. */
 html:has(#shift-area.immersive-hud:not([hidden])),body:has(#shift-area.immersive-hud:not([hidden])) {overflow:hidden;overscroll-behavior:none}
 #shift-area.immersive-hud {
@@ -1426,7 +1462,7 @@ function resumeScene(scene) {
   refresh();
   if(kind==='outro') endChapter(true);
   else playFilm(endings[id].title,endings[id].scenes,()=>campaignPicker('won'),{
-    index,endingRevealed:scene.endingRevealed===true,skip:'Cerrar escena',scene:{kind,night,id}
+    index,endingRevealed:scene.endingRevealed===true,endingSeen:scene.endingSeen,skip:'Cerrar escena',scene:{kind,night,id}
   });
 }
 
@@ -3471,7 +3507,10 @@ function beginChapter(index=0) {
 function playFilm(title,scenes,onFinish,options={}) {
   stopVoice();
   film={title,scenes,onFinish,index:Math.min(options.index??0,scenes.length-1),options};
-  if(options.endingRevealed) film.endingSeen=new Set([film.index]);
+  if(options.endingRevealed||Array.isArray(options.endingSeen)){
+    film.endingSeen=new Set((options.endingSeen||[]).filter(n=>Number.isInteger(n)&&n>=0&&n<scenes.length));
+    if(options.endingRevealed)film.endingSeen.add(film.index);
+  }
   filmFrame();
 }
 
@@ -3903,6 +3942,74 @@ function endingActionSound(sound){
   else if(sound==='restore'){[196,261.63,329.63].forEach((hz,i)=>tone(hz,.45,.025,'sine',i*.11));}
   else if(sound==='clock'){tone(82,.2,.04,'triangle');tone(61,.2,.035,'triangle',.28);}
 }
+
+/* Puesta en escena de cierre. Usa el arte HD y el bus sonoro del juego.
+   No inicia una segunda partida ni escribe datos del nuevo vigilante. */
+function endingVisualStage(view,image,spec,id,label,complete) {
+  view.dataset.endingKind=spec.kind;
+  view.classList.add('ddt-ending-cinematic');
+  const stage=loreElement('div','','ddt-ending-stage');
+  const prop=loreElement('div','','ddt-ending-prop');
+  const propTitle=loreElement('strong','','ddt-ending-prop-title');
+  const propBody=loreElement('div','','ddt-ending-prop-body');
+  prop.append(propTitle,propBody);
+  const seal=loreElement('span','','ddt-ending-seal');
+  prop.append(seal);
+  stage.append(prop);
+  view.append(stage);
+  const motion=loreElement('div','','ddt-ending-motion');
+  motion.setAttribute('aria-hidden','true');
+  stage.append(motion);
+  const tag=loreElement('span','','ddt-ending-take');
+  tag.setAttribute('aria-hidden','true');stage.append(tag);
+  const cameraSearch=id==='bad' && label==='CÁMARA SIN NÚMERO · El otro vigilante';
+  let cameraControls=null, cameraStatus=null, tuned=false;
+  if(cameraSearch){
+    cameraControls=loreElement('div','','ddt-ending-camera-controls');
+    cameraControls.setAttribute('role','group');
+    cameraControls.setAttribute('aria-label','Selector de cámaras del vigilante de relevo');
+    cameraStatus=loreElement('p','Selecciona un canal.','ddt-ending-camera-status');
+    cameraStatus.setAttribute('role','status');
+    for(const [number,room,where] of [['01','hall','Pasillo'],['02','classroom','Aula'],['00','void','Sin número']]){
+      const btn=loreButton('CAM '+number,()=>{
+        if(tuned)return;
+        for(const child of cameraControls.querySelectorAll('button'))child.setAttribute('aria-pressed',String(child===btn));
+        const ink=image.getContext('2d');
+        filmRoom(ink,room,image.width,image.height,room==='void'?'void':'film');
+        image.setAttribute('aria-label','Cámara '+number+' · '+where);
+        tag.textContent='CAM '+number+' / '+where.toUpperCase();
+        if(number==='00'){
+          tuned=true;
+          cameraStatus.textContent='Canal 00 localizado. Una presencia intenta responder.';
+          cameraControls.querySelectorAll('button').forEach(child=>child.disabled=true);
+          complete();
+        }else{
+          cameraStatus.textContent='CAM '+number+' · Sin rastro del vigilante anterior. Busca la señal sin número.';
+          endingActionSound('static');
+        }
+      },'ddt-ending-channel');
+      btn.setAttribute('aria-pressed','false');
+      cameraControls.append(btn);
+    }
+    cameraControls.append(cameraStatus);
+  }
+  function update(revealed,withSound=false){
+    stage.dataset.revealed=String(revealed);
+    const lines=(revealed?spec.after:spec.before).map(endingText);
+    propTitle.textContent=lines[0]||'';
+    propBody.replaceChildren(...lines.slice(1).map(text=>loreElement('span',text)));
+    seal.textContent=revealed?(id==='truth'?'REGISTRO VALIDADO':spec.kind==='paper'?'ARCHIVO':'REGISTRO RECUPERADO'):'ELMORE / ARCHIVO';
+    tag.textContent=spec.kind==='camera'?(revealed?'CAM 00 / RETORNO':'CCTV / SEÑAL PENDIENTE'):spec.kind==='clock'?(revealed?lines[0]:'RELOJ DE FICHAJE'):spec.kind==='phone'?'INTERFONO / RECEPCIÓN':'INSTITUTO DE ELMORE';
+    if(cameraControls&&revealed){tuned=true;cameraControls.querySelectorAll('button').forEach(btn=>btn.disabled=true);cameraStatus.textContent='Canal 00 · Retorno identificado.';}
+    if(withSound){
+      stage.classList.remove('ddt-ending-play');
+      // Fuerza un reinicio de la transición, sin temporizadores ni listeners persistentes.
+      void stage.offsetWidth;stage.classList.add('ddt-ending-play');
+    }
+  }
+  return {update,cameraControls,cameraSearch};
+}
+
 function mountEndingAction(id,label,view,image,next,{captionNode,illustration,inspectButton}={}) {
   const spec=endingInteractions[id]?.[label];
   if(!spec)return null;
@@ -3916,7 +4023,12 @@ function mountEndingAction(id,label,view,image,next,{captionNode,illustration,in
   const reply=loreElement('p','','ddt-ending-reply');
   reply.setAttribute('role','status');
   reply.setAttribute('aria-live','polite');
-  const button=loreButton(spec.button,()=>show(true,true),'ddt-ending-button');
+  const stage=endingVisualStage(view,image,spec,id,label,()=>show(true,true));
+  const button=loreButton(spec.button,()=>{
+    if(stage.cameraSearch){stage.cameraControls.querySelector('button:not(:disabled)')?.focus();return;}
+    show(true,true);
+  },'ddt-ending-button');
+  if(stage.cameraSearch)button.hidden=true;
   const voice=loreButton('Escuchar diálogo',()=>{
     if(!audible){reply.textContent=endingText(spec.reply)+' · Activa el sonido para escuchar.';return;}
     if(window.DDTVoiceStudio?.isPlaying()){stopVoice();return;}
@@ -3931,6 +4043,7 @@ function mountEndingAction(id,label,view,image,next,{captionNode,illustration,in
   function show(revealed,withSound=false){
     panel.dataset.revealed=String(revealed);
     view.dataset.endingRevealed=String(revealed);
+    stage.update(revealed,withSound);
     consoleLines.replaceChildren(...(revealed?spec.after:spec.before).map((line,i)=>loreElement(i===0?'strong':'span',endingText(line))));
     button.disabled=revealed;
     voice.hidden=!revealed;
@@ -3941,7 +4054,7 @@ function mountEndingAction(id,label,view,image,next,{captionNode,illustration,in
     reply.textContent=revealed?endingText(spec.reply):'Interactúa con la escena para comprobar qué ha ocurrido.';
     if(revealed){
       film.endingSeen.add(frameIndex);
-      if(film.options.scene) saveScene({...film.options.scene,index:frameIndex,endingRevealed:true});
+      if(film.options.scene) saveScene({...film.options.scene,index:frameIndex,endingRevealed:true,endingSeen:[...film.endingSeen]});
       if(spec.kind==='camera'){
         const ink=image.getContext('2d');
         filmRoom(ink,'void',image.width,image.height,'void');
@@ -3956,19 +4069,21 @@ function mountEndingAction(id,label,view,image,next,{captionNode,illustration,in
       if(withSound){stopVoice();endingActionSound(spec.sound);next.focus({preventScroll:true});}
     }
   }
-  panel.append(perspective,consoleView,button,voice,reply);
+  panel.append(perspective,consoleView,...(stage.cameraControls?[stage.cameraControls]:[]),button,voice,reply);
   show(film.endingSeen.has(frameIndex));
-  return {panel,button};
+  return {panel,button:stage.cameraSearch?stage.cameraControls.querySelector('button'):button};
 }
 
 function filmFrame() {
-  if(film.options.scene) saveScene({...film.options.scene,index:film.index,...(film.options.scene.kind==='ending'?{endingRevealed:Boolean(film.endingSeen?.has(film.index))}:{})});
+  if(film.options.scene) saveScene({...film.options.scene,index:film.index,...(film.options.scene.kind==='ending'?{endingRevealed:Boolean(film.endingSeen?.has(film.index)),endingSeen:[...(film.endingSeen||[])]}:{})});
   openLore('film',film.title);
   const [label,caption,room,endingPhoto]=film.scenes[film.index];
   const endingId=Object.keys(endings).find(id=>endings[id].scenes===film.scenes);
   if(endingId) stopVoice();
   const section=loreElement('section','','lore-film');
   if(endingId){
+    section.classList.add('ddt-ending-film');
+    section.dataset.ending=endingId;
     const chapterLabel=loreElement('p','SECUENCIA DE CIERRE · '+(film.index+1)+' / '+film.scenes.length,'front-help');
     chapterLabel.setAttribute('aria-label','Escena '+(film.index+1)+' de '+film.scenes.length);
     section.append(chapterLabel);
@@ -3978,6 +4093,13 @@ function filmFrame() {
   const view=loreElement('div','','lore-film-frame');
   view.append(image);
   animateFilm(view,room,label);
+  if(endingId){
+    image.width=1280;image.height=620;
+    filmRoom(image.getContext('2d'),room,image.width,image.height,room==='void'?'void':'film');
+    const fade=loreElement('span','','ddt-ending-vignette');fade.setAttribute('aria-hidden','true');view.append(fade);
+    const sceneType=loreElement('span',label.startsWith('UNA SEMANA')?'UNA SEMANA DESPUÉS':label.startsWith('Epílogo')?'EPÍLOGO':'ELMORE / 1998','ddt-ending-slate');
+    sceneType.setAttribute('aria-hidden','true');view.append(sceneType);
+  }
   let illustration;
   const chapter=film.options.scene?.kind==='intro' ? film.options.scene.night :
     Number(film.title.match(/^Noche 0([1-7])/)?.[1]||0);
@@ -4044,6 +4166,7 @@ function filmFrame() {
 }
 
 function finishFilm() {
+  stopVoice();
   const complete=film?.onFinish;
   if(film?.options.scene) clearScene();
   film=undefined;
